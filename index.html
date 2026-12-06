@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Impact Business Research</title>
+<meta name="description" content="Impact Business Research: guides and courses on how a business works, how to make it formal, measure it and automate what works, with checks for network members who deliver services.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Impact Business Research">
+<meta property="og:description" content="Impact Business Research: guides and courses on how a business works, how to make it formal, measure it and automate what works, with checks for network members who deliver services.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23000'/%3E%3Cpath d='M8 9 16 16M8 23 16 16M16 16H22' stroke='%23FFDB1F' stroke-width='2.2'/%3E%3Ccircle cx='8' cy='9' r='3' fill='%231838B4' stroke='%23FFF' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%231838B4' stroke='%23FFF' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23FFDB1F'/%3E%3Ccircle cx='24.5' cy='16' r='5' fill='%23FFDB1F'/%3E%3C/svg%3E">
+<script>document.documentElement.className+=' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:4rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+section[id]{scroll-margin-top:var(--stick)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.25rem;min-height:3.5rem;padding-block:.4rem}
+.brand{margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:nowrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:60rem){.nav{order:0;width:auto;margin:0;gap:.25rem .5rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Hero: words and the status card, then the stages, then the network over the dot field. */
+.hero{position:relative;overflow:hidden;background:var(--ground)}
+.hero-top{display:flex;flex-wrap:wrap;gap:2rem 3rem;align-items:flex-end;padding-top:2.5rem}
+.hero-copy{flex:1 1 28rem;min-width:0}
+.hero h1{margin-top:1.1rem;font-size:clamp(3.1rem,12vw,6.5rem);line-height:.86;letter-spacing:-.022em;color:var(--pop);text-wrap:balance}
+.lede{max-width:38rem;margin-top:1.4rem;font-size:1.2rem;line-height:1.4}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+@media(min-width:48rem){.hero-top{padding-top:4rem}}
+
+.card{flex:1 1 20rem;min-width:0;display:grid;gap:.55rem;padding:1rem 1.1rem;border:3px solid var(--sheet);background:var(--sheet);color:var(--ink);box-shadow:.35rem .35rem 0 var(--pop)}
+.card-title{font-weight:800;font-size:1.05rem;line-height:1.3}
+.card-text{margin-top:.25rem;font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
+.card-facts{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding-top:.55rem;border-top:2px dotted var(--ink);font-size:.9rem}
+.card-runs{padding-top:.55rem;border-top:2px dotted var(--ink)}
+.card-runs h2{font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.card-runs ul{display:grid;gap:.15rem;margin-top:.3rem;font-size:.88rem}
+.card-runs p{margin-top:.3rem;font-size:.88rem;color:var(--ink-soft)}
+
+.stages{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding-top:1.5rem}
+.stage-btn{min-height:2.75rem;padding:.4rem .9rem;border:2px solid var(--sheet);border-radius:.5rem;background:transparent;color:var(--sheet);font-weight:700;cursor:pointer}
+.stage-btn:hover{background:rgba(255,255,255,.12)}
+.stage-btn[aria-pressed="true"]{border-color:var(--pop);background:var(--pop);color:var(--ink)}
+.again{min-height:2.75rem;padding:.4rem .9rem;border:2px solid var(--pen-light);border-radius:.5rem;background:var(--pen);color:var(--sheet);font-weight:700;cursor:pointer}
+.again:hover{background:#2347D6}
+.illus{flex-basis:100%;color:var(--muted);font-size:.85rem}
+@media(min-width:40rem){.illus{flex-basis:auto;margin-left:auto}}
+html:not(.js) .stage-btn,html:not(.js) .again{display:none}
+
+/* The scene. The network is drawn on top; the three.js dot field lies along the bottom. Until the field is
+   running, or if it cannot run, a flat dot pattern stands in for it. */
+.scene{position:relative;height:clamp(31rem,128vw,36rem);margin-top:.75rem}
+@media(min-width:48rem){.scene{height:clamp(32rem,57vw,44rem)}}
+.field{position:absolute;inset:auto 0 0;height:52%}
+.field canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.field::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 75%);mask-image:linear-gradient(to bottom,transparent 0,#000 75%)}
+.field.is-live::before{display:none}
+.net{position:absolute;inset:0;width:100%;height:100%;overflow:visible;font-family:var(--text)}
+.net text{font-family:var(--text)}
+.net-flat{position:absolute;left:var(--gutter);right:var(--gutter);top:0;width:calc(100% - 2*var(--gutter));height:auto;max-height:58%}
+html.js .net-flat{display:none}
+.answer{position:absolute;z-index:2;width:min(17rem,calc(100% - 2*var(--gutter)));padding:.45rem .7rem .55rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);box-shadow:.25rem .25rem 0 var(--pop)}
+.answer-label{font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--ink-soft)}
+.answer-text{margin-top:.15rem;overflow:hidden;font-family:var(--mono);font-size:1.02rem;font-weight:800;white-space:nowrap;text-overflow:ellipsis}
+html:not(.js) .answer{right:var(--gutter);bottom:1.25rem}
+
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding-block:.5rem 2rem;color:var(--muted-2);font-size:.85rem;font-weight:700}
+.legend li{display:inline-flex;align-items:center;gap:.45rem}
+.key{flex:none;border-radius:50%}
+.key.in{width:.8rem;height:.8rem;background:var(--pen);border:2px solid var(--pen-light)}
+.key.hid{width:.75rem;height:.75rem;border:3px solid var(--sheet)}
+.key.sig{width:.5rem;height:.5rem;background:var(--pop)}
+.key.out{width:.95rem;height:.95rem;border:3px solid var(--pop)}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+.layer{flex:1 1 15rem;min-width:0;display:flex;flex-direction:column;border:3px solid var(--ink);border-radius:.5rem;overflow:hidden}
+.layer h3{padding:.9rem 1.1rem;font-size:1.6rem;line-height:1}
+.layer h3.ink{background:var(--ink);color:var(--pop)}
+.layer h3.pop{background:var(--pop);color:var(--ink)}
+.layer h3.pen{background:var(--pen);color:var(--sheet)}
+.layer h3.sheet{background:var(--sheet);color:var(--ink);border-bottom:3px solid var(--ink)}
+.layer-body{display:grid;gap:.6rem;align-content:start;padding:1.1rem}
+.layer-body b{font-weight:700}
+.layer-body p{color:var(--ink-soft)}
+.layer-body .also{color:var(--ink);font-size:.9rem;font-weight:700}
+
+.path{flex:1 1 16rem;min-width:0;display:flex;flex-direction:column;gap:.75rem;padding:1.5rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.path.lead{flex:2 1 23rem;box-shadow:.35rem .35rem 0 var(--ink)}
+.path-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.path h3{font-size:1.7rem;line-height:1}
+.path.lead h3{font-size:2.1rem}
+.path p{color:var(--ink-soft)}
+.path a,.paths-all a{font-weight:700}
+.paths-all{margin-top:2rem}
+
+.certify{display:flex;flex-wrap:wrap;gap:2.5rem;align-items:flex-start}
+.certify-head{flex:1 1 21rem;min-width:0}
+.certify-head p{margin-top:1rem;color:var(--ink-soft)}
+.choices{flex:1 1 26rem;min-width:0;display:grid;gap:1rem}
+.choices li{padding:1.1rem 1.25rem;border:3px solid var(--ink);border-radius:.5rem}
+.choices li:nth-child(2){background:var(--pop)}
+.choices b{font-size:1.15rem}
+
+.log{display:flex;flex-wrap:wrap;gap:2rem 2.5rem;align-items:center}
+.log-copy{flex:1 1 24rem;min-width:0}
+.log h2{color:var(--pop)}
+.log p{max-width:36rem;margin-top:1rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem}
+.contact a{color:var(--pop)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="#top">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#layers">Learn</a>
+      <a href="#paths">Paths</a>
+      <a href="#certify">Certification</a>
+      <a href="#log">How we built Impact</a>
+    </nav>
+    <a class="btn y" href="#layers">Start learning</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-top">
+    <div class="hero-copy">
+      <p class="tag">Preview · not published</p>
+      <h1 class="d">Find the pattern behind the business.</h1>
+      <p class="lede">A business exists to create something and carry it out. Learn how it works, make it formal, measure it, then let machines run what works.</p>
+      <div class="cta">
+        <a class="btn y" href="#layers">Start with Foundations</a>
+        <a class="btn w" href="#paths">See the learning paths</a>
+      </div>
+    </div>
+    <div class="card" id="card">
+      <div>
+        <p class="card-title" id="card-title">Measured: the strong paths show</p>
+        <p class="card-text" id="card-text">Tests show which inputs matter most. Those paths carry the signal, and the answer gets sharper.</p>
+      </div>
+      <p class="card-facts"><span><b>Inputs on record:</b> <span id="card-recorded">5</span> of 5</span><span><b>Status:</b> <span id="card-status">answer found</span></span></p>
+      <div class="card-runs">
+        <h2>Your runs</h2>
+        <ul id="runs" hidden></ul>
+        <p id="no-runs">Run each stage to compare the answers.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap stages" role="group" aria-label="Stages of a business">
+    <button type="button" class="stage-btn" data-stage="0" aria-pressed="false">1 · Informal</button>
+    <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">2 · Formal</button>
+    <button type="button" class="stage-btn" data-stage="2" aria-pressed="true">3 · Measured</button>
+    <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">4 · Automated</button>
+    <button type="button" class="again" id="again">Run again</button>
+    <span class="illus" id="illus">Illustration, not real data</span>
+  </div>
+  <figure class="scene" id="scene" aria-labelledby="scene-say">
+    <div class="field" id="field"></div>
+    <svg class="net-flat" viewBox="0 0 1200 400" aria-hidden="true" font-weight="700">
+      <g stroke="#FFDB1F" stroke-opacity=".28" stroke-width="1.2"><line x1="230" y1="90" x2="500" y2="58"/><line x1="230" y1="90" x2="500" y2="104"/><line x1="230" y1="90" x2="500" y2="150"/><line x1="230" y1="90" x2="500" y2="196"/><line x1="230" y1="90" x2="500" y2="242"/><line x1="230" y1="90" x2="500" y2="288"/><line x1="230" y1="90" x2="500" y2="334"/><line x1="230" y1="145" x2="500" y2="58"/><line x1="230" y1="145" x2="500" y2="104"/><line x1="230" y1="145" x2="500" y2="150"/><line x1="230" y1="145" x2="500" y2="196"/><line x1="230" y1="145" x2="500" y2="242"/><line x1="230" y1="145" x2="500" y2="288"/><line x1="230" y1="145" x2="500" y2="334"/><line x1="230" y1="200" x2="500" y2="58"/><line x1="230" y1="200" x2="500" y2="104"/><line x1="230" y1="200" x2="500" y2="150"/><line x1="230" y1="200" x2="500" y2="196"/><line x1="230" y1="200" x2="500" y2="242"/><line x1="230" y1="200" x2="500" y2="288"/><line x1="230" y1="200" x2="500" y2="334"/><line x1="230" y1="255" x2="500" y2="58"/><line x1="230" y1="255" x2="500" y2="104"/><line x1="230" y1="255" x2="500" y2="150"/><line x1="230" y1="255" x2="500" y2="196"/><line x1="230" y1="255" x2="500" y2="242"/><line x1="230" y1="255" x2="500" y2="288"/><line x1="230" y1="255" x2="500" y2="334"/><line x1="230" y1="310" x2="500" y2="58"/><line x1="230" y1="310" x2="500" y2="104"/><line x1="230" y1="310" x2="500" y2="150"/><line x1="230" y1="310" x2="500" y2="196"/><line x1="230" y1="310" x2="500" y2="242"/><line x1="230" y1="310" x2="500" y2="288"/><line x1="230" y1="310" x2="500" y2="334"/><line x1="500" y1="58" x2="760" y2="80"/><line x1="500" y1="58" x2="760" y2="126"/><line x1="500" y1="58" x2="760" y2="172"/><line x1="500" y1="58" x2="760" y2="218"/><line x1="500" y1="58" x2="760" y2="264"/><line x1="500" y1="58" x2="760" y2="310"/><line x1="500" y1="104" x2="760" y2="80"/><line x1="500" y1="104" x2="760" y2="126"/><line x1="500" y1="104" x2="760" y2="172"/><line x1="500" y1="104" x2="760" y2="218"/><line x1="500" y1="104" x2="760" y2="264"/><line x1="500" y1="104" x2="760" y2="310"/><line x1="500" y1="150" x2="760" y2="80"/><line x1="500" y1="150" x2="760" y2="126"/><line x1="500" y1="150" x2="760" y2="172"/><line x1="500" y1="150" x2="760" y2="218"/><line x1="500" y1="150" x2="760" y2="264"/><line x1="500" y1="150" x2="760" y2="310"/><line x1="500" y1="196" x2="760" y2="80"/><line x1="500" y1="196" x2="760" y2="126"/><line x1="500" y1="196" x2="760" y2="172"/><line x1="500" y1="196" x2="760" y2="218"/><line x1="500" y1="196" x2="760" y2="264"/><line x1="500" y1="196" x2="760" y2="310"/><line x1="500" y1="242" x2="760" y2="80"/><line x1="500" y1="242" x2="760" y2="126"/><line x1="500" y1="242" x2="760" y2="172"/><line x1="500" y1="242" x2="760" y2="218"/><line x1="500" y1="242" x2="760" y2="264"/><line x1="500" y1="242" x2="760" y2="310"/><line x1="500" y1="288" x2="760" y2="80"/><line x1="500" y1="288" x2="760" y2="126"/><line x1="500" y1="288" x2="760" y2="172"/><line x1="500" y1="288" x2="760" y2="218"/><line x1="500" y1="288" x2="760" y2="264"/><line x1="500" y1="288" x2="760" y2="310"/><line x1="500" y1="334" x2="760" y2="80"/><line x1="500" y1="334" x2="760" y2="126"/><line x1="500" y1="334" x2="760" y2="172"/><line x1="500" y1="334" x2="760" y2="218"/><line x1="500" y1="334" x2="760" y2="264"/><line x1="500" y1="334" x2="760" y2="310"/><line x1="760" y1="80" x2="1010" y2="180"/><line x1="760" y1="126" x2="1010" y2="180"/><line x1="760" y1="172" x2="1010" y2="180"/><line x1="760" y1="218" x2="1010" y2="180"/><line x1="760" y1="264" x2="1010" y2="180"/><line x1="760" y1="310" x2="1010" y2="180"/></g>
+      <circle cx="230" cy="90" r="15" fill="#1838B4" stroke="#8FA6FF" stroke-width="3"/><circle cx="230" cy="90" r="5" fill="#FFF"/><text x="200" y="96" text-anchor="end" fill="#FFF" font-size="18">Operations</text>
+      <circle cx="230" cy="145" r="15" fill="#1838B4" stroke="#8FA6FF" stroke-width="3"/><circle cx="230" cy="145" r="5" fill="#FFF"/><text x="200" y="151" text-anchor="end" fill="#FFF" font-size="18">Marketing</text>
+      <circle cx="230" cy="200" r="15" fill="#1838B4" stroke="#8FA6FF" stroke-width="3"/><circle cx="230" cy="200" r="5" fill="#FFF"/><text x="200" y="206" text-anchor="end" fill="#FFF" font-size="18">Accounting</text>
+      <circle cx="230" cy="255" r="15" fill="#1838B4" stroke="#8FA6FF" stroke-width="3"/><circle cx="230" cy="255" r="5" fill="#FFF"/><text x="200" y="261" text-anchor="end" fill="#FFF" font-size="18">Finance</text>
+      <circle cx="230" cy="310" r="15" fill="#1838B4" stroke="#8FA6FF" stroke-width="3"/><circle cx="230" cy="310" r="5" fill="#FFF"/><text x="200" y="316" text-anchor="end" fill="#FFF" font-size="18">Plans</text>
+      <circle cx="500" cy="58" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="500" cy="104" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="500" cy="150" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="500" cy="196" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="500" cy="242" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="500" cy="288" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="500" cy="334" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="760" cy="80" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="760" cy="126" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="760" cy="172" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="760" cy="218" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="760" cy="264" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="760" cy="310" r="12" fill="#FFDB1F" stroke="#FFF" stroke-width="2.5"/>
+      <circle cx="1010" cy="180" r="62" fill="none" stroke="#FFDB1F" stroke-width="5"/><circle cx="1010" cy="180" r="44" fill="#FFDB1F" stroke="#FFF" stroke-width="4"/><circle cx="1010" cy="180" r="15" fill="#000"/>
+      <text x="230" y="24" text-anchor="middle" fill="#8FA6FF" font-size="15" font-weight="800" letter-spacing="1.5">INPUTS</text>
+      <text x="630" y="24" text-anchor="middle" fill="#C9CED9" font-size="15" font-weight="800" letter-spacing="1.5">HIDDEN LAYERS</text>
+      <text x="1010" y="24" text-anchor="middle" fill="#FFDB1F" font-size="15" font-weight="800" letter-spacing="1.5">OUTPUT</text>
+    </svg>
+    <div class="answer" id="answer" aria-hidden="true">
+      <p class="answer-label" id="answer-label">OUTPUT</p>
+      <p class="answer-text" id="answer-text">Test B wins. Keep it.</p>
+    </div>
+    <figcaption class="vh" id="scene-say" role="status">An illustration, not real data: five inputs, the business records, send signals through two hidden layers into one output, which charges up and gives an answer. Stage: Measured: the strong paths show. Output: Test B wins. Keep it..</figcaption>
+  </figure>
+  <ul class="wrap legend">
+    <li><span class="key in"></span>Inputs: your records</li>
+    <li><span class="key hid"></span>Hidden layers: finding the pattern</li>
+    <li><span class="key sig"></span>Signal</li>
+    <li><span class="key out"></span>Output: the next move</li>
+  </ul>
+</section>
+
+<section class="band sheet" id="layers">
+  <div class="wrap">
+    <h2 class="d">Four layers, one direction</h2>
+    <p class="band-lede">From informal habits to formal systems, from linear growth to exponential growth. Each layer builds on the one before it.</p>
+    <div class="cards">
+      <article class="layer">
+        <h3 class="d ink">1 · Foundations</h3>
+        <div class="layer-body">
+        <b>What a business is for.</b>
+        <p>Creating a product or service and carrying it out. Why net income or loss comes from customers. How and why to sell. Going from informal to formal.</p>
+        </div>
+      </article>
+      <article class="layer">
+        <h3 class="d pop">2 · Functions</h3>
+        <div class="layer-body">
+        <b>The parts every business runs.</b>
+        <p>Operations, marketing, accounting, finance and planning, as practical guides you can use this week.</p>
+        <p class="also">Done for you: Impact Business Solutions</p>
+        </div>
+      </article>
+      <article class="layer">
+        <h3 class="d pen">3 · Systems</h3>
+        <div class="layer-body">
+        <b>Turn each function into a system.</b>
+        <p>Plan, website, Discord, socials and automations that record what happens, so you can test strategies and keep what works.</p>
+        <p class="also">Built for you: Growing and Run at Impact Business Network</p>
+        </div>
+      </article>
+      <article class="layer">
+        <h3 class="d sheet">4 · Certification</h3>
+        <div class="layer-body">
+        <b>Prove you can deliver it.</b>
+        <p>Checks for network members who want to deliver a service to their own customers instead of subcontracting it.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band mist" id="paths">
+  <div class="wrap">
+    <h2 class="d">Learning paths</h2>
+    <p class="band-lede">Short guides in order, each one ending with what to do next.</p>
+    <div class="cards">
+      <article class="path lead">
+        <p class="path-chips"><span class="chip pop">Functions</span><span class="chip">6 guides</span><span class="chip">First release candidate</span></p>
+        <h3 class="d">Open for business</h3>
+        <p>The first steps to get a small business running properly, from the basics through to setting your prices.</p>
+        <a href="#paths">Start this path →</a>
+      </article>
+      <article class="path">
+        <p class="path-chips"><span class="chip ink">Foundations</span><span class="chip plan">Being written</span></p>
+        <h3 class="d">The business of business</h3>
+        <p>What a business is, how and why to sell, and how informal practices become formal systems.</p>
+      </article>
+      <article class="path">
+        <p class="path-chips"><span class="chip pen">Systems</span><span class="chip plan">Planned</span></p>
+        <h3 class="d">From habit to system</h3>
+        <p>Record what you do, test a strategy against it, and hand the repeatable parts to automation.</p>
+      </article>
+    </div>
+    <p class="paths-all"><a href="#layers">Browse all guides by layer →</a></p>
+  </div>
+</section>
+
+<section class="band sheet" id="certify">
+  <div class="wrap certify">
+    <div class="certify-head">
+      <h2 class="d">Learn it, or have it done</h2>
+      <p>Network members can sell services under their own name. For each service they choose:</p>
+    </div>
+    <ol class="choices">
+      <li><b>Deliver it yourself.</b> Study the guides here, pass that service’s checks, and do the work for your own customers.</li>
+      <li><b>Subcontract it.</b> Sell it to your customers and Impact Business Solutions does the work behind the scenes.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="log">
+  <div class="wrap log">
+    <div class="log-copy">
+      <h2 class="d">How we built Impact</h2>
+      <p>We record how we build our own businesses, with low resources and a lot of automation, and publish it here. Every method is tried inside Impact before we teach it.</p>
+    </div>
+    <a class="btn w" href="#log">Read the build log</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>We do the work.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Members, referrals and community.</span></a>
+      <a class="ibr" href="#top"><b>Impact Business Research</b><span>You are here. Learn the method.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+  </div>
+</footer>
+
+<script type="application/json" id="hero-data">{"stages":[{"label":"1 · Informal","title":"Informal: few records","text":"Only two of the five functions are written down. The network has too little to go on, so it cannot reach an answer.","x":[0.7,null,0.45,null,null],"kind":"mixed","seed":7,"travel":16,"step":3,"charge":40,"waves":0,"amp":0,"answer":"Not enough data yet"},{"label":"2 · Formal","title":"Formal: everything recorded","text":"Every function is written down the same way. The network reads all of it and gives a steady answer.","x":[0.6,0.6,0.6,0.6,0.6],"kind":"even","seed":19,"travel":16,"step":3,"charge":36,"waves":3,"amp":0.42,"answer":"Keep the process steady"},{"label":"3 · Measured","title":"Measured: the strong paths show","text":"Tests show which inputs matter most. Those paths carry the signal, and the answer gets sharper.","x":[0.95,0.55,0.85,0.7,0.6],"kind":"sharp","seed":31,"travel":15,"step":3,"charge":36,"waves":4,"amp":0.6,"answer":"Test B wins. Keep it."},{"label":"4 · Automated","title":"Automated: it runs by itself","text":"Records flow in on their own, the network runs fast, and the answer is put to work automatically.","x":[1,1,1,1,1],"kind":"high","seed":43,"travel":9,"step":1,"charge":24,"waves":6,"amp":0.8,"answer":"Automate what works"}],"first":2,"inputs":["Operations","Marketing","Accounting","Finance","Plans"],"columns":["Inputs","Hidden layers","Output"],"missing":"no record","status":{"reading":"reading the records","thinking":"thinking","found":"answer found","fizzled":"not enough to go on"},"waiting":"Waiting for inputs…"}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Hero: a small neural network reads a business's records and fires its answer into the family's dot field.
+   The network is drawn in SVG over the scene. The field is the Solutions three.js halftone field: discs that
+   face the camera on a plane seen in perspective, lifted and tinted by the rings passing through them.
+   Time runs in ticks of a twentieth of a second, the unit the stages in data.py are written in. */
+(function(){
+  var scene=document.getElementById('scene'),holder=document.getElementById('field');
+  var dataEl=document.getElementById('hero-data');
+  if(!scene||!holder||!dataEl){return;}
+  var DATA=JSON.parse(dataEl.textContent),STAGES=DATA.stages,NIN=DATA.inputs.length;
+  var calm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SVGNS='http://www.w3.org/2000/svg';
+  var YELLOW='#FFDB1F';
+
+  /* ---------- The network's numbers: weights, arrival times and activations for each stage. ---------- */
+  function rng(seed){var x=seed;return function(){x=(x*16807)%2147483647;return (x-1)/2147483646;};}
+  function weights(seed,rows,cols,kind){
+    var r=rng(seed),m=[],a,c;
+    for(a=0;a<rows;a++){m.push([]);for(c=0;c<cols;c++){m[a].push(0);}}
+    for(c=0;c<cols;c++){
+      var strong=Math.floor(r()*rows),strong2=Math.floor(r()*rows);
+      for(a=0;a<rows;a++){
+        var w;
+        if(kind==='sharp'){w=(a===strong||a===strong2)?0.85+r()*0.15:0.06+r()*0.1;}
+        else if(kind==='even'){w=0.38+r()*0.2;}
+        else if(kind==='high'){w=0.55+r()*0.4;}
+        else{w=0.2+r()*0.6;}
+        m[a][c]=w;
+      }
+    }
+    return m;
+  }
+  function plan(st,si){
+    var W1=weights(st.seed,NIN,7,st.kind),W2=weights(st.seed+1,7,6,st.kind),W3=weights(st.seed+2,6,1,st.kind);
+    var s=[],a1=[],f1=[],act1=[],a2=[],f2=[],act2=[],gain=1.15,rb=rng(st.seed+9),i,j,k;
+    function bias(){return st.kind==='even'?0:-0.3+rb()*0.45;}
+    for(i=0;i<NIN;i++){s.push(st.x[i]===null?null:2+i*st.step);}
+    for(j=0;j<7;j++){
+      var num=0,den=0,arr=0;
+      for(i=0;i<NIN;i++){den+=W1[i][j];if(s[i]!==null){num+=W1[i][j]*st.x[i];arr=Math.max(arr,s[i]+st.travel);}}
+      a1.push(arr);f1.push(arr+2);act1.push(Math.max(0.06,Math.min(1,num/den*gain+bias())));
+    }
+    for(k=0;k<6;k++){
+      var num2=0,den2=0,arr2=0;
+      for(j=0;j<7;j++){den2+=W2[j][k];num2+=W2[j][k]*act1[j];arr2=Math.max(arr2,f1[j]+st.travel);}
+      a2.push(arr2);f2.push(arr2+2);act2.push(Math.max(0.06,Math.min(1,num2/den2*gain*(st.kind==='high'?1.35:1)+bias())));
+    }
+    var a3=f2.map(function(t){return t+st.travel;});
+    var cs=Math.min.apply(null,a3),full=st.waves>0;
+    var tf=cs+st.charge,fizzle=full?null:cs+Math.round(st.charge*0.6);
+    var reveal=full?tf:fizzle+22;
+    return {stage:si,W1:W1,W2:W2,W3:W3,s:s,f1:f1,act1:act1,a1:a1,f2:f2,act2:act2,a2:a2,cs:cs,tf:tf,full:full,
+      fizzle:fizzle,reveal:reveal,end:reveal+(full?96:64)};
+  }
+  var PLANS=STAGES.map(plan);
+  /* How full the output's ring is. A full run charges slowly, then fast; a weak one stalls near half and dies. */
+  function chargeAt(p,t){
+    if(t<p.cs){return 0;}
+    var st=STAGES[p.stage];
+    if(p.full){var q=Math.min(1,(t-p.cs)/st.charge);return Math.min(1,Math.pow(q,2.1)+0.02*Math.sin(t*1.7)*(1-q));}
+    var peak=0.46;
+    if(t<=p.fizzle){var q2=(t-p.cs)/(p.fizzle-p.cs);return peak*Math.pow(q2,1.6)+0.03*Math.sin(t*2.3);}
+    var d=Math.min(1,(t-p.fizzle)/22);
+    return Math.max(0.08,peak*(1-d)+0.06*Math.sin(t*3.1)*(1-d));
+  }
+  var GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*';
+  function scramble(text,keep){
+    var out='';
+    for(var i=0;i<text.length;i++){out+=(i<keep||text[i]===' '||text[i]==='.')?text[i]:GLYPHS[Math.floor(Math.random()*GLYPHS.length)];}
+    return out;
+  }
+
+  /* ---------- The dot field (three.js). Optional: without it the flat dot pattern stays. ---------- */
+  var field=(function(){
+    var THREE=window.THREE;
+    if(!THREE){return null;}
+    var canvas=document.createElement('canvas'),renderer;
+    try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}catch(e){return null;}
+    renderer.setClearColor(0x000000,0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    canvas.setAttribute('aria-hidden','true');
+    holder.insertBefore(canvas,holder.firstChild);
+    var FOV=38,CAM_Y=4.2,CAM_Z=9,PITCH=24*Math.PI/180;
+    var SIN=Math.sin(PITCH),COS=Math.cos(PITCH),TAN=Math.tan(FOV*Math.PI/360);
+    var Z_NEAR=5.6,Z_FAR=-17;
+    var scene3=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(FOV,2,0.1,120);
+    camera.position.set(0,CAM_Y,CAM_Z);camera.rotation.x=-PITCH;
+    var disc=new THREE.CircleGeometry(1,24);
+    var dotMat=new THREE.MeshBasicMaterial({color:0xffffff});
+    var dots=null,base=null,count=0,gap=0.5,aspect=2;
+    /* At rest the dots are slate. Crests rise yellow through gold; troughs sink blue. */
+    function rgb(hex){return [(hex>>16&255)/255,(hex>>8&255)/255,(hex&255)/255];}
+    var C_REST=rgb(0x2B313C),C_UP1=rgb(0x5E5512),C_UP2=rgb(0xB89D16),C_UP3=rgb(0xFFDB1F),C_DN1=rgb(0x1E2E6B),C_DN2=rgb(0x3D5BD9);
+    function tint(h){return h>0.38?C_UP3:h>0.2?C_UP2:h>0.07?C_UP1:h<-0.25?C_DN2:h<-0.08?C_DN1:C_REST;}
+    function halfWidth(g){return (g*COS+CAM_Y*SIN)*TAN*aspect;}
+    function layout(){
+      var sp=0.5,pts=[];
+      for(var tries=0;tries<7;tries++){
+        pts=[];
+        var row=0;
+        for(var z=Z_NEAR;z>=Z_FAR;z-=sp*0.866,row++){
+          var half=halfWidth(CAM_Z-z),n=Math.ceil((half+sp)/sp),off=(row%2)*sp/2;
+          for(var i=-n;i<=n;i++){pts.push(i*sp+off,z);}
+        }
+        if(pts.length/2<=6400){break;}
+        sp*=1.15;
+      }
+      gap=sp;count=pts.length/2;base=new Float32Array(pts);
+      if(dots){scene3.remove(dots);if(dots.dispose){dots.dispose();}}
+      dots=new THREE.InstancedMesh(disc,dotMat,count);
+      dots.frustumCulled=false;
+      var m=dots.instanceMatrix.array;
+      for(var k=0;k<count;k++){m[k*16+15]=1;}
+      dots.setColorAt(0,new THREE.Color(0,0,0));
+      scene3.add(dots);
+    }
+    var ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();
+    var api={
+      /* The point on the ground under a spot on the canvas, given as fractions of its width and height. */
+      groundAt:function(fx,fy){
+        ndc.set(fx*2-1,-(fy*2-1));
+        camera.updateMatrixWorld();
+        ray.setFromCamera(ndc,camera);
+        if(!ray.ray.intersectPlane(ground,hit)){return {x:0,z:0};}
+        return {x:hit.x,z:hit.z};
+      },
+      resize:function(){
+        var w=holder.clientWidth,h=holder.clientHeight;
+        if(!w||!h){return false;}
+        renderer.setSize(w,h,false);
+        var a=w/h;
+        camera.aspect=a;camera.updateProjectionMatrix();
+        if(!dots||Math.abs(a-aspect)/aspect>0.03){aspect=a;layout();}
+        holder.classList.add('is-live');
+        return true;
+      },
+      /* rings: [{t0,amp}] in ticks; chop: the swell's height; at: where the rings start, on the ground. */
+      draw:function(t,rings,chop,at){
+        if(!dots){return;}
+        var arr=dots.instanceMatrix.array,col=dots.instanceColor.array;
+        var r0=gap*0.27,top=gap*0.5,cp=COS,sn=SIN,sec=t/20;
+        for(var i=0;i<count;i++){
+          var x=base[i*2],z=base[i*2+1];
+          var h=calm?0:0.04*Math.sin(x*0.55+sec*0.9)*Math.sin(z*0.45-sec*0.7);
+          for(var w=0;w<rings.length;w++){
+            var rad=(t-rings[w].t0)*0.32;
+            if(rad<0){continue;}
+            var fade=1-rad/26;
+            if(fade<=0){continue;}
+            var dx=x-at.x,dz=z-at.z,q=(Math.sqrt(dx*dx+dz*dz)-rad)/0.75;
+            if(q>4||q<-4){continue;}
+            h+=rings[w].amp*Math.cos(q*1.7)*Math.exp(-q*q/2.2)*fade;
+          }
+          if(chop>0){h+=chop*(Math.sin(x*1.25+t*0.33)*Math.sin(z*1.05-t*0.27)+0.6*Math.sin((x-z)*0.7-t*0.21));}
+          var g=CAM_Z-z,far=g<16?1:Math.max(0,1-(g-16)/10);
+          var s=r0*far*Math.max(0.12,1+0.9*h);
+          if(s>top){s=top;}
+          var o=i*16;
+          arr[o]=s;arr[o+5]=s*cp;arr[o+6]=-s*sn;arr[o+9]=s*sn;arr[o+10]=s*cp;
+          arr[o+12]=x;arr[o+13]=h*0.5;arr[o+14]=z;
+          var c=tint(h),o3=i*3;
+          col[o3]=c[0];col[o3+1]=c[1];col[o3+2]=c[2];
+        }
+        dots.instanceMatrix.needsUpdate=true;
+        dots.instanceColor.needsUpdate=true;
+        renderer.render(scene3,camera);
+      }
+    };
+    return api;
+  })();
+
+  /* ---------- The network drawing. ---------- */
+  var svg=document.createElementNS(SVGNS,'svg');
+  svg.setAttribute('class','net');
+  svg.setAttribute('aria-hidden','true');
+  scene.insertBefore(svg,holder.nextSibling);
+  function el(parent,tag,at){
+    var n=document.createElementNS(SVGNS,tag);
+    for(var k in at){n.setAttribute(k,at[k]);}
+    parent.appendChild(n);
+    return n;
+  }
+  function set(n,at){for(var k in at){n.setAttribute(k,at[k]);}}
+  var answer=document.getElementById('answer'),answerLabel=document.getElementById('answer-label'),answerText=document.getElementById('answer-text');
+  var cardTitle=document.getElementById('card-title'),cardText=document.getElementById('card-text');
+  var cardRecorded=document.getElementById('card-recorded'),cardStatus=document.getElementById('card-status');
+  var runsList=document.getElementById('runs'),noRuns=document.getElementById('no-runs'),say=document.getElementById('scene-say');
+  var buttons=[].slice.call(document.querySelectorAll('.stage-btn')),again=document.getElementById('again');
+
+  var L=null,G=null;   /* the layout in pixels, and the drawing's elements */
+  function layoutNet(W,H){
+    var wide=W>=720,k=Math.max(0.62,Math.min(1.1,W/1200));
+    var fieldTop=H-holder.clientHeight;
+    var top=wide?52:44,bottom=Math.max(top+180,fieldTop+(wide?18:6));
+    var span=bottom-top,ri=Math.max(10,15*k),rh=Math.max(8,12*k);
+    var OR=wide?Math.max(30,44*k):Math.max(22,Math.min(30,W*0.065)),RING=OR*1.41;
+    var xi=wide?0.19*W:Math.max(104,0.3*W),x1=wide?0.42*W:0.52*W,x2=wide?0.63*W:0.69*W;
+    var ox=wide?0.84*W:W-RING-14,oy=top+span*0.44;
+    function col(n,x,pad){var out=[];for(var i=0;i<n;i++){out.push({x:x,y:top+pad+(span-2*pad)*i/(n-1)});}return out;}
+    var drop={fx:ox/W,fy:0.42};
+    return {W:W,H:H,wide:wide,k:k,ri:ri,rh:rh,OR:OR,RING:RING,ox:ox,oy:oy,fieldTop:fieldTop,
+      IN:col(NIN,xi,span*0.1),H1:col(7,x1,0),H2:col(6,x2,span*0.06),drop:drop,
+      titles:[xi,(x1+x2)/2,ox],titleY:wide?22:18};
+  }
+
+  function buildNet(){
+    while(svg.firstChild){svg.removeChild(svg.firstChild);}
+    svg.setAttribute('viewBox','0 0 '+L.W+' '+L.H);
+    var g={},out={x:L.ox,y:L.oy};
+    g.edges=[];
+    function pair(a,b,layer,i,j){g.edges.push({a:a,b:b,layer:layer,i:i,j:j});}
+    L.IN.forEach(function(a,i){L.H1.forEach(function(b,j){pair(a,b,0,i,j);});});
+    L.H1.forEach(function(a,i){L.H2.forEach(function(b,j){pair(a,b,1,i,j);});});
+    L.H2.forEach(function(a,i){pair(a,out,2,i,0);});
+    var gBase=el(svg,'g',{stroke:'#262C37','stroke-width':1.2});
+    var gLit=el(svg,'g',{stroke:YELLOW,'stroke-linecap':'round'});
+    var gSig=el(svg,'g',{fill:YELLOW});
+    g.edges.forEach(function(e){
+      el(gBase,'line',{x1:e.a.x,y1:e.a.y,x2:e.b.x,y2:e.b.y});
+      e.lit=el(gLit,'line',{x1:e.a.x,y1:e.a.y,x2:e.b.x,y2:e.b.y,'stroke-opacity':0});
+      e.sig=el(gSig,'circle',{r:0});
+    });
+    g.drop=el(svg,'line',{x1:L.ox,y1:L.oy,x2:L.ox,y2:L.oy,stroke:YELLOW,'stroke-width':3,'stroke-dasharray':'0 8','stroke-linecap':'round','stroke-opacity':0});
+    g.dropDot=el(svg,'circle',{cx:L.ox,cy:L.oy,r:7,fill:YELLOW,'fill-opacity':0});
+    var fs=L.wide?15:13;
+    g.ins=L.IN.map(function(n,i){
+      return {ring:el(svg,'circle',{cx:n.x,cy:n.y,r:L.ri,'stroke-width':3}),
+        core:el(svg,'circle',{cx:n.x,cy:n.y,r:L.ri/3}),
+        label:el(svg,'text',{x:n.x-L.ri-9,y:n.y+fs*0.35,'text-anchor':'end','font-size':fs,'font-weight':700}),
+        sub:el(svg,'text',{x:n.x-L.ri-9,y:n.y+fs*0.35+13,'text-anchor':'end','font-size':11,'font-weight':700,fill:'#8A93A6'})};
+    });
+    g.ins.forEach(function(n,i){n.label.textContent=DATA.inputs[i];});
+    g.hid=L.H1.concat(L.H2).map(function(n){
+      el(svg,'circle',{cx:n.x,cy:n.y,r:L.rh,fill:'#000','stroke':'#FFF','stroke-width':2.5});
+      return el(svg,'circle',{cx:n.x,cy:n.y,r:L.rh-1.5,fill:YELLOW,'fill-opacity':0});
+    });
+    g.glow=[14,30,50].map(function(){return el(svg,'circle',{cx:L.ox,cy:L.oy,r:0,fill:YELLOW,'fill-opacity':0});});
+    el(svg,'circle',{cx:L.ox,cy:L.oy,r:L.RING,fill:'none',stroke:'#2A303C','stroke-width':5});
+    g.ring=el(svg,'circle',{cx:L.ox,cy:L.oy,r:L.RING,fill:'none','stroke-width':5,'stroke-linecap':'round',transform:'rotate(-90 '+L.ox+' '+L.oy+')'});
+    var gSpark=el(svg,'g',{stroke:'#FFF','stroke-width':2,'stroke-linecap':'round'});
+    g.sparks=[];for(var s=0;s<14;s++){g.sparks.push(el(gSpark,'line',{'stroke-opacity':0}));}
+    g.out=el(svg,'circle',{cx:L.ox,cy:L.oy,stroke:'#FFF','stroke-width':4});
+    g.core=el(svg,'circle',{cx:L.ox,cy:L.oy});
+    g.bursts=[0,1,2,3].map(function(){return el(svg,'circle',{cx:L.ox,cy:L.oy,r:0,fill:'none',stroke:YELLOW,'stroke-opacity':0});});
+    g.flash=el(svg,'circle',{cx:L.ox,cy:L.oy,r:0,fill:'#FFF','fill-opacity':0});
+    var colors=['#8FA6FF','#C9CED9',YELLOW];
+    L.titles.forEach(function(x,i){
+      var t=el(svg,'text',{x:x,y:L.titleY,'text-anchor':'middle',fill:colors[i],'font-size':L.wide?13:11,'font-weight':800,'letter-spacing':L.wide?1.4:1});
+      t.textContent=DATA.columns[i].toUpperCase();
+    });
+    G=g;
+    /* The answer box: under the output on a wide screen, at the foot of the scene on a narrow one. */
+    answer.style.right='auto';
+    if(L.wide){
+      var bw=Math.min(answer.offsetWidth||272,L.W*0.26);
+      answer.style.width=bw+'px';
+      answer.style.left=Math.min(L.W-bw-16,L.ox-bw/2)+'px';
+      answer.style.top=(L.oy+L.RING+16)+'px';answer.style.bottom='auto';
+    }else{
+      answer.style.width='';answer.style.left='var(--gutter)';answer.style.top='auto';answer.style.bottom='1rem';
+    }
+  }
+
+  /* ---------- One frame of a run. ---------- */
+  var stage=DATA.first,t=0,touched=false,announce=false,results={},lastTick=-1,shown={};
+  function text(node,value,key){if(shown[key]!==value){shown[key]=value;node.textContent=value;}}
+  function frame(){
+    if(!L){return;}
+    var si=stage,st=STAGES[si],p=PLANS[si],g=G,tick=Math.floor(t),newTick=tick!==lastTick;
+    lastTick=tick;
+    if(t>=p.reveal){if(results[si]===undefined){results[si]=st.answer;showRuns();}if(announce){announce=false;say.textContent=sayText(si);}}
+    /* Links light as a signal passes, stronger links brighter and thicker, and stay faintly lit after. */
+    function edge(e,start,strength){
+      var o=0,sr=0;
+      if(strength>=0.04&&t>=start){
+        var q=(t-start)/st.travel,glow;
+        if(q<=1){glow=1;if(strength>0.1){sr=2.4+3*strength;set(e.sig,{cx:(e.a.x+(e.b.x-e.a.x)*q).toFixed(1),cy:(e.a.y+(e.b.y-e.a.y)*q).toFixed(1)});}}
+        else{glow=Math.max(0.22,1-(q-1)*1.6);}
+        o=glow*strength;if(o<=0.04){o=0;}
+      }
+      set(e.lit,{'stroke-opacity':o.toFixed(2),'stroke-width':(1+2.6*strength).toFixed(1)});
+      set(e.sig,{r:sr.toFixed(1)});
+    }
+    g.edges.forEach(function(e){
+      if(e.layer===0){if(p.s[e.i]===null){edge(e,0,0);}else{edge(e,p.s[e.i],p.W1[e.i][e.j]*st.x[e.i]);}}
+      else if(e.layer===1){edge(e,p.f1[e.i],p.W2[e.i][e.j]*p.act1[e.i]);}
+      else{edge(e,p.f2[e.i],p.W3[e.i][0]*p.act2[e.i]);}
+    });
+    g.ins.forEach(function(n,i){
+      var miss=st.x[i]===null,on=!miss&&t>=p.s[i];
+      set(n.ring,{fill:on?'#1838B4':'#000','stroke':miss?'#4A5263':on?'#8FA6FF':'#FFF','stroke-dasharray':miss?'4 4':'none'});
+      set(n.core,{fill:miss?'#000':'#FFF'});
+      set(n.label,{fill:miss?'#6B7385':'#FFF'});
+      n.sub.textContent=miss?DATA.missing:'';
+    });
+    function ramp(arrive,act){return Math.max(0,Math.min(1,(t-(arrive-8))/10))*act;}
+    g.hid.forEach(function(n,i){
+      var a=i<7?ramp(p.a1[i],p.act1[i]):ramp(p.a2[i-7],p.act2[i-7]);
+      set(n,{'fill-opacity':a.toFixed(2)});
+    });
+    /* The output charges, pulses faster as it fills, crackles near the end, then fires or fizzles. */
+    var c=chargeAt(p,t),fired=p.full&&t>=p.tf,since=t-p.tf,fizzled=!p.full&&t>p.fizzle;
+    var pulse=1+(fired?0.025*Math.sin(t*0.25):0.07*c*Math.sin(t*(0.35+1.4*c)));
+    var circ=2*Math.PI*L.RING,level=fired?1:c;
+    set(g.ring,{'stroke-dasharray':(level*circ).toFixed(1)+' '+circ.toFixed(1),stroke:fizzled?'#E04B4B':YELLOW});
+    set(g.out,{r:(L.OR*pulse).toFixed(1),fill:fired?YELLOW:fizzled?'#1E2128':c>0.85?'#FFF3B0':'#000'});
+    set(g.core,{r:((fired?15:10+8*c)*L.OR/44).toFixed(1),fill:fired?'#000':fizzled?'#E04B4B':c>0.05?YELLOW:'#FFF'});
+    var glowAmt=fired?0.55:fizzled?0.1*(1-Math.min(1,(t-p.fizzle)/22)):c;
+    [14,30,50].forEach(function(d,i){set(g.glow[i],{r:(L.OR*pulse+d*L.OR/44).toFixed(1),'fill-opacity':([0.22,0.12,0.06][i]*glowAmt).toFixed(2)});});
+    if(newTick||calm){
+      var nS=(!fired&&!fizzled&&c>0.55&&!calm)?Math.round(4+10*c):0;
+      g.sparks.forEach(function(sp,i){
+        if(i>=nS){set(sp,{'stroke-opacity':0});return;}
+        var ang=Math.random()*Math.PI*2,r0=L.RING+4,r1=r0+6+Math.random()*22*c;
+        set(sp,{x1:(L.ox+Math.cos(ang)*r0).toFixed(1),y1:(L.oy+Math.sin(ang)*r0).toFixed(1),x2:(L.ox+Math.cos(ang)*r1).toFixed(1),y2:(L.oy+Math.sin(ang)*r1).toFixed(1),'stroke-opacity':(0.4+Math.random()*0.6).toFixed(2)});
+      });
+    }
+    var b=0,sc=L.OR/44;
+    if(fired&&since<40){
+      for(var bi=0;bi<3;bi++){
+        var bt=since-bi*5;
+        if(bt<0){continue;}
+        var bo=Math.max(0,1-bt/30);
+        set(g.bursts[b++],{r:(L.RING+bt*9*sc).toFixed(1),'stroke-opacity':bo.toFixed(2),'stroke-width':(5*bo+1).toFixed(1)});
+      }
+    }
+    if(fizzled&&t-p.fizzle<18){
+      var ft=t-p.fizzle;
+      set(g.bursts[b++],{r:(L.RING+ft*3*sc).toFixed(1),'stroke-opacity':Math.max(0,0.6-ft/30).toFixed(2),'stroke-width':2});
+    }
+    for(;b<4;b++){set(g.bursts[b],{'stroke-opacity':0});}
+    if(fired&&since<6){set(g.flash,{r:(L.OR+since*22*sc).toFixed(1),'fill-opacity':(1-since/6).toFixed(2)});}
+    else{set(g.flash,{'fill-opacity':0});}
+    /* The signal drops from the output into the field and sets off the rings. */
+    var gy=L.fieldTop+holder.clientHeight*L.drop.fy;
+    set(g.drop,{x1:L.ox,y1:L.oy+L.OR,x2:L.ox,y2:gy.toFixed(1),'stroke-opacity':fired?0.35:0});
+    if(fired&&since<7){set(g.dropDot,{cy:(L.oy+L.OR+(gy-L.oy-L.OR)*Math.min(1,since/6)).toFixed(1),'fill-opacity':1});}
+    else{set(g.dropDot,{'fill-opacity':0});}
+    if(field&&fieldAt){
+      var rings=[],chop=0;
+      if(fired){
+        for(var rr=0;rr<st.waves;rr++){rings.push({t0:p.tf+6+rr*7,amp:st.amp*1.7*Math.pow(0.8,rr)});}
+        if(since>4){chop=st.amp*0.32*Math.max(0,1-(since-4)/85)*Math.min(1,(since-4)/10);}
+      }
+      field.draw(t,calm?[]:rings,calm?0:chop,fieldAt);
+    }
+    /* The answer box and the card. */
+    var label,words,color,status;
+    if(t<p.cs){label='OUTPUT';words=DATA.waiting;color='#6B7385';status=DATA.status.reading;}
+    else if(t<p.reveal){
+      label='THINKING';color='#000';status=DATA.status.thinking;
+      var keep=p.full?Math.floor(st.answer.length*Math.max(0,(c-0.7)/0.3)):0;
+      words=newTick?scramble(st.answer,keep):shown.answer;
+    }else{label='OUTPUT';words=st.answer;color=p.full?'#000':'#C23B3B';status=DATA.status[p.full?'found':'fizzled'];}
+    text(answerLabel,label,'label');text(answerText,words,'answer');text(cardStatus,status,'status');
+    if(shown.color!==color){shown.color=color;answerText.style.color=color;}
+  }
+  function sayText(si){
+    var st=STAGES[si];
+    return say.textContent.replace(/Stage: .*$/,'Stage: '+st.title+'. Output: '+st.answer+'.');
+  }
+  function showRuns(){
+    while(runsList.firstChild){runsList.removeChild(runsList.firstChild);}
+    STAGES.forEach(function(st,i){
+      if(results[i]===undefined){return;}
+      var li=document.createElement('li'),b=document.createElement('b');
+      b.textContent=st.label;li.appendChild(b);li.appendChild(document.createTextNode(' → '+results[i]));
+      runsList.appendChild(li);
+    });
+    var any=runsList.childNodes.length>0;
+    runsList.hidden=!any;noRuns.hidden=any;
+  }
+  function showStage(){
+    var st=STAGES[stage];
+    text(cardTitle,st.title,'title');text(cardText,st.text,'text');
+    text(cardRecorded,String(st.x.filter(function(v){return v!==null;}).length),'recorded');
+    buttons.forEach(function(btn,i){btn.setAttribute('aria-pressed',i===stage?'true':'false');});
+  }
+  function go(si){
+    touched=true;announce=true;stage=si;t=calm?PLANS[si].end:0;lastTick=-1;
+    showStage();
+    if(calm){frame();}
+    sync();
+  }
+  buttons.forEach(function(btn){btn.addEventListener('click',function(){go(+btn.getAttribute('data-stage'));});});
+  again.addEventListener('click',function(){go(stage);});
+
+  /* ---------- Running, pausing and resizing. ---------- */
+  var fieldAt=null;
+  function resize(){
+    var W=scene.clientWidth,H=scene.clientHeight;
+    if(!W||!H){return;}
+    L=layoutNet(W,H);
+    buildNet();
+    if(field&&field.resize()){fieldAt=field.groundAt(L.drop.fx,L.drop.fy);}
+    lastTick=-1;shown={};
+    showStage();
+    frame();
+  }
+  var running=false,raf=0,last=0,seen=true;
+  function tick(now){
+    raf=0;
+    if(!running){return;}
+    var dt=(now-last)/1000;
+    if(!(dt>0)){dt=0.016;}
+    if(dt>0.1){dt=0.1;}
+    last=now;
+    var p=PLANS[stage];
+    if(t<p.end){t=Math.min(p.end,t+dt*20);}
+    else if(!touched){stage=(stage+1)%STAGES.length;t=0;lastTick=-1;showStage();}
+    frame();
+    raf=requestAnimationFrame(tick);
+  }
+  function sync(){
+    var on=!calm&&seen&&!document.hidden&&!!L;
+    if(on&&!running){running=true;last=performance.now();raf=requestAnimationFrame(tick);}
+    else if(!on&&running){running=false;if(raf){cancelAnimationFrame(raf);raf=0;}}
+  }
+  /* Reduced motion: every stage is shown already finished, and nothing moves. */
+  var p0=PLANS[stage];
+  t=calm?p0.end:Math.round(p0.cs+STAGES[stage].charge*0.8);
+  if(window.ResizeObserver){new ResizeObserver(function(){resize();sync();}).observe(scene);}
+  else{window.addEventListener('resize',function(){resize();sync();});}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;sync();}).observe(scene);
+  }
+  document.addEventListener('visibilitychange',sync);
+  window.__ibrHero={state:function(){return {stage:stage,t:t,end:PLANS[stage].end,reveal:PLANS[stage].reveal,field:!!fieldAt,running:running};},
+    go:go,seek:function(x){t=Math.max(0,Math.min(PLANS[stage].end,x));lastTick=-1;frame();}};
+  resize();sync();
+})();
+</script>
+</body>
+</html>
