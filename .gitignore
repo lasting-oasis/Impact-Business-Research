@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/preview/
+# Internal documents (designs, plans, unapproved figures) are kept privately, never in this public repository.
+/docs/
