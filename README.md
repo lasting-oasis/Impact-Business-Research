@@ -1,9 +1,19 @@
-# Impact Business Research website
+# Impact Business Research
+The public presentation is a Python-built static site. It uses the division paths and build entry convention of the full platform. The launch edition offers introductory pages and a four-stage interactive figure. All assets are local.
 
-The Impact Business Research site, the sister of
-[Impact Business Solutions](https://github.com/lasting-oasis/impact-business-solutions) and
-[Impact Business Network](https://github.com/lasting-oasis/ImpactBusinessNetwork).
+## Build and verify
+From a clean checkout using Python 3.9 or newer, choose a new directory outside the repository.
 
-The site is being built on a branch and is not published. Read `CLAUDE.md` before changing anything:
-passing automated tests does not constitute approval, and nothing reaches `main` until the owner
-approves that revision for publication.
+```sh
+python3 -IB src/build.py ../site-output
+python3 -IB tools/verify.py ../site-output
+```
+
+The verifier prints the reviewed artifact fingerprint. It checks the source inventory, file digests, local assets, internal links and fragments. The release workflow deploys only the built directory.
+
+## Editing
+Edit the page content in `src/data.py`, the presentation in `src/pages.py` and `src/shell.html`, and the styles in `src/assets/site.css`. The typographic wordmark lives in the shell. Bricolage Grotesque is served locally under the SIL Open Font License in `src/assets/OFL.txt`.
+
+`release.json` selects exact files. An edition with reviewed learning material can carry the selected renderer outputs at their original paths under `src/publications/`; record each file's SHA-256 in `transfers`. A transferred division index can replace its introductory page. Include all referenced assets and preserve the learning engine files byte for byte. Media entries use the renderer in `src/media.py`. Only listed files enter the build.
+
+After editing, build to a fresh folder and run `tools/verify.py ../site-output --write-lock` to prepare a new artifact lock for review. The public commit, the file manifest and the artifact fingerprint must all be reviewed together. Follow the owner approval rule in `CLAUDE.md`. The Pages workflow runs on manual dispatch only, with the approved full commit and artifact fingerprint. No action runs automatically on a push.

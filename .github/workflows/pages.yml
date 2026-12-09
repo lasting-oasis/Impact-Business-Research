@@ -1,0 +1,49 @@
+name: Publish the reviewed edition
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full public commit approved by the owner
+        required: true
+        type: string
+      artifact:
+        description: Approved artifact SHA-256 from the review
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: public-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.sha == inputs.revision
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build and verify the reviewed bytes
+        env:
+          EXPECTED: ${{ inputs.artifact }}
+        run: |
+          python3 -IB src/build.py "$RUNNER_TEMP/site"
+          actual=$(python3 -IB tools/verify.py "$RUNNER_TEMP/site")
+          test "$actual" = "$EXPECTED"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy the verified artifact
+        id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

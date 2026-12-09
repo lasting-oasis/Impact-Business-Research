@@ -1,0 +1,20 @@
+[
+  ".github/workflows/pages.yml",
+  ".gitignore",
+  "CLAUDE.md",
+  "README.md",
+  "artifact-lock.json",
+  "release.json",
+  "source-files.json",
+  "src/assets/OFL.txt",
+  "src/assets/bricolage-latin.woff2",
+  "src/assets/favicon.svg",
+  "src/assets/site.css",
+  "src/build.py",
+  "src/data.py",
+  "src/diagram.py",
+  "src/media.py",
+  "src/pages.py",
+  "src/shell.html",
+  "tools/verify.py"
+]

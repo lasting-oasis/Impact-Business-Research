@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0-rc.1",
+  "pages": [
+    "index.html",
+    "academy/index.html",
+    "research/index.html",
+    "blueprints/index.html",
+    "library/index.html",
+    "build-log/index.html",
+    "certification/index.html",
+    "privacy/index.html"
+  ],
+  "assets": [
+    "assets/site.css",
+    "assets/bricolage-latin.woff2",
+    "assets/OFL.txt",
+    "assets/favicon.svg"
+  ],
+  "transfers": {},
+  "media": []
+}
