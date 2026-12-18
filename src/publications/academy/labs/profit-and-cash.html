@@ -131,6 +131,24 @@ input[type=file]{max-width:100%}
 /* Inner pages: a black head with the title in yellow, then the white reading sheet. */
 body{background:var(--ground)}
 .phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
 .crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
 .crumbs a{color:var(--muted-2)}
 .crumbs a:hover{color:var(--pop)}
@@ -364,7 +382,7 @@ html.js .noscript-calc{display:none}
 <h3 id="kofi-market-month-decisions">Decisions you can change</h3>
 <div class="table" tabindex="0" role="region" aria-label="Kofi&#x27;s bread stall, four market Saturdays: decisions, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Decision</th><th scope="col">Choices</th><th scope="col">As set up</th></tr></thead><tbody><tr><th scope="row">Batches baked each Saturday</th><td>As in the example, 4 batches every week, 5 batches every week, 6 batches every week, 7 batches every week, 8 batches every week</td><td>As in the example</td></tr><tr><th scope="row">Buy the $450 mixer on week 2 Wednesday</th><td>Yes, No</td><td>Yes</td></tr><tr><th scope="row">Card payouts arrive after</th><td>2 days (Monday after), 7 days (next Saturday)</td><td>2 days (Monday after)</td></tr><tr><th scope="row">Kofi’s pay each Sunday</th><td>$0 to $600, in steps of $50</td><td>$400</td></tr></tbody></table></div>
 <h3 id="kofi-market-month-how">How the model works</h3>
-<p>Kofi’s month is four Saturdays at a market. Each week has the same shape: ingredients are paid for on Thursday, the bread is baked and sold on Saturday, and he takes his own pay on Sunday. The fixed amounts (price, ingredient cost, fees, demand, card sales and the card fee rate) are in the assumptions above; the decisions you can change are the batches baked, whether he buys the mixer, how long card payouts take, and his own pay. Every amount is in US dollars.</p>
+<p>This month is a separate made-up month: its figures do not continue Kofi’s story. Kofi’s month is four Saturdays at a market. Each week has the same shape: ingredients are paid for on Thursday, the bread is baked and sold on Saturday, and he takes his own pay on Sunday. The fixed amounts (price, ingredient cost, fees, demand, card sales and the card fee rate) are in the assumptions above; the decisions you can change are the batches baked, whether he buys the mixer, how long card payouts take, and his own pay. Every amount is in US dollars.</p>
 <div class="table" tabindex="0" role="region" aria-label="Kofi’s bread stall, four market Saturdays: equations, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Name</th><th scope="col">In plain words</th><th scope="col">Formula</th></tr></thead><tbody><tr><th scope="row">Loaves made</th><td>Loaves baked in the month</td><td>batches baked × loaves in a batch</td></tr><tr><th scope="row">Loaves sold</th><td>Loaves customers buy in a week</td><td>the smaller of loaves made and demand</td></tr><tr><th scope="row">Revenue</th><td>What sales bring in</td><td>loaves sold × price</td></tr><tr><th scope="row">Card sales</th><td>The week’s card sales, scaled to what was sold</td><td>card sales at full demand × loaves sold ÷ demand, rounded half up to the cent</td></tr><tr><th scope="row">Card fee</th><td>What the card processor keeps</td><td>card sales × the fee rate, rounded half up to the cent</td></tr><tr><th scope="row">Card payout</th><td>What reaches the bank for a week’s card sales</td><td>card sales − card fee</td></tr><tr><th scope="row">Costs</th><td>What the month’s bread and market cost</td><td>ingredients used in baking + stall fees + insurance + card fees</td></tr><tr><th scope="row">Profit</th><td>What the month leaves after its costs</td><td>revenue − costs</td></tr><tr><th scope="row">Cash at the end</th><td>The bank balance at the end of the last Sunday</td><td>cash at the start + cash sales + card payouts received − ingredients bought − stall fees − insurance − mixer − Kofi’s pay</td></tr><tr><th scope="row">Change in cash</th><td>How far the balance moved</td><td>cash at the end − cash at the start</td></tr><tr><th scope="row">The gap</th><td>How far profit is from the change in cash</td><td>profit − change in cash</td></tr></tbody></table></div>
 <p>The gap is explained by four items, and every run checks that they add up to it exactly:</p>
 <p><strong>gap = Kofi’s pay + the mixer + the increase in card payouts not yet received + the increase in ingredients in stock (bought, not yet used)</strong></p>
