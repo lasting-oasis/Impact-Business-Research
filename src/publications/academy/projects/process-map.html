@@ -131,6 +131,24 @@ input[type=file]{max-width:100%}
 /* Inner pages: a black head with the title in yellow, then the white reading sheet. */
 body{background:var(--ground)}
 .phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
 .crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
 .crumbs a{color:var(--muted-2)}
 .crumbs a:hover{color:var(--pop)}
@@ -348,7 +366,7 @@ html.js .noscript-calc{display:none}
 <h2 id="worked-example">Worked example</h2>
 <p>Here is one way to draw the join between two of Rosa’s routines in the processes lesson.</p>
 <div class="box example"><p class="box-title">Made-up example</p><p>The business, its owner and every figure are invented.</p>
-<ul><li><strong>Found in Rosa’s own description in the lesson.</strong> The old habit was to invoice when she got home. Two Saturday jobs waited until Tuesday. Rosa now starts the invoice before leaving. Friday at 4 is the weekly check.</li><li><strong>Found in the routine.</strong> Invoice, owned by Rosa. Job complete → pull up the numbered quote before leaving → put its number on the invoice → send the invoice → add it to the unpaid list. The output is a list entry for the weekly books.</li><li><strong>Believed useful.</strong> Before leaving, Rosa compares the finished job’s quote number with the sent invoice and the list. If either is missing she stops and checks what has already gone out before sending anything again.</li><li><strong>Found in the routine.</strong> Books, owned by Rosa. Friday at 4 → read the unpaid list → match receipts by invoice number → check the closing figure against the bank → pass the checked balance to the cash sheet. The invoice number links the list to the payment.</li><li><strong>Believed useful.</strong> At that Friday check Rosa leaves a doubtful match open and asks the payer which job it covers. Only a reconciled balance goes forward. Deciding whether a vague payment message is enough to identify a job still takes judgment.</li><li><strong>Found in the lesson.</strong> Only Rosa sends invoices and has seen the bank. If she cannot work, both jobs stop. A late reply about one payment can delay that match while she checks the others.</li><li><strong>Believed worth trying.</strong> Walk a trusted substitute through a dummy list once a month. It costs training time and can keep the matching routine familiar. A rehearsal alone gives nobody access to the account.</li><li><strong>Believed from a paper test.</strong> Cover the quote number on the draft invoice. At the first check the list can show a charge but the invoice cannot be tied back to the job. Retrieve the original quote, restore the number on the draft and compare all three records again. Release only on a match. Next Friday compare the finished jobs with the sent list to see whether any still waited.</li></ul></div>
+<ul><li><strong>Found in Rosa’s own description in the lesson.</strong> Rosa invoices before leaving each job, and always has. The habit lived only in her head until she wrote it down. Friday at 4 is the weekly check.</li><li><strong>Found in the routine.</strong> Invoice, owned by Rosa. Job complete → pull up the numbered quote before leaving → put its number on the invoice → send the invoice → add it to the unpaid list. The output is a list entry for the weekly books.</li><li><strong>Believed useful.</strong> Before leaving, Rosa compares the finished job’s quote number with the sent invoice and the list. If either is missing she stops and checks what has already gone out before sending anything again.</li><li><strong>Found in the routine.</strong> Books, owned by Rosa. Friday at 4 → read the unpaid list → match receipts by invoice number → check the closing figure against the bank → pass the checked balance to the cash sheet. The invoice number links the list to the payment.</li><li><strong>Believed useful.</strong> At that Friday check Rosa leaves a doubtful match open and asks the payer which job it covers. Only a reconciled balance goes forward. Deciding whether a vague payment message is enough to identify a job still takes judgment.</li><li><strong>Found in the lesson.</strong> Only Rosa sends invoices and has seen the bank. If she cannot work, both jobs stop. A late reply about one payment can delay that match while she checks the others.</li><li><strong>Believed worth trying.</strong> Walk a trusted substitute through a dummy list once a month. It costs training time and can keep the matching routine familiar. A rehearsal alone gives nobody access to the account.</li><li><strong>Believed from a paper test.</strong> Cover the quote number on the draft invoice. At the first check the list can show a charge but the invoice cannot be tied back to the job. Retrieve the original quote, restore the number on the draft and compare all three records again. Release only on a match. Next Friday compare the finished jobs with the sent list to see whether any still waited.</li></ul></div>
 <p>This extends the lesson’s routines. It reaches "Shown" for a repeatable instruction, both jobs, the shared record and the paper test. A second reader can locate the exact check that stops an incomplete invoice.</p>
 <h2 id="how-this-is-checked">How this is checked</h2>
 <p>Compare your own work with each row below. Several answers can fit the facts. Nobody checks your work here. Your judgment is self-reported and is never counted as evidence of understanding.</p>
@@ -362,6 +380,7 @@ html.js .noscript-calc{display:none}
 <section class="panel"><h2>At a glance</h2><dl><dt>What it is</dt><dd>Applied project, on one business</dd><dt>Time</dt><dd>About 2 hours over two sittings, with one run of the job between them.</dd><dt>Where it applies</dt><dd>Universal</dd><dt>Records</dt><dd>Nothing: this page keeps nothing you write</dd><dt>Status</dt><dd>A draft; no person has reviewed it</dd></dl></section>
 <nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#objectives">Objectives</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-business-you-work-on">The business you work on</a></li><li><a href="#steps">Steps</a></li><li><a href="#what-you-produce">What you produce</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#how-this-is-checked">How this is checked</a></li><li><a href="#rubric">Rubric</a></li><li><a href="#resources">Resources</a></li><li><a href="#what-this-site-keeps">What this site keeps</a></li></ol></nav>
 <section class="panel"><h2>Lessons it draws on</h2><ul><li><a href="../../academy/lessons/processes-and-systems.html">Processes and systems</a></li></ul></section>
+
     </aside>
   </div>
 </div>

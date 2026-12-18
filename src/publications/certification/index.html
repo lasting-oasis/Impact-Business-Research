@@ -131,6 +131,24 @@ input[type=file]{max-width:100%}
 /* Inner pages: a black head with the title in yellow, then the white reading sheet. */
 body{background:var(--ground)}
 .phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
 .crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
 .crumbs a{color:var(--muted-2)}
 .crumbs a:hover{color:var(--pop)}
@@ -306,7 +324,7 @@ html.js .noscript-calc{display:none}
 </header>
 
 <main id="main">
-<section class="phead">
+<section class="phead" data-art="certification">
   <div class="wrap">
     <nav class="crumbs" aria-label="You are here"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Certification</span></nav>
     <p class="phead-tags"><span class="tag state">Concept, not offered</span><span class="tag state">Early edition · under review</span></p>
@@ -352,5 +370,6 @@ html.js .noscript-calc{display:none}
   </div>
 </footer>
 <script src="../assets/page-checks.js?v=1b324a7b"></script>
+<script src="../assets/art.js?v=c9e65d22" data-three="../vendor/three.min.js" defer></script>
 </body>
 </html>

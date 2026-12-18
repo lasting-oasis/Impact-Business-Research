@@ -78,6 +78,8 @@
   function label(lid) { return P.levers[lid].label; }
   function co(r) { return M.code.chapterOutputs ? M.code.chapterOutputs(D.decl, r, CH.offset + 1, CH.offset + N) : r.outputs; }
   function out(id) { return D.decl.outputs.filter(function (o) { return o.id === id; })[0]; }
+  // a measure's name on this chapter's page: the chapter's own wording where it gives one, else the model's
+  function measureName(id) { return (P.output_labels || {})[id] || out(id).label; }
   function state(id) { return D.decl.state.filter(function (o) { return o.id === id; })[0]; }
   function today() { return I.today(); }
   function fresh() { return S.defaultLog(M, "default", today(), CID === E.chapters[0].chapter ? undefined : CID); }
@@ -151,7 +153,7 @@
   function whose(lid, k) { var f = first(log, CID, lid); return f && k >= f ? "you" : WHO; }
   function whoLine(res, lid) {
     var f = first(log, CID, lid), rs = runs(res, CH, lid);
-    var text = rs.map(function (r, i) { return low(word(lid, r[1])) + (rs.length === 1 ? " in every week" : i === rs.length - 1 && r[0].length > 1 ? " from week " + r[0][0] : " in " + weeks(r[0])); }).join("; ");
+    var text = rs.map(function (r, i) { return low(word(lid, r[1])) + (rs.length === 1 ? (/^No(t|,)? /.test(word(lid, r[1])) ? " in any week" : " in every week") : i === rs.length - 1 && r[0].length > 1 ? " from week " + r[0][0] : " in " + weeks(r[0])); }).join("; ");
     if (!f) return WHO + " decides: " + text + ".";
     var gone = dropped(CH, log, lid).map(function (d) { return WHO + "'s change to " + low(word(lid, d[1])) + " in week " + d[0] + " no longer applies, because you decide this from week " + f + "."; });
     return "You decide from week " + f + " (" + text + ")." + (gone.length ? " " + gone.join(" ") : "");
@@ -290,7 +292,7 @@
     endEl.appendChild(el("h3", "This chapter in figures"));
     if (v) { var vp = el("p", v); vp.id = "story-verdict"; endEl.appendChild(vp); }
     endEl.appendChild(table("This chapter in figures", ["Measure", "Your plan", WHO + "'s decisions, same opening"],
-      P.measures.map(function (o) { return [out(o).label, fmt(S, out(o).unit, co(res)[o]), fmt(S, out(o).unit, co(ow)[o])]; })));
+      P.measures.map(function (o) { return [measureName(o), fmt(S, out(o).unit, co(res)[o]), fmt(S, out(o).unit, co(ow)[o])]; })));
     endEl.appendChild(el("h3", "Who decided what"));
     var ul = el("ul");
     CH.levers.forEach(function (lid) { ul.appendChild(el("li", label(lid) + ": " + (first(log, CID, lid) ? "you, from week " + first(log, CID, lid) : WHO) + ".")); });
@@ -319,7 +321,7 @@
       var rs = keys.map(function (k) { return k === plan ? res : S.runExperience(E, runnable(k)); });
       endEl.appendChild(el("h3", "Compare your plans"));
       endEl.appendChild(table("Your plans compared", ["Measure"].concat(keys.map(function (k) { return rec.branches[k].label; })),
-        P.measures.map(function (o) { return [out(o).label].concat(rs.map(function (r) { return fmt(S, out(o).unit, co(r)[o]); })); })));
+        P.measures.map(function (o) { return [measureName(o)].concat(rs.map(function (r) { return fmt(S, out(o).unit, co(r)[o]); })); })));
       endEl.appendChild(el("p", "The plans are compared on every measure. None is called the best."));
     }
     var clear = button("Clear all your plans for " + D.title, function () {
