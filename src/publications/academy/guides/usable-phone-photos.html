@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Take usable photos with a phone · Impact Business Research</title>
+<meta name="description" content="Take clear, honest photos of your own work on the phone you already have, with the customer’s permission and nothing in the frame that identifies them, and keep a record of who agreed to what. Photos are evidence of a result, so they follow the same rule as any other claim you make.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-marketing">Marketing and sales</a> <span aria-hidden="true">›</span> <span aria-current="page">Take usable photos with a phone</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Tutorial</span><span class="tag">Marketing and sales</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Take usable photos with a phone</h1>
+    <p class="phead-sum">Take clear, honest photos of your own work on the phone you already have, with the customer’s permission and nothing in the frame that identifies them, and keep a record of who agreed to what. Photos are evidence of a result, so they follow the same rule as any other claim you make.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Decide which photos of your work are worth taking, take them so that a customer can compare a before with an after, keep out of the frame anything that identifies the customer, check a photo’s hidden location before you share it, and keep a short record of who agreed to what. You will end with a shot list for your own work and a folder of photos you are allowed to use.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>A customer who has not hired you yet cannot see your work. What they can see is a photo. The lesson <a href="../../academy/lessons/value.html">Products, services and value</a> says that what a customer pays for is a result, not an object or an hour, so a useful photo shows the result: a clean oven, a straight shelf, a loaf as it is sold. A photo of you working shows the effort, which is not what the customer is buying.</p>
+<p>The lesson <a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a> says that what you promise when you sell becomes the standard you are judged by when you deliver. A before and an after taken from the same spot are a record of what was delivered. If a customer later says a job was not done, the pair is one piece of evidence, and the permission log below shows you were allowed to take it.</p>
+<p>A photo is also a claim. The United States Federal Trade Commission (FTC) says advertising must be truthful and that advertisers must have evidence for their claims before the ad runs. A published photo that makes the work look better than it was breaks that, and so does an old photo captioned as new.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>A photo shows a result, and the result has to be real.</strong> Google’s rule for photos on a business listing says a photo should represent reality and carry no significant alterations or excessive filters or AI. IBR’s advice is the same for every place you publish: cropping and straightening are fine, nothing that changes what the work looks like.</li><li><strong>A comparison needs one thing to change.</strong> A before and after only proves something when the spot, the height, the direction and the light are the same, so that the work is the only difference. A pair taken from two angles proves nothing, however good each looks.</li><li><strong>Permission is for a purpose.</strong> Photos for your own records and photos you publish are different permissions. Ask for both, and write down which the customer gave, with the limits they set.</li><li><strong>A photo can identify someone without a face.</strong> A house number, a letter on a counter, a car plate, a view from a window, a family calendar on a fridge: each says whose home it is. Anyone you photograph on purpose is a separate question from anything that happens to be in the frame.</li><li><strong>A photo file can carry where it was taken.</strong> Phones can store the location in the file. Whether it travels when you share depends on the phone and the app, so check before you share and test what arrives.</li><li><strong>Where a photo goes sets its rules.</strong> A listing, a service sheet, a social profile and a printed card each have their own size limits and their own rules.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Read the photo rule on your brand sheet (<a href="../../academy/guides/one-page-brand-sheet.html">Make a one-page brand sheet</a>). If you have none yet, step 1 below gives you a first one.</li><li>Decide where the photos will go first: your listing (<a href="../../academy/guides/claim-your-local-listing.html">Claim and fill in your local business listing</a>), your service sheet (<a href="../../academy/guides/service-sheet.html">A menu or service sheet customers can read</a>), your page (<a href="../../academy/guides/one-page-website.html">A one-page website</a>) or a social profile. Each place has its own size rules.</li><li>Make sure the way you agree work with a customer asks for permission to photograph it. How to write that is in <a href="../../academy/guides/contracts-and-intake-forms.html">Simple contracts and intake forms</a>, which outlines an intake form with a separate photo permission as an example to discuss with an attorney, not a form to sign. Until you have an agreement an attorney has read, a text or a line on your quote that the customer answers in writing will do, and the log below records it.</li><li>A phone with a camera and a soft cloth.</li></ul>
+<h2 id="steps">Steps</h2>
+<p><strong>Decide first.</strong></p>
+<p><em>What is the photo for?</em> A customer deciding whether to hire you needs to see the result. Write down in one line what a customer who has never met you needs to see, then photograph that and nothing else. For a service, it is usually the finished space. For something you make, it is the thing as you sell it.</p>
+<p><em>Do people need to be in it?</em> A photo of the result needs no person in it. Leave people out unless there is a reason to include them, and if there is, step 1 applies.</p>
+<p><strong>Then the shots.</strong></p>
+<ol><li><strong>Ask before you shoot, and write it down.</strong> Photograph a customer’s home or property only if they said yes. Ask for two permissions, records and publishing, and ask what they want left out. Log who agreed, when, and how (a text, a signed line). If a person other than the customer will be recognizable in a photo you publish, ask that person too. In the United States, whether you need someone’s consent to use their image in advertising is mostly a state question, and states differ, so IBR’s advice is to ask every time and keep the answer.</li><li><strong>Clear the frame.</strong> Before each photo, look for anything that identifies the customer or their home: house numbers, mail, family photos, faces, car plates, documents, screens, the view from a window. Move it or choose another angle.</li><li><strong>Wipe the lens.</strong> A phone in a pocket picks up grease, and a smudge makes a photo look soft. A soft cloth fixes most of it.</li><li><strong>Use daylight.</strong> Open blinds and turn off mixed lighting where you can. Stand with the light behind you or to the side, not behind the subject.</li><li><strong>Hold steady and tap to focus.</strong> Tap the part that matters on the screen, then take two or three shots. Turn on the camera’s grid in its settings to keep lines straight.</li><li><strong>Shoot the before and the after from the same spot.</strong> Same place, same height, same direction. The match is what makes the difference visible.</li><li><strong>Show the real result.</strong> No filters, no heavy edits, no pictures made by software. Cropping and straightening are fine. A photo that flatters the work beyond reality misleads customers, and a caption has to be true on the day you publish it: a photo from last week is not "this morning".</li><li><strong>Check the location before you share.</strong> The pattern: find out what your phone attaches to a photo when you share it, change it if you do not want it shared, then send a test photo to yourself and look at what arrived. One dated example, for an iPhone, from Apple’s help page (the page is dated September 2026; read 9 December 2026; taken from the page, not walked through on a phone): open the photo, tap Share, tap Options, and turn off Location; Apple’s page also says you can stop the Camera app recording location in Settings, under Privacy &amp; Security, Location Services, Camera. For Android phones IBR found no single page, because the camera app and its settings differ by maker: look in your camera app’s settings for a location or "location tags" setting. One general fact from Google’s Photos help page (read 9 December 2026): a photo shared outside Google Photos, by email for example, keeps the location your phone saved, and Google Photos cannot remove a location that the camera added.</li><li><strong>Name and file them the same day.</strong> One folder a month, names like "kitchen-before-03-08" that carry no address. Delete what you cannot use.</li><li><strong>Check the rules of the place before you upload.</strong> The example, Google’s help page for photos on a Business Profile (read 9 December 2026): JPG or PNG, between 10 KB and 5 MB, 720 by 720 pixels recommended, 250 by 250 at least. Other places set their own limits, and Google’s can change.</li></ol>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning and Kofi’s bakery stall are invented, and so are the shots and the permission note. Nothing here is a requirement or a typical result.</p></div>
+<p><strong>Rosa</strong> photographs the result of a move-out clean. Her shot list has three places, each before and after, so six photos a job:</p>
+<div class="table" tabindex="0" role="region" aria-label="Worked example, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Shot</th><th scope="col">When</th><th scope="col">Watch for</th></tr></thead><tbody><tr><th scope="row">Kitchen, wide, from the doorway</th><td>Before and after</td><td>Fridge door cleared of notes and photos</td></tr><tr><th scope="row">Oven, door open</th><td>Before and after</td><td>Nothing on the counter with a name on it</td></tr><tr><th scope="row">Bathroom, wide</th><td>Before and after</td><td>Mirror: Rosa is not in the reflection</td></tr></tbody></table></div>
+<p>Her permission note for the job reads: "Customer agreed by text before the job: records yes, publish yes, nothing outside the house." She does not put a photo of herself in the set. Her record has the customer’s agreement in writing, so the log row for the job is complete before the first photo is taken.</p>
+<p><em>A what-if, not part of Rosa’s story at this point:</em> if she one day works with a helper, a helper who appears in a published photo should agree in writing first, and the photo comes down if they ask or when they stop working with her. In her story she works alone until the decision described in the lesson <a href="../../academy/lessons/working-with-other-people.html">Working with other people</a>, so none of her examples shows a helper.</p>
+<p><strong>Kofi</strong> photographs bread. His result is the loaf as sold, so his shot is the table at 9 a.m.: the same board, in the same light, loaves in rows, with no faces in the frame because the market’s customers are strangers, and none of them agreed to be in his photos. He takes the photo that morning and captions it only with what is true that day: a post that says "baked this morning" goes with a photo of that morning’s bread, not last Saturday’s. A before and after has no use for bread, so his comparison is the same board in every photo, so that a loaf’s size can be judged against it.</p>
+<p><strong>The same example, with one assumption changed.</strong> Suppose the customer agreed to the photos for her records but not to their being published: in the permission note, "records yes, publish no". Rosa still takes the same six photos, because they show the before and after of the job and help her check her work. Each is saved with "publish no" in the log, and the log row is complete before the first photo, as before. None goes on her page, her card or her profile, and none leaves her folder. For the page she uses photos from a job whose permission says publish yes, and if she has none, she leaves the section out. The difference: the same six shots and the same care, and nothing shown to anyone, because the permission decided the photos’ use, not the camera.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Pick one room, shelf or product of your own and decide, in one line, what a stranger needs to see to trust it. Take the "before" from one spot. Do the work, or wait an hour for the light to change, and take the "after" from the same spot. Lay the two side by side and ask someone who was not there what changed. If they name something other than the work, find what moved (the light, the angle, a cup on the counter) and retake. Then fill in one row of the permission log for it, and send one test photo to yourself and check whether a location came with it.</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Photos from two angles,</strong> so the difference is the camera, not the work.</li><li><strong>Filters and edits</strong> that change how the work looks, or a caption that is not true on the day.</li><li><strong>Something identifying in the frame:</strong> a number, a name, a plate, a screen, a window view.</li><li><strong>Publishing on a records-only agreement,</strong> or with no record at all.</li><li><strong>Sharing a photo without checking its location,</strong> then assuming it was removed.</li><li><strong>Stock photos</strong> of work you did not do.</li><li><strong>When the method does not fit.</strong> Photographs help when the result is visible and the setting is safe to show. They do not fit work with no visible result (bookkeeping, a repair behind a wall), a setting where the customer’s privacy matters more than your marketing (a customer who has just moved to get away from someone, a health-care setting), or a customer who says no. Then show something else: a written description of what you do, a sample of a document with every detail removed, or your tools and your own place of work. A customer’s no needs no reason.</li><li>This guide covers photos taken on a phone, not video, and not photographs of people who work for you beyond the permission rule above. It is not legal advice and no attorney has read it. State law on images differs; IBR read one general overview of it (see the sources).</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Every photo you publish has a row in the log that says "publish: yes".</span></label></li><li class="tick"><label><input type="checkbox"> <span>Zoomed in, no photo shows a face, number, name, plate or document you did not mean to show.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The before and the after of each job are from the same spot, height and direction.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No photo has a filter, a heavy edit or an AI edit, and every caption is true today.</span></label></li><li class="tick"><label><input type="checkbox"> <span>A test photo you sent to yourself shows no location, or you know why it does.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Each photo meets the size rules of the first place it will go.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Prompts for an AI assistant</h2>
+<p>An assistant does not help much with taking photos. One prompt helps with the shot list:</p>
+<pre tabindex="0"><code>I run a [kind of work] business. Suggest a shot list of six photos that show the
+quality of the work honestly, including before-and-after pairs. For each, say
+what to remove from the frame so that no customer, address or personal item can
+be identified.</code></pre>
+<p>Never upload to an AI assistant a photo that could identify a customer or their home, to edit or describe. That is an IBR house rule, stricter than the law; <a href="../../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a> says what the law requires. IBR’s advice goes a step further: upload no photo of a customer’s job at all, because something identifying is easy to miss in a frame.</p>
+<h2 id="template">Template</h2>
+<pre tabindex="0"><code>PHOTO PERMISSION LOG
+Date | Job (no address) | Records: yes/no | Publish: yes/no | How they agreed | Limits they set
+
+MY SHOT LIST
+What a stranger needs to see to trust my work (one line):
+Kind of job:
+1.            Before / after:   Watch for:
+2.            Before / after:   Watch for:
+3.            Before / after:   Watch for:
+Where the photos go first:           Its size rules (checked on):
+Folder where photos go:
+Location checked before sharing:  [ ] yes   (test photo sent to myself, date:         )</code></pre>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Item</th><th scope="col">Figure or rule</th><th scope="col">Read</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Google Business Profile photos</th><td>JPG or PNG; 10 KB to 5 MB; 720 by 720 pixels recommended; 250 by 250 minimum; no significant alterations or excessive filters or AI</td><td>9 December 2026 (a copy the tool stored on 8 December, 19:47 UTC)</td><td><a href="https://support.google.com/business/answer/6103862?hl=en" rel="noopener" class="out">Google: photos and videos on a Business Profile</a></td></tr></tbody></table></div>
+<h2 id="sources-and-references">Sources and references</h2>
+<p>All opened through a fetch tool on 9 December 2026, which returns a copy stored earlier; the time of the copy is given where the tool gave one. Phone steps are from vendor help pages and were not walked through.</p>
+<ul><li><a href="https://support.google.com/business/answer/6103862?hl=en" rel="noopener" class="out">Google: manage photos and videos on your Business Profile</a> (the size figures above; the page says a photo should represent reality; copy stored 8 December 2026, 19:47 UTC)</li><li><a href="https://support.google.com/business/answer/6123536?hl=en" rel="noopener" class="out">Google: tips for business-specific photos</a> (photos of the work and the team; no significant alterations or excessive filters or AI; copy stored 5 December 2026, 09:58 UTC)</li><li><a href="https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web" rel="noopener" class="out">Apple: manage location metadata in Photos</a> (the iPhone steps above; page dated September 2026; copy stored 8 December 2026, 12:36 UTC)</li><li><a href="https://support.google.com/photos/answer/6153599?hl=en" rel="noopener" class="out">Google: understand, find and edit your photos’ locations</a> (a photo shared outside Google Photos keeps the location the device saved; location a camera added cannot be removed in Google Photos; copy stored 9 December 2026, 01:05 UTC)</li><li><a href="https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business" rel="noopener" class="out">FTC: advertising FAQs, a guide for small business</a> (advertising must be truthful; advertisers must have proof before the ad runs; copy stored 9 December 2026, 14:18 UTC)</li><li><a href="https://www.law.cornell.edu/wex/publicity" rel="noopener" class="out">Cornell Law School, Legal Information Institute: right of publicity</a> (the right is mostly state law, and states differ; a general overview, not a list of state rules; copy stored 28 November 2026, 15:35 UTC)</li></ul>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>If you want photos or video taken for you, that is work offered among others by Impact Business Solutions. Nothing in this guide depends on it, and the permissions from your customers are still yours to collect.</p>
+<nav class="pager" aria-labelledby="pp-look-like-one-business"><p class="pathpos" id="pp-look-like-one-business">Step 2 of 5 in <a href="../../academy/paths/look-like-one-business.html">Look like one business</a></p><a rel="prev" href="../../academy/guides/one-page-brand-sheet.html">← Make a one-page brand sheet</a><a rel="next" href="../../academy/guides/service-sheet.html">A menu or service sheet customers can read →</a></nav>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 24 minutes to read</dd><dt>Time for the work</dt><dd>About an hour to practice, then about 5 minutes a job</dd><dt>Cost</dt><dd>Free</dd><dt>Level</dt><dd>Running</dd><dt>Objectives</dt><dd>Get found and win customers</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>9 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>Federal: the FTC’s rule that advertising be truthful and backed by proof, which covers a photo you publish to sell your work. State: whether you need a person’s consent to use their image in advertising is mostly a matter of state law (the right of publicity), and states differ; state privacy laws may add duties. Local: no city or county rule on photographing your own work is known to IBR; a local rule on signs matters only if a photo is printed on one. Google’s photo rules are a company’s rules, not law. Other countries differ.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#prompts-for-an-ai-assistant">Prompts for an AI assistant</a></li><li><a href="#template">Template</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/value.html">Products, services and value</a></li><li><a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/one-page-brand-sheet.html">Make a one-page brand sheet</a></li><li><a href="../../academy/guides/service-sheet.html">A menu or service sheet customers can read</a></li><li><a href="../../academy/guides/claim-your-local-listing.html">Claim and fill in your local business listing</a></li><li><a href="../../academy/guides/one-page-website.html">A one-page website: what it must say</a></li><li><a href="../../academy/guides/contracts-and-intake-forms.html">Simple contracts and intake forms, and when to pay an attorney</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#photo-log">Photo permission log and shot list</a> <small>v1.0</small></li></ul></section>
+
+
+<section class="panel"><h2>In these paths</h2><ul><li><a href="../../academy/paths/look-like-one-business.html">Look like one business</a> (step 2 of 5)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Revised on 9 December 2026 by an AI agent from the original Academy guide (drafted 4 December 2026). Every outside page named below was opened through a fetch tool on 9 December 2026; the tool returns a copy stored earlier, and the time of each copy is given where the tool gave one. The two phone steps come from one vendor’s help page and one general rule, are dated, and were not walked through on a phone: the agent has no phone. No person has reviewed this guide, no one has followed it on a real iPhone or Android phone, and no attorney has read its sentences on photographing people. The example is made up. Revised again on 9 December 2026 by an AI agent after an AI review: the questions under "Decide first" now show as intended, the AI-assistant sentence says which part is the IBR house rule and which is IBR’s advice, one example sentence and one source note were reworded. No person has reviewed this change. Revised again on 10 December 2026 by an AI agent (the r2 text, corrected): two sentences that called a rule "IBR’s rule" now say "IBR’s advice", because neither is one of the two IBR house rules; and the sentence about the guide on contracts and intake forms, which still said that guide was held for an attorney’s read, now describes it as it is (an outline to discuss with an attorney, which no attorney has read). No person has reviewed this change. Revision r3, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r2 without a new revision: on 10 December 2026, the label IBR’s rule now reads IBR’s advice in two places, and the sentence that points to the contracts guide says what that guide now outlines; on 11 December 2026, a second version of the worked example with one assumption changed was added. Nothing else was changed in this revision. No person has reviewed this guide, r3 included.</dd><dt>IBR revision</dt><dd>r3, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>BR2</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r3, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

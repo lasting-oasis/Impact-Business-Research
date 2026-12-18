@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A bill due before the money · Impact Business Research</title>
+<meta name="description" content="You choose with one fact missing: pay for certainty, keep the profit, or keep a cushion of cash. The lessons ask about cash and profit with every fact given.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>html:not(.learn-ready) .p-live,html:not(.learn-ready) .js-only{display:none}</style>
+<link rel="stylesheet" href="../../assets/practice.css?v=4cccce9f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/labs/index.html">Business labs</a> <span aria-hidden="true">›</span> <span aria-current="page">A bill due before the money</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Case</span><span class="tag state">A draft, reviewed by no person</span><span class="tag state">Early edition, still under review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">A bill due before the money</h1>
+    <p class="phead-sum">You choose with one fact missing: pay for certainty, keep the profit, or keep a cushion of cash. The lessons ask about cash and profit with every fact given.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<nav class="st-bar" aria-label="Steps in this case" hidden><div data-st-in><p class="st-pos" data-st-pos>Step 1 of 11: About this case</p><p class="st-row"><button type="button" class="btn" data-st-go="-1">Previous step</button> <button type="button" class="btn" data-st-go="1">Next step</button></p><details class="st-list"><summary>All 11 steps</summary><ol><li><a href="#about-this-case">About this case</a></li><li><a href="#the-situation">The situation and the decision</a></li><li><a href="#what-cannot-change">What cannot change and what is not known</a></li><li><a href="#the-choices">The choices and how to judge them</a></li><li><a href="#p-first-judgment">Your first judgment</a></li><li><a href="#p-short-if-late">Work it out</a></li><li><a href="#p-decide">Decide</a></li><li><a href="#what-follows-under-each-possibility">What follows under each possibility</a></li><li><a href="#reflect">Reflect</a></li><li><a href="#what-this-case-leaves-out">What this case leaves out</a></li><li><a href="#step-summary">Your practice in this case</a></li></ol></details><p class="st-row"><a class="btn" href="#practice">Skip to the questions</a> <a class="btn" href="#p-decide">Skip to the decision</a> <button type="button" class="btn" data-st-focus aria-pressed="false">Focus mode</button></p></div><p class="st-row"><button type="button" class="btn" data-st-mode>Read as one page</button></p></nav>
+<p class="vh" aria-live="polite" data-st-live></p>
+<div data-block="h:about-this-case">
+<h2 id="about-this-case">About this case</h2>
+<div class="box caution" role="note"><p class="box-title">A draft case in an early edition</p><p>Written by an AI agent from an AI design. No educator, assessment specialist, accountant, attorney, accessibility specialist or learner has read it. Every figure is made up. It is part of an early edition that is still under review.</p></div>
+<p>You choose with one fact missing: pay for certainty, keep the profit, or keep a cushion of cash. The lessons ask about cash and profit with every fact given.</p>
+<p>It practices these outcomes. Each is marked evidenced or practiced. Evidenced: at least one question here that can count is at the outcome’s own level or above. Practiced: every question here that can count is below that level, so a right answer is evidence of a part of the outcome, not of the whole.</p>
+<ul><li><strong>Practiced.</strong> <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a>: Why cash and profit separate, and what to watch so the gap does not close the business.</li><li><strong>Evidenced.</strong> <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a>: The difference between an objective, a strategy and a decision, and what a decision gives up as well as what it commits (its opportunity cost).</li><li><strong>Practiced.</strong> <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a>: Why a good decision can have a bad outcome, and the reverse.</li></ul>
+<p>Its tier is intermediate, as its author proposes; no person has confirmed it. Suggested before, and never required:</p>
+<ul><li>Cash flow, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li>Profit, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li>Decision quality, taught in <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li></ul>
+<p>Work through it in order. You write down a first judgment before any figure is worked out, work out what the decision turns on, then decide. What follows under each possibility comes after the decision. Every figure is made up.</p>
+</div>
+<div data-block="h:the-situation">
+<h2 id="the-situation">The situation</h2>
+<p>Solveig runs a small wholesale business from a rented unit. She buys snowshoes from a maker in another state and sells them to outdoor stores, which pay her on terms after delivery. A part-time packer ships the orders. She has sold snowshoes for 4 winters.</p>
+<p>Her plan for this season is to sell 1,500 pairs over 26 weeks. A store pays her $80 a pair, and a pair costs her $50 from the maker. With running costs of $700 a week, the plan leaves a profit of $26,800 for the season, before her own pay. The business is profitable. Most of the plan’s pairs sell later in the season, when the snow comes; the weeks of her cash plan are the quiet first weeks. She runs it as a sole proprietor and takes $400 a week for herself: money that leaves the account every week, which she treats as profit taken out rather than a cost of the business.</p>
+<p>Her largest customer is a chain of 14 outdoor stores, which first bought from her last winter. Its invoice for the winter order, $11,520, is due in week 1 of her cash plan, which starts this week. The chain makes every supplier the same offer this season: take a discount, and the chain pays this week, whatever its usual timing. The maker’s bill for the rest of the season’s stock, $13,000, is due in week 2. In a usual week the other stores’ orders bring in $1,600, so after the running costs and her own pay a usual week adds $500 to the account. The account holds $4,500 this morning.</p>
+<p>Every fact Solveig knows, as the case gives it:</p>
+<div class="table" tabindex="0" role="region" aria-label="The situation, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Fact</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Money in the business account this morning</th><td>$4,500</td></tr><tr><th scope="row">Money in from the other stores’ orders in a usual week</th><td>$1,600</td></tr><tr><th scope="row">Running costs paid out in a usual week: rent, shipping and the packer’s hours</th><td>$700</td></tr><tr><th scope="row">What Solveig takes out of the account for herself in a usual week</th><td>$400</td></tr><tr><th scope="row">The chain’s invoice for its winter order</th><td>$11,520</td></tr><tr><th scope="row">When the chain’s invoice is due</th><td>week 1</td></tr><tr><th scope="row">The maker’s bill for the rest of the season’s stock</th><td>$13,000</td></tr><tr><th scope="row">When the maker’s bill is due</th><td>week 2</td></tr><tr><th scope="row">What the chain’s pay-now offer takes off the invoice</th><td>2%</td></tr><tr><th scope="row">When the chain pays if she takes the pay-now offer</th><td>week 1</td></tr><tr><th scope="row">The share of the maker’s bill paid on its due date, if she splits it</th><td>40%</td></tr><tr><th scope="row">How much later the rest of a split bill is due</th><td>4 weeks</td></tr><tr><th scope="row">The maker’s fee for splitting, as a share of the whole bill</th><td>1%</td></tr><tr><th scope="row">The lowest balance Solveig wants to keep, for surprises</th><td>$2,000</td></tr><tr><th scope="row">The length of her cash plan</th><td>8 weeks</td></tr><tr><th scope="row">Pairs she plans to sell this season</th><td>1,500</td></tr><tr><th scope="row">What a store pays her for a pair</th><td>$80</td></tr><tr><th scope="row">What a pair costs her from the maker</th><td>$50</td></tr><tr><th scope="row">The length of the selling season</th><td>26 weeks</td></tr><tr><th scope="row">The chain’s invoices to her last winter</th><td>3</td></tr><tr><th scope="row">Invoices the chain paid late last winter</th><td>1</td></tr><tr><th scope="row">How late the chain paid that invoice</th><td>5 weeks</td></tr><tr><th scope="row">Stores in the chain</th><td>14</td></tr><tr><th scope="row">Winters she has sold snowshoes</th><td>4</td></tr></tbody></table></div>
+</div>
+<div data-block="h:the-decision">
+<h2 id="the-decision">The decision</h2>
+<p><strong>What should Solveig tell the maker and the chain before noon today?</strong></p>
+<p>When: Noon today. The maker needs her answer to its offer by then, and the chain’s pay-now offer closes at the same time.</p>
+</div>
+<div data-block="h:what-cannot-change">
+<h2 id="what-cannot-change">What cannot change</h2>
+<ul><li>The maker has made one offer, to split the bill, and will not move its due date. If a bill is not paid when it is due, the maker holds back its next shipment until it is.</li><li>The maker offers to split a bill only to a buyer who is still waiting for a customer’s payment. If Solveig takes the chain’s pay-now offer, the maker’s offer lapses, so she cannot take both.</li><li>The chain decides when it pays, unless Solveig takes its pay-now offer, which pays in week 1.</li><li>The other stores’ orders and the running costs go on as in a usual week.</li><li>Solveig has no money outside the business account, and she has decided not to borrow to pay this bill.</li></ul>
+</div>
+<div data-block="h:what-is-not-known">
+<h2 id="what-is-not-known">What is not known</h2>
+<p><strong>How many weeks after its due date will the chain pay this invoice?</strong></p>
+<p>The case does not say. It could be anything from 0 weeks to 7 weeks. The case works out every choice under each of these possibilities:</p>
+<div class="table" tabindex="0" role="region" aria-label="What is not known, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Possibility</th><th scope="col">How late the chain pays</th></tr></thead><tbody><tr><th scope="row">The chain pays on its due date</th><td>0 weeks</td></tr><tr><th scope="row">The chain pays as late as it did last winter</th><td>5 weeks</td></tr></tbody></table></div>
+<p>How Solveig could find out: Solveig can ask the chain’s accounts office when this invoice is scheduled to be paid. The office answers by email in a few working days, after the maker needs her answer.</p>
+<p>What Solveig knows that bears on it:</p>
+<ul><li>The chain’s invoices to her last winter: 3</li><li>Invoices the chain paid late last winter: 1</li><li>How late the chain paid that invoice: 5 weeks</li></ul>
+</div>
+<div data-block="h:the-choices">
+<h2 id="the-choices">The choices</h2>
+<ul><li><strong>Pay the maker in full and wait.</strong> Pay the maker’s bill in full on its due date, turn down the pay-now offer, and wait for the chain to pay its invoice in full. Right for: An owner who puts profit first and trusts the chain to pay on time, and who knows what she would tell the maker if it does not.</li><li><strong>Take the chain’s pay-now offer.</strong> Accept the chain’s offer: it pays the invoice in week 1, whatever its usual timing, less 2%. Pay the maker’s bill in full on its due date. Right for: An owner who will not risk falling below her floor whatever the chain does, and will pay the discount for that certainty.</li><li><strong>Split the maker’s bill.</strong> Accept the maker’s offer: pay 40% of the bill on its due date and the rest 4 weeks later, with a fee of 1% of the whole bill added to the rest. Wait for the chain to pay in full. Right for: An owner who wants to stay above zero even if the chain is late, and will accept some weeks under her floor to pay a smaller fee than the discount.</li></ul>
+</div>
+<div data-block="h:how-to-judge-them">
+<h2 id="how-to-judge-them">How to judge them</h2>
+<ul><li><strong>Shortfall below her floor.</strong> How far the account falls below the $2,000 Solveig wants to keep for surprises, at its lowest. Lower is better: below the floor she has nothing for surprises, and below zero some bill goes unpaid.</li><li><strong>Profit given up.</strong> The discount or the fee a choice costs. Lower is better: it comes straight off the season’s profit.</li></ul>
+</div>
+<section id="practice" class="practice" aria-labelledby="practice-h" data-lesson="case-bill-before-payment" data-set="2">
+<h2 id="practice-h">Work through the case</h2>
+<p>Your first judgment, the questions that work out what the decision turns on, and your decision. Every figure is made up. Nothing you type is saved or sent anywhere.</p>
+<p class="p-record"><strong>This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.</strong></p>
+<p class="p-note">Here: 6 questions. With scripts off, every question shows its answer and reasoning instead. <a href="../../academy/progress.html">Your progress in this browser</a>.</p>
+<p class="p-storage" role="status" data-text="This browser is not keeping your progress. Everything on the page still works; nothing will be remembered."></p>
+<p class="p-newer" role="status" hidden></p>
+<p class="p-dropped" role="status" hidden></p>
+<p class="p-resume js-only" hidden><a href="#practice" data-resume>Continue where you left off</a></p>
+<div class="p-item" id="p-first-judgment" data-block="i:first-judgment" data-item="first-judgment" data-type="worksheet" data-hash="ad0e9498feeb"><h3 class="p-h" id="p-first-judgment-h">1. Your first judgment</h3><p class="p-prompt">Before you work anything out: which choice would you make, and why? Write it down. You will compare it with your decision at the end.</p><div class="p-live"><p class="p-hint">Nothing you type here is saved or sent anywhere.</p><form class="p-form tr" novalidate autocomplete="off"><button type="submit" disabled hidden>Not sent</button><div class="tr-fields tr-plain"><div class="tr-field"><label for="p-first-judgment-choice">The choice you would make now</label><input type="text" autocomplete="off" id="p-first-judgment-choice" data-ws="choice" data-ws-input></div><div class="tr-field"><label for="p-first-judgment-why">Why, in a sentence or two</label><textarea rows="4" id="p-first-judgment-why" data-ws="why" data-ws-input></textarea></div></div></form></div><div class="p-static"><p>This worksheet needs scripts, but you can do it on paper. Write down:</p><ul><li>The choice you would make now</li><li>Why, in a sentence or two</li></ul></div><div class="p-live p-response"><p class="p-actions"><button type="button" class="btn p-compare">Compare with the criteria</button></p><div class="p-compare-body" hidden><p><strong>A good answer does these things.</strong> Check your own answer against each one.</p><ul class="plain p-criteria"><li>It names one of the choices.</li><li>It gives a reason, even a short one.</li><li>It is written before you work out any figure, so that you can see later what the figures changed.</li></ul><details class="p-model"><summary>Show a model answer</summary><p>There is no model first judgment, and any of the choices is a fair start. What matters is that you commit to one now, so that at the end you can compare it with your decision and see what the work changed.</p></details><p class="p-hint" id="p-first-judgment-selfhint">The button below stays off until you have written something. What you write is never stored.</p><p class="p-actions"><button type="button" class="btn p-selfcheck" disabled aria-describedby="p-first-judgment-selfhint">Record that I compared my answer</button></p><p class="p-selfchecked" role="status" aria-live="polite"></p></div></div><div class="p-static"><p class="p-prompt">Your first judgment</p><details class="p-static-answer"><summary>Show what a good answer does, and a model answer</summary><ul class="plain"><li>It names one of the choices.</li><li>It gives a reason, even a short one.</li><li>It is written before you work out any figure, so that you can see later what the figures changed.</li></ul><p>There is no model first judgment, and any of the choices is a fair start. What matters is that you commit to one now, so that at the end you can compare it with your decision and see what the work changed.</p></details></div><details class="p-why-always"><summary>Why this exercise is here</summary><p>Writing a first judgment down before the figures lets you see, at the end, what the figures changed and what they did not.</p></details></div><div class="p-item" id="p-short-if-late" data-block="i:short-if-late" data-item="short-if-late" data-type="numeric" data-hash="a8d11b4b686d"><h3 class="p-h" id="p-short-if-late-h">2. How far below her floor, if the chain pays late</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><div class="p-numeric"><label for="p-short-if-late-in" class="p-prompt">Suppose Solveig pays the maker’s bill in full in week 2, and the chain pays its invoice 5 weeks late, in week 6. At its lowest, how far below her floor of $2,000 is the account at the end of a week? Give the amount in dollars, as a positive number.</label><p class="p-hint" id="p-short-if-late-hint">Type a number; the unit is dollars.</p><input type="text" inputmode="decimal" autocomplete="off" id="p-short-if-late-in" class="p-in" aria-describedby="p-short-if-late-hint" data-numeric></div><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-another" hidden>Try another version</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Suppose Solveig pays the maker’s bill in full in week 2, and the chain pays its invoice 5 weeks late, in week 6. At its lowest, how far below her floor of $2,000 is the account at the end of a week? Give the amount in dollars, as a positive number.</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> $9,500. Right. You measured from her floor and not from zero, at the lowest point of the account. A business that plans a profit of $26,800 for the season can still fall below its floor along the way.</p><p>Go week by week: the opening balance, plus $500 for each usual week, less what she pays the maker in each week it goes out. Then measure from her floor, $2,000, not from zero. Count the chain’s money only from the week it pays.</p><p>The account starts at $4,500 and gains $500 in each usual week. In week 2 the maker’s bill of $13,000 goes out while the chain’s $11,520 has not come in, so the account falls below zero, and further below her floor, and stays there until the chain pays. At the end of week 2 it is $7,500 below zero, so $9,500 below her floor.</p><p>Other versions of this question:</p><ul class="plain"><li>Suppose Solveig splits the maker’s bill: 40% of it in week 2, and the rest with the fee 4 weeks later. The chain pays its invoice 5 weeks late. At its lowest, how far below her floor of $2,000 is the account at the end of a week? Give the amount in dollars, as a positive number. Answer: $1,700.<p>Only part of the bill goes out in week 2, so the account stays above zero, but it is under her floor until the chain’s money comes in. At its lowest, at the end of week 2, it is $1,700 below her floor.</p></li></ul></details></div></div><div class="p-item" id="p-cost-of-early" data-block="i:cost-of-early" data-item="cost-of-early" data-type="numeric" data-hash="25f76340dd4b"><h3 class="p-h" id="p-cost-of-early-h">3. What the pay-now offer costs</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><div class="p-numeric"><label for="p-cost-of-early-in" class="p-prompt">The chain offers to pay its invoice of $11,520 in week 1 if Solveig takes 2% off it. How much profit does she give up if she accepts?</label><p class="p-hint" id="p-cost-of-early-hint">Type a number; the unit is dollars.</p><input type="text" inputmode="decimal" autocomplete="off" id="p-cost-of-early-in" class="p-in" aria-describedby="p-cost-of-early-hint" data-numeric></div><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-another" hidden>Try another version</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">The chain offers to pay its invoice of $11,520 in week 1 if Solveig takes 2% off it. How much profit does she give up if she accepts?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> $230.40. Right. It is a cost the business would not have had otherwise, so it comes off the season’s profit.</p><p>Work out the share the offer takes, of the amount it is taken from, as the question states them.</p><p>The discount is 2% of $11,520. It comes off what she is paid, and so off the season’s profit: the snowshoes and the running costs are the same whichever she chooses. She gives up $230.40.</p><p>Other versions of this question:</p><ul class="plain"><li>The maker offers to split its bill of $13,000, for a fee of 1% of the whole bill. How much profit does Solveig give up if she splits it? Answer: $130.<p>The fee is 1% of $13,000, paid with the rest of the bill. It is a cost the business would not have had otherwise, so it comes off the season’s profit. She gives up $130.</p></li></ul></details></div></div><div class="p-item" id="p-cushion-if-on-time" data-block="i:cushion-if-on-time" data-item="cushion-if-on-time" data-type="numeric" data-hash="9744a31d1aa8"><h3 class="p-h" id="p-cushion-if-on-time-h">4. The cushion, if the chain pays on time</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><div class="p-numeric"><label for="p-cushion-if-on-time-in" class="p-prompt">Suppose Solveig splits the maker’s bill and the chain pays on its due date, in week 1. What is the lowest the account falls to at the end of a week?</label><p class="p-hint" id="p-cushion-if-on-time-hint">Type a number; the unit is dollars.</p><input type="text" inputmode="decimal" autocomplete="off" id="p-cushion-if-on-time-in" class="p-in" aria-describedby="p-cushion-if-on-time-hint" data-numeric></div><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-another" hidden>Try another version</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Suppose Solveig splits the maker’s bill and the chain pays on its due date, in week 1. What is the lowest the account falls to at the end of a week?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> $5,890. Right. The account is lowest at the end of the week in which the most has gone out and the least has come in.</p><p>Go week by week from the opening balance: add what comes in each week, take away what goes out, and read the lowest balance at the end of a week.</p><p>With the chain’s money in during week 1, the first part of the bill is easy to meet. The lowest point comes when the rest of the bill and the fee go out, 4 weeks after the first part: $5,890, at the end of week 6.</p><p>Other versions of this question:</p><ul class="plain"><li>Suppose Solveig takes the chain’s pay-now offer and pays the maker’s bill in full in week 2. What is the lowest the account falls to at the end of a week? Answer: $3,789.60.<p>The chain’s money, less the discount, comes in during week 1, and the whole bill goes out in week 2, so the lowest point comes that week: $3,789.60, at the end of week 2.</p></li></ul></details></div></div><div class="p-item" id="p-what-bears" data-block="i:what-bears" data-item="what-bears" data-type="classify" data-hash="e94107fa7bc2"><h3 class="p-h" id="p-what-bears-h">5. Which figures does each fact change?</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><fieldset><legend>Sort each fact by what it does here: it changes a figure a criterion reads, it tells something about what is not known, or neither.</legend><ul class="p-rows"></ul></fieldset><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-showwrong" hidden>Show which are wrong</button><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Sort each fact by what it does here: it changes a figure a criterion reads, it tells something about what is not known, or neither. Groups: Changes a figure a criterion reads, Tells something about what is not known, Neither.</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><ul class="plain"><li><strong>The maker’s bill for the rest of the season’s stock</strong>: Changes a figure a criterion reads. The bill’s size sets how far the account falls when it is paid, and so how far below her floor.</li><li><strong>What the chain’s pay-now offer takes off the invoice</strong>: Changes a figure a criterion reads. The discount is the profit the pay-now offer gives up.</li><li><strong>Running costs paid out in a usual week: rent, shipping and the packer’s hours</strong>: Changes a figure a criterion reads. Running costs come out of the account every week, so they move every balance.</li><li><strong>Invoices the chain paid late last winter</strong>: Tells something about what is not known. It changes none of the figures. It tells Solveig how the chain has paid before, which bears on how likely a late payment is now.</li><li><strong>The chain’s invoices to her last winter</strong>: Tells something about what is not known. It changes none of the figures. Read with the late invoice, it tells her how often the chain paid late.</li><li><strong>Pairs she plans to sell this season</strong>: Neither. It sets the season’s planned profit, which no criterion reads. A profitable season does not pay a bill due next week.</li><li><strong>Winters she has sold snowshoes</strong>: Neither. Her years in the trade change no figure. The chain first bought from her last winter, so her earlier winters say nothing about how it pays.</li></ul><p>A fact can bear on the decision by changing a figure a criterion reads, or by telling Solveig something about how likely each possibility is. The season’s plan shows the business is profitable, but no criterion reads that figure: the decision is about when cash moves.</p></details></div></div><div class="p-item" id="p-decide" data-block="i:decide" data-item="decide" data-type="case" data-hash="fd7eb8b65992"><h3 class="p-h" id="p-decide-h">6. Decide</h3><p class="p-prompt">Decide for Solveig, and justify the decision in a few sentences. Use the evidence: what each choice leads to under each possibility, by each criterion.</p><div class="p-scenario"><details class="p-hint-box p-reveals" open data-reveals="short-if-late cost-of-early cushion-if-on-time what-bears"><summary>What each choice leads to under each possibility<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>What each choice leads to, worked out from the facts. For each possibility, each choice is listed with its figure by each criterion and its balance at the end of each week.</p>
+<p><strong>The chain pays on its due date</strong> (how late the chain pays: 0 weeks)</p>
+<ul><li><strong>Pay the maker in full and wait.</strong> Shortfall below her floor: $0. Profit given up: $0. At the end of each week, from week 1 to week 8: $16,520, $4,020, $4,520, $5,020, $5,520, $6,020, $6,520, $7,020.</li><li><strong>Take the chain’s pay-now offer.</strong> Shortfall below her floor: $0. Profit given up: $230.40. At the end of each week, from week 1 to week 8: $16,289.60, $3,789.60, $4,289.60, $4,789.60, $5,289.60, $5,789.60, $6,289.60, $6,789.60.</li><li><strong>Split the maker’s bill.</strong> Shortfall below her floor: $0. Profit given up: $130. At the end of each week, from week 1 to week 8: $16,520, $11,820, $12,320, $12,820, $13,320, $5,890, $6,390, $6,890.</li></ul>
+<p><strong>The chain pays as late as it did last winter</strong> (how late the chain pays: 5 weeks)</p>
+<ul><li><strong>Pay the maker in full and wait.</strong> Shortfall below her floor: $9,500. Profit given up: $0. At the end of each week, from week 1 to week 8: $5,000, -$7,500, -$7,000, -$6,500, -$6,000, $6,020, $6,520, $7,020.</li><li><strong>Take the chain’s pay-now offer.</strong> Shortfall below her floor: $0. Profit given up: $230.40. At the end of each week, from week 1 to week 8: $16,289.60, $3,789.60, $4,289.60, $4,789.60, $5,289.60, $5,789.60, $6,289.60, $6,789.60.</li><li><strong>Split the maker’s bill.</strong> Shortfall below her floor: $1,700. Profit given up: $130. At the end of each week, from week 1 to week 8: $5,000, $300, $800, $1,300, $1,800, $5,890, $6,390, $6,890.</li></ul></details></div><p class="p-hint">These questions check your reading of the evidence above. They are not counted as evidence of understanding.</p><div class="p-item p-embedded" id="p-decide--worst-case" data-item="decide/worst-case" data-type="choice" data-hash="5a5dbed0495b"><h4 class="p-h" id="p-decide--worst-case-h">Whichever possibility holds</h4><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><fieldset><legend>Solveig cannot learn before noon when the chain will pay. Which choice keeps the account closest to her floor at its lowest point, whichever possibility holds?</legend></fieldset><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Solveig cannot learn before noon when the chain will pay. Which choice keeps the account closest to her floor at its lowest point, whichever possibility holds?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> Take the chain’s pay-now offer</p><ul class="plain"><li><strong>Pay the maker in full and wait</strong> (Not correct). Paying in full does well if the chain pays on time, and worst if it does not: $9,500 below her floor.</li><li><strong>Take the chain’s pay-now offer</strong> (Correct). Yes. The pay-now offer does not depend on when the chain pays, so its lowest point is $3,789.60 either way, above her floor.</li><li><strong>Split the maker’s bill</strong> (Not correct). Splitting keeps the account above zero if the chain is late, but still $1,700 below her floor.</li></ul><p>Compare each choice’s shortfall below her floor under its worse possibility: paying in full falls $9,500 below it, splitting $1,700, and the pay-now offer never falls below it.</p><p><strong>Why this answer is defensible:</strong> Only the pay-now offer keeps every week’s end balance at or above her floor under both possibilities.</p><p><strong>What stays yours to judge:</strong> Whether the worst case should decide is left to you, because the case does not say how likely a late payment is.</p></details></div></div><div class="p-item p-embedded" id="p-decide--profit-if-on-time" data-item="decide/profit-if-on-time" data-type="choice" data-hash="17597d645b63"><h4 class="p-h" id="p-decide--profit-if-on-time-h">If the chain pays on time: profit</h4><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><fieldset><legend>If the chain pays on its due date, which choice gives up the least profit?</legend></fieldset><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">If the chain pays on its due date, which choice gives up the least profit?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> Pay the maker in full and wait</p><ul class="plain"><li><strong>Pay the maker in full and wait</strong> (Correct). Yes. Paying in full gives up nothing: no discount and no fee.</li><li><strong>Take the chain’s pay-now offer</strong> (Not correct). The pay-now offer gives up $230.40, the discount.</li><li><strong>Split the maker’s bill</strong> (Not correct). Splitting gives up $130, the maker’s fee.</li></ul><p>The profit a choice gives up is the discount or the fee it costs. Paying in full costs neither.</p></details></div></div><div class="p-live p-response"><form class="p-written" autocomplete="off"><label for="p-decide-text">Your decision and why</label><p class="p-hint" id="p-decide-hint">What you write stays on this page. It is not saved or sent anywhere.</p><textarea id="p-decide-text" rows="6" autocomplete="off" aria-describedby="p-decide-hint" data-ws-input></textarea></form><p class="p-hint p-case-warn" id="p-decide-cmpwarn">Comparing first means a question above not yet counted as evidence (unanswered, missed, or right after a miss) will not count afterward: the criteria and model answer can reveal answers.</p><p class="p-actions"><button type="button" class="btn p-compare" aria-describedby="p-decide-cmpwarn">Compare with the criteria</button></p><div class="p-compare-body" hidden><p><strong>A good answer does these things.</strong> Check your own answer against each one.</p><ul class="plain p-criteria"><li>It names one choice and the criterion it puts first.</li><li>It says what the choice gives up, in profit or in cash, with the figures.</li><li>It says what happens to the account under each possibility, not only the one it hopes for.</li><li>It treats the chain’s record last winter as evidence about how likely a late payment is, not as a certainty.</li><li>It plans for the possibility it does not expect. <span class="p-if">If your decision is to pay the maker in full and wait, then say what Solveig would tell the maker if the chain pays late and its bill cannot be paid in full, knowing that the maker would hold back its next shipment.</span></li></ul><details class="p-model"><summary>Show a model answer</summary><p>More than one decision is defensible here. Each line below weighs the criteria differently.</p>
+<ol><li><strong>One defensible answer: Pay the maker in full and wait.</strong> By profit given up, “Pay the maker in full and wait” is best if the chain pays on its due date. Trust the chain’s record: it paid most of its invoices on time last winter. If it pays on time again, paying in full costs nothing, and the account’s lowest point is $4,020, above her floor of $2,000. The risk she accepts is a shortfall of $7,500 below zero if the chain pays late, and she should know now what she would tell the maker.</li><li><strong>One defensible answer: Take the chain’s pay-now offer.</strong> By shortfall below her floor, “Take the chain’s pay-now offer” is best in its worst case, whichever possibility holds. Plan for the worse possibility. Whichever possibility holds, the pay-now offer keeps the account at $3,789.60 or more at the end of every week. It costs $230.40, the price of not depending on when the chain pays.</li><li><strong>One defensible answer: Split the maker’s bill.</strong> Against “Pay the maker in full and wait”, it is $130 worse by profit given up and $7,800 better by shortfall below her floor, if the chain pays as late as it did last winter. Splitting costs a fee of $130, less than the pay-now offer’s discount, and if the chain is late it keeps the account above zero, at $300 at its lowest, where paying in full would leave it $7,500 below zero. She accepts 4 weeks under her floor.</li></ol></details><p class="p-hint" id="p-decide-selfhint">The button below stays off until you have written something. What you write is never stored.</p><p class="p-actions"><button type="button" class="btn p-selfcheck" disabled aria-describedby="p-decide-selfhint">Record that I compared my answer</button></p><p class="p-selfchecked" role="status" aria-live="polite"></p></div></div><div class="p-static"><p class="p-prompt">Your decision and why</p><details class="p-static-answer"><summary>Show what a good answer does, and a model answer</summary><ul class="plain"><li>It names one choice and the criterion it puts first.</li><li>It says what the choice gives up, in profit or in cash, with the figures.</li><li>It says what happens to the account under each possibility, not only the one it hopes for.</li><li>It treats the chain’s record last winter as evidence about how likely a late payment is, not as a certainty.</li><li>It plans for the possibility it does not expect. <span class="p-if">If your decision is to pay the maker in full and wait, then say what Solveig would tell the maker if the chain pays late and its bill cannot be paid in full, knowing that the maker would hold back its next shipment.</span></li></ul><p>More than one decision is defensible here. Each line below weighs the criteria differently.</p>
+<ol><li><strong>One defensible answer: Pay the maker in full and wait.</strong> By profit given up, “Pay the maker in full and wait” is best if the chain pays on its due date. Trust the chain’s record: it paid most of its invoices on time last winter. If it pays on time again, paying in full costs nothing, and the account’s lowest point is $4,020, above her floor of $2,000. The risk she accepts is a shortfall of $7,500 below zero if the chain pays late, and she should know now what she would tell the maker.</li><li><strong>One defensible answer: Take the chain’s pay-now offer.</strong> By shortfall below her floor, “Take the chain’s pay-now offer” is best in its worst case, whichever possibility holds. Plan for the worse possibility. Whichever possibility holds, the pay-now offer keeps the account at $3,789.60 or more at the end of every week. It costs $230.40, the price of not depending on when the chain pays.</li><li><strong>One defensible answer: Split the maker’s bill.</strong> Against “Pay the maker in full and wait”, it is $130 worse by profit given up and $7,800 better by shortfall below her floor, if the chain pays as late as it did last winter. Splitting costs a fee of $130, less than the pay-now offer’s discount, and if the chain is late it keeps the account above zero, at $300 at its lowest, where paying in full would leave it $7,500 below zero. She accepts 4 weeks under her floor.</li></ol></details></div><details class="p-why-always"><summary>Why this case is here<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>The figures say what each choice leads to under each possibility. They cannot say which criterion should come first, or how likely a late payment is: that is the decision.</p></details></div>
+<div class="p-clear js-only" hidden><p>On this page, "this lesson" means this case: clearing removes your record of this case and of nothing else.</p><button type="button" class="btn p-clear-btn">Clear my progress for this lesson</button><div class="p-clear-confirm" hidden><p role="status">This removes your record for this lesson from this browser, including the mark that you were shown a question's reasoning. It cannot be undone.</p><button type="button" class="btn p-clear-yes">Yes, clear this lesson</button> <button type="button" class="btn p-clear-no">Cancel</button></div></div>
+<script type="application/json" id="practice-data">{"counts":{"cases":2,"evidence_questions":4,"exercises":0,"predictions":0,"questions":6,"tasks":0},"evidence":{"items":["short-if-late","cost-of-early","cushion-if-on-time","what-bears"],"rule":"A question counts as evidence of understanding when you answer it correctly on your first attempt, before you have been shown its reasoning. Starting a question again does not give it a new first attempt. Your first judgment and your decision are recorded on a separate line as self-reported, because only you checked them; they never count as evidence of understanding.","tasks":[]},"hashes":{"cost-of-early":"25f76340dd4b","cushion-if-on-time":"9744a31d1aa8","decide":"fd7eb8b65992","decide/profit-if-on-time":"17597d645b63","decide/worst-case":"5a5dbed0495b","first-judgment":"ad0e9498feeb","short-if-late":"a8d11b4b686d","what-bears":"e94107fa7bc2"},"items":{"cost-of-early":{"ok":"Right. It is a cost the business would not have had otherwise, so it comes off the season’s profit.","other":"Work out the share the offer takes, of the amount it is taken from, as the question states them.","tol":0,"type":"numeric","unit":"USD","versions":[{"answer":230.4,"fresh":true,"id":"base","prompt":"The chain offers to pay its invoice of $11,520 in week 1 if Solveig takes 2% off it. How much profit does she give up if she accepts?","why":"\u003cp\u003eThe discount is 2% of $11,520. It comes off what she is paid, and so off the season’s profit: the snowshoes and the running costs are the same whichever she chooses. She gives up $230.40.\u003c/p\u003e","wrong":[]},{"answer":130,"fresh":true,"id":"split","prompt":"The maker offers to split its bill of $13,000, for a fee of 1% of the whole bill. How much profit does Solveig give up if she splits it?","why":"\u003cp\u003eThe fee is 1% of $13,000, paid with the rest of the bill. It is a cost the business would not have had otherwise, so it comes off the season’s profit. She gives up $130.\u003c/p\u003e","wrong":[]}]},"cushion-if-on-time":{"ok":"Right. The account is lowest at the end of the week in which the most has gone out and the least has come in.","other":"Go week by week from the opening balance: add what comes in each week, take away what goes out, and read the lowest balance at the end of a week.","tol":0,"type":"numeric","unit":"USD","versions":[{"answer":5890,"fresh":true,"id":"base","prompt":"Suppose Solveig splits the maker’s bill and the chain pays on its due date, in week 1. What is the lowest the account falls to at the end of a week?","why":"\u003cp\u003eWith the chain’s money in during week 1, the first part of the bill is easy to meet. The lowest point comes when the rest of the bill and the fee go out, 4 weeks after the first part: $5,890, at the end of week 6.\u003c/p\u003e","wrong":[]},{"answer":3789.6,"fresh":true,"id":"early","prompt":"Suppose Solveig takes the chain’s pay-now offer and pays the maker’s bill in full in week 2. What is the lowest the account falls to at the end of a week?","why":"\u003cp\u003eThe chain’s money, less the discount, comes in during week 1, and the whole bill goes out in week 2, so the lowest point comes that week: $3,789.60, at the end of week 2.\u003c/p\u003e","wrong":[]}]},"decide/profit-if-on-time":{"predict":false,"type":"choice","versions":[{"fresh":false,"id":"base","options":{"early":{"fb":"The pay-now offer gives up $230.40, the discount.","mis":null,"ok":false},"split":{"fb":"Splitting gives up $130, the maker’s fee.","mis":null,"ok":false},"wait":{"fb":"Yes. Paying in full gives up nothing: no discount and no fee.","mis":null,"ok":true}},"order":["wait","early","split"],"prompt":"If the chain pays on its due date, which choice gives up the least profit?","text":{"early":"Take the chain’s pay-now offer","split":"Split the maker’s bill","wait":"Pay the maker in full and wait"},"why":"\u003cp\u003eThe profit a choice gives up is the discount or the fee it costs. Paying in full costs neither.\u003c/p\u003e"}]},"decide/worst-case":{"predict":false,"type":"choice","versions":[{"fresh":false,"id":"base","options":{"early":{"fb":"Yes. The pay-now offer does not depend on when the chain pays, so its lowest point is $3,789.60 either way, above her floor.","mis":null,"ok":true},"split":{"fb":"Splitting keeps the account above zero if the chain is late, but still $1,700 below her floor.","mis":null,"ok":false},"wait":{"fb":"Paying in full does well if the chain pays on time, and worst if it does not: $9,500 below her floor.","mis":null,"ok":false}},"order":["wait","early","split"],"prompt":"Solveig cannot learn before noon when the chain will pay. Which choice keeps the account closest to her floor at its lowest point, whichever possibility holds?","text":{"early":"Take the chain’s pay-now offer","split":"Split the maker’s bill","wait":"Pay the maker in full and wait"},"why":"\u003cp\u003eCompare each choice’s shortfall below her floor under its worse possibility: paying in full falls $9,500 below it, splitting $1,700, and the pay-now offer never falls below it.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eWhy this answer is defensible:\u003c/strong\u003e Only the pay-now offer keeps every week’s end balance at or above her floor under both possibilities.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eWhat stays yours to judge:\u003c/strong\u003e Whether the worst case should decide is left to you, because the case does not say how likely a late payment is.\u003c/p\u003e"}]},"first-judgment":{"model":null,"self":true,"type":"worksheet"},"short-if-late":{"ok":"Right. You measured from her floor and not from zero, at the lowest point of the account. A business that plans a profit of $26,800 for the season can still fall below its floor along the way.","other":"Go week by week: the opening balance, plus $500 for each usual week, less what she pays the maker in each week it goes out. Then measure from her floor, $2,000, not from zero. Count the chain’s money only from the week it pays.","tol":0,"type":"numeric","unit":"USD","versions":[{"answer":9500,"fresh":true,"id":"base","prompt":"Suppose Solveig pays the maker’s bill in full in week 2, and the chain pays its invoice 5 weeks late, in week 6. At its lowest, how far below her floor of $2,000 is the account at the end of a week? Give the amount in dollars, as a positive number.","why":"\u003cp\u003eThe account starts at $4,500 and gains $500 in each usual week. In week 2 the maker’s bill of $13,000 goes out while the chain’s $11,520 has not come in, so the account falls below zero, and further below her floor, and stays there until the chain pays. At the end of week 2 it is $7,500 below zero, so $9,500 below her floor.\u003c/p\u003e","wrong":[]},{"answer":1700,"fresh":true,"id":"split","prompt":"Suppose Solveig splits the maker’s bill: 40% of it in week 2, and the rest with the fee 4 weeks later. The chain pays its invoice 5 weeks late. At its lowest, how far below her floor of $2,000 is the account at the end of a week? Give the amount in dollars, as a positive number.","why":"\u003cp\u003eOnly part of the bill goes out in week 2, so the account stays above zero, but it is under her floor until the chain’s money comes in. At its lowest, at the end of week 2, it is $1,700 below her floor.\u003c/p\u003e","wrong":[]}]},"what-bears":{"cat_order":["figure","unknown","neither"],"cats":{"figure":"Changes a figure a criterion reads","neither":"Neither","unknown":"Tells something about what is not known"},"order":["bill","discount","running-costs","late-before","invoices-before","plan","winters"],"rows":{"bill":{"answer":"figure","fb":"The bill’s size sets how far the account falls when it is paid, and so how far below her floor.","mis":null,"text":"The maker’s bill for the rest of the season’s stock"},"discount":{"answer":"figure","fb":"The discount is the profit the pay-now offer gives up.","mis":null,"text":"What the chain’s pay-now offer takes off the invoice"},"invoices-before":{"answer":"unknown","fb":"It changes none of the figures. Read with the late invoice, it tells her how often the chain paid late.","mis":null,"text":"The chain’s invoices to her last winter"},"late-before":{"answer":"unknown","fb":"It changes none of the figures. It tells Solveig how the chain has paid before, which bears on how likely a late payment is now.","mis":null,"text":"Invoices the chain paid late last winter"},"plan":{"answer":"neither","fb":"It sets the season’s planned profit, which no criterion reads. A profitable season does not pay a bill due next week.","mis":null,"text":"Pairs she plans to sell this season"},"running-costs":{"answer":"figure","fb":"Running costs come out of the account every week, so they move every balance.","mis":null,"text":"Running costs paid out in a usual week: rent, shipping and the packer’s hours"},"winters":{"answer":"neither","fb":"Her years in the trade change no figure. The chain first bought from her last winter, so her earlier winters say nothing about how it pays.","mis":null,"text":"Winters she has sold snowshoes"}},"type":"classify","versions":[{"fresh":false,"id":"base","why":"\u003cp\u003eA fact can bear on the decision by changing a figure a criterion reads, or by telling Solveig something about how likely each possibility is. The season’s plan shows the business is profitable, but no criterion reads that figure: the decision is about when cash moves.\u003c/p\u003e"}]}},"lesson":"case-bill-before-payment","misc":{},"models":{},"record_line":"This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.","review":[],"set":"2","tracked":{"items":["short-if-late","cost-of-early","cushion-if-on-time","what-bears","decide/worst-case","decide/profit-if-on-time"],"predictions":[],"self_checked":["first-judgment","decide"],"tasks":[],"transfer":[]}}</script>
+</section>
+<div data-block="h:what-follows-under-each-possibility">
+<h2 id="what-follows-under-each-possibility">What follows under each possibility</h2>
+<p>The case never says which possibility came true, and none of them is the answer. A decision is judged by what was known when it was made and how it was weighed, not by how it turned out.</p>
+</div>
+<div data-block="h:the-chain-pays-on-its-due-date">
+<h3 id="the-chain-pays-on-its-due-date">The chain pays on its due date</h3>
+<details class="p-hint-box p-reveals" open data-reveals="short-if-late cost-of-early cushion-if-on-time what-bears"><summary>What each choice leads to here<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>By profit given up, “Pay the maker in full and wait” is best if the chain pays on its due date. If the chain pays on its due date, no choice takes the account below her floor, so only the profit given up separates them. Paying in full gives up nothing; splitting gives up $130, and the pay-now offer $230.40 for a certainty that was not needed.</p>
+<div class="table" tabindex="0" role="region" aria-label="The chain pays on its due date, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Choice</th><th scope="col">Shortfall below her floor</th><th scope="col">Profit given up</th></tr></thead><tbody><tr><th scope="row">Pay the maker in full and wait</th><td>$0</td><td>$0</td></tr><tr><th scope="row">Take the chain’s pay-now offer</th><td>$0</td><td>$230.40</td></tr><tr><th scope="row">Split the maker’s bill</th><td>$0</td><td>$130</td></tr></tbody></table></div></details>
+</div>
+<div data-block="h:the-chain-pays-as-late-as-it-did-last-winter">
+<h3 id="the-chain-pays-as-late-as-it-did-last-winter">The chain pays as late as it did last winter</h3>
+<details class="p-hint-box p-reveals" open data-reveals="short-if-late cost-of-early cushion-if-on-time what-bears"><summary>What each choice leads to here<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>By shortfall below her floor, “Take the chain’s pay-now offer” is best if the chain pays as late as it did last winter. By profit given up, “Pay the maker in full and wait” is best if the chain pays as late as it did last winter. If the chain pays 5 weeks late, paying in full leaves the account $7,500 below zero at its lowest, and below zero for 4 weeks: weeks in which the maker’s bill goes unpaid and the next shipment is held back. Splitting keeps it above zero, but $1,700 under her floor for 4 weeks. The pay-now offer keeps it at $3,789.60 at the lowest.</p>
+<div class="table" tabindex="0" role="region" aria-label="The chain pays as late as it did last winter, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Choice</th><th scope="col">Shortfall below her floor</th><th scope="col">Profit given up</th></tr></thead><tbody><tr><th scope="row">Pay the maker in full and wait</th><td>$9,500</td><td>$0</td></tr><tr><th scope="row">Take the chain’s pay-now offer</th><td>$0</td><td>$230.40</td></tr><tr><th scope="row">Split the maker’s bill</th><td>$1,700</td><td>$130</td></tr></tbody></table></div></details>
+</div>
+<div data-block="h:reflect">
+<h2 id="reflect">Reflect</h2>
+<ul><li>Compare your first judgment with your decision. What changed it, or what kept it?</li><li>Name one other business that could face a decision like this one. What would be different there?</li><li>Solveig’s decision would be easier with the chain’s answer. What could she do today to make a late payment less likely, or less harmful, whatever she chooses?</li></ul>
+<p>Nothing you think here is recorded.</p>
+</div>
+<div data-block="h:what-this-case-leaves-out">
+<h2 id="what-this-case-leaves-out">What this case leaves out</h2>
+<ul><li>Below zero, the case shows a shortfall but not what it would cost beyond the held shipment: a bank’s charges, a late fee, or lost sales while the stock is held. Each would make the choices that risk a shortfall worse.</li><li>The case’s possibilities stop at last winter’s lateness. If the chain paid even one week later than that, its money would come in after the rest of a split bill is due, and splitting would take the account far below zero.</li><li>Her own pay is the same every week. Taking less for some weeks would be another choice, and its cost would fall on her.</li><li>Borrowing is left out because Solveig has ruled it out. For another owner it could be the best choice.</li><li>The offers are taken as stated. Whether a customer who pays late owes her anything, under her terms of sale or under any law, is a question for an attorney. The case leaves it open.</li><li>How a discount or a fee is treated in her books and for taxes, and how her own pay is treated, are questions for an accountant.</li><li>Money is held in whole cents. A share of an amount, such as a discount or a fee, is rounded once, to the nearest cent, where it is first worked out, and a tie goes away from zero. With these figures every share comes out in exact cents, so the rounding changes none of the figures shown.</li><li>Every week of the plan is a usual week except for the payments the case names. The other stores’ orders and her running costs do not change, and no other bill, sale or payment comes in.</li><li>Interest on the balance is left out, and so is any offer other than the chain’s pay-now discount and the maker’s split.</li></ul>
+</div>
+<div data-block="h:the-ideas-it-uses">
+<h2 id="the-ideas-it-uses">The ideas it uses</h2>
+<ul><li>Cash, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li>Cash flow, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li>Profit, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li>Opportunity cost, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a> and <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li><li>Decision quality, taught in <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li></ul>
+</div>
+<span id="lesson-end" class="p-sentinel" aria-hidden="true"></span>
+<section class="st-sum" id="step-summary" data-st-sum aria-labelledby="st-sum-h" hidden><h2 id="st-sum-h">Your practice in this case</h2><p>What you have done here, outcome by outcome. Seeing a step is not evidence of understanding. This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.</p><div data-st-out data-st-words="{&quot;c&quot;:&quot;Counted&quot;,&quot;d&quot;:&quot;Done, not counted as evidence&quot;,&quot;f&quot;:&quot;Counted at the first try&quot;,&quot;h&quot;:&quot;Correct with help&quot;,&quot;k&quot;:&quot;Kept as it is, not counted here&quot;,&quot;n&quot;:&quot;Not yet tried&quot;,&quot;s&quot;:&quot;Self-reported&quot;,&quot;t&quot;:&quot;Tried, not yet correct&quot;}"><h3>Why cash and profit separate, and what to watch so the gap does not close the business.</h3><p>Practiced here, not evidenced: every question that can count is below this outcome’s level. Milestones for this outcome are not defined yet.</p><dl class="st-states"><dt><a href="#p-short-if-late">2. How far below her floor, if the chain pays late</a></dt><dd data-st-state="short-if-late"></dd><dt><a href="#p-cushion-if-on-time">4. The cushion, if the chain pays on time</a></dt><dd data-st-state="cushion-if-on-time"></dd></dl><h3>The difference between an objective, a strategy and a decision, and what a decision gives up as well as what it commits (its opportunity cost).</h3><p>Evidenced here: a question that can count is at this outcome’s level or above. Milestones for this outcome are not defined yet.</p><dl class="st-states"><dt><a href="#p-cost-of-early">3. What the pay-now offer costs</a></dt><dd data-st-state="cost-of-early"></dd><dt><a href="#p-decide--profit-if-on-time">6. Decide (If the chain pays on time: profit)</a></dt><dd data-st-state="decide/profit-if-on-time"></dd></dl><h3>Why a good decision can have a bad outcome, and the reverse.</h3><p>Practiced here, not evidenced: every question that can count is below this outcome’s level. Milestones for this outcome are not defined yet.</p><dl class="st-states"><dt><a href="#p-first-judgment">1. Your first judgment</a></dt><dd data-st-state="first-judgment"></dd><dt><a href="#p-what-bears">5. Which figures does each fact change?</a></dt><dd data-st-state="what-bears"></dd><dt><a href="#p-decide">6. Decide</a></dt><dd data-st-state="decide"></dd><dt><a href="#p-decide--worst-case">6. Decide (Whichever possibility holds)</a></dt><dd data-st-state="decide/worst-case"></dd></dl></div><p data-st-fb hidden>The summary needs scripts; every question above shows what you have done with it.</p><p class="st-row"><button type="button" class="btn" data-st-mode>Read as one page</button> <a href="../../academy/progress.html">All your progress in this browser</a></p></section>
+<p class="st-row st-after" data-st-after hidden><button type="button" class="btn" data-st-go="-1">Previous step</button> <button type="button" class="btn" data-st-go="1">Next step</button></p>
+<script type="application/json" id="module-data">{"module":"case-bill-before-payment","steps":[{"blocks":["h:about-this-case"],"id":"step-about","items":[],"title":"About this case","type":"opening"},{"blocks":["h:the-situation","h:the-decision"],"id":"step-situation","items":[],"title":"The situation and the decision","type":"read"},{"blocks":["h:what-cannot-change","h:what-is-not-known"],"id":"step-limits-and-unknown","items":[],"title":"What cannot change and what is not known","type":"read"},{"blocks":["h:the-choices","h:how-to-judge-them"],"id":"step-choices","items":[],"title":"The choices and how to judge them","type":"read"},{"blocks":[],"id":"step-first","items":["first-judgment"],"title":"Your first judgment","type":"practice"},{"blocks":[],"id":"step-work","items":["short-if-late","cost-of-early","cushion-if-on-time","what-bears"],"title":"Work it out","type":"practice"},{"blocks":[],"id":"step-decide","items":["decide"],"title":"Decide","type":"practice"},{"blocks":["h:what-follows-under-each-possibility","h:the-chain-pays-on-its-due-date","h:the-chain-pays-as-late-as-it-did-last-winter"],"id":"step-follows","items":[],"title":"What follows under each possibility","type":"read"},{"blocks":["h:reflect"],"id":"step-reflect","items":[],"title":"Reflect","type":"reflect"},{"blocks":["h:what-this-case-leaves-out","h:the-ideas-it-uses"],"id":"step-leaves-out","items":[],"title":"What this case leaves out","type":"read"},{"blocks":[],"fallback":"The summary needs scripts; every question above shows what you have done with it.","id":"step-summary","items":[],"title":"Your practice in this case","type":"summary"}],"version":2}</script>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>What it is</dt><dd>A case: one decision, with one fact missing</dd><dt>Tier</dt><dd>Intermediate, as its author proposes</dd><dt>Questions</dt><dd>4 that can count as evidence</dd><dt>Self-reported</dt><dd>Your first judgment and your decision, never counted</dd><dt>Records</dt><dd>In this browser only; nothing you type is kept</dd><dt>Status</dt><dd>A draft; no person has reviewed it</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#about-this-case">About this case</a></li><li><a href="#the-situation">The situation</a></li><li><a href="#the-decision">The decision</a></li><li><a href="#what-cannot-change">What cannot change</a></li><li><a href="#what-is-not-known">What is not known</a></li><li><a href="#the-choices">The choices</a></li><li><a href="#how-to-judge-them">How to judge them</a></li><li><a href="#practice">Work through the case</a></li><li><a href="#what-follows-under-each-possibility">What follows under each possibility</a></li><li><a href="#reflect">Reflect</a></li><li><a href="#what-this-case-leaves-out">What this case leaves out</a></li><li><a href="#the-ideas-it-uses">The ideas it uses</a></li></ol></nav>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Case revision 2. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+
+<script src="../../assets/core.js?v=18242e3c"></script>
+<script src="../../assets/practice.js?v=ab0f0c41"></script>
+<script src="../../assets/lesson.js?v=8997d15c"></script>
+<script src="../../assets/steps.js?v=01270adc"></script>
+</body>
+</html>

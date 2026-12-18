@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Price a job so it pays you · Impact Business Research</title>
+<meta name="description" content="Work out what one job, or one item you make in batches, really costs, set a price that leaves the margin you chose, and cover a card fee without guessing. For things made in batches, count what the unsold ones cost and see how batch size moves the price.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-finance">Accounting and finance</a> <span aria-hidden="true">›</span> <span aria-current="page">Price a job so it pays you</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Calculator</span><span class="tag">Accounting and finance</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Price a job so it pays you</h1>
+    <p class="phead-sum">Work out what one job, or one item you make in batches, really costs, set a price that leaves the margin you chose, and cover a card fee without guessing. For things made in batches, count what the unsold ones cost and see how batch size moves the price.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end you will have a price for one job you do often, or for one item you make and sell, and you will be able to show how you got it: what the materials or ingredients cost, what your time and your overhead add, what margin you chose, and what a card payment takes off. If you make things before you know how many will sell, you will also be able to count what the unsold ones cost, and to see how making more or less moves the cost of each item you do sell. You will be able to explain the difference between margin and markup, which is an easy way for a price that looks right to leave less than expected, and to decide what to do when the method gives a price you cannot charge.</p>
+<p>This guide teaches a method and its arithmetic. It cannot tell you what customers in your area will pay, and it is not tax advice.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>A price is a promise about money you have not received yet. If it leaves out a cost, the work can look busy and profitable while it quietly pays you less than you think. Some of the costs people forget are not hidden: they are the bills you pay whether you work or not, the travel to the job, the share a card processor keeps and, for anything made before it is sold, the items that did not sell. Writing them down once turns pricing from a guess into a calculation you can check and repeat.</p>
+<p>The lesson <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a> explains the ideas this guide puts to work: direct costs, overheads and margin. It looks back at a month that is over and finds its profit, including Kofi’s market month at his bakery stall. This guide works forward: before the work is done, what must one job or one item sell for so that the month pays you? For Kofi it takes the lesson’s month down to one loaf and asks what each loaf sold has to cover. The lesson’s simulation, in which you choose how many batches he bakes, is the same question seen from the month’s profit. The lesson <a href="../../academy/lessons/value.html">Products, services and value</a> explains why your costs set the lowest price you can accept, and what the customer could do instead sets the highest. This guide finds the lowest.</p>
+<p>The lab <a href="../../academy/labs/pricing-and-contribution.html">Price, contribution and the overheads</a> is a made-up model of Rosa’s March at other prices. It shows what a price leaves once the jobs are done. The price at which its jobs just cover the overheads pays nothing for her hours, so it is not the lowest price this guide builds, and the lab is not a way to set a price.</p>
+<p>The lab <a href="../../academy/labs/break-even-and-capacity.html">Break-even, capacity and the margin of safety</a> is a made-up model of Kofi’s market month at other prices, with a further fixed cost or a second oven rented. The price at which its loaves sold just cover its fixed costs pays nothing for his hours, so it is not the lowest price this guide builds either.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>The unit you price.</strong> A service is priced by the job, a product by the item. Both prices have to cover the same four things: the direct cost, the time, a fair share of overhead, and a margin. What changes is what you divide by.</li><li><strong>Direct costs</strong> are caused by this job or this item alone: the materials a job uses, a disposal fee, parking, a tool rental; the ingredients and packaging that go into a loaf.</li><li><strong>Time</strong> is what the hours of work must pay, for everyone who works, including travel to and from a job, or the early bake, the setting up and the packing up of a market day. For a sole proprietor this is a pricing figure, not a cost in the books; the lesson <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a> explains why.</li><li><strong>Overhead</strong> is the costs that belong to no single job or item: phone, insurance, software, a vehicle payment. Most of it comes as bills that are the same every month whatever the work, which is why this method spreads it over your hours or your sales; if one of these bills changes from month to month, use a usual month. Whether a cost belongs to one job and whether it moves with the work are two different questions (lesson BB5). A business that sells at a market may also pay a fixed amount for each selling day, such as a stall fee, which is the same whether the day is busy or quiet.</li><li><strong>Overhead is spread over what you actually sell.</strong> A job carries overhead in proportion to the hours it takes. To find that share you need your <strong>billable hours</strong>: the hours in a month actually spent on customers’ jobs, travel included. Quoting and paperwork are not billable. An item carries a stall fee divided by the items sold that day, and a monthly bill divided by the items sold that month. Either way, sell fewer hours or fewer items and each one carries more. An hour nobody booked and a loaf nobody bought do the same thing to a price.</li><li><strong>Cost per item sold, not per item made.</strong> When you make things before you know how many will sell, the ones that do not sell are paid for by the ones that do. So divide what you spent making the batches by the items that sold from them, not by the items in them. The difference between the two is what waste costs each item you sell.</li><li><strong>Making more and making less both cost something.</strong> More batches mean more waste. Fewer batches mean selling out on a busy day, and then the fixed costs and your hours fall on fewer items. The lowest cost per item sold is where the two balance, and that need not be where waste is lowest.</li><li><strong>Cost</strong> is direct costs plus time plus overhead, for one job or one item sold.</li><li><strong>Margin</strong> is the share of the price left after costs. It is calculated on the price: <strong>price = cost ÷ (1 − margin)</strong>.</li><li><strong>Markup</strong> is an amount added on top of the cost. A 20% markup does not give a 20% margin; it gives about 16.7%.</li><li><strong>A card fee</strong> is taken from what the customer pays, so it has to be built into the price itself: <strong>price with fee = (price + fixed fee) ÷ (1 − fee rate)</strong>. This is one price for every customer. It is not a surcharge added to a card payer’s bill, which has its own rules.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Choose one job you do often, or one item you sell often. Price that one first; the method then repeats.</li><li>Collect last month’s overhead bills: the ones that belong to no single job or item.</li><li>For a job: count last month’s billable hours, for every person who works on jobs. Use the same definition every time.</li><li>For an item made in batches: from your records of at least four selling days, write for each day what you made, what sold, what was thrown away or left over, whether you sold out and when, and the hours everyone worked for it, including ordering and preparation in the week. <a href="../../academy/guides/read-your-numbers.html">Read your numbers: one page a month</a> keeps the same counts.</li><li>If you take cards, find your own processor’s published rate. The rates used below are only examples.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol><li><strong>Direct costs.</strong> For a job, add up the materials it uses and any other cost only this job causes. For an item, cost one batch (ingredients, packaging), then divide the cost of every batch you made over your recorded days by the items you sold on those days. Write the cost per item made beside it; the difference is what waste costs each item sold. Leave out bills you pay anyway; they belong in overhead, so nothing is counted twice.</li><li><strong>Time.</strong> Decide what an hour of work must pay. If you work for yourself, remember that you pay self-employment tax on what the business nets, so this is more than a wage you would accept. For a job, multiply by the job’s hours, including travel. If two people do the job, count both people’s hours. If their hours must pay different amounts, work out each person separately and add them. For an item, multiply by all the hours behind your recorded selling days (making, selling, ordering, setting up and packing up), and divide by the items sold on those days.</li><li><strong>Overhead.</strong> For a job, divide your monthly overhead bills by your billable hours, and multiply that hourly figure by the job’s hours. For an item, divide a fixed cost per selling day by the items sold on a usual day, and a monthly bill by the items sold in a usual month. Use a usual day, not your best one.</li><li><strong>Cost.</strong> Add the three, keeping the cents, and round once at the end.</li><li><strong>Margin.</strong> Choose the share of the price you want left after costs, and divide: cost ÷ (1 − margin).</li><li><strong>Card fee.</strong> If customers may pay by card, apply the fee formula above to the price from step 5.</li><li><strong>Round up</strong> to a price you can say out loud. Write it on a price sheet with today’s date. For an item, write beside it the waste rate and the items sold a day that the price assumes.</li><li><strong>For an item, try one batch fewer and one batch more.</strong> Work the cost per item sold again for each, assuming the same customers come: with fewer batches you sell at most what you made, and with more you sell no more than you did. If either plan costs less per item sold, changing how much you make may do more than changing the price.</li></ol>
+<p>The calculator below is laid out for a job. For an item, enter the cost per item sold from step 4 as the direct costs and 0 as the hours; the margin and the card fee then work the same way.</p>
+<div class="calc" id="calc">
+<h3>Try your own numbers</h3>
+<p class="note">Nothing you type leaves this page. The numbers shown first are the made-up example's.</p>
+<div class="calc-grid">
+<label>Direct costs ($)<input type="number" id="c-mat" value="18" min="0" step="0.01" inputmode="decimal"></label>
+<label>Hours, with travel<input type="number" id="c-hrs" value="3" min="0" step="0.25" inputmode="decimal"></label>
+<label>What an hour must pay ($)<input type="number" id="c-rate" value="30" min="0" step="0.5" inputmode="decimal"></label>
+<label>Monthly overhead bills ($)<input type="number" id="c-bills" value="600" min="0" step="1" inputmode="decimal"></label>
+<label>Billable hours a month<input type="number" id="c-bill" value="100" min="1" step="1" inputmode="decimal"></label>
+<label>Margin you want (%)<input type="number" id="c-margin" value="20" min="0" max="95" step="1" inputmode="decimal"></label>
+<label>Card fee rate (%)<input type="number" id="c-fee" value="2.6" min="0" max="20" step="0.1" inputmode="decimal"></label>
+<label>Card fixed fee ($)<input type="number" id="c-fix" value="0.15" min="0" step="0.01" inputmode="decimal"></label>
+</div>
+<dl class="calc-out" aria-live="polite">
+<div><dt>Cost</dt><dd id="c-cost"></dd></div>
+<div><dt>Price for your margin</dt><dd id="c-price"></dd></div>
+<div class="big"><dt>Price with the card fee covered</dt><dd id="c-final"></dd></div>
+<div><dt>If you had only added the margin on top</dt><dd id="c-markup"></dd></div>
+</dl>
+<p class="note" id="c-msg"></p>
+</div>
+<div class="noscript-calc"><p><strong>Calculator.</strong> With scripts turned off, use the two formulas above with
+any calculator: price = cost ÷ (1 − margin), then (price + fixed fee) ÷ (1 − fee rate).</p></div>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning, Kofi’s bakery stall, their numbers and their fee rates are invented to show the arithmetic. They are not suggested prices or wages and not findings about any real business. What an hour must pay is each owner’s own choice. Rosa’s monthly bills and billable hours are this example’s own planned month; other Rosa examples use their own months, and the numbers are not meant to match. Kofi’s figures are his market month from the lesson on revenue, costs, profit and cash, with his hours and the margin he wants added for this guide.</p></div>
+<h3 id="a-job-rosa-s-move-out-clean">A job: Rosa’s move-out clean</h3>
+<p>Rosa prices a three-hour move-out clean.</p>
+<div class="table" tabindex="0" role="region" aria-label="A job: Rosa’s move-out clean, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Working</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Direct costs</th><td>Supplies used</td><td>$18.00</td></tr><tr><th scope="row">Time</th><td>3 hours × $30 an hour</td><td>$90.00</td></tr><tr><th scope="row">Overhead</th><td>$600 of monthly bills ÷ 100 billable hours = $6 an hour, × 3 hours</td><td>$18.00</td></tr><tr><th scope="row"><strong>Cost</strong></th><td></td><td><strong>$126.00</strong></td></tr><tr><th scope="row">Price for a 20% margin</th><td>$126.00 ÷ 0.80</td><td>$157.50</td></tr><tr><th scope="row">Price with a 2.6% + 15¢ card fee covered</th><td>($157.50 + $0.15) ÷ (1 − 0.026)</td><td>$161.86</td></tr><tr><th scope="row"><strong>Price she quotes</strong></th><td>Rounded up</td><td><strong>$162</strong></td></tr></tbody></table></div>
+<p>Check: a 2.6% + 15¢ fee on $161.86 is about $4.36, which leaves $157.50. Had Rosa added 20% to her cost instead, she would have quoted $151.20 and kept a margin of about 16.7%.</p>
+<p><strong>Two people at two rates.</strong> Direct costs $45. The owner works 3 hours at $40 and a helper 3 hours at $20, so time is $120 + $60 = $180, an average of $30 over six hours (enter that average in the calculator). Overhead bills of $750 over 150 billable hours are $5 an hour, × 6 hours = $30. Cost $255. A 25% margin gives $340, and covering the same card fee gives $349.23, so the quote is $350. Pricing all six hours at the owner’s rate would have overstated the cost by $60.</p>
+<p>If the helper is an employee, what their hour costs the business is more than their wage: employer Social Security and Medicare alone add 7.65%, before unemployment tax and workers’ compensation. An accountant can tell you what an employee’s hour really costs you.</p>
+<h3 id="the-same-job-with-one-assumption-changed">The same job, with one assumption changed</h3>
+<p>Suppose Rosa can bill only 60 hours a month, not 100. Her bills are still $600, so overhead is $10 an hour, and the three-hour clean carries $30.00 of it instead of $18.00. Cost is $138.00, a 20% margin gives $172.50, covering the card fee gives $177.26, and the quote becomes $178 instead of $162. Nothing about the job changed: the same bills are spread over fewer hours. Before raising a price for this reason, ask whether 60 hours is her usual month or a slow one, and whether the hours or the bills are easier to change. A price set on a slow month’s hours can be more than customers will pay in an ordinary month.</p>
+<h3 id="an-item-made-in-batches-kofi-s-loaf">An item made in batches: Kofi’s loaf</h3>
+<p><strong>From the month to one loaf.</strong> In the lesson’s market month Kofi baked 500 loaves in 25 batches, sold 444 at $6.00 and gave away the 56 left at closing. His sales were $2,664, his costs $862 (ingredients baked $600, stall fees $160, market insurance $60, card fees $42) and his profit before owner pay $1,802. Divided by the 444 loaves he sold, his costs were $1.94 a loaf and his profit $4.06 a loaf. The lesson’s costs leave out his time, because his own hours are not a cost in the books, but a price still has to pay for them. He works 12 hours a market week: 10 on the Saturday, from the 5 a.m. bake to packing up after the market, and 2 in the week, for the Tuesday order and getting ready. He wants an hour to pay $25. That is $300 a market week and $1,200 over the month, or $2.70 for each of the 111 loaves he sells on an average market day. Take his time out of the profit and $602 is left: $1.36 a loaf ($4.06 − $2.70), or 22.6% of his $2,664 of sales. That is his margin for the month.</p>
+<p>In the lesson he paid himself $400 each Sunday, $1,600 in all. It came out of the same $1,802, and it is more than the $1,200 his hours must pay, so he also took part of the margin. What he takes out is his choice; the price only has to make sure there is enough to take.</p>
+<p><strong>The same month, worked forward to a price.</strong> Each line is shown to the cent. The cost itself is the month’s whole cost ÷ loaves sold, rounded once, and here the lines add up to it.</p>
+<div class="table" tabindex="0" role="region" aria-label="An item made in batches: Kofi’s loaf, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Working</th><th scope="col">Per loaf sold</th></tr></thead><tbody><tr><th scope="row">Ingredients</th><td>$24 a batch × 25 batches = $600, ÷ 444 loaves sold</td><td>$1.35</td></tr><tr><th scope="row">Stall fee</th><td>$40 a market day ÷ 111 loaves sold on an average market day</td><td>$0.36</td></tr><tr><th scope="row">Market insurance</th><td>$60 a month ÷ 444 loaves sold</td><td>$0.14</td></tr><tr><th scope="row">His time</th><td>12 hours × $25 = $300 a market week, ÷ 111 loaves</td><td>$2.70</td></tr><tr><th scope="row"><strong>Cost</strong></th><td></td><td><strong>$4.55</strong></td></tr><tr><th scope="row">Price for a 20% margin</th><td>$4.55 ÷ 0.80</td><td>$5.69</td></tr><tr><th scope="row">Price with the 2.5% card fee covered</th><td>$4.55 ÷ 0.80 ÷ (1 − 0.025)</td><td>$5.83</td></tr><tr><th scope="row"><strong>Price he charges</strong></th><td>Rounded up</td><td><strong>$6.00</strong></td></tr></tbody></table></div>
+<p>The ingredient line is where an item differs from a job. A loaf costs $1.20 to make, $24 ÷ 20, but he paid for 500 and sold 444, so the 56 he did not sell add $0.15 to every one he did. Divide by the loaves made and the price leaves his waste out. The stall fee works the same way over a single day: on market day 2, when he sold 96, the $40 came to $0.42 a loaf, and on market day 3, when he sold 130, to $0.31.</p>
+<p>He covers the card fee as if every loaf were paid by card, which is the cautious choice. Check: a 2.5% fee on $6.00 is $0.15, which leaves $5.85, more than the $5.69 his margin needs. The month’s margin, 22.6%, is above the 20% he asked of the method mainly because he charges $6.00, not $5.83, and only 280 of the 444 loaves were paid by card.</p>
+<h3 id="what-waste-and-batch-size-do-to-the-price-of-a-loaf">What waste and batch size do to the price of a loaf</h3>
+<p>The practice for the lesson on revenue, costs, profit and cash has a simulation of this month in which you choose how many batches Kofi bakes each Saturday. It assumes the same customers come: each Saturday he sells what he baked or what customers bought that Saturday in the month, whichever is less. Here are four of its plans, priced by the method. The table keeps his hours at 12 a market week in every plan, because the market day is as long whatever he bakes; a smaller bake would save him a little time and a bigger one cost him a little more, and the table leaves both out.</p>
+<div class="table" tabindex="0" role="region" aria-label="What waste and batch size do to the price of a loaf, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Batches each Saturday</th><th scope="col">Baked</th><th scope="col">Sold</th><th scope="col">Given away</th><th scope="col">Cost per loaf sold</th><th scope="col">Price for a 20% margin, card fee covered</th><th scope="col">Month’s profit before owner pay</th></tr></thead><tbody><tr><th scope="row">5</th><td>400</td><td>396</td><td>4</td><td>$4.80</td><td>$6.15</td><td>$1,638.74</td></tr><tr><th scope="row">6</th><td>480</td><td>434</td><td>46</td><td>$4.60</td><td>$5.90</td><td>$1,767.00</td></tr><tr><th scope="row">6, 6, 7, 6, as he baked</th><td>500</td><td>444</td><td>56</td><td>$4.55</td><td>$5.83</td><td>$1,802.00</td></tr><tr><th scope="row">7</th><td>560</td><td>444</td><td>116</td><td>$4.71</td><td>$6.04</td><td>$1,730.00</td></tr></tbody></table></div>
+<p>Five batches cut the waste to 4 loaves, but he sells out on three of the four Saturdays and loses 48 sales. The stall fees, the insurance and his 12 hours a week then fall on 396 loaves instead of 444, which adds more to each loaf than the $120 of ingredients saved takes off. It is Rosa’s 60 billable hours again, counted in loaves. Seven batches sell nothing more, so the 60 extra loaves and their $72 of ingredients land on the same 444. Either change pushes the price his margin needs above $6.00. Of the four, the plan he baked, with a seventh batch on his busiest Saturday, has both the lowest cost per loaf sold and the highest profit; in the simulation it also beats every fixed number of batches from four to eight.</p>
+<p>That is hindsight. The seventh batch paid only because it landed on the one Saturday whose 130 customers outran six batches, and Kofi could not know that Saturday in advance. Had the same seventh batch gone to the first Saturday, the month would have cost $4.65 a loaf sold and made $1,743.00, worse than six every week. Before he knows, the steady choice in this month is six. A seventh batch pays only when you have a reason to expect a busy day, such as a holiday market or pre-orders. The table’s costs are each the month’s cost ÷ loaves sold, rounded once; adding rounded lines can differ by a cent.</p>
+<p>It is one trade-off seen twice: the simulation shows it in the month’s profit, and the price sheet in the cost of one loaf.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Price the same job or item twice: once with the overhead line left out, and once with it in. Write down the difference. Then take your current price and calculate the margin it actually leaves: (price − cost) ÷ price. If it is lower than you thought, the most likely causes are in the next section.</p>
+<p>If you make things in batches, take four selling days from your own records, or invented ones. Work out the ingredient cost per item made and per item sold. Then work the cost per item sold again with one batch fewer and one batch more each day, assuming the same customers come. Which plan gives the lowest cost per item sold, and is it the one with the least waste?</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Counting a bill twice.</strong> A cost goes in direct costs or in overhead, never both.</li><li><strong>Leaving out travel and preparation.</strong> Travel time is working time for pricing. So are the early bake, the setting up and the packing up of a market day.</li><li><strong>Dividing by what you made.</strong> Dividing a batch’s cost by the items in it leaves your waste out of the price. Divide by what sold.</li><li><strong>Chasing zero waste.</strong> Making less cuts waste, but it can lose sales, and then the fixed costs and your hours fall on fewer items. Watch the cost per item sold, not the waste alone.</li><li><strong>Pricing on your best day.</strong> A stall fee spread over your best day’s sales looks small. Use a usual day.</li><li><strong>Treating markup as margin.</strong> Adding a percentage on top always leaves a smaller margin than that percentage.</li><li><strong>Using someone else’s fee rate.</strong> Card processors charge different rates for in-person, online and typed-in payments, and they change them. Use your own, and recheck it.</li><li><strong>Pricing at the higher rate for everyone.</strong> When two people work at different rates, add each person’s hours separately.</li><li><strong>Stopping at the arithmetic.</strong> This method tells you the least a job or an item must sell for to pay you. Whether customers will pay it is a separate question about your market. The rule below is for when the answer is not simply yes.</li><li>A sold-out day hides how many more customers would have bought: you see what sold, not who left. Note the time you sold out, and treat that day’s sales as the least you could have sold.</li><li>The method assumes one business with simple costs. Stock kept for weeks, several products sharing one oven or one batch, sales tax and payroll add steps that are not covered here.</li></ul>
+<h3 id="when-the-method-does-not-fit">When the method does not fit</h3>
+<p>The method gives the least a job or an item must sell for to pay you. Use this rule when that is not the whole answer. It is IBR’s own and untested.</p>
+<ol><li><strong>A price the market sets.</strong> If jobs or items like yours sell at a price you cannot move, such as loaves at a market where every stall charges about the same, the method does not set your price; it tells you whether that price pays you. If the market price is above the method’s price, the difference is margin, and the method’s price is your floor for any discount. If it is below, work in this order. Check the inputs: the hours you really work, a usual day’s waste, a usual month’s billable hours. Lower the cost of a unit: bake to the day, buy differently, take fewer hours for the same job. Change the offer so it is worth more to the customer, as the lesson <a href="../../academy/lessons/value.html">Products, services and value</a> describes. Only then accept a lower margin, and write down the margin you accept, why, and the date you will look again. If even a margin of zero gives a price above what customers pay, the job or item does not pay you in that market.</li><li><strong>Made to order, in very uneven batches.</strong> A custom cake, or a print run of a few one week and hundreds the next, is made for a buyer, so nothing is left unsold to spread. Price each order as a job: what that order uses, the hours it takes and a share of overhead by those hours. Where setting up costs the same for a small order as for a large one, put it on its own line, so a small order carries its own set-up and an average does not overcharge a large one.</li><li><strong>A bundle or a standing arrangement.</strong> A box of several items, a weekly bread order, regular cleans for one customer. Price the whole bundle for its period, then change only what the bundle really changes: an order placed ahead removes the waste on those items; a discount comes out of the margin; regular work may take hours you could otherwise sell at the full price. Compare the bundle’s price with that cost, not with the single price. Rosa’s decision on a property manager’s offer of regular cleans, in the lesson <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a>, is this case.</li><li><strong>A price below cost, on purpose.</strong> An item sold at a loss to bring customers who buy something else. Write down the loss on each one, what you expect it to bring (which sales, how many, by when) and what else could explain those sales, as in the three-line check in <a href="../../academy/guides/read-your-numbers.html">Read your numbers: one page a month</a>. If the other sales have not come by that date, end it. If you cannot say what the loss is for, it is not a decision; it is a price that is too low. Under United States federal competition law, the Federal Trade Commission explains, pricing below your own costs is not a violation unless it is part of a strategy to eliminate competitors; state law can add its own rules, which this guide does not cover.</li></ol>
+<p>Making and selling food is regulated, and the rules differ from state to state and may differ again by county or city. This guide does not cover them; ask the office that regulates food sales where you sell.</p>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Before any card fee, (price − cost) ÷ price equals the margin you chose.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Taking your real card fee off the quoted price leaves at least the price before the fee.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The hours you priced are the hours the work really takes, travel and preparation included.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No bill appears in both direct costs and overhead.</span></label></li><li class="tick"><label><input type="checkbox"> <span>For an item, the batch cost is divided by the items sold, not the items made, and the price sheet records the waste rate the price assumes.</span></label></li><li class="tick"><label><input type="checkbox"> <span>For an item, you have priced one batch fewer and one batch more, and you know which plan costs least per item sold.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The price sheet carries the date you last checked the numbers.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Prompts for an AI assistant</h2>
+<p>Optional. An assistant can help you find forgotten costs or check working, but it makes arithmetic mistakes and knows nothing about your market. Check every number it gives you with the calculator above.</p>
+<pre tabindex="0"><code>I run a [kind of] business on my own. List every cost I might be forgetting when
+I price a job, or an item I make in batches, grouped as: materials or ingredients,
+costs per job or per selling day, monthly bills, yearly bills. Do not suggest prices.</code></pre>
+<pre tabindex="0"><code>Here are my numbers for one job: materials [amount], hours [number], hourly rate
+[amount], monthly overhead bills [amount], billable hours a month [number], margin
+I want [percent]. Show the arithmetic step by step using
+price = cost ÷ (1 − margin), and check your own result.</code></pre>
+<pre tabindex="0"><code>Here are my numbers for one item I make in batches: cost of a batch [amount],
+items in a batch [number]; over [number] selling days I made [number] batches and
+sold [number] items. My hours over those days [number], what an hour must pay
+[amount], fixed cost per selling day [amount], monthly bills [amount], margin I
+want [percent]. Work out the cost per item sold, not per item made, show each
+step, and check your own result. Do not suggest a price.</code></pre>
+<h2 id="template">Template</h2>
+<p>The price sheet is also in the Resource Library, where it can be downloaded as a file.</p>
+<pre tabindex="0"><code>PRICE SHEET: [job or item]
+This is: a job, priced by its hours [ ]   an item made in batches, priced per item sold [ ]
+
+DIRECT COSTS
+For a job: materials, disposal, parking, tolls, rentals:
+For an item: cost of one batch (ingredients, packaging):        Items in a batch:
+   Over ____ selling days: batches made:      items made:      items sold:      thrown away or left:
+   Waste rate (thrown away or left ÷ made):
+   Direct cost per item made (batch cost ÷ items in a batch):
+   Direct cost per item sold (batch cost × batches made ÷ items sold):
+
+TIME
+Hours, every person (a job: its hours, including travel; an item: all the hours behind those selling days):
+Each person's hours × what their hour must pay, added up:
+Average rate, for the calculator (that total ÷ all hours):
+For an item: that total ÷ items sold = time per item sold:
+
+OVERHEAD
+Monthly overhead bills:
+For a job: billable hours a month:        Overhead per hour (bills ÷ hours):        × the job's hours:
+For an item: fixed cost per selling day (stall fee):        ÷ items sold on a usual day:
+   Monthly bills ÷ items sold in a usual month:
+
+PRICE
+Cost (direct costs + time + overhead, for the job or for one item sold):
+Margin I want:
+Price (cost ÷ (1 − margin)):
+Card fee rate and fixed fee:
+Price with card fee covered:
+Price I quote or charge:
+For an item: cost per item sold with one batch fewer:        with one batch more:
+Date I last checked these numbers:</code></pre>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Checked</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Card fee, in person, one processor’s free plan (example only)</th><td>2.6% + 15¢ a payment</td><td>2026-12-07</td><td><a href="https://squareup.com/help/us/en/article/5068-what-are-square-s-fees" rel="noopener" class="out">Square: what are Square’s fees</a></td></tr><tr><th scope="row">Self-employment tax rate</th><td>15.3% (12.4% Social Security + 2.9% Medicare), with limits</td><td>2026-12-07</td><td><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener" class="out">IRS: self-employment tax</a></td></tr><tr><th scope="row">Amount the rate applies to</th><td>Generally 92.35% of net earnings from self-employment</td><td>2026-12-07</td><td><a href="https://www.irs.gov/taxtopics/tc554" rel="noopener" class="out">IRS: Topic no. 554, Self-employment tax</a></td></tr><tr><th scope="row">Employer’s share of Social Security and Medicare</th><td>6.2% + 1.45% = 7.65% of wages</td><td>2026-12-07</td><td><a href="https://www.irs.gov/taxtopics/tc751" rel="noopener" class="out">IRS: Topic no. 751, Social Security and Medicare withholding rates</a></td></tr></tbody></table></div>
+<p>The processor is named only because its rates are published. Other processors charge differently, and these figures must be rechecked before this guide is published. On 7 December 2026 the fetch tool used to check them returned copies of the four pages stored on 6 December 2026. Kofi’s 2.5% card fee is made up for the example and is not any processor’s rate.</p>
+<h2 id="sources-and-references">Sources and references</h2>
+<ul><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener" class="out">IRS: self-employment tax (Social Security and Medicare taxes)</a></li><li><a href="https://www.irs.gov/taxtopics/tc554" rel="noopener" class="out">IRS: Topic no. 554, Self-employment tax</a> (the 92.35% figure)</li><li><a href="https://www.irs.gov/taxtopics/tc751" rel="noopener" class="out">IRS: Topic no. 751, Social Security and Medicare withholding rates</a> (the employer’s 6.2% and 1.45%)</li><li><a href="https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/single-firm-conduct/predatory-or-below-cost-pricing" rel="noopener" class="out">Federal Trade Commission: predatory or below-cost pricing</a> (when a price below cost breaks federal competition law; read 7 December 2026 through a fetch tool, which returned a copy stored on 6 December 2026)</li><li><a href="https://squareup.com/help/us/en/article/5068-what-are-square-s-fees" rel="noopener" class="out">Square: what are Square’s fees</a> (the example rate)</li></ul>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>An accountant can tell you what to set aside for taxes and what an employee’s hour costs you. If you would rather have someone review costs and prices across everything you sell, that is professional work, offered among others by Impact Business Solutions. Nothing in this guide depends on it.</p>
+<nav class="pager" aria-labelledby="pp-open-for-business"><p class="pathpos" id="pp-open-for-business">Step 5 of 6 in <a href="../../academy/paths/open-for-business.html">Open for business</a></p><a rel="prev" href="../../academy/guides/one-page-brand-sheet.html">← Make a one-page brand sheet</a><a rel="next" href="../../academy/guides/first-month-checklist.html">Your first-month checklist →</a></nav>
+<nav class="pager" aria-labelledby="pp-get-paid-on-time"><p class="pathpos" id="pp-get-paid-on-time">Step 1 of 5 in <a href="../../academy/paths/get-paid-on-time.html">Get paid on time</a></p><a rel="next" href="../../academy/guides/quote-template.html">Write a quote that prevents arguments →</a></nav>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 41 minutes to read</dd><dt>Time for the work</dt><dd>About 45 minutes for your first job or item, then 10 minutes for each similar one</dd><dt>Cost</dt><dd>Free. You need last month’s bills, a calculator or the one on this page, and, if you make things, your record of what you made and sold</dd><dt>Level</dt><dd>Starting</dd><dt>Objectives</dt><dd>Price, quote and get paid, Know your numbers</dd><dt>Where it applies</dt><dd>Anywhere; the example uses United States rules</dd><dt>Outside figures last checked</dt><dd>7 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>The method applies anywhere. Rosa’s card fee in the example is one United States processor’s published rate (Kofi’s is made up), and the sentences on self-employment tax and an employee’s cost use United States federal taxes; state taxes and other countries differ. The note on pricing below cost on purpose summarizes one federal agency’s page; state law on it is not covered. Rules on making and selling food differ by state and locality; they are not covered here, and none was read for this guide.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a><ol><li><a href="#a-job-rosa-s-move-out-clean">A job: Rosa’s move-out clean</a></li><li><a href="#the-same-job-with-one-assumption-changed">The same job, with one assumption changed</a></li><li><a href="#an-item-made-in-batches-kofi-s-loaf">An item made in batches: Kofi’s loaf</a></li><li><a href="#what-waste-and-batch-size-do-to-the-price-of-a-loaf">What waste and batch size do to the price of a loaf</a></li></ol></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a><ol><li><a href="#when-the-method-does-not-fit">When the method does not fit</a></li></ol></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#prompts-for-an-ai-assistant">Prompts for an AI assistant</a></li><li><a href="#template">Template</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li><a href="../../academy/lessons/value.html">Products, services and value</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/quote-template.html">Write a quote that prevents arguments</a></li><li><a href="../../academy/guides/invoices-that-get-paid.html">Invoices that get paid, and reminders that stop on time</a></li><li><a href="../../academy/guides/twelve-week-cash-flow.html">A cash-flow sheet for the next twelve weeks</a></li><li><a href="../../academy/guides/read-your-numbers.html">Read your numbers: one page a month</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#price-sheet">Price sheet</a> <small>v2.1</small></li></ul></section>
+<section class="panel" aria-labelledby="bp-h"><h2 id="bp-h">Part of a Blueprint</h2><p><small>A Blueprint joins several guides into one working system.</small></p><ul><li><a href="../../blueprints/financial-system.html">A small-business financial system</a> <small>BP03</small></li></ul></section>
+<section class="panel" aria-labelledby="rq-h"><h2 id="rq-h">Open research questions</h2><p><small>Candidate question: no results yet.</small></p><ul><li><a href="../../research/index.html#q1"><span class="ref">Q1</span> How long does it take a first-time owner to price a job correctly with the method in "Price a job so it pays you", and which step causes the most errors?</a></li></ul></section>
+<section class="panel"><h2>In these paths</h2><ul><li><a href="../../academy/paths/open-for-business.html">Open for business</a> (step 5 of 6)</li><li><a href="../../academy/paths/get-paid-on-time.html">Get paid on time</a> (step 1 of 5)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>AI-written. The service method and Rosa’s example come from the original Academy guide; an independent AI review on 4 December 2026 recomputed their arithmetic and agreed, which is not a human or professional review. Revised on 7 December 2026 by an AI agent, which added the product method (cost per item sold, waste, fixed costs per selling day, batch size), Kofi’s worked example and its bridge from lesson BB5, a variation of Rosa’s example with fewer billable hours, the decision rule for when the method does not fit, and a price sheet for both kinds of business. Every figure in the examples comes from the shared made-up scenario registry and was recomputed by script on 7 December 2026; the batch plans were also checked against the simulation in lesson BB5’s practice. The four outside figures, and the Federal Trade Commission page on pricing below cost, were checked on 7 December 2026 through a fetch tool, which returned copies of the pages stored on 6 December 2026. A second independent AI review, also on 7 December 2026 and not a human review, found one point to fix: the best batch plan was known only afterwards. Revision r4 states that. No state rule on food sales or on pricing below cost was read. The product method and the decision rule are IBR’s own and untested. Revision r5, later on 7 December 2026, after an independent AI re-check (not a human review): an AI agent changed the definition of overhead to the costs that belong to no single job or item, most of them the same every month, and calls the bills the method spreads "overhead bills" instead of "fixed bills", in the text, the prompts, the price sheet and the calculator; no figure changed. No accountant, business owner or teacher has read this guide, and the self-employment tax and employee-cost sentences have not been read by an accountant. Revision r6, 9 December 2026: an AI agent, after a further independent AI re-check (not a human review), changed the batch-plan table’s column is headed "Given away", as the rest of the guide, the monthly-page guide and the lesson on money in a business say; no figure changed. Revision r7, 9 December 2026: an AI agent corrected this status so that it says who made the r6 change; the guide’s text and figures did not change, and no person reviewed this revision. Revision r8, 9 December 2026: an AI agent added one paragraph to "Why it matters" that links the lab on pricing and contribution, a made-up model, and says that the price at which the lab’s jobs just cover the overheads pays nothing for Rosa’s hours and so is not this guide’s lowest price; no figure and no step changed, and no person reviewed this revision. On 11 December 2026 an AI agent added one paragraph to "Why it matters" that links the lab on break-even, capacity and the margin of safety, a made-up model of Kofi’s month, and says that the price at which its loaves sold just cover its fixed costs pays nothing for his hours and so is not this guide’s lowest price; no figure and no step changed, the revision number was not changed in that fix round, and no person reviewed the change. Revision r9, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r8 without a new revision: on 11 December 2026, one paragraph links to the break-even and capacity lab. Nothing else was changed in this revision. No person has reviewed this guide, r9 included.</dd><dt>IBR revision</dt><dd>r9, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>MM1</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r9, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+<script src="../../assets/page-calc.js?v=d81632b6"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+COMPLIANCE CALENDAR
+Business name, exactly as registered:
+Structure:                 State:            City or county:
+Last full review of this list (date):        Reviewed with (accountant, office):
+
+LAYERS (write "nothing", and who said so, where nothing applies)
+Federal:
+State:
+City or county:
+Not a government office (insurer, landlord, market, lender):
+
+Copy this block once for each item:
+Item:                           Level: federal / state / local / other
+Office:                         How often:
+Next due:                       Weekday checked: yes / no
+Reminder set for:               Fee:
+Where the date came from, and date checked:
+Done on:                        Confirmation number:
+
+FEDERAL ESTIMATED TAX (from the IRS's pages; check each new tax year)
+Condition 1, at least $1,000 owed after withholding and refundable credits:
+Condition 2, withholding and refundable credits below the smaller of 90% of
+  this year's tax or 100% of last year's (110% above the IRS's income line):
+Both apply? yes / no / ask        Answered by:            Date:
+Payment 1:            Payment 2:            Payment 3:            Payment 4:
+Taken from the IRS's Form 1040-ES for the year:
+
+MONTHLY LOOK AHEAD (60 days)
+Date of the look:        Due in the next 60 days:
+Still to check, and the day I will ask:

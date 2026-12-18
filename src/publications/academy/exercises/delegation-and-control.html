@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Who signs off the translations · Impact Business Research</title>
+<meta name="description" content="Delegation and control.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+.rubric{display:grid;gap:1rem}.rubric-criterion{margin:0;padding:.75rem 1rem;border:2px solid var(--ink);border-radius:.5rem}.rubric-criterion legend{padding:0 .35rem;font-weight:800}.rubric-levels{display:grid;gap:.6rem;padding:0!important;list-style:none!important}.rubric-levels li{display:grid;grid-template-columns:1.5rem 1fr;gap:.15rem .5rem;margin:0!important}.rubric-levels input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}.rubric-levels label{cursor:pointer}.rubric-feedback{grid-column:2;color:var(--ink-soft);font-size:.92rem}.rubric-self{font-size:.9rem;color:var(--ink-soft)}.worksheet input{width:100%;min-width:8rem;min-height:2.5rem;padding:.3rem .5rem;border:2px solid var(--ink);border-radius:.4rem;font:inherit}@media print{.worksheet input{border-width:0 0 1px;border-radius:0}}
+</style>
+<style>html:not(.learn-ready) .p-live,html:not(.learn-ready) .js-only{display:none}</style>
+<link rel="stylesheet" href="../../assets/practice.css?v=4cccce9f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/projects.html">Projects</a> <span aria-hidden="true">›</span> <span aria-current="page">Who signs off the translations</span></nav>
+    <p class="phead-tags"><span class="tag">Dialectical</span><span class="tag">Exercise</span><span class="tag state">A draft, reviewed by no person</span><span class="tag state">Early edition, still under review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Who signs off the translations</h1>
+    <p class="phead-sum">Delegation and control.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<p>A dialectical exercise sets two defensible sides against each other in a made-up business. You write an answer in seven steps and read it against the rubric yourself; more than one position can be defended, and your written answer is never counted as evidence. A few questions with one right answer come after it.</p>
+<h2 id="scenario">Scenario</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Ifeoma runs a small translation agency. Three translators work for her on a weekly schedule: Katarzyna, who has translated for her for six years, and two who joined this year. Clients send their own documents, and the work moves in stages: a draft, Ifeoma’s reading of it, then the final file. Clients pay 30 days after each job is delivered.</p>
+<p>Ifeoma reads every job before it goes out. A week brings about 30 jobs: 18 of them Katarzyna’s and 12 from the two newer translators. Her reading takes about 40 minutes a job, and in the records she kept, she found a mistake worth correcting in about 1 in 20 of Katarzyna’s jobs and in about 1 in 5 of the newer translators’ jobs. Jobs now wait a day or two for her reading, and two clients have asked why.</p>
+<p>Katarzyna has offered to sign off her own jobs. Ifeoma is thinking of reading every job of the newer translators and only 3 of Katarzyna’s 18 each week, chosen at random.</p></div>
+<h2 id="the-question">The question</h2>
+<p>Should Ifeoma hand Katarzyna the sign-off on her own jobs, keep reading every job herself, or do something else? Make the strongest case for handing over the work, make the strongest case for keeping control of what goes out, and then decide what you would do in her place and under which conditions.</p>
+<h2 id="how-to-work-through-it">How to work through it</h2>
+<ol><li><strong>The thesis.</strong> State the case for handing Katarzyna the sign-off in one or two sentences, using the facts above.</li><li><strong>The antithesis.</strong> State the strongest case for Ifeoma keeping her reading of every job. Make it as strong as you can.</li><li><strong>Test the evidence and the assumptions.</strong> Work out what each side rests on. Which figures decide it? What has to be true for each side to be right?</li><li><strong>The objective.</strong> Say what Ifeoma is trying to achieve, and whose objective that is.</li><li><strong>A conditional decision.</strong> Decide, and say under which conditions your decision holds and what would change it.</li><li><strong>The uncertainty.</strong> Name what you do not know, as a range or a condition, and what you would watch.</li><li><strong>Reflect.</strong> Which part of your answer came from the figures, and which from your own view of trust or of control?</li></ol>
+<h2 id="how-this-is-checked">How this is checked</h2>
+<p>Two questions below have keys, because arithmetic settles them. Your written answer has no single right answer: more than one position can be defended, and the rubric describes what a well-reasoned answer shows. You compare your answer with the rubric yourself. What you find is self-reported, and it is never counted as evidence of understanding. People who judge their own work tend to rate it more kindly than others would, and they get better at it with clear criteria and practice (Brown and Harris, 2014). IBR does not keep what you write.</p>
+<h2 id="rubric" tabindex="-1">Rubric</h2><div class="rubric" id="rubric-delegation-and-control"><p class="rubric-reading">Read each criterion on its own and find the row that matches your answer. If your answer does more than the "In part" row describes but not everything the "Shown" row names, it is at "In part" for that criterion.</p><fieldset class="rubric-criterion"><legend>1. Both sides at full strength</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-delegation-and-control-1-1-both-sides-at-full-strength" id="rubric-delegation-and-control-1-1-both-sides-at-full-strength-not-yet" value="Not yet"><label for="rubric-delegation-and-control-1-1-both-sides-at-full-strength-not-yet"><b>Not yet.</b> States one side only, or answers the other with a remark about trust ("she should trust her team") and no fact from the scenario.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Trust is a reason only when the facts carry it. Find what makes each side strong here: the hours and the waiting on one side, the mistakes that would reach clients on the other.</p></li><li><input type="radio" name="rubric-delegation-and-control-1-1-both-sides-at-full-strength" id="rubric-delegation-and-control-1-1-both-sides-at-full-strength-in-part" value="In part"><label for="rubric-delegation-and-control-1-1-both-sides-at-full-strength-in-part"><b>In part.</b> States both sides, but one in general terms ("delegating saves time", "quality needs control") without the facts of this agency.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Tie each side to Ifeoma’s figures: the hours of her reading and the jobs that wait for it, and Katarzyna’s record of 1 mistake in 20 jobs.</p></li><li><input type="radio" name="rubric-delegation-and-control-1-1-both-sides-at-full-strength" id="rubric-delegation-and-control-1-1-both-sides-at-full-strength-shown" value="Shown"><label for="rubric-delegation-and-control-1-1-both-sides-at-full-strength-shown"><b>Shown.</b> States the case for handing over with the hours and the waiting it removes, and the case for control with the mistakes that would reach clients, and says what each side assumes about Katarzyna’s record.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>Both sides now rest on facts and say what they assume, which is what you test next.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>2. Evidence and assumptions tested</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested" id="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested-not-yet" value="Not yet"><label for="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested-not-yet"><b>Not yet.</b> Uses no figures, or repeats the scenario’s figures without working out the hours of reading or the mistakes that would go out.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Work out two things: how many hours a week Ifeoma would read under the plan, and how many of Katarzyna’s mistakes a week would reach clients unread.</p></li><li><input type="radio" name="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested" id="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested-in-part" value="In part"><label for="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested-in-part"><b>In part.</b> Works out the hours or the mistakes, but not both, or treats "1 in 20" as fixed without asking whether it would hold once nobody reads most of her jobs.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>You have one figure. Work out the other, and ask whether Katarzyna’s rate is a fact about her or about work she knew would be read.</p></li><li><input type="radio" name="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested" id="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested-shown" value="Shown"><label for="rubric-delegation-and-control-2-2-evidence-and-assumptions-tested-shown"><b>Shown.</b> Works out the plan’s hours (10 a week against 20 now) and the mistakes going out unread (about 3 in four weeks), names the assumption that her rate holds when unread, and says what a different rate would do.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>You have the size of what is gained and of what is given up, and the assumption on which the second depends.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>3. Objective and conditional decision</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-delegation-and-control-3-3-objective-and-conditional-decision" id="rubric-delegation-and-control-3-3-objective-and-conditional-decision-not-yet" value="Not yet"><label for="rubric-delegation-and-control-3-3-objective-and-conditional-decision-not-yet"><b>Not yet.</b> Gives a decision ("delegate", "keep control") without the objective it serves, or with no reason.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Say what Ifeoma is after: faster delivery, her own hours, the agency’s name for careful work, a deputy for when she is away. Then test the decision against it.</p></li><li><input type="radio" name="rubric-delegation-and-control-3-3-objective-and-conditional-decision" id="rubric-delegation-and-control-3-3-objective-and-conditional-decision-in-part" value="In part"><label for="rubric-delegation-and-control-3-3-objective-and-conditional-decision-in-part"><b>In part.</b> States an objective and a decision, but no condition and no way of knowing whether the handover is working.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Add the condition and the measure: what count of mistakes found in the sampled jobs, or of complaints, would make Ifeoma change the plan.</p></li><li><input type="radio" name="rubric-delegation-and-control-3-3-objective-and-conditional-decision" id="rubric-delegation-and-control-3-3-objective-and-conditional-decision-shown" value="Shown"><label for="rubric-delegation-and-control-3-3-objective-and-conditional-decision-shown"><b>Shown.</b> States Ifeoma’s objective as hers, decides with a stated condition, and names what is handed over, what Ifeoma keeps, and how she will hear about a problem.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>The handover now has edges: what moves, what stays, and the signal that would bring it back.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>4. Uncertainty and reflection</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-delegation-and-control-4-4-uncertainty-and-reflection" id="rubric-delegation-and-control-4-4-uncertainty-and-reflection-not-yet" value="Not yet"><label for="rubric-delegation-and-control-4-4-uncertainty-and-reflection-not-yet"><b>Not yet.</b> Names no uncertainty, or puts it only in vague words such as "it might not work out".</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Name one thing you do not know, such as Katarzyna’s rate when her work is not read, and how much it would change your answer.</p></li><li><input type="radio" name="rubric-delegation-and-control-4-4-uncertainty-and-reflection" id="rubric-delegation-and-control-4-4-uncertainty-and-reflection-in-part" value="In part"><label for="rubric-delegation-and-control-4-4-uncertainty-and-reflection-in-part"><b>In part.</b> Names an uncertainty but gives no range, condition or basis, and does not say which part of the answer came from a view of trust or control.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Give the uncertainty a range or a condition with its basis (for example "1 in 20 to 1 in 10"), and say which part of your answer is your own view of trust.</p></li><li><input type="radio" name="rubric-delegation-and-control-4-4-uncertainty-and-reflection" id="rubric-delegation-and-control-4-4-uncertainty-and-reflection-shown" value="Shown"><label for="rubric-delegation-and-control-4-4-uncertainty-and-reflection-shown"><b>Shown.</b> Names the main unknown as a range or a condition with its basis, says what Ifeoma would watch and what she would do if it moved, and separates what the figures say from the answer’s own view of trust or control.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>You have kept the figures and your preference apart. In experiments in the United Kingdom, stating uncertainty as a number range lowered people’s trust in the figures only a little; the small drop came mostly when uncertainty was put in vague words (van der Bles and others, 2020).</p></li></ul></fieldset><p class="rubric-self">Choosing a level is for you only: this page does not keep, send or count it, and it is gone when you leave the page.</p></div>
+<h2 id="accepted-positions">Accepted positions</h2>
+<p>These are positions that can be defended. None is the answer. Yours may differ from all of them and still be sound, if it shows what the rubric describes.</p>
+<h3 id="position-a-hand-over-the-sign-off-with-a-sample-and-a-clear-limit">Position A: Hand over the sign-off, with a sample and a clear limit</h3>
+<p><strong>Defensible because.</strong> Under the plan, Ifeoma’s reading falls from 20 hours a week to 10, the waiting shortens, and the cost is about 3 unread mistakes in four weeks from a translator with a six-year record. Reading a random 3 of Katarzyna’s jobs each week keeps a measure of her work, and reading every job of the newer translators keeps control where the mistakes are most frequent.</p>
+<p><strong>It must still show.</strong> What counts as a mistake worth correcting, how many found in the sample would end the arrangement, and what Katarzyna is responsible for when a client finds one.</p>
+<p><strong>It stops being defensible if.</strong> The sample shows Katarzyna’s rate rising and nothing changes, or the only measure kept is one that is easy to count and misses what clients care about.</p>
+<h3 id="position-b-keep-reading-every-job-until-there-is-a-deputy-plan">Position B: Keep reading every job until there is a deputy plan</h3>
+<p><strong>Defensible because.</strong> The agency’s name rests on what reaches clients, and the records of Katarzyna’s rate were made while every job was read. A measure used to steer people’s work can change the work it measures: an argument from the evaluation of public programs holds that the more a number is used for decisions, the more pressure there is to bend it and the processes behind it (Campbell, 1976). A handover can wait until Ifeoma has decided how the work will be judged once she reads less of it.</p>
+<p><strong>It must still show.</strong> How the waiting is reduced in the meantime (for example, reading the newer translators’ jobs first) and by when the handover will be decided.</p>
+<p><strong>It stops being defensible if.</strong> Keeping control turns into the waiting that loses clients, or it goes on with no date and no measure for when Katarzyna’s work would be trusted.</p>
+<h3 id="position-c-hand-over-more-than-the-sign-off">Position C: Hand over more than the sign-off</h3>
+<p><strong>Defensible because.</strong> Katarzyna could read the newer translators’ jobs too, which spreads the hours further and builds a second person who can run the agency’s checks.</p>
+<p><strong>It must still show.</strong> That Katarzyna has the hours and wants the role, what it pays, and how her own work is checked once she checks others’.</p>
+<p><strong>It stops being defensible if.</strong> It is done to free Ifeoma’s hours with no measure of the result, or if what Katarzyna is rewarded for, such as jobs delivered on time, pulls against careful reading (Kerr, 1995).</p>
+<p>The two questions below are items of existing types (<code>numeric</code> and <code>classify</code>). Their keys are computed by the site’s build from the model below; a typed key that disagrees with the computation fails the check.</p><span id="lesson-end" class="p-sentinel" aria-hidden="true"></span>
+<section id="practice" class="practice" aria-labelledby="practice-h" data-lesson="exercise-dx-delegation-control" data-set="2">
+<h2 id="practice-h">The parts with a key</h2>
+<p>Questions with one right answer, worked from the scenario. Every figure is made up. Nothing you type is saved or sent anywhere.</p>
+<p class="p-record"><strong>This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.</strong></p>
+<p class="p-note">Here: 2 questions. With scripts off, every question shows its answer and reasoning instead. <a href="../../academy/progress.html">Your progress in this browser</a>.</p>
+<p class="p-storage" role="status" data-text="This browser is not keeping your progress. Everything on the page still works; nothing will be remembered."></p>
+<p class="p-newer" role="status" hidden></p>
+<p class="p-dropped" role="status" hidden></p>
+<p class="p-resume js-only" hidden><a href="#practice" data-resume>Continue where you left off</a></p>
+<div class="p-item" id="p-dx5-hours" data-item="dx5-hours" data-type="numeric" data-hash="ef24a7005d71"><h3 class="p-h" id="p-dx5-hours-h">1. Hours of reading under the plan</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><div class="p-numeric"><label for="p-dx5-hours-in" class="p-prompt">Ifeoma’s agency has 18 jobs a week from Katarzyna and 12 from the newer translators. Reading a job takes Ifeoma 40 minutes. Under her plan, she reads every job of the newer translators and 3 of Katarzyna’s each week. How many hours a week would she spend reading? (An hour is 60 minutes.)</label><p class="p-hint" id="p-dx5-hours-hint">Type a number; the unit is hours.</p><input type="text" inputmode="decimal" autocomplete="off" id="p-dx5-hours-in" class="p-in" aria-describedby="p-dx5-hours-hint" data-numeric></div><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-another" hidden>Try another version</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Ifeoma’s agency has 18 jobs a week from Katarzyna and 12 from the newer translators. Reading a job takes Ifeoma 40 minutes. Under her plan, she reads every job of the newer translators and 3 of Katarzyna’s each week. How many hours a week would she spend reading? (An hour is 60 minutes.)</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> 10 hours. Right. She still reads every job of the newer translators, plus the sample of Katarzyna’s, at 40 minutes each.</p><p>Common wrong answers:</p><ul class="plain"><li>8 hours: This counts only the newer translators’ jobs. The plan also reads a sample of Katarzyna’s each week, and that sample takes time too.</li><li>20 hours: This is every job read, as now. Under the plan, most of Katarzyna’s jobs go out without Ifeoma’s reading.</li></ul><p>Count the jobs she would still read: all of the newer translators’ and the sample of Katarzyna’s. Then turn the minutes into hours.</p><p>She reads 12 + 3 = 15 jobs a week at 40 minutes each: 600 minutes, which is 10 hours, against 20 hours now. The other 15 of Katarzyna’s jobs go out unread; at about 1 mistake in 20 jobs, that is 15 / 20 = 0.75 a week, about 3 in four weeks.</p><p>Other versions of this question:</p><ul class="plain"><li>Another agency has 20 jobs a week from its senior translator and 10 from newer ones. Reading a job takes the owner 30 minutes. Under a new plan, the owner reads every job of the newer translators and 4 of the senior translator’s each week. How many hours a week would the owner spend reading? (An hour is 60 minutes.) Answer: 7 hours.<p>The owner reads 10 + 4 = 14 jobs a week at 30 minutes each: 420 minutes, which is 7 hours.</p></li></ul></details></div></div><div class="p-item" id="p-dx5-sides" data-item="dx5-sides" data-type="classify" data-hash="85668c623921"><h3 class="p-h" id="p-dx5-sides-h">2. What each change moves</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><fieldset><legend>Under Ifeoma’s plan, the case for handing over rests on the hours of reading it saves her, and the case for keeping control rests on how many of Katarzyna’s mistakes would reach clients unread. For each change, say what it moves in that arithmetic.</legend><ul class="p-rows"></ul></fieldset><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-showwrong" hidden>Show which are wrong</button><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Under Ifeoma’s plan, the case for handing over rests on the hours of reading it saves her, and the case for keeping control rests on how many of Katarzyna’s mistakes would reach clients unread. For each change, say what it moves in that arithmetic. Groups: Ifeoma’s hours of reading only, The mistakes going out unread only, Both, Neither.</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><ul class="plain"><li><strong>Ifeoma reads 6 of Katarzyna’s jobs a week instead of 3.</strong>: Both. A bigger sample costs more hours and leaves fewer of Katarzyna’s jobs unread, so it moves both sides at once.</li><li><strong>Ifeoma’s reading gets quicker: 30 minutes a job instead of 40.</strong>: Ifeoma’s hours of reading only. The same jobs are read, so the same mistakes are caught; only the hours fall.</li><li><strong>Katarzyna takes on more work: 24 jobs a week instead of 18, with the same sample of 3.</strong>: The mistakes going out unread only. More of her jobs go out unread, so more mistakes would reach clients. Ifeoma reads the same number of jobs, so her hours do not change.</li><li><strong>Katarzyna says she would like the sign-off as a sign of trust.</strong>: Neither. Nothing in the arithmetic moves. It may weigh in the judgment, which is why the written answer asks for Ifeoma’s objective and your own view of trust.</li><li><strong>A longer record shows Katarzyna’s rate is 1 mistake in 40 jobs, not 1 in 20.</strong>: The mistakes going out unread only. Fewer mistakes per job means fewer reach clients unread. The hours of reading are set by the plan, not by her rate.</li></ul><p>The hours depend on which jobs Ifeoma reads and how long each takes; the mistakes going out depend on how many of Katarzyna’s jobs go unread and her rate. The sample’s size is the one lever that moves both, which is why choosing it is the decision’s core.</p></details></div></div>
+<div class="p-clear js-only" hidden><button type="button" class="btn p-clear-btn">Clear my progress for this lesson</button><div class="p-clear-confirm" hidden><p role="status">This removes your record for this lesson from this browser, including the mark that you were shown a question's reasoning. It cannot be undone.</p><button type="button" class="btn p-clear-yes">Yes, clear this lesson</button> <button type="button" class="btn p-clear-no">Cancel</button></div></div>
+<script type="application/json" id="practice-data">{"counts":{"cases":0,"evidence_questions":2,"exercises":0,"predictions":0,"questions":2,"tasks":0},"evidence":{"items":["dx5-hours","dx5-sides"],"rule":"Only these questions can count, and only in this exercise's own record.","tasks":[]},"hashes":{"dx5-hours":"ef24a7005d71","dx5-sides":"85668c623921"},"items":{"dx5-hours":{"ok":"Right. She still reads every job of the newer translators, plus the sample of Katarzyna’s, at 40 minutes each.","other":"Count the jobs she would still read: all of the newer translators’ and the sample of Katarzyna’s. Then turn the minutes into hours.","tol":0,"type":"numeric","unit":"hours","versions":[{"answer":10,"fresh":true,"id":"base","prompt":"Ifeoma’s agency has 18 jobs a week from Katarzyna and 12 from the newer translators. Reading a job takes Ifeoma 40 minutes. Under her plan, she reads every job of the newer translators and 3 of Katarzyna’s each week. How many hours a week would she spend reading? (An hour is 60 minutes.)","why":"\u003cp\u003eShe reads 12 + 3 = 15 jobs a week at 40 minutes each: 600 minutes, which is 10 hours, against 20 hours now. The other 15 of Katarzyna’s jobs go out unread; at about 1 mistake in 20 jobs, that is 15 / 20 = 0.75 a week, about 3 in four weeks.\u003c/p\u003e","wrong":[{"fb":"This counts only the newer translators’ jobs. The plan also reads a sample of Katarzyna’s each week, and that sample takes time too.","mis":null,"v":8},{"fb":"This is every job read, as now. Under the plan, most of Katarzyna’s jobs go out without Ifeoma’s reading.","mis":null,"v":20}]},{"answer":7,"fresh":true,"id":"v1","prompt":"Another agency has 20 jobs a week from its senior translator and 10 from newer ones. Reading a job takes the owner 30 minutes. Under a new plan, the owner reads every job of the newer translators and 4 of the senior translator’s each week. How many hours a week would the owner spend reading? (An hour is 60 minutes.)","why":"\u003cp\u003eThe owner reads 10 + 4 = 14 jobs a week at 30 minutes each: 420 minutes, which is 7 hours.\u003c/p\u003e","wrong":[{"fb":"This counts only the newer translators’ jobs. The sample of the senior translator’s jobs takes time too.","mis":null,"v":5},{"fb":"This is every job read. Under the plan, most of the senior translator’s jobs go out unread.","mis":null,"v":15}]}]},"dx5-sides":{"cat_order":["hours-only","mistakes-only","both","neither"],"cats":{"both":"Both","hours-only":"Ifeoma's hours of reading only","mistakes-only":"The mistakes going out unread only","neither":"Neither"},"order":["r1","r2","r3","r4","r5"],"rows":{"r1":{"answer":"both","fb":"A bigger sample costs more hours and leaves fewer of Katarzyna’s jobs unread, so it moves both sides at once.","mis":null,"text":"Ifeoma reads 6 of Katarzyna’s jobs a week instead of 3."},"r2":{"answer":"hours-only","fb":"The same jobs are read, so the same mistakes are caught; only the hours fall.","mis":null,"text":"Ifeoma’s reading gets quicker: 30 minutes a job instead of 40."},"r3":{"answer":"mistakes-only","fb":"More of her jobs go out unread, so more mistakes would reach clients. Ifeoma reads the same number of jobs, so her hours do not change.","mis":null,"text":"Katarzyna takes on more work: 24 jobs a week instead of 18, with the same sample of 3."},"r4":{"answer":"neither","fb":"Nothing in the arithmetic moves. It may weigh in the judgment, which is why the written answer asks for Ifeoma’s objective and your own view of trust.","mis":null,"text":"Katarzyna says she would like the sign-off as a sign of trust."},"r5":{"answer":"mistakes-only","fb":"Fewer mistakes per job means fewer reach clients unread. The hours of reading are set by the plan, not by her rate.","mis":null,"text":"A longer record shows Katarzyna’s rate is 1 mistake in 40 jobs, not 1 in 20."}},"type":"classify","versions":[{"fresh":false,"id":"base","why":"\u003cp\u003eThe hours depend on which jobs Ifeoma reads and how long each takes; the mistakes going out depend on how many of Katarzyna’s jobs go unread and her rate. The sample’s size is the one lever that moves both, which is why choosing it is the decision’s core.\u003c/p\u003e"}]}},"lesson":"exercise-dx-delegation-control","misc":{},"models":{},"record_line":"This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.","set":"2","tracked":{"items":["dx5-hours","dx5-sides"],"predictions":[],"self_checked":[],"tasks":[],"transfer":[]}}</script>
+</section>
+<h2 id="sources">Sources</h2>
+<p>Reused by id from IBR’s dialectical records; not reopened for this exercise. Each was opened on the date shown by the author of the record named.</p>
+<ul><li>[N4] Kerr (1995), Academy of Management Executive 9(1) [’On the folly of rewarding A, while hoping for B’, reprint of the 1975 article with an update]. https://appstate.edu/~steelekm/classes/psy5150/Documents/Kerr1975-95.pdf. Opened 7 December 2026 (full text, course copy). Supports, in position C: reward systems often reward the behavior the rewarder is trying to discourage while hoping for another. Argument and examples, not a quantitative study.</li><li>[N16] Campbell (1976), ’Assessing the Impact of Planned Social Change’, reprinted in Journal of MultiDisciplinary Evaluation 7(15), February 2011. https://jmde.journals.publicknowledgeproject.org/index.php/jmde_1/article/download/297/292. Opened 7 December 2026 (full text of the 2011 reprint, first 100,000 of 109,654 characters). Supports, in position B: the more a quantitative social indicator is used for social decision-making, the more it is exposed to corruption pressures and the more it distorts the social processes it was meant to monitor. An argument from evaluation practice, carried here to one small firm.</li><li>[S22] Brown and Harris (2014), Frontline Learning Research 2(1), 22-30 [student self-assessment]. https://files.eric.ed.gov/fulltext/EJ1090831.pdf. Opened 7 December 2026 (original, ERIC copy stored 6 December 2026). Supports, in "How this is checked": self-assessment agrees with other measures "moderate at best", tends to optimism and improves with criteria and practice; the authors recommend "not using self-assessments for grading, reporting, or accountability purposes".</li><li>[N8] van der Bles et al. (2020), PNAS 117(14), 7672-7683 [experiments on communicating uncertainty and trust in facts and numbers]. https://pmc.ncbi.nlm.nih.gov/articles/PMC7149229. Opened 7 December 2026 (full text). Supports, in the rubric’s criterion 4: in UK experiments (total n = 5,780), communicating uncertainty numerically had only a minor effect on trust; the small decrease came mostly with verbal statements of uncertainty.</li></ul>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>What it is</dt><dd>A dialectical exercise: delegation and control</dd><dt>Your answer</dt><dd>Self-reported against the rubric, never counted</dd><dt>Records</dt><dd>The keyed questions only, in this browser only</dd><dt>Status</dt><dd>A draft; no person has reviewed it</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#scenario">Scenario</a></li><li><a href="#the-question">The question</a></li><li><a href="#how-to-work-through-it">How to work through it</a></li><li><a href="#how-this-is-checked">How this is checked</a></li><li><a href="#rubric">Rubric</a></li><li><a href="#accepted-positions">Accepted positions</a></li><li><a href="#practice">The parts with a key</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<section class="panel"><h2>Lessons it draws on</h2><ul><li><a href="../../academy/lessons/who-can-change-the-promise.html">Who can change the promise?</a></li></ul></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Exercise revision r2. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+
+<script src="../../assets/core.js?v=18242e3c"></script>
+<script src="../../assets/practice.js?v=ab0f0c41"></script>
+<script src="../../assets/lesson.js?v=8997d15c"></script>
+</body>
+</html>

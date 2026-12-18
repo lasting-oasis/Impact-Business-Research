@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Set up two social profiles and ten posts · Impact Business Research</title>
+<meta name="description" content="Choose the one or two places your customers say they already look, set up each in your business’s name with details that match your listings, write ten honest posts before you publish the first, and read what happens with a baseline instead of a hunch. Includes the federal rules on claims and on connections to a business.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-marketing">Marketing and sales</a> <span aria-hidden="true">›</span> <span aria-current="page">Set up two social profiles and ten posts</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Tutorial</span><span class="tag">Marketing and sales</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Set up two social profiles and ten posts</h1>
+    <p class="phead-sum">Choose the one or two places your customers say they already look, set up each in your business’s name with details that match your listings, write ten honest posts before you publish the first, and read what happens with a baseline instead of a hunch. Includes the federal rules on claims and on connections to a business.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Choose which one or two social platforms to use by asking your customers, set each up as the business with details that match your listings, keep control of the accounts, write ten posts that meet four rules before any is published, and read what the posts did without claiming more than the numbers show.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>A profile is a place that a customer who has heard of you can check, and that a neighbor can see. The lesson <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a> describes a customer as a person at a particular moment, so the first question is where your customers are at the moment they look for someone like you. You find out by asking them, not by asking which platform is popular in general.</p>
+<p>It is also a place where everything you write is advertising. The United States Federal Trade Commission (FTC) says advertising must be truthful, and its guidance on endorsements says truth in advertising is important in all media, social media included. A post is a claim you must be able to prove.</p>
+<p>A profile that nobody tends does harm: the posts invite messages, and a message without a reply is a broken promise in public. The lesson <a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a> asks you to measure a few things honestly, change one thing at a time and check the result. This guide applies that to posts, and it will not tell you that posts bring customers, because it cannot.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>Ask where your customers look.</strong> Ask five recent customers where they look for local help like yours. Five answers are a start, not a survey. If four of five name one place, begin there; if they name none, a profile may not be what you need (see "When the method does not fit").</li><li><strong>Two is IBR’s suggestion, not a finding.</strong> Each profile costs a little time every week, and a profile kept up is more use than one left empty. IBR suggests two because that is a load one person can keep up. If your customers name one, run one.</li><li><strong>You must be able to reach the account, and nobody else alone.</strong> A business profile that only one person can open is lost when that person leaves or loses a password. IBR’s advice: the owner holds the main role, a second trusted person has access, recovery goes to an email address the business controls, and nobody shares a password. The Cybersecurity and Infrastructure Security Agency (CISA, read 9 December 2026) says people who turn on two-step sign-in, which it calls multifactor authentication, are significantly less likely to be hacked.</li><li><strong>A post is a claim.</strong> The four rules in step 7 turn that into a check you can run in a minute.</li><li><strong>A connection to the business must be disclosed.</strong> The FTC’s guidance (read 9 December 2026) says employees who post about their company’s products should disclose the relationship, and that listing an employer on a profile is not enough. IBR’s advice is simpler: staff and family do not post as customers, and a post by a person connected to the business says so. The rules on reviews are in <a href="../../academy/guides/ask-for-reviews.html">Ask for reviews and answer them</a>.</li><li><strong>Followers cannot be bought.</strong> The FTC’s rule (16 CFR Part 465) includes a section on the purchase of fake indicators of social media influence, such as followers generated by bots or accounts not tied to a real person. The FTC’s questions and answers (read 9 December 2026) say liability is limited to purchases the business knew or should have known were fake. IBR’s advice: buy none.</li><li><strong>A count is not a cause.</strong> A message that arrives after a post may or may not be because of it. A baseline, one change at a time and a second period to compare are what let a count mean anything.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Your brand sheet and your matching listings are done (<a href="../../academy/guides/one-page-brand-sheet.html">Make a one-page brand sheet</a> and <a href="../../academy/guides/fix-your-listings.html">Fix your listings so they match</a>). The profiles copy them.</li><li>Ask five recent customers where they look for local businesses like yours, and write the answers down. Do not choose by what is popular in general.</li><li>Have ten or more photos of your own work, taken with the customer’s permission and showing nothing that identifies them, their home or their address (<a href="../../academy/guides/usable-phone-photos.html">Take usable photos with a phone</a>).</li><li>Decide who answers messages, and who covers when they are away.</li><li>Read each platform’s current terms for businesses on the platform’s own help pages. This guide gives no platform’s steps: none could be read for this revision, and menus change.</li></ul>
+<h2 id="steps">Steps</h2>
+<p><strong>Decide first.</strong></p>
+<p><em>Which places, and how many?</em> Use the answers of your five customers. If four of them name the same place, that is the first profile. A second place is worth setting up only if several of the customers you asked also named it.</p>
+<p><em>Who can open each account?</em> Write down the person who holds the main role, the second person, and the recovery email. If you cannot name all three, do not create the profile yet.</p>
+<p><em>What will you never post?</em> Fill in the "never post" list in the Template before you write a post: anything you cannot prove, a customer’s name, face, home, street or car without written permission, anything offered in exchange for a review or a testimonial (an IBR house rule, stricter than the law; see <a href="../../academy/guides/ask-for-reviews.html">Ask for reviews and answer them</a>), someone else’s photos or words without permission.</p>
+<p><strong>Then the profiles and posts.</strong></p>
+<ol><li><strong>Create or claim each profile as a business page,</strong> following the platform’s own help page, and read its current terms there before you start. Use the business name exactly as on your brand sheet.</li><li><strong>Fill in every field that matches your listings:</strong> phone, website, hours, service area and a one-line description. Leave a field empty rather than guess.</li><li><strong>Use the same profile picture on both:</strong> your logo, or a clear photo of the work or the product.</li><li><strong>Secure each account.</strong> The owner holds the main role, a second trusted person has access, recovery goes to an email address the business controls, and two-step sign-in is on. Never share a password, never make a profile for a person who does not exist, and do not run the page from a helper’s personal account.</li><li><strong>Write your ten posts before you publish any.</strong> The mix in the Template: three that show finished work, two that answer a common question, two about how you work, one that introduces you, one seasonal reminder and one that invites people to get in touch.</li><li><strong>Describe every photo.</strong> Most platforms let you add a short description (alt text) to an image. The W3C advises that an image that carries information have a text alternative that says in a short description what it shows, and that a purely decorative one have none (read 9 December 2026), so that people using screen readers know too.</li><li><strong>Check each post against four rules before it goes in the queue:</strong><ul><li>It is true, and you can show the proof for any claim in it, on the day it is posted.</li><li>Every photo is yours, and anyone or anything identifiable is there with written permission.</li><li>No customer is named, tagged or quoted without their permission.</li><li>It offers nothing in exchange for a review or a testimonial (an IBR house rule, stricter than the law), and, as IBR’s advice, nothing in exchange for likes, shares or follows. Giveaways and contests have rules of their own that this guide does not cover, and IBR read none; leave them out.</li></ul></li><li><strong>Post one or two a week, on the same days.</strong> Use the platform’s own scheduling tool if it has one.</li><li><strong>Answer comments and messages within two working days.</strong> That period is IBR’s suggestion, not a rule. Move anything about a price, a complaint or a customer’s details to a private message or a call.</li><li><strong>Before you write the next ten, read what happened.</strong> The tally in the Template: messages and calls that mention a post, for the weeks before you began and the weeks of the ten posts (use the same number of weeks for both, or a count a week, so the two are fair to compare), the record of how new customers say they found you (<a href="../../academy/guides/claim-your-local-listing.html">Claim and fill in your local business listing</a>), and what else changed in those weeks. Change one thing in the next ten, such as the day you post, and count again.</li></ol>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning and Kofi’s bakery stall are invented, and so are the counts and the phone number, which is a fictional test number. The counts are small on purpose, to show how to read them; they are not typical and not an expectation.</p></div>
+<p><strong>Rosa</strong> asks five recent customers where they look for local help. Four name the same two places, so she sets up a profile on each. Three of her first ten posts:</p>
+<blockquote><p>Move-out clean finished this morning on the east side: oven, fridge and every cupboard. [Photo of the kitchen after, taken with the customer’s permission.] Booking now for end-of-month moves. Call or text (555) 555-0142.</p></blockquote>
+<blockquote><p>Question we hear a lot: do you bring your own supplies? Yes, every time, and we tell you beforehand if anything we use has a strong smell.</p></blockquote>
+<blockquote><p>Our weekday slots this month are open. If you are moving out soon, get in touch early.</p></blockquote>
+<p>She does not post a giveaway for reviews or testimonials (an IBR house rule, set out in <a href="../../academy/guides/ask-for-reviews.html">Ask for reviews and answer them</a>), and she does not post the photo of a kitchen with a customer’s family calendar on the fridge. "Finished this morning" goes up on the morning of the job.</p>
+<p>She posts twice a week for five weeks. Her tally of messages that mention a post: 2 in the 4 weeks before she began and 6 in the 5 weeks of the ten posts. Three of those 6 arrived within a day of the third post, the weekday slots. Because the two periods are not the same length, she compares a count a week: 0.5 a week before and 1.2 a week during the ten posts. She does not write "more like the third post". That is one post, one season, three messages. She notes that the five weeks held the start of the moving season, which could raise messages without any post, and keeps the same mix for the next ten while changing one thing, the posting day, then counts again.</p>
+<p><strong>Kofi</strong> asks his regulars at the stall where they look. They name one place, so he runs one profile, not two, and says why on his tally. His posts are about what is true on the day: the market day, and the schedule change when the market moves to Sunday for the winter; a photo of that morning’s bread only on that morning ("baked this morning" has to be true the day it is posted); a post that says a product is free of an ingredient only if he can prove it. Any post that makes such a claim about food comes under rules on selling food that differ by state and locality: they are not covered here, and none was read. A request for a custom cake goes to a private message, with the price and the date written there.</p>
+<p><strong>The same example, with one assumption changed.</strong> Suppose 3 of the 6 messages that mention a post came from customers Rosa has already worked for, asking about their bookings. Her tally counts messages that mention a post, not new people. If she counts only messages from people who were not yet customers, the figure is 3 in 5 weeks, 0.6 a week, against 0.5 a week before, if she recounts the earlier 2 the same way and both were from new people. That is no visible change, where the original read as 0.5 against 1.2. The posts may still be doing something, such as keeping her in sight of past customers, but that is not what the tally was meant to count. She writes down that she counted new people only, and keeps that rule for the next ten posts. The difference: a tally is only as good as who it counts.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Ask five recent customers where they look, and write the answers. Write the four things on your "never post" list. Write the ten posts in the Template’s mix, and check each against the four rules, ticking each as you go. Then write, before you publish any post: the count you will use, the weeks before as your baseline, and the date you will read the count. When you do, say in one sentence what the count cannot tell you.</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Choosing the platform by what is popular,</strong> not by what your customers said.</li><li><strong>Five profiles, none tended.</strong> The harm is in the unanswered message, not only the empty page.</li><li><strong>One person holding every login,</strong> a shared password, or a page run from a helper’s personal account.</li><li><strong>A claim with no proof,</strong> or a photo of last week’s work captioned as today’s.</li><li><strong>A customer named, tagged or quoted without permission,</strong> or a face or a house in a photo.</li><li><strong>Posting as a customer,</strong> or having staff or family do it without saying who they are.</li><li><strong>Buying followers or likes,</strong> or offering anything for a review or a testimonial (IBR house rule, stricter than the law), or for likes, shares or follows.</li><li><strong>Reading a count as a cause.</strong> "Write more like the posts that led to messages" has no basis in a count of ten.</li><li><strong>When the method does not fit.</strong> A profile fits a business whose customers look for you in a place you can reach and where you can reply. It does not fit customers who do not use social platforms (a listing and a page serve them better: <a href="../../academy/guides/claim-your-local-listing.html">Claim and fill in your local business listing</a>), a business with nobody to reply within two working days, or a trade where posting about customers’ homes or health is itself a risk. A licensed trade may have rules on what advertising may say: ask your licensing board.</li><li>This guide is not legal advice and no attorney has read it. It covers the United States only. Platform terms change, and no platform’s steps were read or walked through.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Both profiles show the same name, phone, hours and area as your listings.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You can name who holds the main role, who has second access, and the recovery email; two-step sign-in is on; no password is shared.</span></label></li><li class="tick"><label><input type="checkbox"> <span>All ten posts are written, and each is ticked against the four rules, before the first is published.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every photo is yours, nothing in it identifies a customer without permission, and each has a description.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No post offers anything for a review or a testimonial (IBR house rule) or for likes or follows, and you bought no followers.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Messages from the last two weeks all have a reply.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You wrote your baseline and your date before the first post, and you changed one thing at a time.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Prompts for an AI assistant</h2>
+<pre tabindex="0"><code>Write ten short social media posts for [business name], which does [services] in
+[area]. Voice: [three brand words]. Mix: three showing finished work (I will add
+my own photos), two answering a common question, two about how we work, one
+introducing me, one seasonal, one inviting people to get in touch. Use ONLY these
+facts: [list them]. No prices unless I give them, no superlatives, no hashtags
+beyond two, no claims I have not given you. Under 60 words each.</code></pre>
+<pre tabindex="0"><code>Here is a post I plan to publish: [paste it]. Check it against these rules and
+tell me which it breaks, if any: it is true and provable; it names or tags no
+customer; it shows nothing that identifies a customer or their home; it offers
+nothing in exchange for a review or a testimonial. Do not rewrite it unless I ask.</code></pre>
+<p>Read every post before it goes out, and never let a tool publish on its own. Paste no customer’s name or details into an assistant. That is an IBR house rule, stricter than the law; <a href="../../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a> says what the law requires.</p>
+<h2 id="template">Template</h2>
+<pre tabindex="0"><code>MY TWO PROFILES (or one, if my customers named one)
+Platform 1:            What customers told me (how many of five named it):
+Platform 2:            What customers told me:
+Main role: me          Second person with access:          Recovery email the business controls: yes / no
+Two-step sign-in on: yes / no   Shared passwords: none
+Name, phone, hours, area match my listings: yes / no
+Posting days:
+Who answers messages, and by when:
+
+TEN POSTS                         Photo (mine, permission?)  Checked against 4 rules  Posted on
+1. Finished work:
+2. Finished work:
+3. Finished work:
+4. Common question:
+5. Common question:
+6. How we work:
+7. How we work:
+8. Introducing me:
+9. Seasonal:
+10. Get in touch:
+
+WHAT WE NEVER POST
+- Anything we cannot prove
+- A customer's name, face, home, street or car, without written permission
+- Anything offered in exchange for a review or a testimonial (IBR house rule, stricter than the law), or for likes, shares or follows
+- Someone else's photos or words without permission
+
+READING THE TEN POSTS (write the first three lines before the first post)
+Weeks before the first post:        Messages or calls that mention a post:
+The date I will read the count:
+Weeks of the ten posts:             Messages or calls that mention a post:
+(Same number of weeks for both, or a count a week:           per week before,           per week during)
+How new customers said they found us (from the listing record):
+What else changed in those weeks:
+What I can and cannot say from this:
+The one thing I will change in the next ten:</code></pre>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Item</th><th scope="col">Figure or rule</th><th scope="col">Read</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Fake social media indicators</th><td>The FTC’s rule covers buying fake indicators of social media influence, such as followers generated by bots or accounts not tied to a real person; liability limited to purchases the business knew or should have known were fake; the rule took effect October 21, 2024</td><td>9 December 2026 (copy stored 05:53 UTC; Q&amp;A dated November 2024)</td><td><a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers" rel="noopener" class="out">FTC: consumer reviews and testimonials rule, questions and answers</a></td></tr><tr><th scope="row">Connections to the business</th><td>Employees who post about their company’s products should disclose the relationship; listing an employer on a profile is not enough</td><td>9 December 2026 (copy stored 14:49 UTC)</td><td><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking" rel="noopener" class="out">FTC: Endorsement Guides, what people are asking</a></td></tr></tbody></table></div>
+<h2 id="sources-and-references">Sources and references</h2>
+<p>All opened through a fetch tool on 9 December 2026, which returns a copy stored earlier. No social platform’s help page could be read.</p>
+<ul><li><a href="https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business" rel="noopener" class="out">FTC: advertising FAQs, a guide for small business</a> (advertising must be truthful and backed by proof before it runs; copy stored 9 December 2026, 14:18 UTC)</li><li><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking" rel="noopener" class="out">FTC: Endorsement Guides, what people are asking</a> (truth in advertising applies in all media, social media included; employees and others with a connection should disclose it; the tool read the first 100,000 of the page’s 111,518 characters)</li><li><a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers" rel="noopener" class="out">FTC: consumer reviews and testimonials rule, questions and answers</a> (the section on fake indicators of social media influence)</li><li><a href="https://www.cisa.gov/MFA" rel="noopener" class="out">CISA: more than a password, multifactor authentication</a> (users who enable multifactor authentication are significantly less likely to be hacked; any is better than none)</li><li><a href="https://www.w3.org/WAI/tutorials/images/" rel="noopener" class="out">W3C: images tutorial</a> (a text alternative for an image that carries information; none for a purely decorative one; copy stored 9 December 2026, 17:50 UTC)</li></ul>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>If you want the profiles set up for you, or posts drafted for your approval, that is work offered among others by Impact Business Solutions. You approve every post either way. Nothing in this guide depends on it.</p>
+<nav class="pager" aria-labelledby="pp-look-like-one-business"><p class="pathpos" id="pp-look-like-one-business">Step 5 of 5 in <a href="../../academy/paths/look-like-one-business.html">Look like one business</a></p><a rel="prev" href="../../academy/guides/what-to-print-first.html">← Cards, flyers and signs: what to print first</a><a rel="next" href="../../academy/paths/look-like-one-business.html#after">After this path →</a></nav>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 27 minutes to read</dd><dt>Time for the work</dt><dd>About 2 hours to set up, then about 20 minutes a week</dd><dt>Cost</dt><dd>Free to set up on most platforms; check each platform’s current terms. Paid promotion is not covered</dd><dt>Level</dt><dd>Running</dd><dt>Objectives</dt><dd>Get found and win customers</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>9 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>Federal: the FTC’s rule that advertising, a social post included, be truthful and backed by proof; its Endorsement Guides, which say people with a connection to a business should disclose it; and its rule on consumer reviews and testimonials (16 CFR Part 465), which includes a section on buying fake indicators of social media influence, such as followers. State: consumer-protection laws, and state laws on using a person’s image. Local: no city or county rule on social posts is known to IBR; a licensing board may have rules on what a licensed trade may advertise. A platform’s terms are a company’s rules, not law. Other countries differ.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#prompts-for-an-ai-assistant">Prompts for an AI assistant</a></li><li><a href="#template">Template</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/one-page-brand-sheet.html">Make a one-page brand sheet</a></li><li><a href="../../academy/guides/usable-phone-photos.html">Take usable photos with a phone</a></li><li><a href="../../academy/guides/claim-your-local-listing.html">Claim and fill in your local business listing</a></li><li><a href="../../academy/guides/ask-for-reviews.html">Ask for reviews and answer them</a></li><li><a href="../../academy/guides/fix-your-listings.html">Fix your listings so they match</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#social-profiles-and-posts">Two profiles, ten posts and a count</a> <small>v1.1</small></li></ul></section>
+
+
+<section class="panel"><h2>In these paths</h2><ul><li><a href="../../academy/paths/look-like-one-business.html">Look like one business</a> (step 5 of 5, closing step)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Revised on 9 December 2026 by an AI agent from the original Academy guide (drafted 4 December 2026). Every outside page named below was opened through a fetch tool on 9 December 2026; the tool returns a copy stored earlier, and the time of each copy is given where the tool gave one. No social platform’s help page could be read in this revision, so the guide gives no platform’s steps and no screen was walked through. The method for reading the results is IBR’s own and untested. No person has reviewed this guide, no one has set up a profile with it, and no attorney has read its sentences on endorsements, fake followers or connections to the business. The examples are made up. Revised again on 9 December 2026 by an AI agent after an AI review: the "Decide first" questions and the four rules now show as intended, the label "IBR house rule" stays only on the rule about reviews, the example compares a count a week because its two periods differ in length, one example post no longer advertises Saturdays, and the fake-followers sentence keeps to the words of the FTC’s questions and answers. No person has reviewed this change. Revised a third time on 10 December 2026 by an AI agent, after the owner decided that the rule covers testimonials and after an AI re-check of two other guides: the rule against offering anything for reviews now reads "a review or a testimonial" wherever the guide and its template state it, with the label "IBR house rule", as the owner decided; no outside page was opened for this change, and no person has reviewed it. Revision r4, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r3 without a new revision: on 11 December 2026, a second version of the worked example with one assumption changed was added. Nothing else was changed in this revision. No person has reviewed this guide, r4 included.</dd><dt>IBR revision</dt><dd>r4, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>FC5</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r4, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

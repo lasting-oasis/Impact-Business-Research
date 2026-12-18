@@ -1,0 +1,56 @@
+AUTOMATION CHECK SHEET: one automation, one month
+Automation (name):          Month checked:          Checked on:          Checked by:
+Kept in: [ ] a page of its own   [ ] my monthly page          Names and contact details do NOT go on this sheet. Use a date and time, or "booking 3".
+
+1. WHAT "WORKING" MEANS (write it once; change it only on purpose)
+   It starts when:
+   Each time, it should:
+   It must NEVER:
+   The record I compare it with (not the tool's own screen): calendar / phone call log / order list / other:
+   Where the tool's own record is:
+   How I turn it off:          Fall-back, done by hand:          Last time I tested the off switch:
+
+2. HOW OFTEN (sized to what a mistake costs)
+   Stakes: [ ] low (an internal note)   [ ] medium (a customer sees it)   [ ] high (money, a promise, or details the message does not need)
+   Rhythm: daily for the first week / weekly for the first month / then ______ . Also after any change (see 6).
+   One person approves each run instead of a check afterward? [ ] yes   [ ] no
+
+3. COUNT BOTH SIDES (from the record, not from memory)
+   Should have happened (from MY record):                                ______
+   The tool says it did it:                                              ______
+   Right: the right person, the right time, once:                        ______
+   Happened twice or more for one job:                                   ______
+   Wrong person, wrong time or wrong wording:                            ______
+   Happened when it should have been off (opted out, cancelled):         ______
+   Should have happened, not done right (nothing, or only a wrong one):  ______
+   Does Right + Not-done-right equal what should have happened?                     yes / no
+   Does Right + twice + wrong + when-off equal what the tool says it did?           yes / no
+   Opt-outs this month (from MY record): ______   Searched in the tool's log: ______   Anything sent after: ______
+   Every difference gets a cause below. "I do not know yet" is allowed; leaving it blank is not.
+
+4. READ A SAMPLE (5, or all if fewer; read what the customer received, not the template)
+   Item (date and time, no names) | Right person? | Right time? | Right wording and details? | Anything that should not be there?
+
+5. CHECK THE OUTCOME IT EXISTS FOR (see the monthly page)
+   The result I wanted:                          This month:          Before it:          Usual range:
+   What else could explain a change (season, mix of jobs, a price or wording change, a different month length):
+   Is the automation's count right but the outcome unchanged?   yes / no   If yes, the automation may not be the lever.
+
+6. WHAT CHANGED SINCE LAST TIME (any "yes" means a check now, not next month)
+   The tool or its service sent a notice, changed a plan, or changed its screens:   yes / no
+   A connected service (phone, calendar, form, bank, email) changed or was reconnected:   yes / no
+   A password, a sign-in or a payment method for the tool changed:    yes / no
+   I changed the wording, the rules or the list it works from:        yes / no
+   Someone has access who should not, or no longer needs it:         yes / no
+
+7. SWITCH-OFF RULES (any "yes": turn it off now, use the fall-back, then investigate)
+   Something went out that I cannot match to my rules, or at a time it should have been off?   yes / no
+   Something that should have waited for my approval went out without it?                       yes / no
+   Anything went to someone who had opted out, or one customer's details reached another?       yes / no
+   It wrote a price, a promise or an amount I never approved?                                    yes / no
+   It showed details it should not have, to anyone?                                              yes / no
+   If one customer's details reached another person, or someone had access who should not: ask an attorney the same day what must be done, and by when. IBR's suggestion: nothing on a channel they stopped, not even an apology.
+
+8. FINDINGS AND DECISION
+   Date | What I found | Cause (or "unknown") | Decision: keep / fix / off | Done on | Re-checked on a made-up case on | Back on at
+   Next check on:          One thing I will change before then (or "nothing"), what I expect, by when:

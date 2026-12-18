@@ -1,0 +1,33 @@
+CONTACT RECORD (one per customer)
+First name | Phone | Email | Agreed at booking: text / email / call (date, their words) | Opted out of: text / email / call / all (date, exact words)
+
+REMINDER (sent by hand; the fixed wording, approved [date])
+Hi [first name], this is [business]. A reminder that we're booked between [start] and [end] on [day]. To change the time, reply to this message. To stop these texts, reply STOP.
+
+RESCHEDULE REPLY (after you have moved it in the calendar)
+Thanks, [first name]. You're now booked between [start] and [end] on [day].
+
+DAILY LOG
+Date | Customer (first name only) | Appointment | Channel agreed | Sent (time, channel) or skipped (why) | Reply | Opt-out? | Action taken
+
+TWO-WEEK TALLY
+Reminders sent | Skipped (no channel agreed, or asked not to be contacted) | Reschedule requests | Opt-outs | Sent with a wrong time | Missed appointments
+
+BEFORE ANYTHING AUTOMATIC (not legal advice; an attorney is needed first)
+[ ] An attorney has read my reminder wording, my consent records and how I handle opt-outs.
+[ ] I can say what each customer agreed to, when, and in what words.
+[ ] The service I would use records opt-outs and honors them, and I have seen it do so on a test.
+[ ] I know how to turn it off in one step, and I tested it.
+[ ] I know what happens when someone replies, and who sees the reply.
+[ ] Every booking I would put on it has agreed to that channel and has not opted out.
+
+QUESTIONS FOR THE ATTORNEY
+1. Does my plan to send reminders automatically fall under the federal rules on automated calls and texts, and what
+   consent do I need for it?
+2. Which states are my customers in, and do any of them add rules?
+3. Does my city or county add anything?
+4. Is my reminder wording purely informational? What may I add?
+5. How must the opt-out be offered and disclosed, and how fast must I honor it?
+6. Do I need to register with carriers, or does my texting service?
+7. Do I handle any health information, so that health-privacy rules apply?
+8. May a person who stopped one channel (for example texts) still be reached on another (for example calls)?

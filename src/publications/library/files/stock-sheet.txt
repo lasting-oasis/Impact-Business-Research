@@ -1,0 +1,22 @@
+STOCK SHEET                                        Counted every: ________ (day)
+One row for each item. Columns A to J, left to right; row 2 is the first item.
+A Item | B Unit | C Weekly use | D Lead time (weeks) | E Weeks between counts | F Safety stock | G Reorder point | H Weeks between orders | I Order amount | J Where I buy it, and the date on the label
+G2   =ROUNDUP(C2*(D2+E2)+F2,0)
+I2   =ROUNDUP(C2*H2,0)
+Copy G2 and I2 down the column. Round the order up to the pack size by hand.
+
+REORDER POINT  = weekly use x (lead time + weeks between counts) + safety stock, rounded up
+ORDER AMOUNT   = weekly use x weeks between orders (I use ____ weeks), rounded up to a pack
+
+FIXED ORDER DAY (use this instead of the two lines above when you order on one day)
+A Item | B Unit | C Use in a batch or a day | D Batches or days from now until the delivery after this one (to your next order day, plus the lead time) | E Safety (in batches or days) | F On the shelf now | G On order, not arrived | H To order | I Pack size | J Packs
+H2   =MAX(0,ROUNDUP(C2*(D2+E2)-F2-G2,0))
+J2   =ROUNDUP(H2/I2,0)
+Count F in the same unit as C times D. If you work only on set days (one bake a week) and the next order arrives before the next work day, D counts only the work before it arrives. Check the date on the label before you count a safety stock.
+
+WEEKLY COUNT
+Date | Item | On the shelf | On order, not arrived | Stock position (shelf + on order) | At or below the reorder point? | Ordered (amount, date) | Arrived
+
+QUARTERLY CHECK (compare with what you wrote before the quarter began)
+Item | Times I ran out | Times it sat unused or went past its date | What I changed | Next check on
+My expectation for next quarter, written before it starts: ____________________

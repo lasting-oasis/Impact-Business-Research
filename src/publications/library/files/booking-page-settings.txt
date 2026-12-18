@@ -1,0 +1,34 @@
+BOOKING PAGE SETTINGS                              Date: __________
+
+What is being booked: _______________________________________________
+What really limits it (my time, or something else): _____________________
+Where the link will go (and nowhere else): ______________________________
+
+Visit name: __________________   Length: ______ minutes
+Bookable days and hours: _______________________________________
+Buffer after each visit: ______   Shortest notice: ______   Furthest ahead: ______
+Most bookings in a day: ______
+Everything not on the calendar that takes my time (put on the calendar first): ________
+Questions on the form beyond the required ones, and why I need each:
+  1. ____________________   2. ____________________   3. ____________________
+Public name and photo shown (checked signed out):  [ ] business name   [ ] business photo
+
+Messages the calendar sent by itself in my test, and can I turn each off? (write each)
+  ______________________________________________   yes / no
+  ______________________________________________   yes / no
+Reminders and automatic emails:  OFF  (turned off on: ________ )
+A confirmation I cannot turn off (write it down):  ________________________
+  What I decided:  [ ] another calendar whose confirmation can be turned off
+                   [ ] accept it: I opened it and it holds booking facts only
+                   [ ] book by message, no link shared (any other message I cannot turn off)
+How I confirm and remind, by hand: _______________________________
+
+[ ] Test booking made from another account and cancelled   [ ] The time was offered again
+[ ] Link added only where I decided
+
+COUNT                         Before the page (4 weeks)   After the page (4 weeks)
+Bookings made through page    -                           ____
+Bookings I had to move        ____                        ____
+No-shows                      ____                        ____
+Messages to find a time       ____                        ____
+Count again on: __________

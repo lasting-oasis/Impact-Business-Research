@@ -1,7 +1,7 @@
 """Public edition settings. The division routes match the full static site."""
 
 CONTACT = {"email": "impactbusinessresearch07@gmail.com"}
-SITE_URL = ""
+SITE_URL = "https://lasting-oasis.github.io/Impact-Business-Research/"
 SIBLING_URLS = {
     "solutions": "https://lasting-oasis.github.io/impact-business-solutions/",
     "network": "https://lasting-oasis.github.io/ImpactBusinessNetwork/",

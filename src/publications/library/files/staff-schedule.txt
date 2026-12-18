@@ -1,0 +1,22 @@
+WORKWEEK: starts ________ at ____, ends ________ at ____ (fixed)
+Schedule published every ________ by ________ (how)
+
+SCHEDULE: week of ________
+Day | Job (number or area, no customer names) | Start | Hours | Person | Travel to next job (hrs)
+
+HOURS CHECK (before publishing, and again from the time record before payday)
+Person | Job hours | Travel between jobs | Base to first job | Training and meetings | Other work | Total | Over 40? | Over the state's daily limit?
+
+DECISION, for anyone over 40 (write it before publishing)
+Choice | Whose hours change, by how much | Wages that move | Employer taxes and insurance on them | What those hours would otherwise be used for
+Chosen: ________   Extra cost this week: ________
+Look again on: ________   Reverse if: ________
+(Compare like with like: one week's extra cost with one week's result, four weeks' with four weeks'.)
+
+ACTUAL HOURS, BY DAY (from the time record, not the schedule)
+Person | Day | Start | Finish | Meal break, fully off duty | Hours | Of which travel, training, other
+
+SWAP RULE
+Swaps only between staff, only with my yes, schedule changed the same day, both people's hours recounted.
+
+RECORDS: kept for 4 years in ________

@@ -1,0 +1,160 @@
+SHARED RULES (the same words in the contact list, the inquiry form sheet and the monthly email)
+KEY     One contact detail, written one way: a phone as ten digits (5555550100), an email in lower case
+        (dana@example.com). A key is text: format the key cells as plain text before you type or paste one. A key
+        names a detail, not a person: a household can share a phone, and one person can have two details. A detail
+        that is not plain (an extension, two addresses in one box, a number from another country, handwriting you
+        cannot read) has no key. It is "check by hand". The sheets find a Do not contact line however it was typed
+        (spaces, dashes, capitals, +1), and the line check on that tab flags a line that is not in key form, so you
+        can retype it. Paste a key as a value (Paste special, values only), so that no formula or formatting comes
+        with it.
+HOLD    When anything is missing, unclear or in conflict, you start no contact. That covers no answer, "unknown",
+        a yes with no usable address, two records that disagree, and any match on a Do not contact line for the
+        channel you are about to use. A detail with no
+        key holds the channel it belongs to: an email with no key holds email, a phone with no key holds calls and
+        texts to that number, and neither holds the other. A hold is not a finding about the law, and it deletes
+        nothing.
+STOP    Do not contact has one line for each key: key, channel (text, email, call or all), date, the person's exact
+        words, name. A key match takes the row out of the send, or holds it. A name match holds the row until
+        you have checked by hand whether it is the same person; it never removes a row on its own. Nothing
+        deletes a line, and a line holds the key it names, for the channel it names. A line for another channel
+        than the one you are about to use does not remove the row by itself, and is never skipped: read it. If its
+        words go further than its channel, or you cannot tell, hold. Whether a person who stopped one channel may
+        still be reached on another is a question for an attorney. Only the person can ask to
+        be contacted again, in their own words: write the words and the date in Asked again. Then you decide
+        by hand what resumes, and write it in Resumed for, with the date in Decided on: reply (answer what they
+        sent, on the channel they chose, and nothing more), marketing email (the monthly email too) or all
+        (everything the line stopped). A reply lifts nothing else. A fourth value, follow-ups, lifts follow-ups on open
+        quotes and nothing else. The line stays, and a new stop from the same
+        person is a new line. A new yes from a person on the list is that
+        person asking again: record it on their line and decide; never add a stop line for it. IBR's advice,
+        stricter than the federal email rule as IBR reads it: a new inquiry, a new job, a ticked box or the passing
+        of time does not reverse a line by itself, and if you are unsure whether you may answer someone on the list
+        who contacts you first, you do not, until an attorney has said.
+YES     A yes is a record, not a guess. Marketing email is yes only when the person said yes to that purpose, on
+        that channel, and gave the address. The row holds the date, how they said it and the address. A phone
+        number, an old job and silence are not a yes.
+BLANK   A blank cell proves nothing: its formula may be missing, or the list may not have been searched. Look
+        before you rely on one.
+BEFORE ANY SEND OR REPLY
+        1 The detail you will use has a key.  2 The key is not on a Do not contact line for the channel you are
+        about to use, and you have read any line it is on for another channel.  3 The name is not on Do not
+        contact, or you checked by hand that it is another person.  4 The row records the yes for what you are
+        about to send: marketing email for a marketing email, the channel they chose for a reply to their inquiry.
+        Any no, and any "not sure", is a hold.
+
+TABS
+Form Responses 1   written by the form; never type in it, sort it or delete a row. Its row 1 holds the headings below.
+Do not contact     Key | Channel (text / email / call / all) | Date | Exact words | Name | Asked again | Resumed for | Decided on |
+                   Line check   (Key stays in column A; the columns are the contact list's, described there. If the form's answers
+                   are in the contact list's spreadsheet, this is that spreadsheet's tab: do not make a second. If not, the contact
+                   list's tab is the master: paste each new line into this one the same day, and count the lines on both before each day's replies.)
+Working            columns A to K are formulas; L (Status) and M (Notes) are typed by you; O1 holds the column check.
+                   Do not insert, delete or sort rows on Working: each row reads the form's row of the same number, so a moved
+                   row shows another person's answer beside your Notes. To see rows in another order, use a filter view.
+
+Do not contact I2  =IF(A2&""="","",IF(OR(IFERROR(AND(OR(LEN(A2&"")=10,AND(LEN(A2&"")=11,LEFT(A2&"",1)="1")),TEXT(VALUE(A2&""),"0000000000")=A2&""),FALSE),AND(A2&""<>"",LEN(A2)<=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(A2)&REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,EXACT(A2&"",LOWER(A2&"")),LEN(A2)-LEN(SUBSTITUTE(A2,"@",""))=1,LEFT(A2,1)<>"@",ISNUMBER(SEARCH(".",MID(A2,SEARCH("@",A2)+2,200))),RIGHT(A2,1)<>".")),IF(AND(LOWER(TRIM(B2&""))<>"text",LOWER(TRIM(B2&""))<>"email",LOWER(TRIM(B2&""))<>"call",LOWER(TRIM(B2&""))<>"all"),"CHANNEL: TEXT, EMAIL, CALL OR ALL",IF(AND(TRIM(G2&"")<>"",OR(TRIM(SUBSTITUTE(F2&"",UNICHAR(160),""))="",LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(H2&"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))=LEN(H2&""))),"RESUME NEEDS THEIR WORDS AND A DATE",IF(AND(TRIM(G2&"")<>"",LOWER(TRIM(G2&""))<>"reply",LOWER(TRIM(G2&""))<>"marketing email",LOWER(TRIM(G2&""))<>"follow-ups",LOWER(TRIM(G2&""))<>"all"),"RESUMED FOR: REPLY, MARKETING EMAIL, FOLLOW-UPS OR ALL",""))),"NOT A KEY - retype"))
+(The line check is the same formula as in the contact list. Put it in row 2 of column I on the Do not contact tab and copy it down to row 2000.)
+
+FORM QUESTIONS (the heading of each answer column in Form Responses 1 is the question's title; these must match cell O1)
+A  Timestamp                       written by the form
+B  Name                            short answer, required
+C  Phone                           short answer, optional; the description says "Give at least one of phone or email"
+D  Email                           short answer, optional
+E  Town                            short answer
+F  What do you need done?          paragraph
+G  How may we contact you about this inquiry?   checkboxes, optional, nothing ticked at the start:
+                                   Text message / Phone call / Email / No contact, please
+H  News and offers                 checkboxes, optional, nothing ticked at the start: one box,
+                                   "You may also email me occasional news and offers."
+
+FORM DESCRIPTION (the notice; have an attorney check it)
+[Business] collects these details to answer this inquiry, and to send news only if you tick the last box. To have them
+corrected or removed, [reply to our message / call ______]. We do not share them.
+
+FORM WORDING LOG (when you change the form's words, copy the old words here with the date; a recorded yes means the words in force then)
+Date | What the form said then (paste it) | What changed
+
+WORKING TAB, ROW 2 (copy row 2 down to row 500 before any answer arrives; row 1 holds the headings)
+A2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",TRIM(SUBSTITUTE(INDEX('Form Responses 1'!C:C,ROW())&"",UNICHAR(160)," ")))
+B2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",TRIM(SUBSTITUTE(INDEX('Form Responses 1'!D:D,ROW())&"",UNICHAR(160)," ")))
+C2  =IF(A2="","",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2," ",""),"-",""),"(",""),")",""),".",""),"+",""))
+D2  =IF(A2="","",IF(AND(LEN(C2)=10,IFERROR(TEXT(VALUE(C2),"0000000000")=C2,FALSE)),C2,IF(AND(LEN(C2)=11,LEFT(C2,1)="1",IFERROR(TEXT(VALUE(C2),"00000000000")=C2,FALSE)),RIGHT(C2,10),"CHECK BY HAND")))
+E2  =IF(B2="","",IF(AND(LEN(B2)<=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(B2)&REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,LEN(B2)-LEN(SUBSTITUTE(B2,"@",""))=1,LEFT(B2,1)<>"@",ISNUMBER(SEARCH(".",MID(B2,SEARCH("@",B2)+2,200))),RIGHT(B2,1)<>"."),LOWER(B2),"CHECK BY HAND"))
+F2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",IF(OR(D2="",D2="CHECK BY HAND"),0,SUMPRODUCT(--(D$1:D1=D2)))+IF(OR(E2="",E2="CHECK BY HAND"),0,SUMPRODUCT(--(E$1:E1=E2))))
+G2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",IF(COUNTA('Do not contact'!$A$2001:$H$20000)>0,"LIST PAST ROW 2000 - not read",IF(SUMPRODUCT(ISNUMBER(FIND("|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|","|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|1"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|1"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))<>"")*((TRIM('Do not contact'!$F$2:$F$2000&"")="")*1000+(TRIM('Do not contact'!$F$2:$F$2000&"")<>"")))>=1000,"STOP - check list"&IF(OR(D2="CHECK BY HAND",E2="CHECK BY HAND"),"; also CHECK BY HAND",""),IF(SUMPRODUCT(ISNUMBER(FIND("|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|","|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|1"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|1"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))<>"")*((TRIM('Do not contact'!$F$2:$F$2000&"")="")*1000+(TRIM('Do not contact'!$F$2:$F$2000&"")<>"")))>0,"ASKED AGAIN - read the line"&IF(OR(D2="CHECK BY HAND",E2="CHECK BY HAND"),"; also CHECK BY HAND",""),IF(OR(D2="CHECK BY HAND",E2="CHECK BY HAND"),"CHECK BY HAND",IF(AND(D2="",E2=""),"NO CONTACT GIVEN",""))))))
+H2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",INDEX('Form Responses 1'!G:G,ROW())&"")
+I2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",IF(OR(G2<>"",ISNUMBER(SEARCH("No contact",H2))),"HOLD",IF(MID(IF(AND(D2<>"",ISNUMBER(SEARCH("Text message",H2))),", Text","")&IF(AND(D2<>"",ISNUMBER(SEARCH("Phone call",H2))),", Call","")&IF(AND(E2<>"",ISNUMBER(SEARCH("Email",H2))),", Email",""),3,40)="","HOLD",MID(IF(AND(D2<>"",ISNUMBER(SEARCH("Text message",H2))),", Text","")&IF(AND(D2<>"",ISNUMBER(SEARCH("Phone call",H2))),", Call","")&IF(AND(E2<>"",ISNUMBER(SEARCH("Email",H2))),", Email",""),3,40))))
+J2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",IF(AND(G2="",E2<>"",E2<>"CHECK BY HAND",ISERROR(SEARCH("No contact",H2)),LEN(INDEX('Form Responses 1'!H:H,ROW())&"")>0),"NEWS YES",""))
+K2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",TRIM(INDEX('Form Responses 1'!B:B,ROW())&""))
+Headings in row 1: Phone as entered | Email as entered | Phone digits | Phone key | Email key | Earlier inquiries | Do not contact |
+Channels ticked | May reply by | News | Name | Status (new, contacted, booked, not a fit) | Notes
+Add your own columns after Notes. When answers pass row 450, copy row 2 down another 500 rows.
+
+COLUMN CHECK (cell O1 on Working; blank means the form's columns are where the formulas expect them)
+O1  =IF(AND('Form Responses 1'!A1="Timestamp",'Form Responses 1'!B1="Name",'Form Responses 1'!C1="Phone",'Form Responses 1'!D1="Email",'Form Responses 1'!G1="How may we contact you about this inquiry?",'Form Responses 1'!H1="News and offers"),"","STOP - form columns have moved; fix the formulas")
+
+HOW TO READ THE COLUMNS (each is a prompt for you, never a verdict)
+Phone key / Email key   the detail as a key, or CHECK BY HAND when it is not plain
+Earlier inquiries       above 0: the same key came in before. Read both rows; do not merge or delete either
+Do not contact          STOP when either key is on the list; ASKED AGAIN when the line holds the person's own later words (this sheet
+                        never lifts a line: read it and decide by hand); CHECK BY HAND when either key is unclear (in this sheet that
+                        holds the whole row, though the rule holds only that detail's channel; you may reply on the other detail by
+                        hand, if it is plain and not on the list, and write why in Notes); NO CONTACT GIVEN when both are blank; LIST PAST ROW 2000
+                        when any cell in columns A to H of the Do not contact tab sits in rows 2001 to 20000 (those lines are not read, so the row holds)
+May reply by            Text, Call or Email only for a channel the person ticked and gave the detail for; HOLD in every other case
+News                    NEWS YES only when the box is ticked, the email is plain, Do not contact is blank and "No contact, please" is not ticked.
+                        The yes stays on this sheet until the person is a customer you have served; then it goes onto the contact list.
+                        May reply by can still say HOLD (for example when no channel was ticked): news is its own question. Blank is not a no you can rely on, and not a yes
+
+TEST ROWS (made-up answers; type them in this order into a test copy; "Timestamp" can be any date)
+Each line: number | Name | Phone | Email | Ticked in G | News box | Expect: the Working columns it should show
+1 | Test One | (555) 555-0100 | - | Text message | - | Expect: Phone key=5555550100; Earlier=0; DNC=(blank); Reply=Text; News=(blank)
+2 | Test Two | - | test2@example.com | Email | ticked | Expect: Email key=test2@example.com; Earlier=0; DNC=(blank); Reply=Email; News=NEWS YES
+3 | Test One | 555.555.0100 | - | Text message | - | Expect: Phone key=5555550100; Earlier=1; DNC=(blank); Reply=Text; News=(blank)
+4 | Test Three | (555) 555-0101 | - | Text message | - | Expect: Phone key=5555550101; Earlier=0; DNC=(blank); Reply=Text; News=(blank)
+Now add one line to Do not contact: key 5555550101, channel text, name Test Three. Then:
+5 | Test Three | 555 555 0101 | - | Text message | - | Expect: Phone key=5555550101; Earlier=1; DNC=STOP - check list; Reply=HOLD; News=(blank)
+6 | Test Four | 555-0100 ext 2 | - | Text message | - | Expect: Phone key=CHECK BY HAND; DNC=CHECK BY HAND; Reply=HOLD; News=(blank)
+7 | Test Five | (555) 555-0102 | - | Email | - | Expect: Phone key=5555550102; DNC=(blank); Reply=HOLD; News=(blank)
+8 | Test Six | - | test6@example.com, test6b@example.com | Email | - | Expect: Email key=CHECK BY HAND; DNC=CHECK BY HAND; Reply=HOLD; News=(blank)
+9 | Test Three | - | test3@example.com | Email | - | Expect: Email key=test3@example.com; DNC=(blank); Reply=Email; News=(blank)
+10 | Test Seven | (555) 555-0103 | test7@example.com | Phone call | ticked | Expect: Phone key=5555550103; Email key=test7@example.com; Reply=Call; News=NEWS YES
+11 | Test Eight | - | test8@example.com | - | ticked | Expect: Email key=test8@example.com; DNC=(blank); Reply=HOLD; News=NEWS YES
+Two gaps no formula covers: row 9 shows no STOP for a person who is on the list by phone, because the email is a different
+key; searching the Do not contact tab's Name column for "Test Three" finds them. And if you clear the Do not contact formula
+on row 5, its STOP disappears although the person is on the list: that is why a blank proves nothing.
+Then delete the form's row for Test One's first answer as the deletion steps say, and check that every row below it still shows its own answer.
+
+DAILY CHECK (the shared check, once a day; use a filter view to see new rows)
+Before you reply to any row:
+  1  O1 is blank.                                    2  Columns A to K of the row all hold their formulas (click each and read the formula bar).
+  3  Do not contact is blank and May reply by shows a channel, not HOLD. Use only a channel it lists. Three exceptions, each
+     decided by hand and written in Notes with the reason: CHECK BY HAND alone, when you reply on the other detail because it
+     is plain and not on the list; a STOP whose line names a different key and a different channel from the one you use; and an
+     ASKED AGAIN whose every line for the key you use says reply, marketing email or all in Resumed for, with a date in Decided
+     on, when you answer only what they sent, on a channel Channels ticked shows.
+  4  You searched the Do not contact tab's Name column for the person's name and read earlier rows with the same name.
+    5  The Line check column on the Do not contact tab is blank for every line (a line it flags may not be found). If the stop
+     list is in two spreadsheets, the line counts match (=COUNTA(A2:A2000) on each).
+  Any "no" or "not sure" is a hold.
+Log: Date | New rows | O1 blank? | Formulas in every new row? | Do not contact blank? | May reply by not HOLD? | Name searched? | Line check blank? | Line counts match (if two copies)? | Replied | Repeat inquiries read | STOP rows seen | New Do not contact lines | Anything odd?
+
+OFF SWITCH (settings are in the form tool; names change, so write yours down)
+Stop new answers:             ________________________________    Last tested on: ____________
+Stop the sheet filling:       ________________________________    Last tested on: ____________
+
+DELETION OR CORRECTION REQUESTS
+Date | Working row | Request | Deleted in the form tool? | Row cleared in the sheet (not deleted)? | Notes cleared? | Other copies removed? | Do not contact line kept? | Status updated?
+
+RETENTION (decide with an attorney)
+Inquiries that did not become jobs are kept for: ______     Do not contact lines are kept for: ______
+
+ACCESS (check both lists; a person added to the form is not added to the sheet, and one removed from one is not removed from the other)
+Form editors: ____________     Sheet shared with: ____________     Last checked: ______
+
+QUESTIONS FOR AN ATTORNEY OR PRIVACY PROFESSIONAL
+1  Is the form's notice enough, and is the news box's wording enough as a record of a yes?
+2  May I answer a person on Do not contact who fills in the form? Ask apart: (a) by email, to answer the inquiry they sent;
+   (b) by phone or text, when their line says all; (c) does their form count as a later yes, and to what?
+3  How long may I keep an inquiry that did not become a job, and what must I delete on request?
+4  Do my state's breach-notice and privacy laws reach a list this size?
