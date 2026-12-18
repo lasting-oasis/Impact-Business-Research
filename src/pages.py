@@ -58,17 +58,20 @@ def division(row):
     <h2>Current availability</h2><p>{escape(status)}</p>{action}</article>
     <aside><h2>Questions to consider</h2><ul>{items}</ul></aside></div></section>'''
 
-def render_all(media=None):
+def render_all(media=None, transferred=()):
     media = media or {}
     pages={'index.html':shell('index.html','Impact Business Research','Independent education and research on how businesses work.',home())}
     for row in data.DIVISIONS:
         key,name,desc,*_=row
         path=f'{key}/index.html'
+        if path in transferred:
+            continue
         pages[path]=shell(path,f'{name} · Impact Business Research',desc,division(row)+media.get(key,''))
     path='privacy/index.html'
     pages[path]=shell(path,'Privacy · Impact Business Research','How this edition handles visitor information.',
             '<article class="wrap interior prose"><a class="back" href="../index.html">← Home</a><h1>Privacy<span>.</span></h1>'
-            '<p>This edition uses no analytics, advertising, cookies, sign-in or browser storage. The illustration runs on your device. Fonts and diagrams load from the same site.</p>'
+            '<p>This edition uses no analytics, advertising, cookies or sign-in. Everything runs on your device. Fonts, scripts and diagrams load from the same site.</p>'
+            '<h2>Your progress</h2><p>The Academy keeps a record of your reading and practice in this browser’s storage, on your device. It is not sent to us or to anyone else. The Academy’s progress page shows the record and lets you clear it.</p>'
             '<h2>When you visit</h2><p>The hosting provider processes ordinary connection information, including an IP address, to deliver pages. GitHub describes its handling of visitor information in its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>'
             '<h2>Email</h2><p>The contact link opens your email application. If you send a message, your email provider transmits the address and contents you choose to include.</p></article>')
     return pages

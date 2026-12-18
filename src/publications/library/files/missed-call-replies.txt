@@ -1,0 +1,14 @@
+REPLY 1 (on a job)
+Hi, this is [business]. Sorry I missed you, I'm on a job. I'll call you back today.
+
+REPLY 2 (after hours)
+Hi, this is [business]. We're closed for today. I'll call you back tomorrow morning.
+
+REPLY 3 (with a customer)
+Hi, this is [business]. I can't talk right now. I'll call you back within the hour.
+
+STOP LIST (look a number up here before you tap a reply and before each call back)
+Phone (ten digits) | Opted out of: text / email / call / all (date, exact words)
+
+TALLY
+Date | Calls missed | Texted | Not seen in time | Called back same day

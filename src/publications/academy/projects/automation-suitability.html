@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Applied project 12: One step you might hand to a tool: does it work by hand, which part could a tool do, and what would it cost · Impact Business Research</title>
+<meta name="description" content="Automation suitability. Suggested after BB10, because its steps need both BB8 and BB10, and after project 7, whose map of one order shows the steps a tool might take over; nothing is locked">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+.rubric{display:grid;gap:1rem}.rubric-criterion{margin:0;padding:.75rem 1rem;border:2px solid var(--ink);border-radius:.5rem}.rubric-criterion legend{padding:0 .35rem;font-weight:800}.rubric-levels{display:grid;gap:.6rem;padding:0!important;list-style:none!important}.rubric-levels li{display:grid;grid-template-columns:1.5rem 1fr;gap:.15rem .5rem;margin:0!important}.rubric-levels input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}.rubric-levels label{cursor:pointer}.rubric-feedback{grid-column:2;color:var(--ink-soft);font-size:.92rem}.rubric-self{font-size:.9rem;color:var(--ink-soft)}.worksheet input{width:100%;min-width:8rem;min-height:2.5rem;padding:.3rem .5rem;border:2px solid var(--ink);border-radius:.4rem;font:inherit}@media print{.worksheet input{border-width:0 0 1px;border-radius:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/projects.html">Projects</a> <span aria-hidden="true">›</span> <span aria-current="page">Applied project 12</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Project</span><span class="tag state">A draft, reviewed by no person</span><span class="tag state">Early edition, still under review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">One step you might hand to a tool: does it work by hand, which part could a tool do, and what would it cost</h1>
+    <p class="phead-sum">Automation suitability. Suggested after BB10, because its steps need both BB8 and BB10, and after project 7, whose map of one order shows the steps a tool might take over; nothing is locked</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<p>A project applies what the lessons teach to one business: your own, one you work in, one you plan, or the made-up business each project describes. You work on paper or in your own file. This page keeps nothing you write, and your work is never counted as evidence of understanding: you read it against the rubric yourself.</p>
+<h2 id="objectives">Objectives</h2>
+<p>You will use ideas from two foundation lessons on a real business:</p>
+<ul><li>Write one step you are tempted to hand to a tool as a process, run it by hand from the page, and say whether it is steady enough to hand on or must be fixed by hand first.</li><li>Mark which lines of the step are recording, calculating or sending and which are judging, and name what a tool would not be given, where its rule would not fit and what doing the step by hand lets you notice.</li><li>Test the step against the four conditions as gates, count what it would cost in checking, fixing, keeping in step, the tool’s price and a mistake that gets through, and write a decision with what would change it.</li><li>Plan a trial of the one change you decide on: a figure from before, what you expect, one change, a second number beside the first, and a rule to keep or undo it.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<p>Read <a href="../../academy/lessons/processes-and-systems.html">Processes and systems</a> and <a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a> first, or at least their made-up examples. If you did project 7, keep its map of one order beside you: the step you choose may be one of its lines. If you kept the one-week log of guide AI2, start from it.</p>
+<p>You need paper or a file of your own, and the records the step already leaves: a notebook, messages, a list, a sheet. Nothing is switched on in this project. You may end it with "automate nothing yet", and that is a full answer.</p>
+<p>Plan for about two hours, in two sittings: the first to choose the step and write its page, the second, after you have done the step by hand from the page at least three times, to mark it, test it, count its cost and plan the trial.</p>
+<h2 id="the-business-you-work-on">The business you work on</h2>
+<p>Use your own business, or one you work in and know from the inside, with the owner’s agreement. Choose a step you do yourself, or one you watch done. For a business you plan, choose a step you will do every week and mark each line you have not yet done as a plan; you cannot run a planned step by hand, so for step 3 write what you would count on the first three runs. Leave customers’ names and details off your page.</p>
+<p>If you have no business to use, use the same made-up business as in the earlier projects. Below are the facts this project needs. Choose one of the three steps she is weighing. If you did project 11 on her orders, choose the price replies or the office invoices here, so that you do not hand in the same noticing work twice. Where a rubric row asks for something the box does not give, such as runs by hand or a count, name the record that would give it and what you would count (for example, "compare each October notebook entry with its message and count the differences"); a named record and count meets that part of the row. Mark every figure you estimate yourself as an estimate.</p>
+<div class="box example"><p class="box-title">Made-up example</p><p>The business, its owner and everything about it are invented.</p>
+<p>Wren makes balloon garlands, bouquets and table pieces for birthday parties, baby showers and small office events.</p>
+<p>Every piece is made on the morning of the day it is collected or delivered, because a balloon filled with helium sags within a day or two.</p>
+<p>Customers send a message with the date, the colors and the words they want printed; Wren replies with a price worked out in her head and writes the order in a spiral notebook.</p>
+<p>In a made-up example, her October messages hold 38 requests for a price; she gave a price to 34 and 22 became orders in her notebook.</p>
+<p>In a made-up example, answering a request and working out its price takes her about 5 minutes.</p>
+<p>For a Saturday delivery Wren copies the spelling, colors, date, address and promised arrival time from the customer’s message into her notebook beside the price.</p>
+<p>She copies the spelling onto a slip, makes the garland on Saturday morning and gives Ansel the piece and the torn-out slip with the address added.</p>
+<p>The office customers pay by bank transfer after she sends them a handwritten invoice, usually between one and three weeks after the event.</p>
+<p>In September one office customer paid 41 days after the event, after two reminders.</p>
+<p>Last month two customers were unhappy: one garland had the wrong spelling of a child’s name, and one delivery arrived after the party had started.</p>
+<p>She is weighing three steps that a tool might take over: answering each request for a price, copying each order from its message into her notebook (and onto a slip for a Saturday delivery), and writing and chasing the office invoices.</p>
+<p>None of the steps she is weighing is written down; she does each from memory.</p>
+<p>In a made-up example, writing an order into her notebook from a message takes her about 3 minutes, and copying a slip for a Saturday delivery takes about 2 more.</p>
+<p>She has not counted how many of her orders are Saturday deliveries.</p>
+<p>In a made-up example, in October she wrote 3 office invoices, each taking about 10 minutes, and 2 reminders, each taking about 5 minutes.</p>
+<p>Twice in October, while copying an order, she saw that the message gave the child’s name two ways, and asked the customer which was right before she made the piece.</p>
+<p>She has never counted how often a slip differs from the message it was copied from.</p>
+<p>A form on her page could ask for the date, the colors, the words to print and the address in the same order every time and put each request in a sheet; in a made-up example, the form tool costs $8 a month.</p>
+<p>Her messaging app can send one fixed reply at once to every new message, at no cost, and she has not set it up.</p>
+<p>Her bank’s app can send an invoice by email, show when the transfer has arrived and send a reminder on a day she sets, at no cost beyond her account.</p>
+<p>She has not checked which rules apply to a business like hers.</p></div>
+<h2 id="steps">Steps</h2>
+<ol><li><strong>Choose one step.</strong> Take one step you repeat at least weekly and are tempted to hand to a tool, from your log, your map or your week. Write why it tempts you: the minutes, a mistake it lets through, a time it was forgotten, or a tool someone offered. Choose from your own week, not from a tool’s list of features.</li><li><strong>Write the step as a process.</strong> Give it the five parts of lesson BB8: the trigger that starts it, the steps as numbered lines in order, the output that exists afterwards, the owner who answers for it, and the check that shows it was done right. If you cannot write a line the same way twice, mark it.</li><li><strong>Run it by hand from the page.</strong> Do the step from the page, the same way, at least three times (or for two weeks). Each time, write the minutes it took, anything that differed from the page, and any mistake and when it was found. Where a run shows a missing or unclear line, change the page and date the change. Then say whether the step is steady enough to hand on. If it is not, the answer for now is to fix it by hand, and you go on to step 4 only to see which part varies.</li><li><strong>Mark each line.</strong> Beside each numbered line, write recording, calculating, sending or judging. A tool may take only the first three. Then, for the step as a whole, write one thing a tool would not be given, one case where the rule it would follow does not fit, and one thing you notice because you do the step by hand, with who would notice it once a tool does the line. An AI tool is marked the same way: what it writes fresh is judged by a person before it goes out. Before an AI tool sees any of your records, read the IBR house rule under "How this is checked".</li><li><strong>Test the four conditions as gates.</strong> For the step, or for the part a tool would take: frequent, well defined, easy to check, low in harm. Score each as guide AI2 does, with its stricter reading of low harm: a person’s approval before the step acts does not make it low in harm, because a step that waits for approval is not yet running on its own. Put the evidence from your runs beside each score. Any 0 means "not now", and says what to fix. Then read the choosing rules of guide AI2 (money or card details, a decision about a person, new words nobody reads first, contacting people who have not agreed) and mark any the step meets.</li><li><strong>Count the full cost, and decide.</strong> Write the minutes a week now, from your runs; the minutes a week of checking the tool, fixing its mistakes and keeping it in step when the step changes; what remains saved; the minutes to set it up and the weeks to pay them back; the tool’s price; and what a mistake that gets past your checks would cost. Then write one decision: hand the step on, hand on only one part, or automate nothing yet. Add what would change your mind.</li><li><strong>Plan the trial of the one change.</strong> Take your before figure from the runs of step 3, with its range. Write the figure you expect after the change, before you make it. Change only the one part. Name a period like the one before, a second number to read beside the first for what the change could cost, the rule to keep or undo it, and the date you will decide. If your decision is "automate nothing yet", plan the trial of the change you make by hand instead.</li><li><strong>List the questions about rules, without answering them.</strong> If the step messages customers, holds their details or moves money, list in three parts, federal, state and local, what you would need to find out before a tool does it. Mark each line "known" (you hold a document that answers it) or "believed". Do not decide here whether anything applies; see "Where rules apply".</li></ol>
+<h2 id="what-you-produce">What you produce</h2>
+<ul><li>A one-page process for the step, with its five parts and the dated changes your runs led to.</li><li>A tally of at least three runs by hand: minutes, what differed, any mistake and when it was found.</li><li>The page’s lines marked recording, calculating, sending or judging, with what a tool would not be given, where its rule would not fit, and what doing it by hand lets you notice.</li><li>A scoring sheet for the four conditions, the choosing rules marked, the full cost, and a written decision with what would change it.</li><li>A plan for one trial, with its before figure, expected figure, second number, period, rule and date.</li><li>If the step touches customers or money, a list of questions in three parts (federal, state, local), each marked known or believed.</li></ul>
+<h2 id="worked-example">Worked example</h2>
+<p>This is one defensible answer for Kofi’s bakery stall, written as a learner might write it, on the Tuesday ingredient order of guide <a href="../../academy/guides/track-stock-and-reorder.html">Track stock and reorder</a> and lesson BB8. It shows the shape of the work, not the only right answer.</p>
+<div class="box example"><p class="box-title">Made-up example</p><p>Kofi’s bakery stall, his four Tuesdays and every figure are invented.</p>
+<p><strong>1. The step.</strong> Tuesday’s ingredient order for Saturday’s bake. It tempts me because the supplier offers to send last week’s order again every Tuesday unless I change it by Monday evening, and working it out takes me about 20 minutes. These four Tuesdays come before I took up the stock guide’s sheet.</p>
+<p><strong>2. The page.</strong> <em>Trigger:</em> Tuesday morning, before I order. <em>Lines:</em> (1) read Saturday’s tally of loaves left; (2) set this Saturday’s batches (at most 8, the oven’s limit) and add 1 safety batch; (3) count the shelf, item by item; (4) read the butter’s use-by date against next Saturday’s bake; (5) work out each item: (batches + safety) × what a batch uses, less the shelf and anything on order, rounded up to a whole pack; (6) type the order into the supplier’s order page; (7) write the order in my book. <em>Output:</em> an order sent and a line in my book. <em>Owner:</em> me. <em>Check:</em> I tick the delivery against the line in my book, and on Saturday I compare batches baked with the plan.</p>
+<p><strong>3. Four Tuesdays by hand from the page.</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Worked example, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Tuesday</th><th scope="col">Batches planned</th><th scope="col">Minutes to work out (line 5)</th><th scope="col">What differed from the page</th></tr></thead><tbody><tr><th scope="row">1</th><td>6</td><td>22</td><td>nothing; flour (6 + 1) × 10 lb = 70 lb, less 20 lb on the shelf, 50 lb, 2 bags of 25 lb</td></tr><tr><th scope="row">2</th><td>6</td><td>18</td><td>the butter’s date would pass before next Saturday’s bake, so no safety batch of butter</td></tr><tr><th scope="row">3</th><td>5</td><td>20</td><td>rain forecast; I rounded the seeds down, one pack short, found Friday evening and bought in a shop</td></tr><tr><th scope="row">4</th><td>7</td><td>20</td><td>a school fair beside the market</td></tr></tbody></table></div>
+<p>Working out took 18 to 22 minutes, 20 on average; the whole Tuesday takes about 45 (5 to plan, 15 to count, 20 to work out, 5 to send). One line short in four Tuesdays. Changed after Tuesday 3: line 5 now ends "round up, never down", and the check gained "read each line’s rounding before sending". The arithmetic ran the same way every time; the plan and the butter did not. Steady enough to hand on line 5, not lines 2 and 4.</p>
+<p><strong>4. The lines marked.</strong> Recording: 1, 3, 7. Calculating: 5. Sending: 6. Judging: 2 and 4. Line 3 is recording that only I can do, by looking at the shelf. A tool would not be given a bag that split on the shelf unless I type it in. Its rule adds a safety batch of butter every week, which did not fit Tuesday 2. Counting the shelf by hand is when I see the dates and a damp bag; I keep counting, so I keep noticing.</p>
+<p><strong>5. The four conditions.</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Worked example, table 2, scrolls sideways if wide"><table><thead><tr><th scope="col">Option</th><th scope="col">Frequent</th><th scope="col">Well defined</th><th scope="col">Easy to check</th><th scope="col">Low harm</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">The supplier repeats last week’s order</th><td>1: once a week</td><td>1: the sums are fixed, but 3 of my 4 Tuesdays differed from the week before</td><td>1: a wrong line shows only when I tick the delivery, two days before the bake</td><td>0: a short line can leave a batch of 20 loaves unbaked</td><td>Not now; and it spends money, a choosing rule</td></tr><tr><th scope="row">The stock guide’s sheet works out line 5; I read it and send</th><td>1</td><td>2: the same sums each run</td><td>2: I work the flour line by hand once a week and compare</td><td>0: a wrong line still leaves a batch unbaked; my reading before I send does not count here, since a step that waits for my approval is not running on its own</td><td>Not now as automation, and not automation anyway, since I decide each time; worth counting as a tool I use by hand</td></tr></tbody></table></div>
+<p><strong>6. The full cost of the sheet, and the decision.</strong> Now: 20 minutes a week. With the stock guide’s sheet, whose fixed-order-day line works out each item and its packs and rounds up: 4 to type the counts and the plan, 2 to read the lines. Checking: 2 (the flour line by hand). Fixing its mistakes: none counted yet, since it has not run; I allow about 10 minutes each time the flour check disagrees, which I guess at once in ten Tuesdays, about 1 a week. Keeping in step: about 15 minutes when a pack size or a recipe changes, about three times a year, about 1 a week. Saved: 20 − 6 − 2 − 1 − 1 = 10 minutes a week. Set-up: about 40 minutes to copy the sheet’s fixed-order-day columns and type in each item, what a batch uses and its pack size, paid back in about 4 weeks. Price: nothing added, a sheet program I already have. A mistake that gets past: a batch use or a pack size typed wrong leaves up to a batch of 20 loaves unbaked; the sheet rounds up, so Tuesday 3’s rounding cannot happen again. <em>Decision:</em> automate nothing yet, since the repeat order fails a gate and so does the sheet as automation. For line 5 I take up the stock guide’s sheet as a calculating aid, which I read and send myself; lines 2, 3, 4 and 6 stay by hand; no repeat order. <em>What would change it:</em> if the plan and the butter stay the same for eight Tuesdays running, I look at the repeat order again, with a Monday look before it goes.</p>
+<p><strong>7. The trial.</strong> <em>Before:</em> four Tuesdays by hand, working out 18 to 22 minutes, 20 on average, and one line short. <em>Expected, written now:</em> working out plus the flour check under 10 minutes (6 + 2 = 8), and no more lines short or over than by hand. <em>One change:</em> line 5 only; planning, counting, the butter and sending stay as they are. <em>Period:</em> the next four Tuesdays; a fair or holiday week is noted beside its row. <em>Second number:</em> lines short or over, found at the delivery or at the bake, beside the minutes. <em>Keep</em> if working out plus the check averages under 10 minutes and no more than one line is short or over; <em>undo</em> if two are, or if a formula mistake reaches the supplier. <em>Decide:</em> on the fourth Tuesday.</p>
+<p><strong>8. Questions.</strong> None on messages or customers’ details: the step sends no message to a customer and holds no customer’s details. It does spend money, by the order I send myself, as my orders by hand always have, and the sheet changes none of that. Whether a supplier order kept on a sheet changes which records I keep is on my list for my accountant, marked believed.</p></div>
+<p>What makes this a reasonable answer, and where it reaches "Shown" on each of the rubric’s four criteria: the step has its five parts, was run by hand four times with minutes, differences and a mistake with when it was found, the page was changed after a run, and the answer says which lines are steady enough to hand on (criterion 1); every line is marked, only recording, calculating and sending go to the tool, and it names what the tool would not be given (the split bag), where its rule does not fit (Tuesday 2’s butter) and what counting by hand lets him notice, with who keeps noticing (criterion 2); both options are scored as gates with evidence, a choosing rule is marked, the full cost names checking, fixing, keeping in step, set-up, payback, price and a mistake that gets past, and the decision, "automate nothing yet", says what would change it (criterion 3); the trial has the before figure with its range, an expected figure written first, one change, a like period, a second number, a keep or undo rule and a date (criterion 4). It extends the stock guide’s Tuesday order and lesson BB8’s count-to-bake chain, and takes up the stock guide’s own sheet; the four Tuesdays, the minutes, the supplier’s repeat order and the set-up are new.</p>
+<h2 id="how-this-is-checked">How this is checked</h2>
+<p>This project has no single right answer, and nothing here checks it for you. You compare your work with the rubric below yourself. What you find is self-reported, and it is never counted as evidence of understanding. Whether you hand a step to a tool, and which tool, is your own decision; nothing here recommends one.</p>
+<p><strong>IBR house rule:</strong> never type anything that identifies a customer or their home into an AI assistant, and do not connect one to records that hold such details, such as your inbox, calendar, messages or customer list. It is stricter than the law, because a beginner cannot judge a provider’s terms.</p>
+<h2 id="rubric" tabindex="-1">Rubric</h2><div class="rubric" id="rubric-automation-suitability"><p class="rubric-reading">Read each criterion on its own and find the row that matches your work. If your work does more than the "In part" row describes but not everything the "Shown" row names, it is at "In part" for that criterion. If your work fits no row, or parts of two, take the lower one. Nothing is added up.</p><fieldset class="rubric-criterion"><legend>1. The step works by hand first</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-automation-suitability-1-1-the-step-works-by-hand-first" id="rubric-automation-suitability-1-1-the-step-works-by-hand-first-not-yet" value="Not yet"><label for="rubric-automation-suitability-1-1-the-step-works-by-hand-first-not-yet"><b>Not yet.</b> Names a step to hand to a tool, but has no written page of it, or a page without a trigger or a check, and no run by hand.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Write the step’s trigger, numbered lines, output, owner and check before you look at any tool.</p></li><li><input type="radio" name="rubric-automation-suitability-1-1-the-step-works-by-hand-first" id="rubric-automation-suitability-1-1-the-step-works-by-hand-first-in-part" value="In part"><label for="rubric-automation-suitability-1-1-the-step-works-by-hand-first-in-part"><b>In part.</b> Writes the step with its five parts, but has not run it by hand from the page, or ran it without writing the minutes and what differed, or judges a tool for a step whose runs varied.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Do the step from the page at least three times and write each run down, then change the page where a run shows a gap.</p></li><li><input type="radio" name="rubric-automation-suitability-1-1-the-step-works-by-hand-first" id="rubric-automation-suitability-1-1-the-step-works-by-hand-first-shown" value="Shown"><label for="rubric-automation-suitability-1-1-the-step-works-by-hand-first-shown"><b>Shown.</b> Writes the five parts; records at least three runs by hand from the page (or, for the made-up business or a business you plan, names the record and the count that would show them), each with minutes, what differed and any mistake with when it was found; dates each change the runs led to; says which lines are steady enough to hand on and which must be fixed by hand first.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>Run the changed page once more before anything is switched on, and keep the tally as your before figure.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>2. Which part a tool could do</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-automation-suitability-2-2-which-part-a-tool-could-do" id="rubric-automation-suitability-2-2-which-part-a-tool-could-do-not-yet" value="Not yet"><label for="rubric-automation-suitability-2-2-which-part-a-tool-could-do-not-yet"><b>Not yet.</b> Says a tool could or could not do the step as a whole, without dividing it into its lines.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Mark each numbered line of the page as recording, calculating, sending or judging.</p></li><li><input type="radio" name="rubric-automation-suitability-2-2-which-part-a-tool-could-do" id="rubric-automation-suitability-2-2-which-part-a-tool-could-do-in-part" value="In part"><label for="rubric-automation-suitability-2-2-which-part-a-tool-could-do-in-part"><b>In part.</b> Marks the lines, but gives a judging line to the tool, or does not say what the tool would not be given, where its rule would not fit, or what doing the step by hand lets you notice.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Name one case from your runs where the tool’s rule would have been wrong, and one thing your hands or eyes caught.</p></li><li><input type="radio" name="rubric-automation-suitability-2-2-which-part-a-tool-could-do" id="rubric-automation-suitability-2-2-which-part-a-tool-could-do-shown" value="Shown"><label for="rubric-automation-suitability-2-2-which-part-a-tool-could-do-shown"><b>Shown.</b> Marks every line as recording, calculating, sending or judging and gives the tool only the first three; names one thing the tool would not be given, one case where its rule would not fit, and one thing done by hand lets the owner notice, with who keeps noticing it once a tool does the line.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>Write the noticing job into the page as a line of its own, so that it is not lost when the line changes hands.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>3. The conditions and the full cost</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost" id="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost-not-yet" value="Not yet"><label for="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost-not-yet"><b>Not yet.</b> Decides from what a tool offers or from the minutes it would save alone, with no condition tested.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Score the four conditions from your runs before you count any minutes.</p></li><li><input type="radio" name="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost" id="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost-in-part" value="In part"><label for="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost-in-part"><b>In part.</b> Scores the four conditions or counts the minutes, but adds the scores into a total, or leaves out checking, fixing or keeping in step, the tool’s price, or what a mistake that gets past would cost, or writes no decision.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Treat any 0 as "not now", count the three kinds of looking after the tool, and write the decision with what would change it.</p></li><li><input type="radio" name="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost" id="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost-shown" value="Shown"><label for="rubric-automation-suitability-3-3-the-conditions-and-the-full-cost-shown"><b>Shown.</b> Scores each condition as a gate with evidence from the runs and marks any choosing rule; counts minutes now less checking, fixing and keeping in step, with set-up and weeks to pay back; names the tool’s price and what a mistake that gets past would cost; writes a decision, which may be one part only or "automate nothing yet", with what would change it.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>Put the date you will look again beside the decision, and the figure that would reverse it.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>4. A trial with a rule to keep or undo</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo" id="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo-not-yet" value="Not yet"><label for="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo-not-yet"><b>Not yet.</b> Plans to switch the change on and see how it goes, with no figure from before it.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Take your before figure from the runs by hand, with the highest and lowest.</p></li><li><input type="radio" name="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo" id="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo-in-part" value="In part"><label for="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo-in-part"><b>In part.</b> Gives a before figure and an expected one, but changes more than one part at once, or names no period, no second number or no rule for keeping or undoing.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Change one part only, and write the second number and the rule before the first run.</p></li><li><input type="radio" name="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo" id="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo-shown" value="Shown"><label for="rubric-automation-suitability-4-4-a-trial-with-a-rule-to-keep-or-undo-shown"><b>Shown.</b> Gives the before figure from the runs with its range; writes the expected figure before the change; changes one part only; names a period like the one before, a second number read beside the first for what the change could cost, the rule to keep or undo, and the date to decide.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>When the period ends, write the result beside the expectation, whichever way it went.</p></li></ul></fieldset><p class="rubric-self">Choosing a level is for you only: this page does not keep, send or count it, and it is gone when you leave the page.</p></div>
+<h2 id="resources">Resources</h2>
+<ul><li><a href="../../academy/lessons/processes-and-systems.html">Processes and systems</a> gives the five parts of a process and why a step works by hand before it is automated.</li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a> gives the improvement loop, what a tool does well and cannot do, the four conditions and the cost of supervision.</li><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decide what to automate first</a> and its <a href="../../library/index.html#automation-scoring-sheet">Automation scoring sheet and decision record</a> give the log, the scoring sheet, the choosing rules and the decision record.</li><li><a href="../../academy/guides/write-down-your-three-main-jobs.html">Write down how you do your three main jobs</a> and its <a href="../../library/index.html#job-procedure">Job procedure</a> show how to write and test the page.</li><li><a href="../../academy/guides/track-stock-and-reorder.html">Track stock and reorder</a> and its <a href="../../library/index.html#stock-sheet">Stock sheet and weekly count</a> give the Tuesday order that the worked example starts from.</li><li><a href="../../academy/guides/check-what-an-automation-is-doing.html">Check what an automation is doing</a> and its <a href="../../library/index.html#automation-check">Automation check sheet</a> set how a step is checked once a tool does it.</li><li><a href="../../academy/guides/appointment-reminders.html">Appointment reminders</a> and its <a href="../../library/index.html#appointment-reminders">Appointment reminder wording and consent record</a> show the questions a tool that messages customers raises.</li></ul>
+<h2 id="where-rules-apply">Where rules apply</h2>
+<p>This project names no rule and decides nothing about whether one applies to your business. Step 8 only lists questions, in three parts, so that someone who knows the rules can read them quickly. A tool that sends messages to customers, keeps their details or moves money can bring duties that a person doing the same step by hand also has, and some that differ when a machine sends them; these differ by level of government and from place to place.</p>
+<ul><li><strong>Federal (United States).</strong> Write what you would need to know about sending texts, calls or email to customers by a tool, and whether each customer must have agreed to them, and how; about keeping records of payments and invoices; and about card details, if the step touches them.</li><li><strong>State.</strong> Write your questions about state rules on messages to customers and on keeping and protecting customers’ details. Rules differ from state to state.</li><li><strong>Local.</strong> Write any question about city or county rules that touch the step, such as the records a business must keep. Rules differ from place to place, even within a state.</li></ul>
+<p>Mark each line known or believed. Take the list to an attorney who knows these rules, or ask your state’s consumer office, before a tool sends anything to a customer; take questions on records of payments to an accountant. Outside the United States, keep the same three parts for whichever levels of government apply where you work.</p>
+<h2 id="what-this-site-keeps">What this site keeps</h2>
+<p>This site keeps nothing you write for the project and sends nothing anywhere. The page has no saving form. Work on paper or in your own file; you need not upload anything, and your page can leave customers out. If a later version lets you mark the project done, only that mark stays in this browser, and it holds nothing about your business or its customers.</p>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>What it is</dt><dd>Applied project, on one business</dd><dt>Time</dt><dd>About 2 hours in two sittings, with at least three runs of the step by hand between them</dd><dt>Where it applies</dt><dd>Us-mixed</dd><dt>Records</dt><dd>Nothing: this page keeps nothing you write</dd><dt>Status</dt><dd>A draft; no person has reviewed it</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#objectives">Objectives</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-business-you-work-on">The business you work on</a></li><li><a href="#steps">Steps</a></li><li><a href="#what-you-produce">What you produce</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#how-this-is-checked">How this is checked</a></li><li><a href="#rubric">Rubric</a></li><li><a href="#resources">Resources</a></li><li><a href="#where-rules-apply">Where rules apply</a></li><li><a href="#what-this-site-keeps">What this site keeps</a></li></ol></nav>
+<section class="panel"><h2>Lessons it draws on</h2><ul><li><a href="../../academy/lessons/processes-and-systems.html">Processes and systems</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a></li></ul></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Project revision r2. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+
+</body>
+</html>

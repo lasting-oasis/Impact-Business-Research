@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Simple contracts and intake forms, and when to pay an attorney · Impact Business Research</title>
+<meta name="description" content="Write an intake form that asks only what the job needs, decide your business terms in plain words, list the questions only an attorney can answer, and know which moments are worth paying an attorney for. Every clause here is an example to discuss with an attorney, never a form to sign.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-formation">Formation, law and compliance</a> <span aria-hidden="true">›</span> <span aria-current="page">Simple contracts and intake forms, and when to pay an attorney</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Template</span><span class="tag">Formation, law and compliance</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Simple contracts and intake forms, and when to pay an attorney</h1>
+    <p class="phead-sum">Write an intake form that asks only what the job needs, decide your business terms in plain words, list the questions only an attorney can answer, and know which moments are worth paying an attorney for. Every clause here is an example to discuss with an attorney, never a form to sign.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Write an intake form that asks a new customer only what you need to quote and do the job, with permissions as separate questions. Write how your business actually works, topic by topic, in your own plain words. Sort what you can decide yourself from what only an attorney can answer, and take both to an attorney licensed in your state, so that the time you pay for goes on the questions that need one. Tell which later moments are worth paying an attorney for again.</p>
+<p><strong>This guide is not a contract and gives no legal advice.</strong> Every clause and outline below is an example to discuss with an attorney, never a form to sign. Do not copy any of it into an agreement and ask a customer to sign it.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>The lesson <a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a> calls the moment a promise becomes instructions the hand-over, and names what goes wrong there: scope creep, work that grows past what was agreed, and the gap between what a customer expected and what they got. A written quote is the simplest hand-over. A written agreement goes further: it says what happens when something changes, is cancelled, is damaged or is not paid, while both sides still agree.</p>
+<p>The lesson <a href="../../academy/lessons/informal-and-formal.html">Informal and formal: when activity becomes a business</a> puts written agreements in the protection layer, the one that keeps a bad day from ending the business. The same lesson sorts questions into three kinds: those only you can answer, those the office that keeps a rule can answer, and those that need a professional’s judgment because a wrong answer is costly or hard to undo. A customer agreement holds all three. What you include and when you are paid are yours. Whether a cancellation right applies to you is a fact about a rule. What a clause on damage or deposits should say is an attorney’s.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>An agreement records the hand-over.</strong> It says what is included and what is not, how a change is agreed and priced, when payment is due, and what happens if either side stops. Most of it is your business decisions, written plainly.</li><li><strong>The decisions are yours; the wording is an attorney’s.</strong> You know how you work. An attorney licensed in your state knows what your state’s law adds, what a clause would mean in a dispute and what must be in it. Arriving with your decisions written and your questions listed is the preparation; the attorney approves the wording.</li><li><strong>A quote may already be an agreement.</strong> The original guide’s caution stands: a quote that a customer accepts can create obligations for both of you, even without a document called a contract. How your quote and any agreement refer to each other is a question for the attorney, with your quote (<a href="../../academy/guides/quote-template.html">A quote template</a>) in hand.</li><li><strong>Collect only what the job needs.</strong> The lesson <a href="../../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a> names this <em>data minimization</em>. The FTC’s guide to protecting personal information (read 10 December 2026) puts it as "Keep only what you need for your business", and its last principle is to plan for a security incident. A form that asks for a date of birth or an account number collects something you must then protect and never use.</li><li><strong>Some rules apply whatever you write.</strong> Two federal examples follow. Neither is the whole law, and your state can add more.</li><li><strong>The Cooling-Off Rule.</strong> The FTC’s consumer page (read 10 December 2026) says that some sales made at the buyer’s home, workplace or dormitory, or at a seller’s temporary location such as a hotel room, convention center, fairground or restaurant, carry a right to cancel for a full refund until midnight of the third business day after the sale. Saturday counts as a business day; Sunday and federal holidays do not. The page says it does not cover sales under $25 made at the buyer’s home or under $130 at temporary locations. The rule’s own text (16 CFR 429.0(a), the eCFR’s unofficial copy, up to date as of 8 December 2026) states the line more widely: $25 or more for a sale at the buyer’s residence and $130 or more for a sale made anywhere else, a workplace included. Where it applies, the seller must tell each buyer of the right to cancel at the time of sale (429.1 opens "In connection with any door-to-door sale, it constitutes an unfair and deceptive act or practice for any seller to:", and 429.1(e) reads "Fail to inform each buyer orally, at the time the buyer signs the contract or purchases the goods or services," "of the buyer’s right to cancel"; the eCFR copy, read 10 December 2026), and gives a dated receipt or contract that explains the right, and two copies of a cancellation form.</li><li><strong>What decides whether it reaches your jobs.</strong> Three conditions on the same pages matter more to a home-service business than the figures. The rule covers goods or services bought "primarily for personal, family, or household purposes" (429.0(b)); the page leaves out sales "not mainly for personal, family, or household use", so a booking by a landlord or property manager raises the question whether it is a consumer sale. The rule applies even when the customer asked for the visit: 429.0(a) includes sales "in response to or following an invitation by the buyer", and the page says it "also applies when you invite a salesperson to make a presentation in your home". And the exceptions have conditions of their own. One covers a sale made because the buyer asked the seller to visit the home for repair or maintenance, but only "on your personal property" (the page’s words; 429.0(a)(5) says "repairing or performing maintenance upon the buyer’s personal property"), and an item sold beyond that request is still covered. Another covers an emergency the buyer started, with a handwritten, signed and dated waiver. Whether a clean, a bake or any other job is maintenance on the buyer’s personal property, and so whether an exception reaches yours, is for an attorney to decide. The figures help you see whether to ask; they do not decide it.</li><li><strong>A yes that comes later.</strong> Many customers look at a job in their home and say yes afterward, by text or phone. The rule’s words bear on that case in two places, and IBR decides nothing about it. 429.0(a) speaks of a seller who "personally solicits the sale" and of a "buyer’s agreement or offer to purchase" made "at a place other than the place of business of the seller". Exception (4) in the same paragraph leaves out a sale "Conducted and consummated entirely by mail or telephone; and without any other contact between the buyer and the seller" "or its representative prior to delivery of the goods or performance of the services" (the eCFR copy, read 10 December 2026; the tool gave the words in pieces). Whether a yes sent by text after a visit in the home is a sale made in the home, a sale made by mail or telephone, or neither, and whether a text counts as mail or telephone, is a question for an attorney.</li><li><strong>The Consumer Review Fairness Act.</strong> The FTC’s page for businesses (read 10 December 2026) says the Act makes it illegal to use a contract provision that bars or restricts a customer’s review, imposes a penalty or fee for a review, or makes a customer give up intellectual property rights in a review, and that the FTC and state attorneys general enforce it. The page names exceptions, such as a review with confidential or private information. So an agreement has no clause about reviews unless an attorney says one is needed.</li><li><strong>Only true statements about insurance and licenses.</strong> If a form or an agreement mentions insurance or a license, it must match what you hold today. They are different things.</li><li><strong>When to pay an attorney</strong> is the same test the lesson BB7 gives: what would a wrong answer cost, and could it be undone? The table in the steps names the moments IBR suggests. IBR gives no figure for what an attorney charges; ask before the meeting what it will cost and what you will get.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Know what you sell: the jobs you do, what each includes and what it does not (<a href="../../academy/guides/service-sheet.html">A menu or service sheet customers can read</a>).</li><li>Know how you price and quote: a fixed quote or an estimate, and how long the price holds (<a href="../../academy/guides/quote-template.html">A quote template</a>).</li><li>Collect two or three past quotes or messages where a customer was surprised. The surprises show what the agreement must cover.</li><li>Know where intake answers will be kept. <a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a> is one place for the contact details; a job’s answers can live with the job.</li><li>Write down where and how you usually agree a job: in the customer’s home, at a stall, by text, by phone or online. Two of the questions below depend on it.</li></ul>
+<h2 id="steps">Steps</h2>
+<p><strong>Decide first.</strong></p>
+<p><em>Which questions are mine, and which are an attorney’s?</em> Go through the topics in the template. Next to each, write your answer in your own words, or "Question for attorney" if the answer depends on what the law says or a wrong answer would be costly or hard to undo.</p>
+<p><em>Where do my customers say yes?</em> If it is ever in their home, at their workplace or at a place that is not your usual place of business, or they say yes later by text or phone after you visited, the cancellation question in step 6 is one to ask, even if the customer asked you to come.</p>
+<p><strong>Then the documents.</strong></p>
+<ol class="checks"><li><strong>Write your intake questions.</strong> Ask only what you need to quote and do the job: a name, whether they are the owner, tenant or property manager, how to reach them, the job address, what they want done, whether you will need a key or code, pets or anything about access, and the best time. For each question, write what you use it for. Cut any you cannot answer for, such as a date of birth or an account number.</li><li><strong>Ask permissions separately.</strong> Two yes or no questions, neither ticked in advance: may we text you about this job, and may we photograph the finished work for our own records. Using a photo in advertising needs its own permission, as <a href="../../academy/guides/usable-phone-photos.html">Take usable photos with a phone</a> and <a href="../../academy/guides/collect-three-testimonials.html">Collect three testimonials</a> say.</li><li><strong>Decide where the answers are kept and who can see them.</strong> A locked phone and one folder is enough to start. Keep keys and codes apart from the job record: arrange them in person or by a direct message, delete a code when the job ends and return keys the same day. Never write a door or alarm code on the form. <strong>IBR house rule, stricter than the law:</strong> nothing that identifies a customer goes into an AI assistant, so a question about your terms goes to an assistant, if at all, with no customer in it.</li><li><strong>Write your business terms, topic by topic,</strong> in the template: what is included and not, how changes are agreed and priced, price, when payment is due, cancellation by either side, deposits, access, materials, damage and complaints, how long intake answers are kept. Write what you do now, not what you think sounds formal.</li><li><strong>Mark every question for the attorney.</strong> Some are always theirs: any charge if a customer cancels, any deposit and its refund, what to say about damage and liability, who may authorize work when the person who books is not the owner, and how the quote and the agreement fit together.</li><li><strong>Check whether a right to cancel may apply,</strong> using the figures and conditions above: where you agree jobs, including a yes sent later by text or phone after a visit, whether the price is over the threshold for that place, whether the buyer is buying mainly for personal, family or household use, and whether the work is on the buyer’s own personal property. A visit the customer asked for does not by itself take a sale outside the rule. If it may apply, it is a question for the attorney, with an example of how and where you usually agree a job, and the question of what you must tell the buyer, and when, if it does. Do not decide that an exception covers you; each has conditions.</li><li><strong>Leave reviews out of it.</strong> No term about what a customer may say in a review. The Consumer Review Fairness Act is the reason; the attorney can say whether anything about confidential information belongs in the agreement instead.</li><li><strong>Take the outline, your answers and your questions to an attorney licensed in your state.</strong> Ask for an agreement in plain language, the intake form’s wording, and whether a state rule, including your licensing board’s, changes your terms. Ask first what the work will cost.</li><li><strong>Use only the version the attorney approved.</strong> Save it with a version number, the date, the state it was written for and the attorney’s name. Ask for blanks for what changes from job to job, such as the work, the price and the date. Filling in those blanks is not a change; changing a term is, so ask again before you do.</li><li><strong>Look at it again once a year,</strong> and at each moment in the table below.</li></ol>
+<div class="table" tabindex="0" role="region" aria-label="Steps, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Moment</th><th scope="col">Why it is worth an attorney’s time</th></tr></thead><tbody><tr><th scope="row">Before any customer signs your first agreement</th><td>Every later job relies on its wording</td></tr><tr><th scope="row">Before you take a deposit, or charge for a cancellation</th><td>You would hold a customer’s money for work not yet done, and what happens to it if the job stops must be clear</td></tr><tr><th scope="row">When a right to cancel may apply</th><td>Where the rule applies, it sets what you must hand over and when</td></tr><tr><th scope="row">When a customer, landlord or property manager asks you to sign their agreement</th><td>You would be bound by terms you did not write</td></tr><tr><th scope="row">When you add a new kind of job, move to or work in another state, or take on help</th><td>The topics, the state law or the risks change</td></tr><tr><th scope="row">When a dispute, a demand letter or a claim of damage arrives</th><td>What you say next can be hard to undo</td></tr></tbody></table></div>
+<p>Filling in the blanks of an approved agreement, asking an intake question the job needs, or writing a routine quote from your template does not need an attorney each time.</p>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning and Kofi’s bakery stall are invented, and so are the jobs, the cake, its price and every answer below. None of the answers is legal advice or a term to copy.</p></div>
+<p><strong>Rosa</strong> works alone and quotes most move-out cleans at a short visit to the home; some customers say yes on the spot and others by text later. She prepares for her attorney meeting.</p>
+<div class="table" tabindex="0" role="region" aria-label="Worked example, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Topic</th><th scope="col">Rosa’s decision, in her words</th></tr></thead><tbody><tr><th scope="row">What is included</th><td>Move-out clean: kitchen, bathrooms, floors, inside cupboards. Not included: carpets, walls, outside windows</td></tr><tr><th scope="row">Changes</th><td>Anything extra is quoted by text before she starts it</td></tr><tr><th scope="row">Price and payment</th><td>Fixed quote; paid in full when the job is finished, by card or bank transfer</td></tr><tr><th scope="row">Cancellation</th><td>She wants 24 hours’ notice; she does not know what she may charge. <strong>Question for attorney</strong></td></tr><tr><th scope="row">Access</th><td>The form asks only whether a key or code is needed; she arranges it by direct message, returns keys the same day and deletes codes after the job</td></tr><tr><th scope="row">Damage</th><td>She reports anything broken the same day. <strong>Question for attorney:</strong> what to say about liability</td></tr><tr><th scope="row">Right to cancel</th><td>Some customers agree in their home, and every clean costs more than $25. <strong>Question for attorney:</strong> does the rule apply to a clean agreed in the home after a visit she was asked to make; does a yes she gets by text after her visit count as a sale made in the home; is a clean "maintenance on the buyer’s personal property"; does a booking by a landlord or property manager count as a consumer sale; and what must she tell the buyer, and when, if it applies</td></tr><tr><th scope="row">Quote and agreement</th><td><strong>Question for attorney:</strong> when a customer accepts her quote by text, what has each side agreed to</td></tr><tr><th scope="row">Deposits</th><td>She takes none today. <strong>Question for attorney:</strong> if she starts, what must she say about refunds</td></tr><tr><th scope="row">Who may agree</th><td>Many move-out bookings come from a tenant who is leaving. <strong>Question for attorney:</strong> who may authorize access, the work and photos when the tenant, owner and property manager differ</td></tr><tr><th scope="row">Late cancellation charge</th><td>She keeps no card details. <strong>Question for attorney:</strong> how a charge is agreed in advance and collected</td></tr><tr><th scope="row">Reviews</th><td>Nothing in the agreement about reviews</td></tr><tr><th scope="row">Keeping intake answers</th><td><strong>Question for attorney:</strong> how long she keeps them, and when and how she deletes them</td></tr></tbody></table></div>
+<p>Her intake form asks 8 questions and 2 permissions, and she can say what each answer is for. Her list for the attorney has 8 questions.</p>
+<p><strong>Kofi</strong> takes custom cake orders in person at his stall. His order card asks 6 questions: a name, how to reach them, the date wanted, what the cake should be, anything it must not contain, and a pickup time. It asks what to leave out, not why: a customer’s health is not something the order needs. It has 2 permissions: may he text about the order, and may he photograph the cake, with no people in it, for his board.</p>
+<p>His decisions differ from Rosa’s because he buys ingredients before he bakes, as <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a> describes: a cancelled order leaves him holding stock. He wants a deposit, and that is a <strong>question for attorney</strong>, with what he will say about a refund. A celebration cake he quotes at $140 is over the $130 line the FTC gives for a seller’s temporary location, and the FTC’s examples include a fairground. Whether a weekly market stall is a temporary location or his place of business, and whether the rule’s exemption for arts or crafts sold at fairs (429.3(b)) has anything to do with a cake, is a <strong>question for attorney</strong>; he does not guess. He also writes nothing on the card that he cannot keep: he does not promise a cake is free of something his kitchen uses, and he asks the attorney and the state or local office that regulates food sales where he sells (IBR opened none) what he must say.</p>
+<p><strong>The same example, with one assumption changed.</strong> Suppose Rosa stops quoting after a visit and quotes from photos the customer texts, and the customer says yes by text without ever meeting her before the job. The right-to-cancel row changes, and she decides none of it herself. Her two questions about a visit she was asked to make, and about a yes by text after a visit, no longer describe how the job was agreed, so she asks one in their place: does the FTC rule, or any state rule on a job agreed by text, phone or online, give a right to cancel a job agreed entirely by text and done in the buyer’s home. The row’s other questions stand: whether a clean is maintenance on the buyer’s personal property, whether a booking by a landlord or property manager counts as a consumer sale, and what she must tell the buyer, and when, if a right applies. The price row changes too: she has not seen the job, so it no longer says "Fixed quote" but "an estimate for the work as described", as <a href="../../academy/guides/quote-template.html">the quote guide</a> says when a description is all you have. Her list for the attorney is still 8 questions, but the right-to-cancel row’s questions are different. The intake form changes too. The customer sends photos of rooms, which show the inside of a home, so it now asks 8 questions and 3 permissions, not 2: the third lets Rosa keep the photos, for quoting and for nothing else. The keeping row now covers the photos, and Rosa asks the attorney how long to keep them. The difference: the method is the same, and the answers, the form and two of the attorney’s questions (the right to cancel and keeping) are not.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Write your intake questions and, beside each, what you use the answer for. Cross out any question you cannot answer for. Then fill in the template’s topics for one kind of job, marking each "mine" or "Question for attorney". Last, write where your customers usually say yes, and whether the right-to-cancel figures above make it a question to ask. If you sell only from a counter with no orders and no visits, say which of the topics still apply.</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Copying a clause, from this guide or anywhere else, and asking a customer to sign it.</strong> The examples here are for the conversation with an attorney.</li><li><strong>Asking for more than the job needs,</strong> such as a date of birth, a card number on paper or a door code on the form.</li><li><strong>Ticking a permission in advance,</strong> or folding it into the agreement.</li><li><strong>A term that restricts reviews.</strong></li><li><strong>Deciding that an exception to a cancellation right applies to you.</strong> Each one has conditions.</li><li><strong>Statements about insurance or a license that are not true today.</strong></li><li><strong>Changing a term of an approved agreement without asking again.</strong></li><li><strong>This guide’s limits.</strong> It is general information for the United States, and no attorney has read it. It names two federal rules and no state’s law, and none of the state laws on home sales, home improvement or food. The FTC’s pages may have changed since 10 December 2026, and the consumer page is a summary of the rule, not the rule.</li><li><strong>When the method does not fit.</strong> A stall or shop that sells only from the counter, with no orders and no visits, may need no intake form, though a refund or returns policy raises the same question of wording. A business whose customers are other businesses is usually handed the customer’s own agreement, which is a moment in the table. A licensed trade, such as one that alters a home, may have to put particular terms in writing under its state’s or board’s rules; IBR opened none, so ask. Work in several states may need more than one version.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Every intake question is one you can say you need, and none asks for a code.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Permissions are separate questions, none ticked in advance.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every topic in the outline has your decision or "Question for attorney" next to it.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You wrote where your customers say yes, a yes sent later by text or phone after a visit included, and whether a right to cancel is on your list for the attorney.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nothing in your terms restricts a review.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No customer signs anything until an attorney licensed in your state has approved the wording, with a date and a version number.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You know which moments in the table send you back to the attorney.</span></label></li></ul>
+<h2 id="template">Template</h2>
+<pre tabindex="0"><code>INTAKE FORM (outline only; wording to be approved by an attorney licensed in your state; not legal advice; nothing here is to be signed)
+Name:
+Are you the  [ ] owner  [ ] tenant  [ ] property manager  of the job address?
+Best way to reach you (phone or email):
+Job address:
+What would you like done?
+Will we need a key or code to get in?  [ ] No, someone will be home  [ ] Yes, we will arrange it separately (do not write any code here)
+Pets, or anything we should know about access:
+Preferred day and time:
+May we text you about this job?                             [ ] Yes  [ ] No
+May we photograph the finished work for our own records?   [ ] Yes  [ ] No
+For each question above, what I use the answer for:
+
+AGREEMENT TOPICS (not an agreement; my decisions and my questions, for an attorney)
+For each topic: my decision in plain words, or "Question for attorney"
+Parties: the business's legal name and the customer; who may authorize access and work
+Work included / not included
+How changes are agreed and priced
+Price, or how it is worked out (fixed quote or estimate); how the quote and this agreement refer to each other
+When and how payment is due; late payment
+Cancellation by either side; any charge and how it is agreed and collected
+Any right to cancel that may apply: where I usually agree jobs (even if the customer asked me to come; a yes sent later by text or phone after a visit included); whether the price is over the threshold for that place;
+  whether the buyer is buying mainly for personal, family or household use; whether the work is on the buyer's own personal property;
+  what I must tell the buyer, and when
+Deposits, and when they are refunded
+Access, keys, pets, safety
+Materials: who supplies, who owns what is left over
+Damage, complaints and how they are handled
+Insurance or license statements (only if true today)
+Reviews: no term about reviews unless the attorney says one is needed
+How long intake answers are kept, and how they are deleted
+Signatures and date
+
+RECORD OF THE AGREEMENT AN ATTORNEY APPROVED (keep it with that agreement, never on this outline)
+State it is written for:          Version number:          Date approved:
+Attorney who approved the wording:
+Moments to ask again: deposit or cancellation charge / right to cancel / someone asks me to sign theirs /
+new kind of job, new state or taking on help / a dispute or a claim / once a year (date: ________)</code></pre>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Item</th><th scope="col">Figure or rule</th><th scope="col">Read</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Cooling-Off Rule</th><td>Until midnight of the third business day after the sale; Saturday is a business day, Sunday and federal holidays are not; not sales under $25 at the buyer’s home or under $130 at temporary locations; the seller tells the buyer of the right at the time of sale; goods or services bought mainly for personal, family or household use; applies when the buyer invited the visit; the repair or maintenance exception is for the buyer’s personal property</td><td>10 December 2026 (page published 16 May 2021, last modified 9 December 2025; copy stored 9 December 2026, 10:31 UTC)</td><td><a href="https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help" rel="noopener" class="out">FTC: buyer’s remorse, the Cooling-Off Rule</a></td></tr><tr><th scope="row">The rule’s own text</th><td>$25 or more at the buyer’s residence, $130 or more elsewhere (429.0(a)); "primarily for personal, family, or household purposes" (429.0(b)); "repairing or performing maintenance upon the buyer’s personal property" (429.0(a)(5)); the buyer told orally at the time of sale (429.1(e)); a sale "Conducted and consummated entirely by mail or telephone" is one exception (429.0(a)(4)); two copies of a cancellation notice; a receipt or contract at the time of sale; arts or crafts sold at fairs or similar places (429.3(b))</td><td>10 December 2026 (eCFR copy "up to date as of 12/08/2026"; unofficial; the page also shows title 16 last amended 18 November 2026)</td><td><a href="https://www.ecfr.gov/current/title-16/part-429" rel="noopener" class="out">eCFR: 16 CFR Part 429</a></td></tr></tbody></table></div>
+<h2 id="sources-and-references">Sources and references</h2>
+<p>All opened through a fetch tool on 10 December 2026, which returns a copy stored earlier and answers questions about it; the time of the copy is given where the tool gave one. Where a sentence is in quotation marks it is the tool’s report of the page’s words.</p>
+<ul><li><a href="https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help" rel="noopener" class="out">FTC: buyer’s remorse, the Cooling-Off Rule</a> (places covered, the three business days, Saturday, the $25 and $130 thresholds, the exceptions with the words "on your personal property" and "not mainly for personal, family, or household use", the sentence on inviting a salesperson, the seller’s duty to tell you, the receipt and the two cancellation forms; page published 16 May 2021, last modified 9 December 2025; copy stored 9 December 2026, 10:31 UTC; read again on 10 December 2026)</li><li><a href="https://www.ecfr.gov/current/title-16/part-429" rel="noopener" class="out">eCFR: 16 CFR Part 429, the Cooling-Off Rule</a> (429.0, the definition of a door-to-door sale with its thresholds, its invitation words, its exceptions, among them the mail or telephone exception in (a)(4), and consumer goods or services; 429.1, with its opening words and the oral notice in (e); 429.3(b), arts or crafts; the eCFR’s unofficial copy, up to date as of 8 December 2026; read again on 10 December 2026 for this revision)</li><li><a href="https://www.ftc.gov/business-guidance/resources/consumer-review-fairness-act-what-businesses-need-know" rel="noopener" class="out">FTC: Consumer Review Fairness Act, what businesses need to know</a> (contract provisions that bar or restrict reviews, impose a penalty or fee, or take rights in a review; the exceptions; enforcement by the FTC and state attorneys general; published 21 February 2017, last modified 24 July 2020; copy stored 9 December 2026, 23:12 UTC)</li><li><a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="noopener" class="out">FTC: protecting personal information, a guide for business</a> (the five principles, among them "Keep only what you need for your business"; published 2 October 2016, last modified 2 April 2024; copy stored 9 December 2026, 11:09 UTC)</li><li><a href="https://www.sba.gov/business-guide/manage-your-business/stay-legally-compliant" rel="noopener" class="out">SBA: stay legally compliant</a> (obligations depend on business type and location; Small Business Development Centers give one-on-one advising at no cost; page metadata 27 October 2026; the tool read the first 100,000 of 104,663 characters)</li><li>The lessons <a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a>, <a href="../../academy/lessons/informal-and-formal.html">Informal and formal: when activity becomes a business</a> and <a href="../../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a></li></ul>
+<p>The intake outline, the topics, the sorting into "mine" and "Question for attorney", the table of moments and the advice to leave reviews out are IBR’s own reasoning. IBR tried to open the national bar association’s page of lawyer finders (americanbar.org) on 10 December 2026 and could not: it showed a notice that the site was unavailable. IBR did not open any state’s contract, consumer-protection, cancellation, deposit or licensing law, any licensing board’s page, any food regulator’s page, or the Consumer Review Fairness Act’s own text.</p>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>The help this guide depends on is an attorney licensed in your state, before any agreement is used. If you do not know where to start, the SBA’s page says a local Small Business Development Center gives one-on-one advising at no cost; it does not say that the center gives legal advice. If you want the outline and the intake form typed up and kept in order for you, document work of that kind is offered among others by Impact Business Solutions. Nothing in this guide depends on it, and whoever prepares the documents, an attorney approves the wording before use.</p>
+
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 41 minutes to read</dd><dt>Time for the work</dt><dd>About 2 hours to prepare, then a meeting with an attorney</dd><dt>Cost</dt><dd>Free to prepare. An attorney’s time is paid, and IBR gives no figure for it</dd><dt>Level</dt><dd>Running</dd><dt>Objectives</dt><dd>Start properly, Price, quote and get paid</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>10 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>Federal: the FTC’s Cooling-Off Rule (16 CFR Part 429), which gives a right to cancel some sales made at a customer’s home or at a seller’s temporary location, and the Consumer Review Fairness Act, which concerns terms about reviews in standard contracts; the FTC’s guide to protecting personal information is advice and not law. State: contract law, consumer-protection laws, any state right to cancel, rules on deposits and refunds, and what a licensing board requires in a written agreement differ by state and by trade; IBR has not surveyed them. Local: a city or county may license a trade and set its own rules; IBR opened none. Rules on food sold from a stall or a home kitchen, which Kofi’s case raises, are set by states, cities and counties; IBR opened none. Other countries differ. This is not legal advice.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#template">Template</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a></li><li><a href="../../academy/lessons/informal-and-formal.html">Informal and formal: when activity becomes a business</a></li><li><a href="../../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/quote-template.html">Write a quote that prevents arguments</a></li><li><a href="../../academy/guides/service-sheet.html">A menu or service sheet customers can read</a></li><li><a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a></li><li><a href="../../academy/guides/usable-phone-photos.html">Take usable photos with a phone</a></li><li><a href="../../academy/guides/compliance-calendar.html">A compliance calendar: what is due and when</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#intake-and-agreement-topics">Intake outline and agreement topics for an attorney</a> <small>v1.2</small></li></ul></section>
+
+
+<section class="panel same" aria-label="The same idea elsewhere"><h2>The same idea elsewhere</h2><p><small>Other places that teach, apply or investigate an idea this page also works with. Each entry names the ideas it shares with this page.</small></p><h3>Guides</h3><ul><li><a href="../../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Set up an AI assistant to draft your customer messages</a> <small>Shares: Data minimization</small></li></ul><h3>Blueprints</h3><ul><li><a href="../../blueprints/appointments-and-communication.html">A small-business appointment and communication system</a> <small>Shares: Data minimization</small></li><li><a href="../../blueprints/customer-management.html">A small-business customer management system</a> <small>Shares: Data minimization</small></li></ul><h3>Library</h3><ul><li><a href="../../library/index.html#assistant-brief">AI assistant brief and check before sending</a> <small>Shares: Data minimization</small></li><li><a href="../../library/index.html#contact-list">Customer contact list and Do not contact list</a> <small>Shares: Data minimization</small></li></ul></section>
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Revised on 10 December 2026 by an AI agent from the original Academy guide (drafted 4 December 2026), and revised again on 10 December 2026 by an AI agent after an AI review. Every outside page named below was opened through a fetch tool on 10 December 2026, the Cooling-Off Rule’s text and the FTC’s consumer page again for the second revision; the tool returns a copy stored earlier and answers questions about it, and the time of each copy is given where the tool gave one. IBR could not open the national bar association’s page of lawyer finders on americanbar.org (the site showed an outage notice), and it opened no state’s contract, consumer-protection, deposit, food or licensing law. The intake outline, the list of agreement topics and the list of moments to pay an attorney are IBR’s own and were not walked through with any business or customer. A third revision on 10 December 2026, by an AI agent after an AI re-check of the second, changed three things: the label on 16 CFR 429.1 now follows the rule’s words, a customer’s later yes by text after a home visit is put to the attorney as a question (IBR decides nothing about whether the rule applies to it), and the template line and the Library outline carry that question; the agent opened 16 CFR 429.1 and 429.0(a) again on that day and quoted what the eCFR copy showed. A fourth revision on 10 December 2026, by an AI agent after an AI re-check of the third, changed one sentence: the rule’s words are said to bear on a later yes in two places, not to point both ways, because to say which way they point is a reading of the rule, and IBR decides nothing about it; the agent opened 16 CFR 429.0(a) again on that day and the quoted words are as the eCFR showed them. A fifth revision on 10 December 2026, by an AI agent after an AI re-check of the fourth, changed only this account: no sentence of the guide’s text changed, and the account now says what was already so, that an attorney must read the guide before any learner sees it. No person has reviewed this guide, and no attorney has read it, including its reading of the Cooling-Off Rule and which exceptions might reach a home-service business, whether a yes sent by text after a visit is a sale made in the home, its sentence on the Consumer Review Fairness Act and every example clause. Because it reads federal rules, an attorney must read it before any learner sees it. The examples are made up. Revision r6, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r5 without a new revision: on 11 December 2026, a second version of the worked example with one assumption changed was added. Nothing else was changed in this revision. No person has reviewed this guide, r6 included. Revision r7, 12 December 2026, by an AI agent after an AI review of the text added on 11 December 2026 (an AI review, not a review by a person): the changed-assumption variation no longer decides part of a cancellation rule or names a legal category from outside the guide’s sources; it asks the attorney one question in the guide’s own terms and changes the price row to an estimate. Nothing else was changed in this revision. No person has reviewed this guide, r7 included. Owed to a person: an attorney’s reading of the right-to-cancel row and its new question.</dd><dt>IBR revision</dt><dd>r7, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>ST4</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r7, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

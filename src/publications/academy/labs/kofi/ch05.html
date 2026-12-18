@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Chapter 5: The café pays in four weeks (Kofi’s Bakery Stall) · Impact Business Research</title>
+<meta name="description" content="Eight market days from late autumn towards winter: a café’s standing order paid on invoice, and what he pays himself.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<link rel="stylesheet" href="../../../assets/lab.css?v=58b42668"><style>@media print{[hidden][data-print]{display:block!important}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../../research/index.html">Research</a>
+      <a href="../../../blueprints/index.html">Blueprints</a>
+      <a href="../../../library/index.html">Library</a>
+      <a href="../../../build-log/index.html">Build Log</a>
+      <a href="../../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../../academy/labs/index.html">Business labs</a> <span aria-hidden="true">›</span> <a href="../../../academy/labs/kofi/index.html">Kofi’s Bakery Stall</a> <span aria-hidden="true">›</span> <span aria-current="page">Chapter 5</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Story chapter</span><span class="tag state">A draft, reviewed by no person</span><span class="tag state">Early edition, still under review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Chapter 5: The café pays in four weeks</h1>
+    <p class="phead-sum">Eight market days from late autumn towards winter: a café’s standing order paid on invoice, and what he pays himself.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="where-the-story-stands" tabindex="-1">Where the story stands</h2>
+<p>Chapter 5 of Kofi’s Bakery Stall, a made-up business. Your decisions carry from chapter to chapter; any chapter can start where Kofi's own decisions left him.</p>
+<p>Late in the autumn the crowd thins. A café near the station asks Kofi for loaves every week, at a lower price than the market’s. The café is a steady customer: it takes every loaf it orders, rain or not. It pays on an invoice, four weeks after each delivery. Its batches come out of the oven first; the market gets the room that is left.</p>
+<p>The market’s card money reaches his account by the next market day, as it has since spring. The café’s money takes a month. Meanwhile the flour for its loaves is paid on the Thursday before each bake, a rented oven is still rent each market day, and he keeps paying himself. With winter coming, he wants at least two thousand dollars in the account at every point.</p>
+<p>He decides before the first of these market days how many batches to bake for the café and what to pay himself, and each week how many batches to bake for the market.</p>
+<p>The café’s loaves are sold before they are baked. When does that money reach the account?</p>
+<h3 id="opening">Kofi starts this chapter with</h3>
+<div id="story-opening"><div class="table" tabindex="0" role="region" aria-label="Kofi starts this chapter with, table, scrolls sideways if wide"><table><thead><tr><th scope="col">What</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Money in the stall’s account</th><td class="num">$2,553.44</td></tr><tr><th scope="row">Card money on its way to the account</th><td class="num">$600.21</td></tr><tr><th scope="row">Equipment he owns, at what it cost</th><td class="num">$0</td></tr></tbody></table></div></div>
+<h2 id="your-decisions" tabindex="-1">Your decisions</h2>
+<h3 id="owner-decisions">Kofi's decisions in this chapter</h3>
+<div class="table" tabindex="0" role="region" aria-label="Kofi&#x27;s decisions in this chapter, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Decision</th><th scope="col">What Kofi decides</th></tr></thead><tbody><tr><th scope="row">Batches for the café each week</th><td class="num">2 batches</td></tr><tr><th scope="row">What he pays himself each market day</th><td class="num">$320, as before</td></tr><tr><th scope="row">Batches baked for the market day</th><td class="num">8 batches (160 loaves) in every week</td></tr></tbody></table></div>
+<h3 id="choices">The decisions you could change</h3><ul><li>Batches for the café each week: None: the offer declined, 1 batch, 2 batches, 3 batches. Set once, before week 1.</li><li>What he pays himself each market day: $250, $320, as before, $400. Set once, before week 1.</li><li>Batches baked for the market day: 4 batches (80 loaves), 6 batches (120 loaves), 8 batches (160 loaves), 10 batches (200 loaves), 12 batches (240 loaves), 14 batches (280 loaves). Set week by week.</li></ul>
+<p class="p-static">To make the decisions yourself, this page needs scripts. Everything else works without them.</p>
+<div id="story-tools" hidden></div>
+<h2 id="the-weeks" tabindex="-1">The weeks</h2>
+<div class="p-static" data-print><h3 id="owner-weeks">The weeks as Kofi ran them</h3><div class="table" tabindex="0" role="region" aria-label="The weeks as Kofi ran them, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Week</th><th scope="col">Money in</th><th scope="col">Money out</th><th scope="col">At the end</th></tr></thead><tbody><tr><th scope="row">Week 1</th><td class="num">$876.21</td><td class="num">$684</td><td class="num">$2,745.65</td></tr><tr><th scope="row">Week 2</th><td class="num">$641.25</td><td class="num">$684</td><td class="num">$2,702.90</td></tr><tr><th scope="row">Week 3</th><td class="num">$623.49</td><td class="num">$684</td><td class="num">$2,642.39</td></tr><tr><th scope="row">Week 4</th><td class="num">$403.65</td><td class="num">$684</td><td class="num">$2,362.04</td></tr><tr><th scope="row">Week 5</th><td class="num">$405.60</td><td class="num">$420</td><td class="num">$2,347.64</td></tr><tr><th scope="row">Week 6</th><td class="num">$753.09</td><td class="num">$684</td><td class="num">$2,416.73</td></tr><tr><th scope="row">Week 7</th><td class="num">$515.49</td><td class="num">$684</td><td class="num">$2,248.22</td></tr><tr><th scope="row">Week 8</th><td class="num">$398.40</td><td class="num">$420</td><td class="num">$2,226.62</td></tr></tbody></table></div><h4 id="owner-week-1">What happened in week 1</h4><ul><li>The crowd wanted 110 loaves; he had baked before he could know (chance).</li><li>Loaves sold at half price from 1 p.m.: 30 (from the decisions in force, Kofi’s).</li><li>Loaves left at 2 p.m. and given away: 30 (from the decisions in force, Kofi’s).</li><li>Batches of ingredients that would not keep to the next market day were thrown away: 1 (from the decisions in force, Kofi’s).</li></ul><details><summary>Week 1 in full</summary><div class="table" tabindex="0" role="region" aria-label="Week 1 in full, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">At the start of the week</th><td class="num">$2,553.44</td></tr><tr><th scope="row">Money in</th><td class="num">$876.21</td></tr><tr><th scope="row">Money out</th><td class="num">$684</td></tr><tr><th scope="row">At the end of the week</th><td class="num">$2,745.65</td></tr></tbody></table></div></details><h4 id="owner-week-2">What happened in week 2</h4><ul><li>The crowd wanted 90 loaves; he had baked before he could know (chance).</li><li>Loaves sold at half price from 1 p.m.: 38 (from the decisions in force, Kofi’s).</li><li>Loaves left at 2 p.m. and given away: 42 (from the decisions in force, Kofi’s).</li><li>Batches of ingredients that would not keep to the next market day were thrown away: 1 (from the decisions in force, Kofi’s).</li></ul><details><summary>Week 2 in full</summary><div class="table" tabindex="0" role="region" aria-label="Week 2 in full, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">At the start of the week</th><td class="num">$2,745.65</td></tr><tr><th scope="row">Money in</th><td class="num">$641.25</td></tr><tr><th scope="row">Money out</th><td class="num">$684</td></tr><tr><th scope="row">At the end of the week</th><td class="num">$2,702.90</td></tr></tbody></table></div></details><h4 id="owner-week-3">What happened in week 3</h4><ul><li>The crowd wanted 110 loaves; he had baked before he could know (chance).</li><li>Loaves sold at half price from 1 p.m.: 30 (from the decisions in force, Kofi’s).</li><li>Loaves left at 2 p.m. and given away: 30 (from the decisions in force, Kofi’s).</li><li>Batches of ingredients that would not keep to the next market day were thrown away: 1 (from the decisions in force, Kofi’s).</li></ul><details><summary>Week 3 in full</summary><div class="table" tabindex="0" role="region" aria-label="Week 3 in full, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">At the start of the week</th><td class="num">$2,702.90</td></tr><tr><th scope="row">Money in</th><td class="num">$623.49</td></tr><tr><th scope="row">Money out</th><td class="num">$684</td></tr><tr><th scope="row">At the end of the week</th><td class="num">$2,642.39</td></tr></tbody></table></div></details><h4 id="owner-week-4">What happened in week 4</h4><ul><li>The ingredients ordered on Tuesday (11 batches) came after the market day, so he baked only from what he held (chance).</li><li>Batches he could not bake for want of ingredients: 9; he held 1 (from the decisions in force, Kofi’s).</li><li>The crowd wanted 130 loaves; he had baked before he could know (chance).</li><li>Loaves wanted after he had sold out: 130 (chance).</li></ul><details><summary>Week 4 in full</summary><div class="table" tabindex="0" role="region" aria-label="Week 4 in full, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">At the start of the week</th><td class="num">$2,642.39</td></tr><tr><th scope="row">Money in</th><td class="num">$403.65</td></tr><tr><th scope="row">Money out</th><td class="num">$684</td></tr><tr><th scope="row">At the end of the week</th><td class="num">$2,362.04</td></tr></tbody></table></div></details><h4 id="owner-week-5">What happened in week 5</h4><ul><li>The café paid an invoice from 4 weeks before: $168 (from an earlier week).</li><li>The crowd wanted 90 loaves; he had baked before he could know (chance).</li><li>Loaves sold at half price from 1 p.m.: 38 (from the decisions in force, Kofi’s).</li><li>Loaves left at 2 p.m. and given away: 42 (from the decisions in force, Kofi’s).</li><li>Batches of ingredients that would not keep to the next market day were thrown away: 1 (from the decisions in force, Kofi’s).</li></ul><details><summary>Week 5 in full</summary><div class="table" tabindex="0" role="region" aria-label="Week 5 in full, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">At the start of the week</th><td class="num">$2,362.04</td></tr><tr><th scope="row">Money in</th><td class="num">$405.60</td></tr><tr><th scope="row">Money out</th><td class="num">$420</td></tr><tr><th scope="row">At the end of the week</th><td class="num">$2,347.64</td></tr></tbody></table></div></details><h4 id="owner-week-6">What happened in week 6</h4><ul><li>The café paid an invoice from 4 weeks before: $168 (from an earlier week).</li><li>The crowd wanted 90 loaves; he had baked before he could know (chance).</li><li>Loaves sold at half price from 1 p.m.: 38 (from the decisions in force, Kofi’s).</li><li>Loaves left at 2 p.m. and given away: 42 (from the decisions in force, Kofi’s).</li></ul><details><summary>Week 6 in full</summary><div class="table" tabindex="0" role="region" aria-label="Week 6 in full, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">At the start of the week</th><td class="num">$2,347.64</td></tr><tr><th scope="row">Money in</th><td class="num">$753.09</td></tr><tr><th scope="row">Money out</th><td class="num">$684</td></tr><tr><th scope="row">At the end of the week</th><td class="num">$2,416.73</td></tr></tbody></table></div></details><h4 id="owner-week-7">What happened in week 7</h4><ul><li>The café paid an invoice from 4 weeks before: $168 (from an earlier week).</li><li>The ingredients ordered on Tuesday (11 batches) came after the market day, so he baked only from what he held (chance).</li><li>Batches he could not bake for want of ingredients: 9; he held 1 (from the decisions in force, Kofi’s).</li><li>The crowd wanted 70 loaves; he had baked before he could know (chance).</li><li>Loaves wanted after he had sold out: 70 (chance).</li></ul><details><summary>Week 7 in full</summary><div class="table" tabindex="0" role="region" aria-label="Week 7 in full, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">At the start of the week</th><td class="num">$2,416.73</td></tr><tr><th scope="row">Money in</th><td class="num">$515.49</td></tr><tr><th scope="row">Money out</th><td class="num">$684</td></tr><tr><th scope="row">At the end of the week</th><td class="num">$2,248.22</td></tr></tbody></table></div></details><h4 id="owner-week-8">What happened in week 8</h4><ul><li>The café paid an invoice from 4 weeks before: $84 (from an earlier week).</li><li>The crowd wanted 130 loaves; he had baked before he could know (chance).</li><li>Loaves sold at half price from 1 p.m.: 22 (from the decisions in force, Kofi’s).</li><li>Loaves left at 2 p.m. and given away: 18 (from the decisions in force, Kofi’s).</li><li>Batches of ingredients that would not keep to the next market day were thrown away: 1 (from the decisions in force, Kofi’s).</li></ul><details><summary>Week 8 in full</summary><div class="table" tabindex="0" role="region" aria-label="Week 8 in full, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">At the start of the week</th><td class="num">$2,248.22</td></tr><tr><th scope="row">Money in</th><td class="num">$398.40</td></tr><tr><th scope="row">Money out</th><td class="num">$420</td></tr><tr><th scope="row">At the end of the week</th><td class="num">$2,226.62</td></tr></tbody></table></div></details></div>
+<div id="story-weeks" hidden></div>
+<h2 id="what-changed" tabindex="-1">What changed</h2>
+<div class="p-static" data-print><h3 id="owner-end">Where Kofi ends</h3><div class="table" tabindex="0" role="region" aria-label="Where Kofi ends, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Measure</th><th scope="col">Kofi’s decisions</th></tr></thead><tbody><tr><th scope="row">Profit in this model</th><td class="num">$2,656.78</td></tr><tr><th scope="row">Lowest money in the stall’s account at any point</th><td class="num">$2,226.62</td></tr><tr><th scope="row">Market days the account went below $2,000</th><td class="num">0</td></tr><tr><th scope="row">Owed by the café at the end</th><td class="num">$588</td></tr><tr><th scope="row">Loaves baked for the café</th><td class="num">280</td></tr></tbody></table></div><p>Kofi starts the next chapter with money in the stall’s account: $2,226.62; card money on its way to the account: $459.81; owed by the café for loaves invoiced: $588; ingredients held, in batches: 0; equipment he owns, at what it cost: $0.</p></div>
+<div id="story-end" hidden><p>Run the weeks to see what changed.</p></div>
+<div id="story-ways"><h3 id="other-ways">Other ways through this chapter</h3><p>Each is run from Kofi's own opening, with every other decision his, whatever plan you run above.</p><h4 id="way-no-cafe">The café’s offer declined</h4><p>What does the café bring in profit, and when does its money reach the account?</p><div class="table" tabindex="0" role="region" aria-label="The café&#x27;s offer declined, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Measure</th><th scope="col">Kofi’s decisions</th><th scope="col">This way</th></tr></thead><tbody><tr><th scope="row">Profit in this model</th><td class="num">$2,656.78</td><td class="num">$2,005.18</td></tr><tr><th scope="row">Lowest money in the stall’s account at any point</th><td class="num">$2,226.62</td><td class="num">$2,163.02</td></tr><tr><th scope="row">Market days the account went below $2,000</th><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">Owed by the café at the end</th><td class="num">$588</td><td class="num">$0</td></tr><tr><th scope="row">Loaves baked for the café</th><td class="num">280</td><td class="num">0</td></tr></tbody></table></div><p>This way, Kofi starts the next chapter with money in the stall’s account: $2,163.02; card money on its way to the account: $459.81; owed by the café for loaves invoiced: $0; ingredients held, in batches: 0; equipment he owns, at what it cost: $0.</p><h4 id="way-three-and-more-pay">Three batches for the café and $400 a market day for himself</h4><p>Where in these weeks does the money owed by the café show, and what would he need in hand to wait for it?</p><div class="table" tabindex="0" role="region" aria-label="Three batches for the café and $400 a market day for himself, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Measure</th><th scope="col">Kofi’s decisions</th><th scope="col">This way</th></tr></thead><tbody><tr><th scope="row">Profit in this model</th><td class="num">$2,656.78</td><td class="num">$3,016.78</td></tr><tr><th scope="row">Lowest money in the stall’s account at any point</th><td class="num">$2,226.62</td><td class="num">$1,694.62</td></tr><tr><th scope="row">Market days the account went below $2,000</th><td class="num">0</td><td class="num">5</td></tr><tr><th scope="row">Owed by the café at the end</th><td class="num">$588</td><td class="num">$840</td></tr><tr><th scope="row">Loaves baked for the café</th><td class="num">280</td><td class="num">400</td></tr></tbody></table></div><p>This way, Kofi starts the next chapter with money in the stall’s account: $1,694.62; card money on its way to the account: $459.81; owed by the café for loaves invoiced: $840; ingredients held, in batches: 0; equipment he owns, at what it cost: $0.</p></div>
+<h3 id="questions">Questions to think about</h3><p><label for="q-1">Which part of what happened in these weeks came from your decisions, which from the model’s assumptions, and which from chance?</label><br><textarea id="q-1" rows="3"></textarea><br><span class="small">For you only: this page does not keep it.</span></p><p><label for="q-2">In your run, how much did the café owe at the end, and in which week did its first payment arrive?</label><br><textarea id="q-2" rows="3"></textarea><br><span class="small">For you only: this page does not keep it.</span></p><p><label for="q-3">Kofi wants at least two thousand dollars in the account through the winter. What in your decisions moved the lowest point, and by how much?</label><br><textarea id="q-3" rows="3"></textarea><br><span class="small">For you only: this page does not keep it.</span></p>
+<h2 id="about-this-chapter" tabindex="-1">About this chapter</h2>
+<h3 id="practise">What you practise in this chapter</h3><ul><li>Predict whether the café’s order raises or lowers the lowest money in the account over eight market days, before you run them.</li><li>Decide how many batches to bake for the café, what to pay himself and how many batches to bake for the market.</li><li>Trace a café invoice from the day of the bake to the day it is paid.</li><li>Compare your eight market days with Kofi’s on profit, the lowest money in the account, the days below his floor and what the café owes.</li><li>Explain which part of what happened came from your decisions, which from the model’s assumptions, and which from chance.</li></ul><p>This page does not check your answers or count anything as evidence of understanding. The practice in these lessons does: <a href="../../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a>, <a href="../../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a>, <a href="../../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a>.</p>
+<details open id="how-the-model-works"><summary>How the model works</summary><p>Every figure in this file is made up for Kofi’s story. It describes no real bakery, market, supplier or café, and nothing in it is a suggested price, pay or plan.</p>
+<h4 id="what-one-period-is">What one period is</h4>
+<p>One period is one market day: a Saturday from spring to autumn, a Sunday in the winter (chapter 6 adds a Wednesday evening to some of them). The story has 48 market days in six chapters of 6, 8, 8, 8, 8 and 10. Money is counted in whole cents. A loaf is the unit of goods and a batch is 20 loaves.</p>
+<h4 id="the-crowd-which-is-chance">The crowd, which is chance</h4>
+<p>Each market day the model draws two numbers from its luck table, <code>kofi-story-luck@1</code>. The first is the loaves the market crowd wants: 70, 90, 110, 130 or 150, with weights 1, 2, 3, 2 and 1. The second is used only for a Wednesday evening in chapter 6. A third draw says whether Tuesday’s order comes after the market day (weight 1) or in time (weight 4), from chapter 2 on. The story runs on luck pattern 10, so every learner meets the same crowds; Kofi bakes before he knows them.</p>
+<p>The crowd is then changed by the season and the price:</p>
+<p>wanted = draw + 40 in chapter 4 (autumn) − 20 in chapter 6 (winter) + 10 at $5.50 − 15 at $6.50</p>
+<h4 id="one-market-day-in-order">One market day, in order</h4>
+<ol><li><strong>Money arriving.</strong> Last market day’s card money, net of its fee, is paid out. A café invoice from four market days before is paid.</li><li><strong>The oven.</strong> One oven bakes 8 batches in a morning; with a mixer, 10; with a rented second oven, 16, at $60 rent each market day from chapter 4. The mixer is bought once, for $450, on the first market day it is chosen.</li><li><strong>The plan.</strong> The café’s batches come first (chapter 5 on), then the batches for preorders (chapter 6: the preordered loaves rounded up to whole batches), then the market’s batches, as many of those chosen as the oven has room for, then 2 batches for a Wednesday evening if he works it.</li><li><strong>Ingredients.</strong> On Tuesday he orders the plan plus the batches he holds sealed, less any delivery of last week that came after its market day (that one is still fresh):</li></ol>
+<p>order = max(0, plan + held − late delivery of last week)</p>
+<p>A batch of ingredients costs $24 and is paid on Thursday. If the delivery is late it is not usable this market day. He bakes from this week’s delivery first, then last week’s late delivery, then the sealed batches of last week. Ingredients bought for an earlier market day and still unused on Saturday night are thrown out (written off at cost). If there is not enough to bake the plan, the café is served first, then preorders, then the market, then Wednesday.</p>
+<ol><li><strong>Selling.</strong> With <code>w</code> the loaves wanted by people who wait for a half-price hour (10, when there is one):</li></ol>
+<p>full price  = min(wanted − w, loaves for the market) left        = loaves for the market − full price half price  = min(left, w) + (left − min(left, w)) × 40%        (rounded down; only with a half-price hour) given away  = left − half price wanted after he sold out = wanted − full price − the waiting customers who found a loaf</p>
+<p>The half-price hour draws in passers-by beyond the crowd; they are counted as wanted too. Preordered loaves are collected first, and the rest of their batches join the market’s loaves. Preordered loaves that could not be baked are counted as wanted after he sold out, beside the walk-up crowd’s. With preorders, regulars who used to walk up order ahead: the walk-up crowd is 70% of what it would have been (a stated assumption), so less of the day is a guess.</p>
+<ol><li><strong>Money from the market.</strong> Sales are full-price loaves at the price and half-price loaves at half of it (rounded down to the cent). 60% is paid by card: the card money is on its way until the next market day, less a 2.5% fee (rounded down). The rest is cash on the day. The stall costs $40 a market day; a Wednesday stall $25.</li><li><strong>The café.</strong> Its loaves are invoiced on the day at $4.20 each and paid four market days later. They leave the stall’s loaves in a sale record of no money: their revenue is the invoice.</li><li><strong>His pay.</strong> $320 each market day in chapters 1 to 4; in chapters 5 and 6, his decision.</li></ol>
+<p>Profit in this model is sales and café invoices less ingredients baked or thrown out, the card fee, stall fees and rent. His pay is not a cost, and neither is the mixer, which is held at what it cost.</p>
+<h4 id="what-a-chapter-s-measures-count">What a chapter’s measures count</h4>
+<p>A chapter’s measures are read over its own market days: sums of those days, and balances (money in the account, owed by the café) at its end. The lowest money in the account counts the opening of the chapter and every point within it. "Market days below $2,000" counts the days on which the account went below his floor at any point.</p></details>
+<details open id="assumptions"><summary>Assumptions, all made up</summary><div class="table" tabindex="0" role="region" aria-label="Assumptions, all made up, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Why it is made up</th></tr></thead><tbody><tr><th scope="row">Money in the stall’s account when the story begins</th><td class="num">$800</td><td class="num">Made up for Kofi’s story.</td></tr><tr><th scope="row">His price for a loaf before chapter 3</th><td class="num">$6</td><td class="num">Kofi and his price are made up; it is not a suggested price.</td></tr><tr><th scope="row">Ingredients for one batch</th><td class="num">$24</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Loaves in a batch</th><td class="num">20</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Batches his oven bakes in one early morning</th><td class="num">8</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">The stall fee for a market day</th><td class="num">$40</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">What he pays himself each market day before chapter 5</th><td class="num">$320</td><td class="num">Made up for Kofi’s story; not a suggested pay.</td></tr><tr><th scope="row">Share of the money paid by card</th><td class="num">60%</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">The card processor’s fee on card money</th><td class="num">2.5%</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Loaves wanted by customers who wait for the half-price hour once there is one</th><td class="num">10</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Share of the loaves still left at 1 p.m. that sell at half price</th><td class="num">40%</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Loaves more wanted on a market day at $5.50</th><td class="num">10</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Loaves fewer wanted on a market day at $6.50</th><td class="num">15</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Loaves more wanted on an autumn market day</th><td class="num">40</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Loaves fewer wanted on a winter market day</th><td class="num">20</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">A mixer, bought once</th><td class="num">$450</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Batches baked in one morning with the mixer</th><td class="num">10</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">A second oven rented, for each market day</th><td class="num">$60</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Batches baked in one morning with the second oven</th><td class="num">16</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">The café’s price for a loaf</th><td class="num">$4.20</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Weeks from the café’s invoice to its payment</th><td class="num">4</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Loaves preordered for a winter market day</th><td class="num">30</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">Share of the walk-up crowd that orders ahead instead, once preorders are taken</th><td class="num">30%</td><td class="num">Made up for Kofi’s story; never asked of real customers.</td></tr><tr><th scope="row">Batches baked for the Wednesday evening market</th><td class="num">2</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">The stall fee for a Wednesday evening</th><td class="num">$25</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">The Wednesday crowd as a share of a draw of the market-day crowd</th><td class="num">30%</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr><tr><th scope="row">The least he wants in the stall’s account at any point, once winter is coming</th><td class="num">$2,000</td><td class="num">Made up for Kofi’s story; not a suggested figure for any bakery.</td></tr></tbody></table></div></details>
+<details open id="leaves-out"><summary>What this model leaves out</summary><ul><li>One market day a week (and a Wednesday evening in chapter 6); every market day of a chapter is alike apart from the crowd, which is chance.</li><li>A customer who finds nothing left goes home; nobody comes back later for the loaf they did not get.</li><li>Pastries, cakes and anything but loaves are left out.</li><li>Kofi’s own hours are not counted, and his time has no price in this model.</li><li>The mixer is held at what it cost and never loses value; how equipment is treated for tax is a question for an accountant.</li><li>The café always pays, exactly four weeks after its invoice.</li><li>The price changes how many loaves are wanted by a fixed number on every market day (a stated assumption, never asked of real customers).</li><li>With preorders, the walk-up crowd is a fixed share of what it would have been, and the preordered loaves are the same every market day: a stated assumption about how regulars behave.</li></ul></details>
+<details open id="limits"><summary>What this chapter does not settle</summary><ul><li>Eight made-up market days; no real café, contract or price is described.</li><li>A standing order is an agreement; what it should say, and what happens if a customer does not pay, are questions for an attorney. Here the café always pays, exactly four weeks after each invoice.</li><li>How an owner’s pay from a business is taxed is a question for an accountant; this chapter models none of it.</li></ul></details>
+<details open id="checked"><summary>How this chapter was checked</summary><p>A draft in an early edition. An AI agent wrote this chapter, its model and its checks, and worked its example weeks by hand; no person has reviewed any of it. Another author’s working of the figures, an independent review, a teacher’s reading and trials with learners are owed before it is linked from anywhere.</p></details>
+<nav class="pager" aria-label="Chapters of Kofi's story"><a rel="prev" href="../../../academy/labs/kofi/ch04.html">← Chapter 4</a><a href="../../../academy/labs/kofi/index.html">All chapters</a><a rel="next" href="../../../academy/labs/kofi/ch06.html">Chapter 6 →</a></nav>
+<script type="application/json" id="story-data">{"story":"kofi","who":"Kofi","title":"Kofi's Bakery Stall","chapter":"ch05","decl":{"model":"kofi-story","version":1,"title":"Kofi's bakery stall, market day by market day: the story in six chapters","character":"kofi","registry":{"version":"kofi@2","stages":["stall","saturday-bake","first-batches","supplier-weeks","markdown-summer","oven-autumn","cafe-account","winter-preorders"]},"kind":"experience","counted":["loaves","batches"],"period":{"unit":"week","count":48,"label":"Week {t}"},"state":[{"id":"cash","label":"Money in the stall's account","unit":"cents","initial":80000,"min":null,"books":"cash"},{"id":"card_due","label":"Card money on its way to the account","unit":"cents","initial":0,"min":0,"books":"in_transit"},{"id":"owed","label":"Owed by the caf\u00e9 for loaves invoiced","unit":"cents","initial":0,"min":0,"books":"receivables"},{"id":"flour","label":"Ingredients held, in batches","unit":"batches","initial":0,"min":0,"books":"units:flour"},{"id":"flour_value","label":"Ingredients held, at what they cost","unit":"cents","initial":0,"min":0,"books":"stock_value"},{"id":"loaves","label":"Loaves on the stall","unit":"loaves","initial":0,"min":0,"books":"units:loaves"},{"id":"equipment","label":"Equipment he owns, at what it cost","unit":"cents","initial":0,"min":0,"books":"equipment"},{"id":"has_mixer","label":"Owns a mixer","unit":"yesno","initial":0,"min":0}],"assumptions":[{"id":"opening_cash","label":"Money in the stall's account when the story begins","value":80000,"unit":"cents","range":[80000,80000],"registry":"kofi/first-batches/opening_cash_usd","made_up":"Made up for Kofi's story."},{"id":"price","label":"His price for a loaf before chapter 3","value":600,"unit":"cents","range":[600,600],"made_up":"Kofi and his price are made up; it is not a suggested price.","registry":"kofi/first-batches/price_usd"},{"id":"batch_cost","label":"Ingredients for one batch","value":2400,"unit":"cents","range":[2400,2400],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","registry":"kofi/first-batches/batch_cost_usd"},{"id":"per_batch","label":"Loaves in a batch","value":20,"unit":"loaves","range":[20,20],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","registry":"kofi/first-batches/units_per_batch_n"},{"id":"oven_batches","label":"Batches his oven bakes in one early morning","value":8,"unit":"batches","range":[8,8],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","registry":"kofi/first-batches/oven_limit_batches_n"},{"id":"stall_fee","label":"The stall fee for a market day","value":4000,"unit":"cents","range":[4000,4000],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","registry":"kofi/first-batches/stall_fee_usd"},{"id":"pay_before","label":"What he pays himself each market day before chapter 5","value":32000,"unit":"cents","range":[32000,32000],"made_up":"Made up for Kofi's story; not a suggested pay."},{"id":"card_share","label":"Share of the money paid by card","value":6000,"unit":"basis_points","range":[4000,8000],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":1000},{"id":"card_fee_bp","label":"The card processor's fee on card money","value":250,"unit":"basis_points","range":[250,250],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."},{"id":"md_wait","label":"Loaves wanted by customers who wait for the half-price hour once there is one","value":10,"unit":"loaves","range":[5,20],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":5},{"id":"md_share","label":"Share of the loaves still left at 1 p.m. that sell at half price","value":4000,"unit":"basis_points","range":[2000,6000],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":1000},{"id":"more_at_550","label":"Loaves more wanted on a market day at $5.50","value":10,"unit":"loaves","range":[5,20],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":5},{"id":"less_at_650","label":"Loaves fewer wanted on a market day at $6.50","value":15,"unit":"loaves","range":[5,25],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":5},{"id":"autumn_extra","label":"Loaves more wanted on an autumn market day","value":40,"unit":"loaves","range":[20,60],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":10},{"id":"winter_less","label":"Loaves fewer wanted on a winter market day","value":20,"unit":"loaves","range":[10,30],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":10},{"id":"mixer_cost","label":"A mixer, bought once","value":45000,"unit":"cents","range":[45000,45000],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."},{"id":"mixer_oven","label":"Batches baked in one morning with the mixer","value":10,"unit":"batches","range":[10,10],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."},{"id":"rent_cost","label":"A second oven rented, for each market day","value":6000,"unit":"cents","range":[6000,6000],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."},{"id":"rent_oven","label":"Batches baked in one morning with the second oven","value":16,"unit":"batches","range":[16,16],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."},{"id":"cafe_price","label":"The caf\u00e9's price for a loaf","value":420,"unit":"cents","range":[420,420],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."},{"id":"invoice_weeks","label":"Weeks from the caf\u00e9's invoice to its payment","value":4,"unit":"weeks","range":[4,4],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","registry":"kofi/cafe-account/invoice_weeks_n"},{"id":"preorder_loaves","label":"Loaves preordered for a winter market day","value":30,"unit":"loaves","range":[20,40],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":10},{"id":"pre_share","label":"Share of the walk-up crowd that orders ahead instead, once preorders are taken","value":3000,"unit":"basis_points","range":[2000,4000],"step":1000,"made_up":"Made up for Kofi's story; never asked of real customers."},{"id":"wed_batches","label":"Batches baked for the Wednesday evening market","value":2,"unit":"batches","range":[2,2],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."},{"id":"wed_fee","label":"The stall fee for a Wednesday evening","value":2500,"unit":"cents","range":[2500,2500],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."},{"id":"wed_share","label":"The Wednesday crowd as a share of a draw of the market-day crowd","value":3000,"unit":"basis_points","range":[2000,4000],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery.","step":1000},{"id":"floor","label":"The least he wants in the stall's account at any point, once winter is coming","value":200000,"unit":"cents","range":[200000,200000],"made_up":"Made up for Kofi's story; not a suggested figure for any bakery."}],"levers":[{"id":"batches","label":"Batches baked for the market day","control":"select","unit":"batches","default":6,"when":"each_period","options":[4,5,6,7,8]},{"id":"hold","label":"Batches of ingredients held beyond the week's bake","control":"select","unit":"batches","default":0,"when":"each_period","options":[0,1,2]},{"id":"loaf_price","label":"His price for a loaf","control":"select","unit":"cents","default":600,"when":"each_period","options":[550,600,650]},{"id":"markdown","label":"Half price from 1 p.m. on what is left","control":"yesno","unit":"yesno","default":0,"when":"each_period"},{"id":"oven","label":"His oven from the autumn","control":"select","unit":"label","default":"none","when":"each_period","options":["none","rent","mixer"]},{"id":"batches_big","label":"Batches baked for the market day, with the oven he has","control":"select","unit":"batches","default":8,"when":"each_period","options":[4,6,8,10,12,14]},{"id":"cafe","label":"Batches baked for the caf\u00e9 each week","control":"select","unit":"batches","default":0,"when":"each_period","options":[0,1,2,3]},{"id":"pay","label":"What he pays himself each market day","control":"select","unit":"cents","default":32000,"when":"each_period","options":[25000,32000,40000]},{"id":"preorders","label":"Preorders taken for the winter market days","control":"yesno","unit":"yesno","default":0,"when":"each_period"},{"id":"wednesday","label":"A Wednesday evening market","control":"yesno","unit":"yesno","default":0,"when":"each_period"}],"streams":[{"id":"crowd","label":"Loaves wanted by the market crowd, then a second draw for a Wednesday","unit":"loaves","per_period":2,"distribution":{"values":[70,90,110,130,150],"weights":[1,2,3,2,1]}},{"id":"late","label":"Whether the Tuesday order comes too late for the market day (1) or in time (0)","unit":"label","per_period":1,"distribution":{"values":[0,1],"weights":[4,1]}}],"luck":"kofi-story-luck@1","outputs":[{"id":"money_in","label":"Money paid to him for loaves at the market","unit":"cents","dimension":"money","key":true},{"id":"kept","label":"Profit in this model","unit":"cents","dimension":"money"},{"id":"cash_end","label":"Money in the stall's account at the end","unit":"cents","dimension":"money"},{"id":"lowest_cash","label":"Lowest money in the stall's account at any point","unit":"cents","dimension":"money"},{"id":"weeks_below","label":"Market days the account went below $2,000","unit":"days","dimension":"money"},{"id":"owed_end","label":"Owed by the caf\u00e9 at the end","unit":"cents","dimension":"money"},{"id":"wanted","label":"Loaves the market crowds wanted","unit":"loaves","dimension":"goods"},{"id":"baked","label":"Loaves baked","unit":"loaves","dimension":"goods"},{"id":"sold","label":"Loaves sold at the market","unit":"loaves","dimension":"goods"},{"id":"wasted","label":"Loaves given away at 2 p.m.","unit":"loaves","dimension":"goods"},{"id":"sold_out","label":"Loaves wanted after he had sold out","unit":"loaves","dimension":"customers"},{"id":"written_off","label":"Batches of ingredients that spoiled","unit":"batches","dimension":"goods"},{"id":"written_cost","label":"What the spoiled ingredients cost","unit":"cents","dimension":"money"},{"id":"late_days","label":"Deliveries too late for the market day","unit":"days","dimension":"goods"},{"id":"short","label":"Batches he could not bake for want of ingredients","unit":"batches","dimension":"goods"},{"id":"marked","label":"Loaves sold at half price","unit":"loaves","dimension":"goods"},{"id":"cafe_loaves","label":"Loaves baked for the caf\u00e9","unit":"loaves","dimension":"goods"},{"id":"invoiced","label":"Invoiced to the caf\u00e9","unit":"cents","dimension":"money"},{"id":"owner_paid","label":"What he paid himself","unit":"cents","dimension":"money"},{"id":"preordered","label":"Preordered loaves collected","unit":"loaves","dimension":"customers"},{"id":"wed_sold","label":"Loaves sold on Wednesday evenings","unit":"loaves","dimension":"goods"},{"id":"rent_paid","label":"Rent paid for the second oven","unit":"cents","dimension":"money"},{"id":"equip_paid","label":"Paid for the mixer","unit":"cents","dimension":"money"}],"dimensions":["money","goods","customers"],"explain":{"crowd":"Week {t}: the crowd wanted {loaves} loaves; he had baked before he could know.","sold_out":"Week {t}: loaves wanted after he had sold out: {loaves}.","given_away":"Week {t}: loaves left at 2 p.m. and given away: {loaves}.","markdown":"Week {t}: loaves sold at half price from 1 p.m.: {loaves}.","late":"Week {t}: the ingredients ordered on Tuesday ({batches} batches) came after the market day, so he baked only from what he held.","short":"Week {t}: batches he could not bake for want of ingredients: {batches}; he held {held}.","written_off":"Week {t}: batches of ingredients that would not keep to the next market day were thrown away: {batches}.","oven_full":"Week {t}: the oven baked {batches} batches for the market of the {wanted} wanted; it holds {oven} in a morning.","mixer":"Week {t}: he bought the mixer: {amount|money}.","cafe_paid":"Week {t}: the caf\u00e9 paid an invoice from {weeks} weeks before: {amount|money}.","preorders":"Week {t}: preordered loaves collected: {loaves}.","wednesday":"Week {t}: on Wednesday evening he sold {loaves} loaves; the crowd wanted {wanted}."},"equations":"kofi-story.md","omissions":["One market day a week (and a Wednesday evening in chapter 6); every market day of a chapter is alike apart from the crowd, which is chance.","A customer who finds nothing left goes home; nobody comes back later for the loaf they did not get.","Pastries, cakes and anything but loaves are left out.","Kofi's own hours are not counted, and his time has no price in this model.","The mixer is held at what it cost and never loses value; how equipment is treated for tax is a question for an accountant.","The caf\u00e9 always pays, exactly four weeks after its invoice.","The price changes how many loaves are wanted by a fixed number on every market day (a stated assumption, never asked of real customers).","With preorders, the walk-up crowd is a fixed share of what it would have been, and the preordered loaves are the same every market day: a stated assumption about how regulars behave."],"invariants":["cash","profit","gap","stock_units","stock_value","receivables","in_transit","capacity","sold_le_demand_and_available","no_negative_stock","equipment","net_worth","double_entry","well_formed"],"monotonic":[],"scenarios":[{"id":"default","label":"Kofi's season, as the story tells it","seed":10}],"own_figures":false},"luck":{"luck":"kofi-story-luck","version":1,"range":1000,"patterns":12,"streams":{"crowd":{"per_period":2,"periods":48},"late":{"per_period":1,"periods":48}},"values":{"10":{"crowd":[230,847,244,101,588,163,522,125,186,30,865,863,110,877,520,324,693,59,481,667,236,276,497,860,219,155,502,585,68,440,629,861,671,846,470,869,73,138,873,977,489,735,407,87,660,165,197,132,367,181,990,869,116,134,348,655,923,132,727,663,439,718,164,814,418,742,863,641,135,939,241,330,65,632,798,816,781,815,241,163,367,10,780,319,343,427,179,285,87,884,999,570,125,577,777,475],"late":[939,325,288,483,34,413,432,979,625,479,465,894,545,406,887,505,85,482,325,777,176,581,79,437,250,425,929,660,80,503,777,45,770,904,747,297,945,250,336,109,302,464,71,294,995,718,531,375]}},"made_with":"Python's random.Random(20270403).randrange(1000), crowd then late for each pattern 1 to 12, in that order."},"pronouns":{"object":"him","possessive":"his","determiner":"his"},"chapters":[{"chapter":"ch01","model":"kofi-story@1","periods":6,"levers":["batches"],"carries":["cash","card_due"],"default_decisions":[[3,"batches",5]]},{"chapter":"ch02","model":"kofi-story@1","periods":8,"levers":["hold","batches"],"carries":["cash","card_due","flour"],"default_decisions":[[1,"batches",6],[3,"hold",1]]},{"chapter":"ch03","model":"kofi-story@1","periods":8,"levers":["loaf_price","markdown","batches"],"carries":["cash","card_due","flour"],"default_decisions":[[3,"markdown",1]]},{"chapter":"ch04","model":"kofi-story@1","periods":8,"levers":["oven","batches_big"],"carries":["cash","card_due","flour","equipment"],"default_decisions":[[1,"oven","rent"],[1,"batches_big",10]]},{"chapter":"ch05","model":"kofi-story@1","periods":8,"levers":["cafe","pay","batches_big"],"carries":["cash","card_due","owed","flour","equipment"],"default_decisions":[[1,"cafe",2],[1,"batches_big",8]]},{"chapter":"ch06","model":"kofi-story@1","periods":10,"levers":["preorders","wednesday","batches_big"],"carries":["cash","card_due","owed","flour","equipment"],"default_decisions":[[1,"preorders",1],[1,"batches_big",4]]}],"final":"ch06","changes":{},"page":{"levers":{"cafe":{"label":"Batches for the caf\u00e9 each week","words":{"0":"None: the offer declined","1":"1 batch","2":"2 batches","3":"3 batches"}},"pay":{"label":"What he pays himself each market day","words":{"25000":"$250","32000":"$320, as before","40000":"$400"}},"batches_big":{"label":"Batches baked for the market day","words":{"4":"4 batches (80 loaves)","6":"6 batches (120 loaves)","8":"8 batches (160 loaves)","10":"10 batches (200 loaves)","12":"12 batches (240 loaves)","14":"14 batches (280 loaves)"}}},"measures":["kept","lowest_cash","weeks_below","owed_end","cafe_loaves"],"predict":{"output":"lowest_cash","question":"Compared with Kofi's decisions, will the lowest money in the stall's account over these eight market days be higher, lower or the same with yours?"},"opening_rows":["cash","card_due","equipment"],"once":["cafe","pay"],"causes":{"cafe_paid":["cafe"],"oven_full":["cafe","batches_big","oven"],"given_away":["batches_big","markdown"],"sold_out":["batches_big","cafe"],"markdown":["markdown"],"short":["hold"],"written_off":["hold"]}}}</script>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>What it is</dt><dd>A chapter of a story: 8 weeks of a made-up business</dd><dt>Decisions</dt><dd>3, week by week</dd><dt>Counted</dt><dd>Nothing on this page counts as evidence</dd><dt>Records</dt><dd>Your decisions, in this browser only; nothing you type is kept</dd><dt>Status</dt><dd>A draft; no person has reviewed it</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#where-the-story-stands">Where the story stands</a></li><li><a href="#your-decisions">Your decisions</a></li><li><a href="#the-weeks">The weeks</a></li><li><a href="#what-changed">What changed</a></li><li><a href="#about-this-chapter">About this chapter</a></li></ol></nav>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Chapter revision 1. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+
+<script src="../../../assets/core.js?v=18242e3c"></script>
+<script src="../../../assets/simrun.js?v=fd7a2396"></script>
+<script src="../../../assets/simchapters.js?v=055d6ea3"></script>
+<script src="../../../assets/simsystems.js?v=5d0007ba"></script>
+<script src="../../../assets/kofistory.js?v=00e33d32"></script>
+<script src="../../../assets/chapter.js?v=687d5fdb"></script>
+</body>
+</html>

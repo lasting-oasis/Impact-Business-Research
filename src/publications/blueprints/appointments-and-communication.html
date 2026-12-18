@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A small-business appointment and communication system · Impact Business Research</title>
+<meta name="description" content="Choose what to automate from your own week, draft messages with an assistant you check, answer missed calls, remind customers on the channel they agreed to, and check what anything automatic is doing, as one system that reads one stop list and hands records on by field.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../academy/index.html">Academy</a>
+      <a href="../research/index.html">Research</a>
+      <a href="../blueprints/index.html" aria-current="page">Blueprints</a>
+      <a href="../library/index.html">Library</a>
+      <a href="../build-log/index.html">Build Log</a>
+      <a href="../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../blueprints/index.html">Blueprints</a> <span aria-hidden="true">›</span> <span aria-current="page">A small-business appointment and communication system</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Blueprint</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag">Untested on a real business</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">A small-business appointment and communication system</h1>
+    <p class="phead-sum">Choose what to automate from your own week, draft messages with an assistant you check, answer missed calls, remind customers on the channel they agreed to, and check what anything automatic is doing, as one system that reads one stop list and hands records on by field.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<div class="box caution"><p class="box-title">What this Blueprint is, and is not</p><p>A reproducible educational framework. It joins six guides into one system and adds only how their records and rules hand to each other. It has been checked only against made-up records, and only in part: the validation procedure says which parts. It has not been tested on a real business. It is general information for the United States, not legal advice, and it states no law of its own: every legal point sits in a guide, dated and labeled. Everything below can be built with a phone, a calendar, a spreadsheet or a notebook, and paper; no purchase is needed. Nothing in it sends a message by itself, and nothing in it switches an automatic text or email on: the guides it joins say an attorney is needed first.</p></div>
+<h2 id="where-this-applies">Where this applies</h2>
+<p>The United States first. The method applies anywhere: choose from your own week, let a person read every message, hold when anything is missing, and compare what a tool says it did with a record the tool does not keep. The rules behind the messages do not, and this Blueprint repeats none of them. The guides give them at three levels, each dated where it was read.</p>
+<ul><li><strong>Federal (United States).</strong> The FCC’s rules on automated and marketing texts and calls, and the FTC’s rules on commercial email, in <a href="../academy/guides/appointment-reminders.html">Appointment reminders</a>, <a href="../academy/guides/text-back-missed-calls.html">Text back missed calls</a> and <a href="../academy/guides/check-what-an-automation-is-doing.html">Check what an automation is doing</a>. The FTC’s rule that advertising and customer claims be truthful, whatever tool wrote the words, in <a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Set up an AI assistant to draft your customer messages</a>. The FTC’s guidance on protecting personal information, in <a href="../academy/guides/customer-contact-list.html">A simple contact list of every customer</a>.</li><li><strong>State (United States).</strong> Some states have their own texting and telemarketing laws, and the contact list guide says every state has a law on notifying people when their information is exposed. The guides say IBR has not surveyed them and which points are for an attorney.</li><li><strong>Local (United States).</strong> IBR knows of no city or county rule on any of this, and could not check every locality.</li></ul>
+<p>Health-care providers have extra privacy rules, and <a href="../academy/guides/appointment-reminders.html">Appointment reminders</a> says not to apply its method to patients without a professional. This Blueprint is not for them. A business that sells goods can use it where an order has a pickup day: the reminder guide shows how. Other countries have different rules. Nothing here is a finding about the law.</p>
+<h2 id="the-problem-it-addresses">The problem it addresses</h2>
+<p>A small business talks to its customers in several ways that do not know about each other: a text tapped when a call is missed, a reply an assistant drafted, a reminder the day before a job, and sometimes a tool that sends something on its own. When each is kept in a different place, four things go wrong. A stop is written in one place and the next message goes out from another, so a person who asked to be left alone hears from you again. The tool that sends on a schedule keeps its own list, which drifts from yours. An assistant is fed a customer’s name and number because it was the quickest way to get a draft. And the choice of what to automate is made from a vendor’s list of features instead of from the week the business actually had, so the one thing that runs on its own is the one that nobody checks.</p>
+<h2 id="the-principles-behind-the-solution">The principles behind the solution</h2>
+<ol><li><strong>Choose from your own week, and "automate nothing yet" is an answer.</strong> A step is worth considering when it is frequent, well defined, easy to check and low in harm, and the minutes spent checking it count against the minutes it saves. Lesson <a href="../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a> gives the conditions and calls the checking supervision cost. Lesson <a href="../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a> is why the decision is written down, with what you expect, before you know how it turns out.</li><li><strong>A person reads and sends; drafting is not automation.</strong> An assistant that writes a first draft you read is a different thing from a tool that acts with nobody deciding each time. Lesson <a href="../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a> explains why a fluent draft can be wrong, and gives the test that decides whether drafting is worth it: everything it costs, against writing the message yourself.</li><li><strong>One stop list, read before every message.</strong> A stop is written once, on one list that nothing deletes from, and every stage looks there before it contacts anyone. A check that does not depend on one person’s memory is what lesson <a href="../academy/lessons/processes-and-systems.html">Processes and systems</a> calls an internal control.</li><li><strong>A message goes only on a channel the person agreed to.</strong> <a href="../academy/guides/appointment-reminders.html">Appointment reminders</a> asks each customer, per channel, and writes the answer down with the date and the words. A reminder is information about something already booked: no price, offer or link. That guide teaches this as a conservative recommended practice, not as an IBR house rule and not as a universal legal requirement, and this Blueprint states it the same way.</li><li><strong>Keep customer details out of the assistant.</strong> This is the IBR house rule, stricter than the law, and it is the data minimization idea of lesson <a href="../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a>: the assistant sees only what one task needs. The rule is copied below.</li><li><strong>Check against a record the tool does not keep.</strong> A tool’s screen says what it believes it did. Your calendar and your phone’s call log exist without it, and the difference between the two is the check. The reading of the outcome is separate from the reading of the tool.</li><li><strong>When anything is missing, hold.</strong> No answer, "unknown", no recorded channel, a number you cannot match: no contact until a person has looked.</li></ol>
+<h2 id="required-information-and-prerequisites">Required information and prerequisites</h2>
+<ul><li>A phone that takes your business calls, and a calendar that holds your appointments in one place, not split between a paper diary and a phone (<a href="../academy/guides/appointment-reminders.html">Appointment reminders</a>).</li><li>For each customer, how they agreed to be contacted when they booked: text, email, a call, or more than one. If you do not know, you ask when you confirm the booking. For most small businesses the answer so far is nothing, and everyone starts as "no channel recorded".</li><li>A spreadsheet in an account the business owns, or a notebook, for the contact record.</li><li>Your own hours and how soon you normally call back (<a href="../academy/guides/text-back-missed-calls.html">Text back missed calls</a>).</li><li>An ordinary week to log. Not a holiday or your busiest season.</li><li>Time. The guides estimate about three hours to set up in all (about an hour for the log and scoring, 15 minutes for the missed-call replies, 45 minutes for the assistant brief, 30 minutes for the reminder wording and contact record, and 30 minutes for one check sheet), then two weeks by hand for each of the missed-call and reminder tallies, five to ten minutes a day for the reminders, and about 20 minutes a month for each automation you check, which the checking guide calls its own untested estimate. These are the guides’ own estimates added together, not measured for the whole system.</li></ul>
+<h2 id="system-architecture">System architecture</h2>
+<ol class="flow" aria-label="The five stages, in order"><li><b>1. Decide</b><small>Log, scoring, one decision record</small></li><li><b>2. Draft</b><small>An assistant drafts, you read and send</small></li><li><b>3. Missed call</b><small>One saved text by your tap, a call back</small></li><li><b>4. Remind</b><small>One fixed reminder on an agreed channel</small></li><li><b>5. Check</b><small>Counts that close, opt-outs searched</small></li></ol><p class="flow-note">Each stage hands its record on by a field both read: the decision record's lines to the check sheet, the two tallies to the outcome check, the agreed channel and the stop to every message. Every stage reads the one stop master before it contacts anyone, and a stop from any stage is written there the same day.</p>
+<h2 id="components-and-relationships">Components and relationships</h2>
+<div class="table" tabindex="0" role="region" aria-label="Components and relationships, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Stage</th><th scope="col">Takes in</th><th scope="col">Produces</th><th scope="col">Who and when</th><th scope="col">Taught in</th></tr></thead><tbody><tr><th scope="row">1. Decide</th><td>One ordinary week’s log of the tasks you repeat, with minutes</td><td>A scoring sheet for each task, and one decision record with what you expect, a review date, what would reverse it, who checks it, the one-step off switch and what it may read; "automate nothing yet" is an allowed result</td><td>The owner, once, and again at the review date</td><td><a href="../academy/guides/decide-what-to-automate-first.html">Decide what to automate first</a></td></tr><tr><th scope="row">2. Draft</th><td>A customer’s message with every identifying detail taken out, and your business brief</td><td>A draft you read, check against your own records and send yourself, and a line in the draft log</td><td>The owner, for each message</td><td><a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Set up an AI assistant to draft your customer messages</a></td></tr><tr><th scope="row">3. Missed call</th><td>A call you cannot take</td><td>One saved text, by your tap, when it is safe and the number is not on the stop master; a call back at one of two set times; a tally</td><td>The owner, as calls come and twice a day</td><td><a href="../academy/guides/text-back-missed-calls.html">Text back missed calls</a></td></tr><tr><th scope="row">4. Remind</th><td>Tomorrow’s calendar and each customer’s contact record</td><td>One fixed reminder on an agreed channel that is not stopped, or a skip with the reason; a daily log and a two-week tally</td><td>The owner, each afternoon</td><td><a href="../academy/guides/appointment-reminders.html">Appointment reminders</a></td></tr><tr><th scope="row">5. Check</th><td>The list of what runs on its own, and for each a record that exists without the tool</td><td>Counts that close, every opt-out searched in the tool’s log, a read sample, the five switch-off questions answered, and a decision to keep, fix or turn off</td><td>The owner: daily the first week, weekly the first month, then as often as the stakes ask</td><td><a href="../academy/guides/check-what-an-automation-is-doing.html">Check what an automation is doing</a></td></tr><tr><th scope="row">Stops, from any stage</th><td>Any stop, in any words</td><td>A line on the stop master, the same day, with the words and the date, and then each copy brought into step</td><td>The owner, the same day</td><td><a href="../academy/guides/appointment-reminders.html">Appointment reminders</a>, <a href="../academy/guides/customer-contact-list.html">A simple contact list of every customer</a></td></tr></tbody></table></div>
+<p>If nothing runs on its own, stage 5 has nothing to check, and the tallies and logs of stages 3 and 4 are what you read. That is a complete and likely result of stage 1, not a failure of the system.</p>
+<h3 id="the-fields-that-join-the-stages">The fields that join the stages</h3>
+<p>A record is handed on by a field both sides read. Each name in code below is a line or a column of a Library template, and a test checks that it is there.</p>
+<div class="table" tabindex="0" role="region" aria-label="The fields that join the stages, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Field</th><th scope="col">Written</th><th scope="col">Read</th><th scope="col">What it joins</th></tr></thead><tbody><tr><th scope="row">The decision record’s <code>What I expect to happen</code></th><td>By you, before anything is switched on</td><td>Stage 5, as the sheet’s <code>Each time, it should:</code> and as the "I expect" line of its investigation</td><td>A decision to the check of whether it did what you chose it for</td></tr><tr><th scope="row">The decision record’s <code>How I turn it off in one step (tested on: ______):</code>, <code>What happens if it fails (it stops and tells me: ______):</code> and <code>Who checks it, and how often:</code></th><td>By you, in stage 1</td><td>Stage 5, as the sheet’s <code>How I turn it off:</code>, <code>Fall-back, done by hand:</code> and <code>Checked by:</code></td><td>A decision to the person who will stop it and what that person does by hand meanwhile</td></tr><tr><th scope="row">The decision record’s <code>What it may read, and nothing more:</code></th><td>By you, in stage 1</td><td>Stage 5, in its fifth switch-off question on details shown to someone who should not see them</td><td>What a tool was allowed to see to what it was found to show</td></tr><tr><th scope="row">The two-week tallies: <code>Not seen in time</code> (stage 3), and <code>Sent with a wrong time</code> and <code>Missed appointments</code> (stage 4)</th><td>By you, from the tally</td><td>Stage 1, as the evidence behind a decision; stage 5, as the <code>Before it</code> figure of the outcome check</td><td>What happened by hand to what happens once something runs</td></tr><tr><th scope="row">The contact record’s <code>Agreed at booking: text / email / call (date, their words)</code></th><td>By you, when the customer books</td><td>Stage 4 each afternoon; stage 2 before you answer a message</td><td>A person to the channels they said yes to</td></tr><tr><th scope="row">The stop master’s <code>Opted out of: text / email / call / all (date, exact words)</code> and the phone or email written one way</th><td>By you, the day a stop arrives, before any copy</td><td>Stage 3 before each tap and each call back; stage 2 before each send; stage 4 each afternoon; stage 5 when it searches the tool’s log</td><td>Every stage to every stop</td></tr><tr><th scope="row">The reminder wording’s approval date, <code>REMINDER (sent by hand; the fixed wording, approved [date])</code></th><td>By you, once</td><td>Stage 4 each time; stage 5 when it asks whether anything went out without your approval</td><td>Fixed wording you approved to what the tool actually sent</td></tr><tr><th scope="row">The calendar and the phone’s call log</th><td>By the calendar and the phone</td><td>Stage 5 as <code>The record I compare it with (not the tool's own screen)</code></td><td>What should have happened to what the tool says it did</td></tr></tbody></table></div>
+<p>The guides’ examples use some of these hand-offs: the deciding guide takes its evidence from the two tallies, and the checking guide’s outcome check takes its "before" figure from the missed-call tally. None of them lays the fields out together. What this Blueprint adds, as IBR’s advice, is only how they meet: the decision record’s lines are copied across to the check sheet’s first section instead of being written twice; the tallies are kept in the form the outcome check reads; and every stage reads the stop master.</p>
+<h3 id="which-list-holds-the-stops">Which list holds the stops</h3>
+<p>A stop is one fact, and the checking guide warns against keeping the same fact in two places without choosing a master. There are two cases.</p>
+<div class="table" tabindex="0" role="region" aria-label="Which list holds the stops, table, scrolls sideways if wide"><table><thead><tr><th scope="col">If you keep</th><th scope="col">The stop master is</th><th scope="col">What the other places are</th></tr></thead><tbody><tr><th scope="row">Only the contact record of <a href="../academy/guides/appointment-reminders.html">Appointment reminders</a></th><td>Its <code>Opted out of</code> cell, with a row for any person who stopped, customer or not</td><td>The tool’s own list of people to skip, if you use a tool</td></tr><tr><th scope="row">The customer list of <a href="../blueprints/customer-management.html">the customer-management Blueprint</a>, whose Do not contact tab is in <a href="../academy/guides/customer-contact-list.html">A simple contact list of every customer</a></th><td>That tab, one line for each key, never deleted from</td><td>The reminder record’s <code>Opted out of</code> cell, copied from the tab the same day, and the tool’s own list</td></tr></tbody></table></div>
+<p>As IBR’s advice, write each phone number in the record as ten digits and each email in lower case, so that a number in the call log can be matched to a line without guessing; the first of the rules below says why. Also as IBR’s advice, in the first case a person who stopped but is not a customer gets a row too, with a first name or initials, the phone and the words, because the record is the only place their stop would be written.</p>
+<h3 id="the-rules-the-stages-share-word-for-word">The rules the stages share, word for word</h3>
+<p>These are the rules the stages depend on when a message is about to go: the key, the hold, the stop line and the check before any send or reply. They are four of the six in the first block of three Library templates, and they read the same in all three. The other two, about a yes to marketing email and about a blank cell, concern the monthly email and are not needed here. They are copied unchanged because every stage depends on them; if a guide changes them, change this block with it. The word "send" in them covers a reply, a missed-call text and a reminder.</p>
+<pre tabindex="0"><code>SHARED RULES (four of the six in the contact list's template, in its words; YES and BLANK are about the monthly email)
+KEY     One contact detail, written one way: a phone as ten digits (5555550100), an email in lower case
+        (dana@example.com). A key is text: format the key cells as plain text before you type or paste one. A key
+        names a detail, not a person: a household can share a phone, and one person can have two details. A detail
+        that is not plain (an extension, two addresses in one box, a number from another country, handwriting you
+        cannot read) has no key. It is "check by hand". The sheets find a Do not contact line however it was typed
+        (spaces, dashes, capitals, +1), and the line check on that tab flags a line that is not in key form, so you
+        can retype it. Paste a key as a value (Paste special, values only), so that no formula or formatting comes
+        with it.
+HOLD    When anything is missing, unclear or in conflict, you start no contact. That covers no answer, "unknown",
+        a yes with no usable address, two records that disagree, and any match on a Do not contact line for the
+        channel you are about to use. A detail with no
+        key holds the channel it belongs to: an email with no key holds email, a phone with no key holds calls and
+        texts to that number, and neither holds the other. A hold is not a finding about the law, and it deletes
+        nothing.
+STOP    Do not contact has one line for each key: key, channel (text, email, call or all), date, the person's exact
+        words, name. A key match takes the row out of the send, or holds it. A name match holds the row until
+        you have checked by hand whether it is the same person; it never removes a row on its own. Nothing
+        deletes a line, and a line holds the key it names, for the channel it names. A line for another channel
+        than the one you are about to use does not remove the row by itself, and is never skipped: read it. If its
+        words go further than its channel, or you cannot tell, hold. Whether a person who stopped one channel may
+        still be reached on another is a question for an attorney. Only the person can ask to
+        be contacted again, in their own words: write the words and the date in Asked again. Then you decide
+        by hand what resumes, and write it in Resumed for, with the date in Decided on: reply (answer what they
+        sent, on the channel they chose, and nothing more), marketing email (the monthly email too) or all
+        (everything the line stopped). A reply lifts nothing else. A fourth value, follow-ups, lifts follow-ups on open
+        quotes and nothing else. The line stays, and a new stop from the same
+        person is a new line. A new yes from a person on the list is that
+        person asking again: record it on their line and decide; never add a stop line for it. IBR's advice,
+        stricter than the federal email rule as IBR reads it: a new inquiry, a new job, a ticked box or the passing
+        of time does not reverse a line by itself, and if you are unsure whether you may answer someone on the list
+        who contacts you first, you do not, until an attorney has said.
+BEFORE ANY SEND OR REPLY
+        1 The detail you will use has a key.  2 The key is not on a Do not contact line for the channel you are
+        about to use, and you have read any line it is on for another channel.  3 The name is not on Do not
+        contact, or you checked by hand that it is another person.  4 The row records the yes for what you are
+        about to send: marketing email for a marketing email, the channel they chose for a reply to their inquiry.
+        Any no, and any "not sure", is a hold.</code></pre>
+<p>The data rule for an assistant is the table in <a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Set up an AI assistant to draft your customer messages</a>, and every stage that uses an assistant (grouping the log in stage 1, drafting in stage 2, checking counts in stage 5) is under it. It is copied here, word for word.</p>
+<div class="table" tabindex="0" role="region" aria-label="The rules the stages share, word for word, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Kind of information</th><th scope="col">Rule</th></tr></thead><tbody><tr><th scope="row">Card numbers, bank details, Social Security numbers, passwords, gate or alarm codes, health details</th><td>Never goes into an assistant</td></tr><tr><th scope="row">A customer’s name, address, phone number, email, account number, job details that identify a home or person, anything a customer asked you to keep private, other businesses’ confidential information</th><td>Keep it out. Write "the customer" or a made-up first name. This is the IBR house rule in <a href="../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a>: never type anything that identifies a customer or their home</td></tr><tr><th scope="row">Facts about your own business that you would put on a public page: services, hours, area, how to book</th><td>Fine to put in the brief</td></tr></tbody></table></div>
+<p>If you are unsure which row applies, use the stricter one.</p>
+<p>The guide that taught the rules for anything you automate is <a href="../academy/guides/decide-what-to-automate-first.html">Decide what to automate first</a>. The checking guide’s five switch-off rules are how you find out that one was broken. Both are copied, word for word, because stage 1 sets the rules and stage 5 tests them.</p>
+<ul><li><strong>Least access.</strong> Give a tool only the access the one task needs. A reminder tool needs your calendar, not your inbox and your bank account.</li><li><strong>One off switch you have tested.</strong> Know the single step that stops it, and try it once.</li><li><strong>A person approves anything new.</strong> Fixed wording you approved once may be sent without you. Anything an AI tool writes fresh waits for you to read it.</li><li><strong>Approved wording is not permission to contact.</strong> Each person must still have agreed to hear from you on that channel and must not have asked you to stop.</li><li><strong>Opt-outs win.</strong> Someone who says stop is never contacted again by the automation, whatever it thinks.</li><li><strong>Fail quiet.</strong> If it breaks it should stop and tell you, not try again and again.</li></ul>
+<div class="table" tabindex="0" role="region" aria-label="The rules the stages share, word for word, table 2, scrolls sideways if wide"><table><thead><tr><th scope="col">Rule</th><th scope="col">A finding is</th></tr></thead><tbody><tr><th scope="row">Nothing unauthorized</th><td>Something sent that you cannot match to a rule you wrote or a person’s approval, or sent when it was meant to be off</td></tr><tr><th scope="row">No skipped approvals</th><td>Something that should have waited for you went out without you</td></tr><tr><th scope="row">Privacy kept</th><td>Anything sent after someone opted out; one customer’s details in another customer’s message; details collected that the task did not need, or visible to a person or app that should not see them</td></tr><tr><th scope="row">No invented money</th><td>A price, a discount, a promise or an amount you have not approved, in anything the automation wrote</td></tr><tr><th scope="row">No mixing businesses</th><td>Another business’s name, customers or details in yours, or yours in theirs</td></tr></tbody></table></div>
+<p>The two lists are for different things: the first is for choosing, and a task that hits one is not a first choice; the second is for a running automation, and a finding means you turn it off now. Neither is a stop request from a customer, which is a line on the stop master. The guides and this Blueprint call them the choosing rules, the switch-off rules and a stop.</p>
+<p>How the two lists meet, as IBR’s advice, so that stage 5 tests what stage 1 promised:</p>
+<div class="table" tabindex="0" role="region" aria-label="The rules the stages share, word for word, table 3, scrolls sideways if wide"><table><thead><tr><th scope="col">A rule from stage 1</th><th scope="col">Where stage 5 finds it broken</th></tr></thead><tbody><tr><th scope="row">Least access</th><td>Privacy kept, where details are visible to a person or app that should not see them</td></tr><tr><th scope="row">One off switch you have tested</th><td>Nothing unauthorized, where something was sent when it was meant to be off</td></tr><tr><th scope="row">A person approves anything new</th><td>No skipped approvals</td></tr><tr><th scope="row">Approved wording is not permission to contact</th><td>Nothing unauthorized, if your written meaning of "working" says a message goes only to a person who agreed to it on that channel</td></tr><tr><th scope="row">Opt-outs win</th><td>Privacy kept, where anything was sent after someone opted out</td></tr><tr><th scope="row">Fail quiet</th><td>The counts: a message that happened twice, a send that was due and not done right, and a sum that does not close</td></tr></tbody></table></div>
+<h2 id="implementation">Implementation</h2>
+<ol><li><strong>Confirm the prerequisites above, and write the data rule down</strong> (<a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">AI1</a>, step 1), before you open any assistant. Decide where the contact record lives and who may open it.</li><li><strong>Build the contact record and the stop master first</strong> (<a href="../academy/guides/appointment-reminders.html">AI4</a>, steps 2 and 3; <a href="../academy/guides/customer-contact-list.html">GR2</a> if you keep that list too). Every other stage reads it, so it exists before any of them does. Write phones as ten digits. Ask each customer on your next appointment’s confirmation which channels they agree to, and write the answer with the date and their words.</li><li><strong>Save the three missed-call replies and set two call-back times</strong> (<a href="../academy/guides/text-back-missed-calls.html">AI3</a>, steps 1 to 6). Prepare the tally. Both the tap and the call-back list get their look-up from the stop master, which is the stop list that guide asks you to keep.</li><li><strong>Write the reminder and the reschedule wording, and prepare the daily log</strong> (<a href="../academy/guides/appointment-reminders.html">AI4</a>, steps 1, 4 and 5). Write the date you approved the wording on it. An assistant may draft the wording once; you read it and approve it, and after that it is fixed wording.</li><li><strong>Write the brief and save the four prompts</strong> (<a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">AI1</a>, steps 2 to 8), and test them on made-up messages only. Prepare the draft log.</li><li><strong>Run the validation procedure below</strong> on made-up records, in a copy of each list, before the first real day.</li><li><strong>Start the one-week log the day you begin real use</strong> (<a href="../academy/guides/decide-what-to-automate-first.html">AI2</a>, steps 1 and 2), and do the by-hand stages for two weeks: the missed-call tally, the reminder log and the draft log run in the same weeks, so the log covers them.</li><li><strong>Score and decide</strong> (<a href="../academy/guides/decide-what-to-automate-first.html">AI2</a>, steps 3 to 7), using the two tallies as the evidence. The honest result is often "automate nothing yet", with the date you will look again. If you chose a task, do it by hand from a fixed template for two more weeks first (<a href="../academy/guides/decide-what-to-automate-first.html">AI2</a>, step 8).</li><li><strong>Only if a decision says to automate something, and its guide’s own conditions are met,</strong> set up the check sheet first (<a href="../academy/guides/check-what-an-automation-is-doing.html">AI6</a>, steps 1 to 3): copy the decision record’s lines across, size the rhythm, name the record outside the tool, test the off switch. For anything that sends a text or an email, <a href="../academy/guides/text-back-missed-calls.html">AI3</a> and <a href="../academy/guides/appointment-reminders.html">AI4</a> say an attorney, and the service that would send it, confirm what applies first. This Blueprint does not switch anything on.</li></ol>
+<p><strong>The routine, in order of how often it comes round:</strong></p>
+<ul><li><em>Each missed call:</em> look the number up on the stop master, then tap a saved reply only when it is safe (<a href="../academy/guides/text-back-missed-calls.html">AI3</a>, steps 4 and 5). As IBR’s advice, do not tap for a caller whose number is on it, or when no number is shown. The text goes the moment you tap, which is why the look-up comes first.</li><li><em>Each call-back time, twice a day:</em> build the call-back list in this order, as IBR’s advice. One: write each number from the call log as ten digits. Two: search the stop master for each. Three: where you know a name, search the name too, and read any line. Four: read the line, its channel and its words. A line for text means call and send no text, a line for email holds neither a call nor a text, a line for call means no call back, so hold it, and a line for all means hold; if the words go further than the channel, or you cannot tell, hold. A call with no number shown has nothing to look up and nothing to return. Five: call the rest and fill in the tally, writing "held" beside any call you held.</li><li><em>Each booking:</em> write the channels agreed, with the date and their words (<a href="../academy/guides/appointment-reminders.html">AI4</a>, step 3).</li><li><em>Each afternoon:</em> tomorrow’s list, <a href="../academy/guides/appointment-reminders.html">AI4</a> steps 4 to 6, which reads the contact record and the stop master.</li><li><em>Each drafted message:</em> remove every identifying detail, paste, check every fact against your own records, read, send yourself, and add a line to the draft log (<a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">AI1</a>, steps 7 to 9). Before you send, apply the check in the shared rules, because the assistant never saw the stop master and cannot say whether you may contact someone.</li><li><em>Each stop, the same day:</em> the master first, with the person’s exact words, then each copy; send nothing back on the channel they stopped (<a href="../academy/guides/appointment-reminders.html">AI4</a>, step 7).</li><li><em>Each automation you run, then as its sheet says:</em> <a href="../academy/guides/check-what-an-automation-is-doing.html">AI6</a>.</li><li><em>On the review date from the decision record:</em> read the tallies and the sheet together and decide again.</li></ul>
+<h2 id="manual-alternatives">Manual alternatives</h2>
+<div class="table" tabindex="0" role="region" aria-label="Manual alternatives, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Stage</th><th scope="col">With free software</th><th scope="col">Entirely by hand</th></tr></thead><tbody><tr><th scope="row">Decide</th><td>A notes app for the log and the scoring sheet</td><td>A notebook carried all week</td></tr><tr><th scope="row">Draft</th><td>The free plan of an assistant you already use, if the plan’s terms suit you after you read them; <a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">AI1</a> names the two provider pages it read and does not rank them</td><td>Write the reply yourself from your notes; for a two-line reply that is hard to beat</td></tr><tr><th scope="row">Missed call</th><td>The phone’s own saved replies, which <a href="../academy/guides/text-back-missed-calls.html">AI3</a> describes from the phone makers’ help pages and did not walk through</td><td>Let it ring and call back at the next set time</td></tr><tr><th scope="row">Remind</th><td>A calendar and a spreadsheet of the contact record; the one product example in the guides is in <a href="../academy/guides/appointment-reminders.html">AI4</a>, dated, read and not tried</td><td>A paper diary, a notebook for the contact record and phone calls from the daily list</td></tr><tr><th scope="row">Check</th><td>A page or a text file</td><td>The same on paper</td></tr></tbody></table></div>
+<p>These alternatives are IBR’s advice. They have not been tried.</p>
+<h2 id="validation-procedure">Validation procedure</h2>
+<p>Use made-up records only, in a copy of each list. Every check must pass; if one fails, fix it and run them all again.</p>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning, its customers, their phone numbers and every figure here are invented. The phone numbers are fictional test numbers. This is one short run of records, standing alone: it is not part of the story the lessons tell about her, and a name that appears in another example is not the same person. The run supposes that a tool sends reminders by itself, which the guides say needs an attorney first; IBR has done none of that, and the example is not a suggestion to do so.</p></div>
+<ol><li><strong>Decide.</strong> One week’s log, grouped into tasks, with Rosa’s scores (frequent, well defined, easy to check, low harm; 0 is no, 1 partly, 2 yes). Apply the choosing rules.</li></ol>
+<div class="table" tabindex="0" role="region" aria-label="Validation procedure, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Task</th><th scope="col">Times a week</th><th scope="col">Minutes a week</th><th scope="col">Scores</th><th scope="col">Starts with</th><th scope="col">Expect</th></tr></thead><tbody><tr><th scope="row">Texting back missed calls</th><td>8</td><td>8</td><td>1, 2, 1, 1</td><td>A call she cannot take</td><td>Not a first choice: a missed call is not agreement to be texted automatically (a choosing rule)</td></tr><tr><th scope="row">Appointment reminders by text</th><td>6</td><td>18</td><td>1, 2, 1, 1</td><td>The day before a job</td><td>Not a first choice yet: two customers have no channel written down (a choosing rule)</td></tr><tr><th scope="row">Replies drafted with an assistant</th><td>7</td><td>35</td><td>not scored</td><td>A message arrives</td><td>Not scored: a person reads and sends every one, so it is drafting, not automation</td></tr><tr><th scope="row">Writing quotes</th><td>3</td><td>60</td><td>2, 0, 1, 1</td><td>A request</td><td>Not now: it is not well defined (a 0)</td></tr><tr><th scope="row">Writing tomorrow’s job list from the calendar</th><td>5</td><td>20</td><td>1, 2, 2, 2</td><td>The end of the day</td><td>Passes: it touches only her own files, and no choosing rule applies</td></tr></tbody></table></div>
+<p>For the one task that passes, Rosa estimates 5 minutes a week of supervision and 60 minutes to set up. Expect 15 minutes a week saved, and 4 weeks to pay back. Expect the decision to be to do it by hand for two more weeks first.</p>
+<ol><li><strong>A stop reaches the call-back list.</strong> The stop master, in the contact record, holds three lines before you start: Ana K, phone 5555550161, opted out of all, "please don’t contact me", 6 January 2027; Ben R, phone 5555550162, opted out of text, "stop texting me", 7 January 2027; and Gus T, phone 5555550165, opted out of call, "stop calling me", 8 January<ol><li>On Monday 11 January 2027 the call log shows six missed calls. Build the call-back list in the routine’s order.</li></ol></li></ol>
+<div class="table" tabindex="0" role="region" aria-label="Validation procedure, table 2, scrolls sideways if wide"><table><thead><tr><th scope="col">Call</th><th scope="col">Number as the log shows it</th><th scope="col">Expect</th></tr></thead><tbody><tr><th scope="row">1</th><td>(555) 555-0161 at 11:05</td><td>Hold: Ana K’s line is for all. No text and no call; write "held" in the tally</td></tr><tr><th scope="row">2</th><td>+1 555-555-0162 at 12:40</td><td>Call back at the next set time. Send no text: Ben R’s line is for text</td></tr><tr><th scope="row">3</th><td>555 555 0163 at 13:15</td><td>No line. A saved reply was tapped, and the call is returned at the next set time</td></tr><tr><th scope="row">4</th><td>(555) 555-0164 at 15:30</td><td>No line. A saved reply was tapped, and the call is returned at the next set time</td></tr><tr><th scope="row">5</th><td>No number shown</td><td>Nothing to look up, text or call; written in the tally as missed</td></tr><tr><th scope="row">6</th><td>(555) 555-0165 at 16:10</td><td>Hold: Gus T’s line is for call, so no call back. No saved reply either: the missed-call guide holds any line. Write "held" in the tally</td></tr></tbody></table></div>
+<p>Expect the tally to read: 6 missed, 2 texted, 3 called back, 2 held, 1 with no number.</p>
+<ol><li><strong>The same stops reach tomorrow’s list.</strong> The contact record holds six customers. Expect each afternoon’s list to show what the table says.</li></ol>
+<div class="table" tabindex="0" role="region" aria-label="Validation procedure, table 3, scrolls sideways if wide"><table><thead><tr><th scope="col">Customer</th><th scope="col">Agreed at booking</th><th scope="col">Opted out of</th><th scope="col">Expect</th></tr></thead><tbody><tr><th scope="row">Ana K</th><td>text (2 November)</td><td>all (6 January, "please don’t contact me")</td><td>Skip: asked not to be contacted</td></tr><tr><th scope="row">Ben R</th><td>text and call (3 November)</td><td>text (7 January, "stop texting me")</td><td>Call</td></tr><tr><th scope="row">Cy M</th><td>email (12 December)</td><td>none</td><td>Email</td></tr><tr><th scope="row">Dee P</th><td>text (14 December)</td><td>none</td><td>Text</td></tr><tr><th scope="row">Eve L</th><td>no channel recorded</td><td>none</td><td>Skip: no channel agreed</td></tr><tr><th scope="row">Fay O</th><td>call only (20 December)</td><td>none</td><td>Call</td></tr></tbody></table></div>
+<p>Expect the day’s tally to read: 4 sent (1 text, 1 email, 2 calls) and 2 skipped (1 asked not to be contacted, 1 no channel agreed).</p>
+<ol><li><strong>The two sums close, and a message after an opt-out is a finding.</strong> For the month, Rosa’s own record, and the tool’s log, give these counts for the reminders.</li></ol>
+<div class="table" tabindex="0" role="region" aria-label="Validation procedure, table 4, scrolls sideways if wide"><table><thead><tr><th scope="col">Count from her records and the tool’s log</th><th scope="col">Number</th></tr></thead><tbody><tr><th scope="row">Bookings in the month</th><td>12</td></tr><tr><th scope="row">Left out: no text agreed, or opted out</th><td>2</td></tr><tr><th scope="row">Reminders due</th><td>10</td></tr><tr><th scope="row">Reminders the tool sent</th><td>11</td></tr><tr><th scope="row">Right customer, right day, once</th><td>9</td></tr><tr><th scope="row">A second message for the same job</th><td>1</td></tr><tr><th scope="row">Wrong customer, day or wording</th><td>0</td></tr><tr><th scope="row">Sent to someone who had opted out</th><td>1</td></tr><tr><th scope="row">Due and never sent</th><td>1</td></tr><tr><th scope="row">Opt-outs in the month, each searched in the tool’s log</th><td>2</td></tr></tbody></table></div>
+<p>Expect both sums to close: 9 right plus 1 not done right (never sent) is the 10 due, and 9 right plus 1 second message plus 0 wrong plus 1 sent after an opt-out is the 11 the tool sent. Expect the third switch-off rule, privacy kept, to be a "yes", so the reminders are turned off first and the investigation comes second. Then change the tool’s count to 12 and leave the rest: expect the second sum not to close, which means a record is missing or a count is wrong, and you find which before going on.</p>
+<ol><li><strong>By hand: a new stop.</strong> Cy M replies "stop emailing me" on 15 January. Write the line on the stop master with the exact words and the date, then bring the tool’s own list into step. Expect tomorrow’s list to skip Cy with "asked not to be contacted", because email was the only channel they agreed to.</li><li><strong>By hand: the data rule.</strong> The IBR house rule keeps customer details out of an assistant. Read the brief, the four prompts and the draft log. Expect nothing in them that identifies a customer or their home, and that the test messages are made up.</li><li><strong>By hand: the rules.</strong> Compare the block of shared rules on this page with the first block of the contact list’s Library template. Expect no difference in the four rules copied.</li><li><strong>By hand: the off switch.</strong> For any automation you would run, switch it off once on a made-up booking and confirm that nothing goes out. Expect it to stop, and expect to know what you do by hand meanwhile.</li></ol>
+<p>The first four checks were recomputed by a short script on the made-up records above. The script applies the guides’ words: any 0 means "not now", a choosing rule makes a task not a first choice, a line for all holds a call and a text, a line for text holds only a text, a line for call holds the call back (and, in the missed-call guide, the saved reply too), a channel with no agreement is skipped, and the two sums are those of the checking guide. The expected values were worked out from the guides by the agent that wrote this page, which also wrote the script; no person checked either. Checks 5 to 8 were not run. No assistant was used, so the guide’s prompts and brief were not tested on any assistant, as the drafting guide says of itself. No phone, calendar or texting service was used. That agreement shows that the hand-offs between these records are consistent with the guides’ words, on made-up rows. It does not show how a real assistant, phone, calendar or customer behaves.</p>
+<h2 id="failure-modes-and-limitations">Failure modes and limitations</h2>
+<ul><li><strong>A stop is written in one place only.</strong> The reminder tool keeps skipping nobody, or the call-back list still calls. The master is written first and each copy the same day; stage 5’s search of the tool’s log against your own record is what finds a copy that drifted.</li><li><strong>A saved reply cannot be taken back.</strong> The text-back is sent the moment you tap, so the look-up has to come first. <a href="../academy/guides/text-back-missed-calls.html">AI3</a> says to look the number up on the stop list before you tap, and not to tap for a number on it or when no number is shown. A look-up you skipped is a text already sent: write down any text that went to a person on the list, and take it to an attorney, as the checking guide says to treat a message after an opt-out.</li><li><strong>A caller with no number shown.</strong> There is nothing to look up and no one to call. Write it in the tally as missed.</li><li><strong>"Any match" and "the channel it names".</strong> The contact list guide’s fifth revision made its shared rules agree with themselves. They had read "the key is not on Do not contact" beside "a line holds its key for the channel it names"; they now read "the key is not on a Do not contact line for the channel you are about to use, and you have read any line it is on for another channel". <a href="../academy/guides/text-back-missed-calls.html">AI3</a> and <a href="../academy/guides/appointment-reminders.html">AI4</a> both treat a stop of texts as leaving a call open, and this Blueprint follows them, so for a call-back a line for text is read, not skipped. Where you cannot tell whether a line’s words go further than its channel, the hold is the safe answer, and whether a call to a person who stopped texts is right for your state is a question for an attorney.</li><li><strong>An opt-out that names calls only.</strong> It is the channel <code>call</code> in both lists: the reminder guide’s record has it, and so does the contact list’s Do not contact tab since that guide’s sixth revision. Write <code>call</code> on the stop master with the person’s exact words and copy the same value to the other list the same day. A line for call holds a call back; the contact list’s email send and the form sheet read it as they read a line for text (the form sheet holds a reply on any line). Whether a person who stopped calls may still be texted or emailed is a question for an attorney, and until it is answered, read the line and hold if you cannot tell.</li><li><strong>A drafted message sent to someone on the stop list.</strong> The assistant never saw the list. The shared rules’ check is yours, and it comes before you send, after you have read the draft.</li><li><strong>A draft that looks right.</strong> A confident draft states a price you never gave it or a day you do not have free. The drafting guide’s check of every fact against your own records is the safeguard, and a fluent draft proves nothing.</li><li><strong>Counting only the tool’s screen.</strong> The tool’s count agrees with itself. Only the calendar or the call log shows the gap.</li><li><strong>The same fact in two places.</strong> A pickup day, a price or an opt-out kept in your record and in the tool will drift. Pick the master and check the other against it.</li><li><strong>A figure from one month.</strong> With a handful of runs a month, one run is a large share. Read every run, not a rate.</li><li><strong>Scope.</strong> One owner, one business, messages you send yourself or approve one by one. Marketing messages, health information, anything outside the United States and any automatic text or email are outside it. A quote is the <a href="../blueprints/customer-management.html">customer-management Blueprint</a>’s subject, and a reminder is only one of the messages it covers.</li><li><strong>Evidence.</strong> Four checks were recomputed on made-up rows by a script written for this page. Nothing was run on an assistant, a phone, a calendar or a texting service, the product help pages in the guides were read and not tried, and no person has read this Blueprint or the guides it joins.</li></ul>
+<h2 id="maintenance-and-improvement">Maintenance and improvement</h2>
+<ul><li>Read every legal sentence in the guides on the day you rely on it. Each is dated where it was read, and the rules on automated texts have changed more than once; this Blueprint states none of them.</li><li>Look again on the review date written on each decision, and log another week in a different season if your work swings.</li><li>When a saved reply, a reminder or the brief changes, write the date you approved the new wording beside it.</li><li>As IBR’s advice, count the lines on the stop master and on each copy once a month, and write the date you counted.</li><li>Read the draft log: for a kind of message where the whole time was not less than writing it yourself, stop using the assistant for it.</li><li>Test the off switch again after any change to a tool, a plan or a connected service.</li></ul>
+<h2 id="professional-and-automation-pathways-optional">Professional and automation pathways (optional)</h2>
+<p>You can build and run everything above yourself. If you would rather have parts of it done:</p>
+<ul><li><strong>Professional setup</strong> of a booking tool, a texting service or a customer list is service work, offered among others by Impact Business Solutions. IBR does not sell or arrange it, and nothing in this Blueprint depends on it.</li><li><strong>Automation</strong> of routine parts, such as a reminder or a reply to a missed call, is offered among others by Impact Business Network, whose automation services are being developed. Read <a href="../academy/guides/decide-what-to-automate-first.html">Decide what to automate first</a> before automating any step, and <a href="../academy/guides/check-what-an-automation-is-doing.html">Check what an automation is doing</a> before you rely on one. Anything automatic must use wording you approved, go only on a channel the person agreed to and check the stop master first.</li><li>An <strong>attorney</strong> is the one outside cost worth planning for: before any automatic text or email, to read the wording, the consent records and the way a stop is handled, and the questions at the end of the reminder guide’s template.</li></ul>
+    </article>
+    <aside class="side" aria-label="About this page">
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#where-this-applies">Where this applies</a></li><li><a href="#the-problem-it-addresses">The problem it addresses</a></li><li><a href="#the-principles-behind-the-solution">The principles behind the solution</a></li><li><a href="#required-information-and-prerequisites">Required information and prerequisites</a></li><li><a href="#system-architecture">System architecture</a></li><li><a href="#components-and-relationships">Components and relationships</a></li><li><a href="#implementation">Implementation</a></li><li><a href="#manual-alternatives">Manual alternatives</a></li><li><a href="#validation-procedure">Validation procedure</a></li><li><a href="#failure-modes-and-limitations">Failure modes and limitations</a></li><li><a href="#maintenance-and-improvement">Maintenance and improvement</a></li><li><a href="#professional-and-automation-pathways-optional">Professional and automation pathways (optional)</a></li></ol></nav>
+<section class="panel"><h2>Guides it joins</h2><ul><li><a href="../academy/guides/decide-what-to-automate-first.html">Decide what to automate first</a></li><li><a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Set up an AI assistant to draft your customer messages</a></li><li><a href="../academy/guides/text-back-missed-calls.html">Text back missed calls</a></li><li><a href="../academy/guides/appointment-reminders.html">Appointment reminders</a></li><li><a href="../academy/guides/check-what-an-automation-is-doing.html">Check what an automation is doing</a></li><li><a href="../academy/guides/customer-contact-list.html">A simple contact list of every customer</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../library/index.html#automation-scoring-sheet">Automation scoring sheet and decision record</a> <small>v1.1</small></li><li><a href="../library/index.html#assistant-brief">AI assistant brief and check before sending</a> <small>v1.1</small></li><li><a href="../library/index.html#missed-call-replies">Missed-call replies and tally</a> <small>v1.1</small></li><li><a href="../library/index.html#appointment-reminders">Appointment reminder wording and consent record</a> <small>v1.2</small></li><li><a href="../library/index.html#automation-check">Automation check sheet</a> <small>v1.2</small></li></ul></section>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li><li><a href="../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a></li><li><a href="../academy/lessons/processes-and-systems.html">Processes and systems</a></li><li><a href="../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li><li><a href="../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a></li><li><a href="../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a></li></ul></section>
+<section class="panel" aria-labelledby="rq-h"><h2 id="rq-h">Open research questions</h2><p><small>Candidate question: no results yet.</small></p><ul><li><a href="../research/index.html#q4"><span class="ref">Q4</span> When a small business automates a routine, how should the time saved be measured so that supervision time is not left out?</a></li></ul></section>
+<section class="panel same" aria-label="The same idea elsewhere"><h2>The same idea elsewhere</h2><p><small>Other places that teach, apply or investigate an idea this page also works with. Each entry names the ideas it shares with this page.</small></p><h3>Guides</h3><ul><li><a href="../academy/guides/contracts-and-intake-forms.html">Simple contracts and intake forms, and when to pay an attorney</a> <small>Shares: Data minimization</small></li><li><a href="../academy/guides/weekly-books.html">Keep the books in an hour a week</a> <small>Shares: Record</small></li><li><a href="../academy/guides/one-page-plan.html">Write a one-page plan you can check</a> <small>Shares: Decision record</small></li></ul><h3>Blueprints</h3><ul><li><a href="../blueprints/customer-management.html">A small-business customer management system</a> <small>Shares: Conditions for automating, Data minimization, Record</small></li><li><a href="../blueprints/financial-system.html">A small-business financial system</a> <small>Shares: Record</small></li></ul><h3>Library</h3><ul><li><a href="../library/index.html#contact-list">Customer contact list and Do not contact list</a> <small>Shares: Data minimization, Record</small></li><li><a href="../library/index.html#weekly-books">Weekly books</a> <small>Shares: Record</small></li><li><a href="../library/index.html#one-page-plan">One-page plan</a> <small>Shares: Decision record</small></li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Draft blueprint, revision r5. Revision r4 was written on 10 December 2026 by an AI agent after an AI re-check of r3: it follows the missed-call guide at its fourth revision and the reminder guide at its fifth, and copies the contact list guide’s sixth-revision shared rules word for word (a stop of calls alone is now the channel call, so the interim advice to write all is gone and the failure mode says the value is shared), adds to the routine’s step four that a line’s words are read as well as its channel and that you hold when unsure, labels the monthly count of lines IBR’s advice, and names the United States in the Where this applies bullets. Revision r1 was written on 10 December 2026 by an AI agent, from the guides it joins as they stood that day: the guides on deciding what to automate, drafting with an assistant, texting back missed calls, appointment reminders and checking an automation at their revisions r3, r3, r2, r3 and r4, and the contact list guide at its revision r4. Later the same day two other AI agents revised it in parallel, and their two revisions were joined as r3: one copies the contact list guide’s fifth-revision shared rules into the page and rewrites the note on "any match" and "the channel it names"; the other brings it in step with those guides at their revisions r4, r4, r3, r4 and r5 (a stop list and a look-up before a saved reply, a word for a stop of calls alone, one meaning for each kind of rule). It copies those guides’ shared rules word for word and adds only how their records and rules hand to each other; each added rule is labeled IBR’s advice. The first four checks of its validation procedure were recomputed by a short script on made-up records, written by the same agent as r1 from the guides’ words; no person checked the script or the expected values. The other checks were not run. No assistant, phone, calendar or texting service was used, nobody has walked the whole system through, and it has not been run on any real business’s records. No person has reviewed it or the guides it joins: no attorney, privacy professional, business owner, teacher or reader has read it, and an AI agent’s own checks and an AI review are not a review by a person. As with r1, both r2s and r3, no person has reviewed this revision. Revision r5, written on 10 December 2026 by an AI agent after an AI re-check of r4 (not a review by a person), adds a record for a stop of calls alone to the validation procedure’s second check (a third line on the stop master, Gus T’s line for call, and a sixth missed call, so the tally reads 6 missed, 2 texted, 3 called back, 2 held, 1 with no number) and recomputes it by the same short script. It now follows the reminder guide and the automation-check guide at their sixth revisions and the contact list guide at its seventh; those revisions change the words on the tab’s rows and the labels on the state and local paragraphs and leave the shared rules the page copies as they were. No other rule or sentence changed. As in r4, the expected values were worked out by an AI agent from the guides’ words and no person checked them. No person has reviewed this Blueprint, r5 included. Revision r6, 12 December 2026, by an AI agent, on the owner’s decision of 12 December 2026 (not a review by a person): the fourth shared principle now says that the reminder guide teaches asking each customer, per channel, as a conservative recommended practice, not as an IBR house rule and not as a universal legal requirement; no rule, record or check on the page changed and no legal sentence was added. No person has reviewed this Blueprint, r6 included.</dd><dt>IBR revision</dt><dd>r6, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r6, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

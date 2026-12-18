@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Test a new service or product before you launch it · Impact Business Research</title>
+<meta name="description" content="Before you build, buy stock or advertise, run the smallest real test of one new service or product. Write the question, the most the test may cost, the evidence that counts and the pass and fail lines before it starts, run it for a set time, and read the result against the page. Doing nothing more is an allowed answer.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-strategy">Strategy and planning</a> <span aria-hidden="true">›</span> <span aria-current="page">Test a new service or product before you launch it</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Guide</span><span class="tag">Strategy and planning</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Test a new service or product before you launch it</h1>
+    <p class="phead-sum">Before you build, buy stock or advertise, run the smallest real test of one new service or product. Write the question, the most the test may cost, the evidence that counts and the pass and fail lines before it starts, run it for a set time, and read the result against the page. Doing nothing more is an allowed answer.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Take one idea for a new service or product and design the smallest real test of it: the question it answers, the most it may cost in money and hours, the evidence that counts, a pass line, a fail line and an in-between line, all written before it starts. You will be able to run it for a set time, read the result against what you wrote, and choose among launching, rerunning once with one change, and stopping. The method works for a service business and for a product business, and the guide says how they differ. It does not predict whether your idea will succeed, and a pass does not promise a result after launch.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>A launch spends scarce things: hours, ingredients or stock, a price people will compare, a reputation. Spending them on an idea nobody has paid for is a decision, and the lesson <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a> says how to make a decision you can learn from: write what you expect before the result, what it gives up, and what would make you reverse it. A test is that decision made small. It costs a few hours or a few loaves where a launch would cost weeks.</p>
+<p>The lesson <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a> explains the trap a test is built to avoid: interest is not demand. People say they would like something, fewer pay, and fewer still pay again. It asks for "a commitment, not an opinion", such as a booked date or a deposit. The lesson <a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a> supplies the rest: a measure tied to a decision, one change at a time, and a look again. The U.S. Small Business Administration says market research lets you "reduce risks even while your business is still just a gleam in your eye", and asks "Is there a desire for your product or service?"; its page does not describe pilot sales or prototypes, which is what this guide adds.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>A test answers one question.</strong> "Will people who are about to list a home pay for a clean first?" is a question. "Is my new idea good?" is not. One question, so that one result can answer it.</li><li><strong>Evidence has a ladder.</strong> From weakest to strongest: a compliment ("sounds great"); an agreement to a next step ("send me details"); a booked date or an order; a payment; a second payment. Each rung costs the other person more, so each says more. Count the top rung you can reach inside the test; treat the lower rungs as reasons to ask, not as results (<a href="../../academy/lessons/customers-and-markets.html">BB3</a>).</li><li><strong>Cap the cost first.</strong> Write the most the test may cost in money and in hours, and what those hours would otherwise have been used for. Time given to a test cannot also go to the work that pays now. That is the opportunity cost (<a href="../../academy/lessons/objectives-strategies-decisions.html">BB9</a>). A test whose cap you cannot afford to lose is too large.</li><li><strong>Write the lines before the result.</strong> A pass line, a fail line and an in-between line. Written afterwards, they bend to fit what happened. If you move a line after you see the result, write that you did, and why.</li><li><strong>A thin sample is the test’s weakness.</strong> One day, one customer, three customers are not many. Say how many it takes for a line to mean something, and what the sample cannot tell you. A sold-out first day hides how many more would have bought; a quiet first day may be the weather.</li><li><strong>Novelty fades.</strong> Something new sells for being new. A second visit, a second order or a repeat buyer is stronger evidence than the first.</li><li><strong>Change one thing at a time.</strong> If the result is neither a pass nor a fail, rerun once with one change, so that the rerun can say which change mattered (<a href="../../academy/lessons/measure-improve-automate.html">BB10</a>). A rerun is a test: it gets its own question, cap and three lines, fail line included, written before it starts. Some things will differ whatever you do (the date, the weather, who is there, how new the offer still is); write them down, and read the rerun against the part of the first test they least affect.</li><li><strong>A rerun ends the test.</strong> If the rerun also falls in between, the sheet is finished. You stop, or you write a launch or a different test as a new decision with its own eight lines and its own cap. A third run on the same sheet is a way of moving the line after the result.</li><li><strong>"Do not launch" and "do not test" are allowed.</strong> Stopping on a clear fail is the test doing its job. Not testing is a decision too; write it down.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>A one-page plan, or at least your objectives and what you will not do (<a href="../../academy/guides/one-page-plan.html">Write a one-page plan you can check</a>). A test of a new idea should serve an objective, and a new idea can contradict your "will not" half, which is worth knowing first.</li><li>The price method you use now (<a href="../../academy/guides/price-a-job.html">Price a job so it pays you</a>), because a test at a made-up discount tells you nothing about demand at the price you would need. Work the idea’s price by it before the test, and again at any price you would rerun at.</li><li>The lowest balance you allow your account (<a href="../../academy/guides/twelve-week-cash-flow.html">a cash-flow sheet for the next twelve weeks</a>), so the test’s cost sits above it.</li><li>Your hours in a normal week, and which are already spoken for.</li><li>A list of the things in the box below that belong to other people’s rules.</li></ul>
+<div class="box caution"><p class="box-title">Before the test: five questions that belong to someone else’s rules</p><p>A test with real customers is real business. The rules differ by level of government and by state and city, and this guide cannot say what applies to you. Put each question to the office named, before the test, and write the answer on your test sheet.</p>
+<ul><li><strong>A license or permit for the new activity.</strong> Federal agencies license some activities, the states regulate a broader range, and a county or city may require its own. The U.S. Small Business Administration says that most small businesses need a combination of licenses and permits from federal and state agencies, that your Secretary of State’s website can tell you which permits and licenses you need, and that local governments determine their own registration, licensing and permitting requirements. Ask each office whether a test counts.</li><li><strong>Insurance.</strong> Ask your insurer or agent whether your policy covers the new work or product, before the first one. The insurer’s answer, in writing, is the source.</li><li><strong>What you say in a message, a sign or a post.</strong> The Federal Trade Commission says advertising claims "must be truthful, cannot be deceptive or unfair, and must be evidence-based". A message that asks people to buy may be treated as advertising; the agency or an attorney can say. State law can add rules. Claim only what you can show, and ask an attorney about anything you are unsure of.</li><li><strong>Money taken before the work or the product is delivered.</strong> If you take a deposit or a prepayment as evidence, two levels may bear on it. Federal: the FTC’s Cooling-Off Rule (16 CFR Part 429) is a rule on some sales made at the buyer’s home or workplace or at a seller’s temporary location, with its own price thresholds and exceptions; whether it reaches a sale in your test, such as a quote accepted at a customer’s home or a loaf sold at a stall, is a question for an attorney, and the guide on <a href="../../academy/guides/contracts-and-intake-forms.html">contracts and intake forms</a> reads it more closely. State: ask your state’s consumer protection office or an attorney how deposits and refunds must be handled where you sell. This guide does not say.</li><li><strong>Food, if you make it.</strong> Making and selling food is regulated, at the state level, the local level or both; the rules differ from state to state and may differ again by county or city. The SBA lists restaurants among the activities commonly regulated at the local level. This guide does not cover the rules; ask the office that regulates food sales where you sell, before the test, whether a test batch, sold or given away, is treated like any other sale, and what a label must say.</li></ul></div>
+<h2 id="steps">Steps</h2>
+<ol><li><strong>Write the idea and the question.</strong> The new service or product in two sentences, who it is for, and one question the test will answer, such as "Will at least three people book a date within four weeks?"</li><li><strong>Check it against your page.</strong> Which objective does it serve? Does it break a "will not"? If it does, write that the test is also a decision about the "will not", and who it touches.</li><li><strong>Set the cap.</strong> The most the test may cost in money, the most it may take in hours, and the work those hours come from. Choose hours that do not come from the work your strategy depends on. Write the cap as a number.</li><li><strong>Choose the smallest real version.</strong> The least you can offer to real customers that is still the thing. For a service: a few jobs, done by you, at your normal quote. For a product: a small batch beside what you already make. It is real if a customer decides and pays or commits. A survey of friends is research, not a test.</li><li><strong>Name the top rung of evidence you can reach.</strong> A booked date or an order is the least; a payment is better. Write what counts as that rung and what does not (a "maybe" does not).</li><li><strong>Write the three lines.</strong> Pass: the count at the top rung, and how many different people it comes from, within the time. Fail: below which count you stop. In between: what you do (one rerun with one change, or stop). Add the repeat rung, counted on at least two days, if your idea depends on people coming back. Write them on the sheet, and date the sheet before you begin.</li><li><strong>Check the cap and the rules.</strong> Do the arithmetic for the most the test could lose. Get the answers to the five questions in the box above.</li><li><strong>Run it for the time you set.</strong> Keep a count of the top rung and of the lower rungs separately. Do not change the offer in the middle. If something goes wrong, write it down and carry on to the end unless it is unsafe or unlawful.</li><li><strong>Read the result against the lines.</strong> Not against how you feel. Say which line the result falls on. Write what the sample cannot tell you.</li><li><strong>Choose and record.</strong> Launch, rerun once with one change, or stop. Write it as a decision with its eight lines (<a href="../../academy/lessons/objectives-strategies-decisions.html">BB9</a>), including what you expect after launch and when you will look again. A pass lets you launch a small version; it does not tell you what launching will bring. For a rerun, write before it starts: the one change, what else will differ, a pass line, a fail line and an in-between line, and its cap. If the rerun ends in between, stop, or write a launch or a new test as a decision of its own.</li></ol>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning and Kofi’s bakery stall, the tests and every number are invented. Their goals are theirs, not a promise of what the method will find for you. Neither test shares a figure with the lesson’s examples.</p></div>
+<h3 id="a-new-service-rosa-s-pre-listing-clean">A new service: Rosa’s pre-listing clean</h3>
+<p>Rosa has an idea. People who are about to photograph and list a home might pay for a clean first. Her question: "Will at least three people book a date for a pre-listing clean within four weeks?"</p>
+<div class="table" tabindex="0" role="region" aria-label="A new service: Rosa’s pre-listing clean, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Rosa’s sheet, dated before the test</th></tr></thead><tbody><tr><th scope="row">The idea</th><td>A pre-listing clean of a home before photographs, about the size of a move-out clean, in her three neighborhoods</td></tr><tr><th scope="row">The objective it serves</th><td>Fill weekday hours with paid work. It is not a move-out clean, so it also tests her "will not" half; she writes that it is a decision of its own</td></tr><tr><th scope="row">The cap</th><td>At most 4 cleans of 3 hours, so at most 12 hours, in weekday hours that are free; no Saturdays. Supplies as in her price guide’s move-out clean, $18 a clean, so at most 4 × $18 = $72 before any payment</td></tr><tr><th scope="row">The smallest real version</th><td>She asks 10 listing agents and property managers. Each who says yes gets a quote from her price method, at her normal terms. No discount</td></tr><tr><th scope="row">Top rung</th><td>A booked date. "Sounds good" is counted apart</td></tr><tr><th scope="row">Pass</th><td>At least 3 dates booked within 4 weeks, from at least 2 different people</td></tr><tr><th scope="row">Fail</th><td>Fewer than 2 dates booked</td></tr><tr><th scope="row">In between</th><td>Rerun once with one change; do not launch</td></tr><tr><th scope="row">Before the test</th><td>She asks her insurer whether her policy covers the new work, and checks her city’s page on whether the activity needs anything new</td></tr></tbody></table></div>
+<p>After four weeks she reads it. Of the 10 she asked, 5 said it sounded good. 2 booked a date, both from one property manager she already works for. The cap held: 2 cleans, 6 hours, $36 of supplies.</p>
+<p>She places it on the lines. Two dates is not a fail (fewer than 2) and not a pass (3, from 2 people). It is in between. The five who liked it are the lowest rung: they are the reason to ask again, not the result. Both dates came from a person who already trusts her, so the sample cannot say whether a stranger would book. She writes the decision: do not launch; rerun once for four weeks with one change, and she picks asking only people she has not worked for.</p>
+<p>The rerun is a test of its own, and she writes its sheet before she starts. What else will differ: the weeks, the listings on the market and the people she asks. The lines are these. Pass: at least 2 dates from at least 2 different people new to her. Fail: no date from anyone new to her. In between: one date, or two from one person. The cap: at most 3 cleans of 3 hours, so 9 hours and 3 × $18 = $54 of supplies. She has used 6 hours, so the idea can have cost her at most 6 + 9 = 15 hours in all. If the rerun fails, she stops. If it passes, she writes a small launch as a decision with its eight lines. If it falls in between, the sheet is finished: she stops, or writes what a launch or a different test would be, as a decision of its own with a new cap, and does not run the same sheet a third time.</p>
+<h3 id="a-new-product-kofi-s-seeded-rye-loaf">A new product: Kofi’s seeded rye loaf</h3>
+<p>Kofi’s question: "Will at least 8 of 10 loaves of a seeded rye sell on at least 2 of 3 market days, and will buyers come back?"</p>
+<p>He works the rye’s price with the method of his price guide before he writes the sheet. At 8 of 10 loaves sold, which is his pass line, the $1.60 of ingredients in each loaf is $2.00 for each one sold. To that he adds, from his market month, $0.36 of stall fee, $0.14 of insurance and $2.70 for his time, a cost of $5.20 a loaf sold. A 20% margin makes the price $6.50, and covering the 2.5% card fee makes it $6.67, which he rounds up to $7.00.</p>
+<div class="table" tabindex="0" role="region" aria-label="A new product: Kofi’s seeded rye loaf, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Kofi’s sheet, dated before the test</th></tr></thead><tbody><tr><th scope="row">The idea</th><td>A seeded rye loaf at $7.00, a dollar above his plain loaf, baked beside the regular bake</td></tr><tr><th scope="row">The cap</th><td>10 rye loaves on each of 3 market days, with ingredients at $1.60 a loaf: at most 10 × 3 × $1.60 = $48 if none sell, and no extra morning</td></tr><tr><th scope="row">The smallest real version</th><td>The rye on a card at the stall, in the same place each day, with the plain loaf unchanged</td></tr><tr><th scope="row">Top rung</th><td>A loaf sold. For the repeat rung: on days 2 and 3, he asks each rye buyer whether they bought it at an earlier market day, and counts the yeses</td></tr><tr><th scope="row">Pass</th><td>At least 8 of 10 sold on at least 2 of the 3 days, and at least 3 repeat buyers across days 2 and 3</td></tr><tr><th scope="row">Fail</th><td>Fewer than 8 sold on every day</td></tr><tr><th scope="row">In between</th><td>Rerun once with one change</td></tr><tr><th scope="row">Before the test</th><td>He asks the office that regulates food sales whether a test batch is treated like any other sale, and the supplier whether the seeds are labeled for what the card says</td></tr></tbody></table></div>
+<p>The three market days: 10 sold on day 1, all gone by 10 a.m.; 7 on day 2; 5 on day 3; 1 repeat buyer on day 2 and 1 on day 3.</p>
+<p>Against the lines: 8 or more on only 1 day, so not a pass; and not below 8 on every day, so not a fail. In between again, and the reasons he writes down are different from Rosa’s. Day 1’s sell-out hides how many more would have bought, and it also looks like novelty; the drop on days 2 and 3, with 2 repeat buyers against the 3 he asked for, points to novelty. Three market days are a thin sample, and the weather and the neighboring stalls are not recorded.</p>
+<p>His rerun changes one thing, the price, to $6.00, the same as the plain loaf, to see whether price is the reason. What else will differ, and he writes it first: the rerun is three weeks later, so the novelty has faded further; the weather and the neighboring stalls will differ; and some buyers have already tried it. So the rerun cannot say that price alone did anything. The two pull against each other, a lower price against a fading novelty, which is why he reads it against days 2 and 3 (7 and 5), not against day 1. A pass at $6.00 would mean the rye sold even after the novelty had gone; a fail would be the clearer result, because a lower price did not bring the buyers back.</p>
+<p>The rerun’s lines are written before it starts. Pass: at least 8 sold on at least 2 of the 3 days, and at least 3 repeat buyers across days 2 and 3, counting anyone who bought the rye at an earlier market day. Fail: fewer than 8 sold on every day. In between: the test ends and he writes a decision. The cap is the same, $48, so $96 over both runs. One more check comes before any launch at $6.00: by his price method a loaf at that price leaves $0.65 above its $5.20 cost after the card fee, half of the $1.30 his 20% margin asks. A pass at $6.00 is a pass at a price he has not decided to charge, so the launch would be a decision of its own.</p>
+<h3 id="how-a-service-and-a-product-differ">How a service and a product differ</h3>
+<div class="table" tabindex="0" role="region" aria-label="How a service and a product differ, table, scrolls sideways if wide"><table><thead><tr><th scope="col"></th><th scope="col">A service (Rosa)</th><th scope="col">A product (Kofi)</th></tr></thead><tbody><tr><th scope="row">What the test spends</th><td>Hours, which are not stock: a cancelled job leaves nothing behind but the hours</td><td>Ingredients and a place on the table, spent before he knows how many will sell; unsold loaves are lost</td></tr><tr><th scope="row">The cap</th><td>Hours, with the work they come from</td><td>Money for what is made, and the space it takes from the bake you already sell</td></tr><tr><th scope="row">The top rung</th><td>A booked date, ideally a payment</td><td>A sale, then a repeat buyer</td></tr><tr><th scope="row">How fast the evidence comes</th><td>A few answers a week; four weeks is a test</td><td>One count a market day; three days is a thin sample</td></tr><tr><th scope="row">The typical trap</th><td>Counting "sounds good" as demand; a first customer who already knows you</td><td>A sell-out that is novelty; judging by the first day</td></tr><tr><th scope="row">What stays behind if you stop</th><td>A tried quote method and a list of who said no</td><td>A recipe and a count of what did not sell</td></tr></tbody></table></div>
+<p><strong>The same example, with one assumption changed.</strong> Suppose Rosa gets 3 dates booked within the 4 weeks, but all 3 from the same property manager she already works for. Her pass line was at least 3 dates from at least 2 different people. The count is met and the second condition is not, so the result is in between, not a pass. The cap held: 3 cleans, 9 hours and 3 x $18 = $54 of supplies. She does not launch. She writes the rerun’s sheet first, with one change, asking only people she has not worked for, and a smaller cap, at most 2 cleans of 3 hours, so that the idea cannot have cost her more than 9 + 6 = 15 hours in all. The pass line is at least 2 dates from at least 2 people new to her. The difference: the number she reached was the one she wrote, and the line she wrote also asked who.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Choose one idea you have for a new service or product. Write its question and the cap, in money and in hours. Write the three lines with numbers and a time. Then write what you would see if the idea were good and the test failed anyway (a thin sample, novelty, one friendly customer), and one thing you could change in the test to make that less likely. Date the sheet.</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>A survey instead of a test.</strong> Asking people whether they would buy measures what they say. The ladder’s top rungs measure what they do.</li><li><strong>No cap.</strong> A test with no most it may cost can become the launch, a little at a time.</li><li><strong>Writing the lines after the result.</strong> A pass line written afterwards is the result renamed.</li><li><strong>Counting the lowest rung as a pass.</strong> Five compliments are five reasons to ask for a booking.</li><li><strong>Testing with people who already trust you.</strong> A friendly customer is real evidence of one thing: that she trusts you. Note how many different people the evidence comes from.</li><li><strong>Testing at a discount.</strong> If you launch at a price you did not test, you have not tested the launch.</li><li><strong>Changing several things at once.</strong> If the rerun changes the offer, the price and the place, a pass will not say which one mattered.</li><li><strong>A rerun with only a pass line.</strong> A rerun with no fail line and no cap is a test with no end. Write its three lines and its cap before it starts, and stop when it also falls in between.</li><li><strong>Reading a rerun as if nothing else changed.</strong> The date, the weather, the people and the novelty differ. Write what, and read the rerun against the part of the first test they least affect.</li><li><strong>Reading a pass as a promise.</strong> A pass says the test met the line you wrote. It says nothing certain about the months after launch. Look again on a date after launch.</li><li><strong>Skipping the rules.</strong> A test is real business. The five questions in the box are not optional because the test is small.</li><li><strong>A thin sample read as proof.</strong> Three days, three customers or one neighborhood tell you something small. Say what.</li><li><strong>Untested method.</strong> The ladder, the three lines, the cap, the rule of one rerun that ends the test, and the teaching that novelty fades are IBR’s own and untested. They have not been tried on a real business.</li></ul>
+<h3 id="when-the-method-does-not-fit">When the method does not fit</h3>
+<ul><li><strong>An idea you cannot make small.</strong> A restaurant lease or a vehicle cannot be tried at a tenth of the size. Use a different tool from this guide: ask people to commit (a deposit, a signed letter), talk to a professional, or put the idea on the page of <a href="../../academy/guides/one-page-plan.html">Write a one-page plan you can check</a> as a decision with a long review date and a reversal line.</li><li><strong>A one-off request you can simply say yes or no to.</strong> A choice you can undo tomorrow at no cost needs a try and a look.</li><li><strong>A rule that decides first.</strong> A license, a lease or a franchise agreement may rule an idea out before any customer is asked.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>The test has one question, and you wrote it before you began.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The cap is a number in money and a number in hours, and you can afford to lose it all. You can say which work the hours come from.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The pass, fail and in-between lines are numbers with a time, dated before the test started.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You counted the top rung apart from the lower rungs, and the evidence comes from more than people who already trust you.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You can say which line the result fell on without looking at how you feel, and what the sample cannot tell you.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You asked the five questions in the box that apply to you, and wrote each answer and who gave it.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The decision (launch, rerun once with one change, or stop) is written with its eight lines, and the review date is in your calendar.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Any rerun has its own pass, fail and in-between lines and its own cap, written before it started, and a note of what else differed.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Do the cap’s arithmetic again: units, times days, times the cost of each. Is it still the number you wrote?</span></label></li></ul>
+<h2 id="template">Template</h2>
+<p>The test sheet is also in the Resource Library, where it can be downloaded as a file.</p>
+<pre tabindex="0"><code>LAUNCH TEST SHEET
+Date written (before the test starts):     Test runs from ____ to ____
+
+THE IDEA (two sentences) AND WHO IT IS FOR:
+THE ONE QUESTION THE TEST WILL ANSWER:
+THE OBJECTIVE IT SERVES, AND WHICH "WILL NOT" IT TOUCHES:
+
+THE CAP
+Most the test may cost in money: $____  (how I worked it out:)
+Most it may take in hours: ____  (the work those hours come from:)
+
+THE SMALLEST REAL VERSION (what real customers are offered, at what price):
+TOP RUNG OF EVIDENCE (what counts; what does not):
+REPEAT RUNG, IF THE IDEA NEEDS IT (what counts):
+
+THE THREE LINES (numbers, and how many different people)
+Pass:
+Fail:
+In between (rerun once with one change, or stop):
+
+BEFORE THE TEST: THE FIVE QUESTIONS (write the answer and who gave it)
+License or permit for the new activity:
+Insurance:
+What my message, sign or post claims, and what shows it:
+Money taken before delivery:
+Food, if I make it:
+
+DURING THE TEST (keep the rungs apart)
+Date | Asked or offered to | Compliment or next step | Booked or sold | Paid | Repeat | Notes (weather, who, anything odd)
+
+READING THE RESULT (against the lines, not against how I feel)
+Which line it fell on:
+What the sample cannot tell me:
+Did I move a line? If yes, what and why:
+
+DECISION: launch / rerun once with one change / stop
+If rerun: the one change:
+What else will differ (the date, the weather, who is there, how new the offer is):
+Its cap in money and hours (and the most both runs together may cost):
+Its three lines, written before it starts. Pass:      Fail:      In between (the test ends: stop, or a launch or new test as a decision of its own):
+The eight lines: decision; objective it serves; options; evidence; what I expect; when I look again; what would reverse it; who it touches</code></pre>
+<h2 id="sources-and-references">Sources and references</h2>
+<ul><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a>: a decision written before its result, what a choice gives up, and the record’s lines.</li><li><a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a>: interest is not demand; ask for a commitment, not an opinion.</li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a>: a measure tied to a decision, and changing one thing at a time.</li><li><a href="https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis" rel="noopener" class="out">U.S. Small Business Administration: market research and competitive analysis</a> (a federal agency’s page, opened on 10 December 2026 through a fetch tool that may summarize; quoted: "reduce risks even while your business is still just a gleam in your eye" and the question about demand; the page shows no date in its body and its metadata gave 1 December 2026; it says nothing of pilot sales or prototypes)</li><li><a href="https://www.sba.gov/business-guide/launch-your-business/apply-licenses-permits" rel="noopener" class="out">U.S. Small Business Administration: apply for licenses and permits</a> (opened on 10 December 2026 through the same tool, and again for revision r2; metadata modified 1 December 2026. As the tool’s answer gave them, the page says "Most small businesses need a combination of licenses and permits from both federal and state agencies"; "States tend to regulate a broader range of activities than the federal government"; "Most states require you to register with the Secretary of State’s office, a Business Bureau, or a Business Agency"; and "Local governments determine registration, licensing, and permitting requirements". It lists restaurants among activities "commonly regulated at the local level" and does not name food or health permits)</li><li><a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429" rel="noopener" class="out">eCFR: 16 CFR Part 429, the Cooling-Off Rule</a> (opened on 10 December 2026 through a fetch tool, whose answer gave the page as "up to date as of 12/08/2026" and as the eCFR’s authoritative but unofficial copy; quoted from the tool’s answer, which may summarize: a door-to-door sale includes sales made "at the buyer’s residence", at "facilities rented on a temporary or short-term basis" and "at the buyer’s workplace or in dormitory lounges"; the rule has a price threshold for a sale at the buyer’s residence and another for the other places, and a list of exclusions. This guide states neither the thresholds nor the exclusions, and does not say whether the rule reaches any test: that is a question for an attorney, and the guide on <a href="../../academy/guides/contracts-and-intake-forms.html">contracts and intake forms</a> reads the rule more closely)</li><li><a href="https://www.ftc.gov/business-guidance/advertising-marketing" rel="noopener" class="out">Federal Trade Commission: advertising and marketing</a> (opened on 10 December 2026 through the same tool, which returned a copy stored on 9 December 2026; the page shows no date for this guidance; quoted for the sentence on truthful, evidence-based claims; the tool could not open the FTC’s separate truth-in-advertising page)</li><li>The ladder of evidence, the three lines written before the test, the cap and the rule of one rerun are IBR’s own teaching. They are not a standard and have not been tested on a real business.</li><li>This guide states no rule of law as settled. For any license, insurance, claim, deposit or food question, the agency or an attorney is the source.</li></ul>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>For the rules in the box above, the offices named there and an attorney are the sources, and an insurer for insurance. For the test itself, a person who knows businesses like yours can read your sheet and ask which line you could move after seeing the result. Nothing in this guide depends on any particular person or service; the sheet, the test and the decision are yours to make without one.</p>
+
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 42 minutes to read</dd><dt>Time for the work</dt><dd>About two hours to design the test, plus the time the offices and your insurer take to answer; then two to six weeks to run it, then an hour to read it</dd><dt>Cost</dt><dd>Free to design. The test itself costs what you set as its limit, in money and in hours</dd><dt>Level</dt><dd>Running</dd><dt>Objectives</dt><dd>Get found and win customers, Know your numbers</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>10 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>The method of testing before launching applies anywhere. The lines on rules are United States rules at three levels, described from the agencies’ own pages and stated as questions to put to them; IBR opened no state’s or city’s law. Federal: agencies license some activities, the Federal Trade Commission enforces rules on advertising claims, and the FTC’s Cooling-Off Rule (16 CFR Part 429) may reach some sales made at a buyer’s home or workplace or at a seller’s temporary location, which is a question for an attorney. State: most states register businesses through the Secretary of State’s office or a business agency, states regulate a broader range of activities than the federal government does, and state law can add rules on claims, on deposits and refunds, and on food. Local: a county or city may require its own license or permit, and rules on making and selling food may be set by the state, the county or the city and differ between them. Other countries have different rules. An attorney or the agency named is the source of any rule, not this guide.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a><ol><li><a href="#a-new-service-rosa-s-pre-listing-clean">A new service: Rosa’s pre-listing clean</a></li><li><a href="#a-new-product-kofi-s-seeded-rye-loaf">A new product: Kofi’s seeded rye loaf</a></li><li><a href="#how-a-service-and-a-product-differ">How a service and a product differ</a></li></ol></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a><ol><li><a href="#when-the-method-does-not-fit">When the method does not fit</a></li></ol></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#template">Template</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a></li><li><a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/one-page-plan.html">Write a one-page plan you can check</a></li><li><a href="../../academy/guides/price-a-job.html">Price a job so it pays you</a></li><li><a href="../../academy/guides/read-your-numbers.html">Read your numbers: one page a month</a></li><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decide what to automate first</a></li><li><a href="../../academy/guides/twelve-week-cash-flow.html">A cash-flow sheet for the next twelve weeks</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#launch-test-sheet">Launch test sheet</a> <small>v1.1</small></li></ul></section>
+
+
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Revision r2, 10 December 2026, by an AI agent after an AI review (which is not a review by a person). Revision r1 was written the same day by an AI agent from the lesson Objectives, strategies and decisions (BB9), the lesson on customers, markets and demand (BB3) and the lesson on measuring and improving (BB10), to give the discipline Strategy and planning, which had no applied guide, its first ones. Revision r2 changed the following. Every rerun now has its own pass, fail and in-between lines and its own cap, written before it starts, and a rerun that ends in between ends the test; a sentence about the most Rosa’s idea could cost, which was wrong, is corrected. A rerun changes one thing and the guide says what else may differ. Kofi’s rye price and the rerun price are worked by the method of the price guide (MM1), and Rosa’s cap now has a money line from the same guide. Repeat buyers are counted on two days. The applies line and the box on rules now place licenses, deposits and food at each level of government they belong to, and name the FTC’s Cooling-Off Rule as a question for an attorney; the agent opened 16 CFR Part 429 and the SBA page on licenses and permits again on 10 December 2026 and quotes them in the sources, as the fetch tool’s answer gave them. The guide’s level in the catalog moved from growing to running. The ladder of evidence, the written pass, fail and in-between lines, the cap on what a test may cost, the rule of one rerun with one change and the teaching that novelty fades are IBR’s own and untested. The outside pages named in the sources were opened on 10 December 2026 through a fetch tool that returns stored copies and may summarize them. Nobody has run this method on a real business. No person has reviewed this guide, no business educator has read it, and no attorney has read its lines on licenses, insurance, advertising claims, deposits, the Cooling-Off Rule and food. Because it reads federal and state rules, an attorney must read it before any learner sees it. Revision r3, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r2 without a new revision: on 11 December 2026, a second version of the worked example with one assumption changed was added. Nothing else was changed in this revision. No person has reviewed this guide, r3 included.</dd><dt>IBR revision</dt><dd>r3, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>SP2</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r3, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

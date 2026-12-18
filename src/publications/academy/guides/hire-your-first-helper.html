@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Hire your first helper · Impact Business Research</title>
+<meta name="description" content="Once you have decided that help is the answer and how you will try it, work out what the trial really costs at the rate you choose, whether the work it brings in covers that cost, what must be in place before the first day, and which facts decide whether the person is an employee or a contractor. General information for the United States, not legal, tax or payroll advice.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-people">People and management</a> <span aria-hidden="true">›</span> <span aria-current="page">Hire your first helper</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Guide</span><span class="tag">People and management</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Hire your first helper</h1>
+    <p class="phead-sum">Once you have decided that help is the answer and how you will try it, work out what the trial really costs at the rate you choose, whether the work it brings in covers that cost, what must be in place before the first day, and which facts decide whether the person is an employee or a contractor. General information for the United States, not legal, tax or payroll advice.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Take a decision to try a helper, made the way lesson BB12 makes it, and turn it into a plan you can check: the full cost of the trial at the rate you choose, line by line; the number of jobs it needs to cover that cost; whether your reason to stop the trial still makes sense at that cost; the cash you need before the first payday; the facts that decide whether the person is an employee or a contractor, written down for a professional; and what must be in place before the first day and in the days after it.</p>
+<p>This guide does not decide whether you should take on help. That is the question of lesson <a href="../../academy/lessons/working-with-other-people.html">Working with other people</a>. It does not teach hours worked and overtime either; <a href="../../academy/guides/schedule-staff.html">Schedule staff</a> does. It is general information for the United States, not legal, tax or payroll advice, and no attorney or payroll professional has read it yet.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>A first helper is the step where a small business takes on a cost it pays whether or not the work comes. Lesson <a href="../../academy/lessons/working-with-other-people.html">Working with other people</a> shows why: help comes in whole shifts, extra work comes in pieces, so part of a variable cost becomes a fixed one. The lesson decides whether, for what work and for how long to try it, and on purpose it names no pay rate and gives no answer on employee or contractor. Those are the next questions, and they are where most of the money and most of the law sit.</p>
+<p>Two mistakes are common at this step. One is to compare the wage with the work, when an employee costs more than the wage and the shift costs more than the jobs in it. The other is to treat "employee or contractor" as a choice. It is decided by the facts of how the work is done, by more than one test, and getting it wrong is expensive to put right.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>Start from a decision, not an advertisement.</strong> Lesson BB12’s decision record says what the help is for, how many shifts the trial has and what would make you reverse it. Lesson <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a> is where that record comes from. This guide adds money to it once a rate is chosen.</li><li><strong>The cost is per shift; the value is per job.</strong> You pay for every hour of every shift, including the hours when no job comes. What the extra work brings in is its contribution: the price of each job minus the costs that rise with each job, such as supplies (lesson <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a>). Compare the full cost of the shifts with the contribution of the jobs you expect, and find how many jobs cover the cost.</li><li><strong>An employee costs more than the wage.</strong> On top of the wage, a US employer pays its own share of Social Security and Medicare, unemployment taxes and, where required or chosen, workers’ compensation insurance. The federal rates are the same everywhere, though in a few states the credit against federal unemployment tax is smaller; the state rates differ.</li><li><strong>Check the reason to stop against the cost.</strong> A reversal line written before a rate was chosen ("fewer than 5 jobs in the trial") may keep a trial that loses money at one rate and not at another. Look at it again once the cost is known.</li><li><strong>Employee or contractor is decided by facts, under several tests.</strong> For federal tax, the IRS looks at three kinds of evidence: behavioral control, financial control and the relationship of the parties. For minimum wage and overtime, the Department of Labor asks a different question, whether the worker is economically dependent on the business or in business for themself, and its rule changes on 22 January 2027 (see the section after the steps). States may use a third test. The same person can be treated differently under each.</li><li><strong>Wages go out before the money comes in.</strong> Payroll leaves on payday; customers pay when they pay. The cash for a trial has to be there before it starts.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You have made the decision lesson BB12 describes, in writing: what limits the business, which work the helper will take, the shifts, the length of the trial and what would make you reverse it. If you have no count of the work you turn away, count it first; the lesson suggests eight weeks.</li><li>The job is written down so someone else can follow it, with what done looks like, when to stop and ask, and how it will be checked (<a href="../../academy/guides/write-down-your-three-main-jobs.html">Write down how you do your three main jobs</a>).</li><li>You know the price of the job and the supplies each one uses (<a href="../../academy/guides/price-a-job.html">Price a job so it pays you</a>).</li><li>You know your state, and your city or county, because many of the rules below differ there.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol><li><strong>Copy the decision into the plan.</strong> Write the work, the shifts (days, hours each, how many), the hours of work you expect in them, the hours that will be paid with no job, any hours of work outside the shifts (a required run-through, training or a meeting), and the reversal line, exactly as your decision record has them. Everything after this step works from these numbers.</li><li><strong>Choose a rate and check it against every minimum wage that applies.</strong> The federal minimum wage is $7.25 an hour, in effect since 24 July 2009. The Department of Labor says an employer must pay the highest applicable minimum wage, whether federal, state or local, and some cities and counties set their own. A rate is also a decision about who will apply; write down why you chose it.</li><li><strong>Write the cost of the trial line by line.</strong> Keep each line separate so none is forgotten: wages for every hour of every shift, including hours with no job; wages for hours worked outside the shifts, such as required training, a practice run or a meeting, at the same rate; the employer’s share of Social Security, 6.2% of wages, and of Medicare, 1.45%; federal unemployment tax; state unemployment tax, at the rate your state gives you; workers’ compensation insurance, if your state requires it or you choose it; and equipment, a uniform or mileage you pay. Federal unemployment tax is 6.0% of the first $7,000 paid to each employee in a year, which comes to 0.6% if you get the full 5.4% credit for paying state unemployment tax; employers in some states get a smaller credit. The IRS gives two tests, either of which makes an employer owe it: wages of $1,500 or more in any calendar quarter, or one or more employees for at least some part of a day in 20 or more different weeks, in the year or the year before. On its own, an eight-week trial at a modest wage meets neither, if you have no other employee. But the tests count the whole calendar year: a helper you keep on for 20 weeks of the year meets the second, and the tax is then owed on that year’s wages up to $7,000 for each employee, which as IBR reads the IRS’s page includes the trial’s. So keep the line in until your payroll professional says otherwise. Have an accountant or payroll professional confirm every rate for your business and state.</li><li><strong>Compare the cost with what the work brings in.</strong> Work out the contribution of one job: its price minus the costs that rise with each job. Multiply by the jobs you expect in the trial, and subtract the full cost. Then divide the full cost by the contribution of one job: that is how many jobs the trial needs to pay for itself. Compare that number with your reversal line. If the line is lower, either raise it or write down why you accept a loss as the price of finding out.</li><li><strong>Check the cash.</strong> List when wages and taxes leave your account and when the customers for the extra work pay. If wages leave first, keep the trial’s full cost in the account before the first day.</li><li><strong>Write the facts that decide employee or contractor, and take them to a professional.</strong> Under each of the IRS’s three categories, write what is true of this job. Behavioral control: who decides when, where and how the work is done, and who trains. Financial control: who supplies the tools and materials, who sets the price, whether the person can make or lose money on a job, and how they are paid. The relationship: any written agreement, any benefits, how long the work is expected to last, and whether it is your main service. The IRS says no single fact decides, and a business or a worker may ask it to decide by filing Form SS-8. For minimum wage and overtime, the Department of Labor applies its own test, which changes on 22 January 2027 (below). Your state may use a different test again, for its unemployment tax, workers’ compensation or wage laws. Write the answer you are given, who gave it and the date.</li><li><strong>For an employee, have these in place before the first day.</strong> An employer identification number (EIN), if you do not have one (<a href="../../academy/guides/get-an-ein.html">Get your business a tax ID</a>). Your state’s employer registrations: unemployment tax, and income tax withholding if your state has an income tax; your state’s revenue and labor agencies list what else applies. Workers’ compensation insurance in force, not only quoted, if your state requires it: in North Carolina, for example, the Industrial Commission says that in general a business that regularly employs three or more employees is covered, with exceptions, and other states draw the line elsewhere. A payroll method (a payroll service, an accountant, or you with their help) and who runs it. The workplace posters federal and state law require. A blank Form W-4 for federal withholding, and your state’s form if it has one. A payroll calendar, confirmed in writing by whoever runs payroll: when taxes are deposited; Form 941 each quarter (the federal income tax, Social Security and Medicare withheld, and your share), or instead Form 944 once a year, which the IRS designed for the smallest employers (a yearly total of Social Security, Medicare and withheld federal income tax of $1,000 or less), as your payroll professional tells you; Form 940 each year (federal unemployment tax); and Form W-2 to the employee and the Social Security Administration after the year ends. The IRS’s instructions for 2026 forms give 1 February 2027 for both; the date moves each year, so check it for each new tax year.</li><li><strong>Then meet the deadlines that run from the start date.</strong> Put each in your calendar the day you make the offer. Form I-9: the employee completes Section 1 no later than the first day of work, and you complete Section 2 within three business days of the day work begins, or by the first day if the job lasts less than three business days (USCIS). New-hire reporting to your state’s directory of new hires, by your state’s deadline; North Carolina’s is 20 days after the hire. The first payroll, with taxes withheld and deposited on the schedule your payroll professional gives you.</li><li><strong>If the facts make the person a contractor, keep the records a contractor needs.</strong> Ask for Form W-9, which gives you their taxpayer identification number, before the first payment, and keep it private. Record every payment with its date and amount. After the year ends you may need to file Form 1099-NEC: the IRS gives $600 for payments made before 2026, $2,000 for payments made in 2026, and an amount adjusted for inflation after that, so check the figure for each new year. Then work as the facts said: if you start setting their hours or telling them how to do the work, ask again.</li><li><strong>Count every hour worked and pay for it.</strong> Travel between jobs, required training and short breaks can be hours worked, and overtime goes by a fixed workweek. Any such hours outside the shifts belong in the cost at step 3. <a href="../../academy/guides/schedule-staff.html">Schedule staff</a> sets this up; use it from the first shift.</li><li><strong>Advertise and choose fairly.</strong> Write the criteria about the work before you read any application, and ask everyone the same questions in the same order (lesson BB12). Describe the job, not the kind of person. The EEOC says its federal laws cover applicants as well as employees; which of them apply depends on the size of the business (its equal-pay law from one employee, most of the others from 15, its age law from 20), and state or local laws may also apply. If any tool would analyze applicants, check your state’s rules first: Illinois, for example, requires notice, an explanation and consent before AI analyzes a recorded video interview (its Artificial Intelligence Video Interview Act; Public Act 102-47, in effect since 1 January 2022, added a yearly report to the state of applicants’ race and ethnicity, for an employer that relies only on that analysis to decide who gets an in-person interview), and since 1 January 2026 its Human Rights Act bars an employer from using AI that has the effect of discriminating, or failing to give notice that it uses AI, in employment decisions. Lesson <a href="../../academy/lessons/what-ai-tools-are.html">What AI tools are</a> explains why IBR does not suggest letting a tool rank applicants at all.</li><li><strong>Make the offer in writing.</strong> Pay, hours, the length of the trial and what happens at its end, the start date, and the status the facts and your professional gave. Include the three lines of the hand-over: what done looks like, when to stop and ask, how the work will be checked. Have a professional read any agreement before either of you signs it.</li><li><strong>Give access to what the job needs, and no more.</strong> Decide which customer details the helper sees for each job, and how. Take the access back the day the work ends.</li></ol>
+<h3 id="the-department-of-labor-s-test-before-and-after-22-january-2027">The Department of Labor’s test, before and after 22 January 2027</h3>
+<p>For minimum wage and overtime under the Fair Labor Standards Act, the Department of Labor asks whether a worker is economically dependent on the business or in business for themself. Which rule says how to answer depends on the date. This section was written on 9 December 2026. Check it again on or after 22 January 2027, when the first point below stops applying.</p>
+<ul><li><strong>Until 21 January 2027.</strong> The Department’s 2024 rule (29 CFR part 795, effective 11 March 2024) is the regulation, with six factors weighed together. Since 1 May 2025 the Department’s own investigators have not applied it: its Field Assistance Bulletin 2025-1 says they follow its Fact Sheet 13 of July 2008 and an opinion letter of 2019, and that the 2024 rule "remains in effect for purposes of private litigation".</li><li><strong>From 22 January 2027.</strong> A final rule published on 23 November 2026 rescinds the 2024 rule and replaces it with an analysis like the Department’s 2021 rule, with some changes. It names two core factors: how much control there is over the work and of what kind, and the worker’s opportunity for profit or loss from initiative or investment. Three other factors are the skill the work needs, how permanent the relationship is, and whether the work is part of an integrated unit of production. The Department’s own page on misclassification, describing the new rule, says the two core factors "typically carry more weight in the analysis", and that when both point to the same classification there is "a substantial likelihood" that it is the worker’s correct one. The 2021 rule said the same of its two core factors. The new rule also applies the same analysis under the Family and Medical Leave Act.</li></ul>
+<p>IBR could not open the rule’s own regulatory text, the amended 29 CFR part 795: every copy of the rule it could open stopped in the preamble. The words quoted above are the Department’s description of the rule, not the rule itself. IBR also did not find how it treats work done before 22 January 2027; ask an employment attorney. Neither version is the IRS’s test.</p>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning, its prices, its helper and every number here are invented. The rate, the state unemployment rate and the insurance premium are made up for the example; they are not suggested wages or typical rates.</p></div>
+<h3 id="rosa-what-the-trial-costs-once-a-rate-is-chosen">Rosa: what the trial costs once a rate is chosen</h3>
+<p>This picks up where lesson BB12 leaves Rosa. She has decided on a helper for Saturday move-outs, as a trial of eight Saturdays in four-hour shifts: 32 shift hours for about 21 hours of move-outs, so about 11 hours paid with no job. Her decision record says what would make her reverse it: "Fewer than 5 Saturday move-outs done by the helper in the eight, or a complaint her check did not catch first." The first half is about money, and it is the half this guide checks against the cost; the second stays as it is. Her move-out has been $175 since the April price decision, and it uses about $18 of supplies, as in her pricing example. She chooses a rate of $20 an hour, above the federal minimum and, in her made-up state, above the state’s.</p>
+<div class="table" tabindex="0" role="region" aria-label="Rosa: what the trial costs once a rate is chosen, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Working</th><th scope="col">For the trial</th></tr></thead><tbody><tr><th scope="row">Wages</th><td>32 hours × $20</td><td>$640.00</td></tr><tr><th scope="row">Hours worked outside the shifts</th><td>None: she trains the helper during the first Saturday’s paid shift, beside her</td><td>$0.00</td></tr><tr><th scope="row">Employer Social Security</th><td>6.2% × $640.00</td><td>$39.68</td></tr><tr><th scope="row">Employer Medicare</th><td>1.45% × $640.00</td><td>$9.28</td></tr><tr><th scope="row">Federal unemployment tax</th><td>0.6% × $640.00; the trial alone meets neither IRS test, but a helper kept on for 20 weeks would</td><td>$3.84</td></tr><tr><th scope="row">State unemployment tax</th><td>A made-up rate of 2.0% × $640.00</td><td>$12.80</td></tr><tr><th scope="row">Workers’ compensation</th><td>A made-up premium of $6.25 for each $100 of wages</td><td>$40.00</td></tr><tr><th scope="row"><strong>Full cost of the trial</strong></th><td></td><td><strong>$745.60</strong></td></tr></tbody></table></div>
+<p>Of the $640.00 of wages, $220 pays for the 11 hours with no job. That is the fixed cost lesson BB12 warned about, now with a price on it. Had she asked the helper to come in for an hour before the first Saturday to read her written page, that hour would be hours worked too: $20 of wages and $3.30 of taxes and insurance on it, $23.30 in all, as a line of its own.</p>
+<p><strong>What the work brings in.</strong> Her pricing example assumes each customer pays by card, at a fee of 2.6% plus 15¢ a payment, which on a move-out is $175 × 2.6% + $0.15 = $4.70. So each move-out leaves $175 − $18 − $4.70 = $152.30. If the Saturdays repeat the eight weeks she counted, the helper does 7 move-outs: 7 × $152.30 = $1,066.10, and $1,066.10 − $745.60 = $320.50 is left after the full cost. At her reversal line the helper does 5: 5 × $152.30 = $761.50, and $761.50 − $745.60 = $15.90 is left. The trial pays for itself at $745.60 ÷ $152.30 = 4.90 move-outs. Her line, written before she had a rate, happens to sit just above that number: a trial that keeps going has at least paid its way, by a few dollars. Without the card fee, 5 move-outs would seem to leave $39.40; the fee is paid on every job, so it belongs in the sum.</p>
+<p><strong>Cash.</strong> Wages and taxes leave on payday; her customers pay within 14 days. She keeps the trial’s $745.60 in the business account before the first Saturday.</p>
+<p><strong>Employee or contractor.</strong> Rosa writes her facts under the IRS’s three categories. Behavioral: she sets the Saturday shift and the start time, her written page says how a move-out is done and when to stop and ask, and she checks every job the same day. Financial: she supplies everything, sets the price, and pays by the hour, so the helper cannot make or lose money on a job. Relationship: a trial of eight Saturdays that may continue, doing her main service. She takes the list to an accountant before the first Saturday, as the lesson says. The cost above is worked as for an employee; whatever the answer, it is the accountant’s, and the Department of Labor’s test and her state’s may need a separate look.</p>
+<p><strong>Before the first Saturday.</strong> EIN (she has one); her state’s employer registrations; the workers’ compensation policy in force; a payroll service chosen with her accountant, with its calendar in writing; the posters; blank federal and state withholding forms. In her calendar from the offer: Form I-9, the state’s new-hire report and the first payday. The helper sees each job’s address and the quote’s list for that day only, on Rosa’s phone.</p>
+<h3 id="changing-one-assumption-a-higher-rate">Changing one assumption: a higher rate</h3>
+<p>Suppose the applicants Rosa wants will not come for $20, and she offers $24 instead. Every line that follows the wages rises with them:</p>
+<div class="table" tabindex="0" role="region" aria-label="Changing one assumption: a higher rate, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Working</th><th scope="col">For the trial</th></tr></thead><tbody><tr><th scope="row">Wages</th><td>32 hours × $24</td><td>$768.00</td></tr><tr><th scope="row">Employer Social Security</th><td>6.2% × $768.00</td><td>$47.62</td></tr><tr><th scope="row">Employer Medicare</th><td>1.45% × $768.00</td><td>$11.14</td></tr><tr><th scope="row">Federal unemployment tax</th><td>0.6% × $768.00</td><td>$4.61</td></tr><tr><th scope="row">State unemployment tax</th><td>2.0% × $768.00</td><td>$15.36</td></tr><tr><th scope="row">Workers’ compensation</th><td>$6.25 for each $100 of wages</td><td>$48.00</td></tr><tr><th scope="row"><strong>Full cost of the trial</strong></th><td></td><td><strong>$894.73</strong></td></tr></tbody></table></div>
+<p>Now the trial needs $894.73 ÷ $152.30 = 5.87 move-outs to pay for itself. Her reversal line would keep a trial in which the helper did 5 move-outs and came up $133.23 short. Neither choice is wrong. She can raise the line to "fewer than 6", or keep it and write down that she will pay up to that much to find out whether Saturdays can carry a second person. What would be wrong is to keep the old line without noticing that its meaning changed.</p>
+<h3 id="kofi-a-product-business">Kofi: a product business</h3>
+<p>Kofi’s case shows where this guide has less to say. In lesson BB12 his limit is the oven and his early mornings, not the selling, so a paid helper at the stall would add a cost and no output: step 4 would find no contribution at all. What he has instead is a cousin who has followed his written bake once, so the stall can open on a day he is ill. That is insurance, and its value is the market days it saves, not jobs it adds.</p>
+<p>If he ever pays her, two things from this guide still apply. Steps 6 to 9 apply as they stand: being a relative does not settle whether someone is an employee, and the IRS’s special rules for family employees cover a child, a parent or a spouse, not a cousin. And step 4 changes shape: help that let him bake more than his six planned batches, up to the eight his oven holds, is worth its cost only if the extra loaves sell, which is a question of demand (lesson <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a>), not of work turned away.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Use your own business, or one you know well; nothing you write here is stored.</p>
+<ol><li>Write the decision you are pricing: the work, the shifts, the length of the trial and the reversal line.</li><li>Fill in the cost lines of the template at a rate you would offer. Mark each rate you have confirmed and each you have only looked up.</li><li>Work out the contribution of one job and how many jobs cover the full cost. Compare that number with your reversal line, then do it again at a rate a few dollars higher.</li><li>Write your facts under the IRS’s three categories, without deciding. List the questions you will take to a professional.</li><li>Read what you wrote in step 1. Would you change the trial, the rate or the line now? Why?</li></ol>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Comparing the wage with the work.</strong> The full cost adds the employer’s taxes and insurance, and the shift adds the hours with no job.</li><li><strong>Keeping a reversal line set before the rate.</strong> At a higher rate it can keep a trial that loses money.</li><li><strong>Choosing "contractor" to save the taxes.</strong> The facts decide, under each test separately. The IRS says a business that treats an employee as a contractor without a reasonable basis can be held liable for the employment taxes.</li><li><strong>Describing the Department of Labor’s test without its date.</strong> The test before 22 January 2027 and the test after it are different, and the Department’s own investigators have applied a third standard since May 2025 (as of 9 December 2026; check this after 22 January 2027).</li><li><strong>Workers’ compensation quoted, not in force.</strong> A quote is not cover.</li><li><strong>Starting before the paperwork.</strong> Form I-9 has a first-day deadline, and the registrations come before the first payroll.</li><li><strong>Leaving a per-job cost out of the contribution.</strong> Card fees, like supplies, rise with each job.</li><li><strong>Pricing only the shifts.</strong> Required training or a run-through outside the shifts is paid work too.</li><li><strong>Repeating the hours rules from memory.</strong> Use <a href="../../academy/guides/schedule-staff.html">Schedule staff</a>; travel between jobs and required training are where hours are most often missed.</li><li><strong>This guide’s limits.</strong> It uses federal rules and two example states; your state’s and city’s rules are yours to check. The cost leaves out paid time off and anything your state or city adds. The contribution assumes each job uses the same supplies and is paid by card. Nothing here has been read by an attorney or a payroll professional.</li></ul>
+<h3 id="when-the-method-does-not-fit">When the method does not fit</h3>
+<ul><li><strong>You have not decided whether help is the answer.</strong> Go back to lesson BB12 first; this guide prices a decision, it does not make one.</li><li><strong>The help is another business.</strong> Passing a job to another business is buying a service, not hiring; the cost is its price, and classification is the other business’s question.</li><li><strong>The work has no jobs to count.</strong> Bookkeeping, care of a website or a person who covers when you are ill bring in no contribution per job. Compare the cost with the time it frees or the risk it covers, as Kofi’s cousin does, and say so in the decision record.</li><li><strong>Outside the United States.</strong> The idea of costing a trial holds; every rule named here is United States law and does not apply.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>The plan starts from a written decision: the work, the shifts, the trial and the reversal line.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every hour worked is in the wages, in or outside the shifts, including the hours with no job.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The cost has a line for each tax and insurance, and the lines add up to the total.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The rate is at least the highest minimum wage that applies: federal, state or local.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The contribution of one job subtracts every cost that rises with each job, card fees included.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You know how many jobs cover the full cost, and your reversal line is at or above it, or you wrote why not.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The trial’s cost is in the account before the first day.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Your facts are written under the IRS’s three categories, and a professional’s answer is written beside them with a date.</span></label></li><li class="tick"><label><input type="checkbox"> <span>If you describe the Department of Labor’s test, you say which rule applies on which date.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every item before the first day is done, or you know why it does not apply to you.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Form I-9, the new-hire report and the first payday are in your calendar.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The advertisement describes the job and nothing about the kind of person.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The helper sees only the customer details each job needs.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Prompts for an AI assistant</h2>
+<p>Optional. An assistant can help you list questions and draft a plain advertisement. It cannot tell you whether a person is an employee, what your state requires or what a rate will cost you, and anything it says about the law has to be checked with the agency or a professional.</p>
+<p><strong>IBR house rule, stricter than the law:</strong> nothing that identifies a customer goes into an assistant. IBR also suggests leaving applicants’ names and details out of it.</p>
+<pre tabindex="0"><code>I run a small [kind of work] business in [state]. I plan a trial of [number] shifts
+of [hours] hours on [days] for one helper doing [tasks]. Using the IRS's three
+categories (behavioral control, financial control, relationship of the parties),
+list the facts I should write down about this job and the questions I should take
+to an accountant. Do not tell me whether the person is an employee or a contractor.</code></pre>
+<pre tabindex="0"><code>Write a short job advertisement for: [tasks, days and hours, length of the trial,
+pay, the general area, what the work needs]. Describe the job, not the kind of
+person. Do not mention age, sex, family status, religion, national origin,
+disability or health. Under 120 words.</code></pre>
+<h2 id="template">Template</h2>
+<pre tabindex="0"><code>FIRST HELPER PLAN
+From the decision record:
+  Work the helper will do:
+  Shifts (days, hours each, how many):        Shift hours in all:
+  Hours of work expected:          Hours paid with no job:
+  Reverse the trial if:
+Rate per hour:          Why this rate:
+Highest minimum wage that applies (federal, state, local):
+
+COST OF THE TRIAL (rates confirmed by:                on:        )
+  Wages, every hour of every shift (with no job too):
+  Wages, hours worked outside the shifts (training, run-through, meetings):
+  Employer Social Security (6.2%):
+  Employer Medicare (1.45%):
+  Federal unemployment (6.0% of the first $7,000 a year; 0.6% after
+    the full credit; owed once the IRS's tests are met in the year or the
+    year before; a helper kept on for 20 weeks meets one):
+  State unemployment (my state's rate):
+  Workers' compensation (required? checked with:        ):
+  Equipment, uniform, mileage:
+  Full cost:
+
+WHAT THE WORK BRINGS IN
+  Price of one job:          Costs that rise with each job (supplies, card fee):
+  Contribution of one job:
+  Jobs expected:             Contribution expected:
+  Left after the full cost:
+  Jobs that cover the full cost (full cost / contribution of one job):
+  Is the reversal line at or above it? If not, why I accept that:
+
+CASH
+  When wages and taxes leave:        When the customers pay:
+  Kept in the account before the first day:
+
+EMPLOYEE OR CONTRACTOR (facts only; the answer is a professional's)
+  Behavioral control (who decides when, where and how):
+  Financial control (tools, prices, profit or loss, how paid):
+  Relationship (agreement, benefits, how long, my main service?):
+  Answer:                  Given by:                  Date:
+
+BEFORE THE FIRST DAY (employee)
+  [ ] EIN   [ ] State registrations: unemployment, withholding, other:
+  [ ] Workers' compensation in force, if required or chosen
+  [ ] Payroll method, and who runs it   [ ] Federal and state posters
+  [ ] Form W-4 and my state's withholding form ready
+  [ ] Payroll calendar in writing (deposits, 941 or 944, 940, W-2) from:
+
+FROM THE START DATE (each date in my calendar)
+  [ ] Form I-9: Section 1 by the first day; Section 2 within 3 business days
+  [ ] New-hire report to my state (deadline:        )
+  [ ] First payday:
+
+CONTRACTOR INSTEAD (only if the facts make it so)
+  [ ] Form W-9 before the first payment, kept privately
+  [ ] Every payment recorded   [ ] Form 1099-NEC need checked after the year
+
+HOURS AND OVERTIME: set up with "Schedule staff". Workweek:
+
+THE THREE LINES OF THE HAND-OVER
+  What done looks like:
+  When to stop and ask:
+  How it will be checked:
+Customer details the helper may see, and how:</code></pre>
+<h2 id="sources-and-references">Sources and references</h2>
+<p>Each page was opened again on 9 December 2026 through a fetch tool, which returns a stored copy and may summarize it. Each entry gives the date the page shows for itself (revised, reviewed or updated), or says it shows none, and the date of the stored copy where the tool gave one; some copies were made weeks earlier, and a page can change after its copy. Every copy of the Federal Register rule IBR could open (govinfo’s web page and PDF, the Federal Register’s own text and XML, and the Department’s pre-publication copy) stopped in the preamble, before the regulatory text; the electronic Code of Federal Regulations as it will read on 22 January 2027 could not be opened.</p>
+<ul><li><a href="https://www.govinfo.gov/content/pkg/FR-2026-11-23/html/2026-23777.htm" rel="noopener" class="out">Federal Register: Employee or Independent Contractor Status Under the Fair Labor Standards Act, final rule, 23 November 2026 (91 FR 75646)</a> (United States, federal; copy of 8 December 2026, the preamble only: "This final rule is effective on January 22, 2027"; rescinds the 2024 analysis and replaces it with one similar to the 2021 rule; the 2021 rule’s core factors and its "substantial likelihood"; the FMLA analysis aligned)</li><li><a href="https://www.dol.gov/agencies/whd/flsa/misclassification/" rel="noopener" class="out">US Department of Labor: Misclassification of employees as independent contractors</a> (United States, federal; no date shown: the final rule of 23 November 2026, its guidance in 29 CFR part 795 when it takes effect on 22 January 2027; the two core factors "typically carry more weight in the analysis"; "a substantial likelihood" when both point the same way; the 2024 rule rescinded)</li><li><a href="https://www.dol.gov/index.php/newsroom/releases/whd/whd20261119" rel="noopener" class="out">US Department of Labor: news release 26-1560-NAT, 19 November 2026</a> (United States, federal: the rule takes effect 60 days after publication; the two core factors and three other factors; it does not change status under the Internal Revenue Code and does not preempt state or local law)</li><li><a href="https://www.dol.gov/newsroom/releases/whd/whd20250501" rel="noopener" class="out">US Department of Labor: news release 25-722-NAT, 1 May 2025</a> (United States, federal: investigators directed not to apply the 2024 rule’s analysis; Fact Sheet 13 and Opinion Letter FLSA2019-6 instead. The bulletin it announces, Field Assistance Bulletin 2025-1 of 1 May 2025, was read as a PDF on the Department’s site (copy of 8 December 2026): Fact Sheet 13 of July 2008; "Until further action is taken, the 2024 Rule remains in effect", and it "remains in effect for purposes of private litigation")</li><li><a href="https://www.irs.gov/taxtopics/tc762" rel="noopener" class="out">IRS: Topic 762, Independent contractor vs. employee</a> (United States, federal; reviewed 13 October 2026: the three categories; Form SS-8)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee" rel="noopener" class="out">IRS: Independent contractor (self-employed) or employee?</a> (United States, federal; updated 19 May 2026, copy of 9 December 2026: no set number of factors; liability without a reasonable basis; Form SS-8 may be filed by the business or the worker)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/family-employees" rel="noopener" class="out">IRS: Family employees</a> (United States, federal; updated 18 November 2026, copy of 9 December 2026: special rules for children, parents and spouses only)</li><li><a href="https://www.irs.gov/taxtopics/tc751" rel="noopener" class="out">IRS: Topic 751, Social Security and Medicare withholding rates</a> (United States, federal; reviewed 9 November 2026, copy of 9 December 2026: 6.2% and 1.45% for the employer)</li><li><a href="https://www.irs.gov/taxtopics/tc759" rel="noopener" class="out">IRS: Topic 759, Form 940 and FUTA</a> (United States, federal; reviewed 9 November 2026, copy of 9 December 2026: 6.0% on the first $7,000 paid to each employee in the year; a credit of up to 5.4%; 0.6% after it; the two tests, which the page words for 2024 and 2025; credit reduction states)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-941" rel="noopener" class="out">IRS: About Form 941</a> (United States, federal; reviewed 22 July 2026: what it reports)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-944" rel="noopener" class="out">IRS: About Form 944</a> (United States, federal; reviewed 17 September 2026: for the smallest employers, whose yearly Social Security, Medicare and withheld federal income tax is $1,000 or less; filed once a year)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-940" rel="noopener" class="out">IRS: About Form 940</a> (United States, federal; reviewed 11 September 2026, copy of 9 December 2026)</li><li><a href="https://www.irs.gov/instructions/iw2w3" rel="noopener" class="out">IRS: General Instructions for Forms W-2 and W-3 (2026)</a> (United States, federal; copy of 9 December 2026: 1 February 2027 to employees and to the Social Security Administration)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-w-9" rel="noopener" class="out">IRS: About Form W-9</a> (United States, federal; reviewed 27 June 2026, copy of 9 December 2026)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return" rel="noopener" class="out">IRS: Am I required to file a Form 1099 or other information return?</a> (United States, federal; reviewed 10 July 2026: Form 1099-NEC thresholds)</li><li><a href="https://www.dol.gov/agencies/whd/flsa" rel="noopener" class="out">US Department of Labor: Wages and the Fair Labor Standards Act</a> (United States, federal; no date shown: $7.25 since 24 July 2009)</li><li><a href="https://www.dol.gov/agencies/whd/mw-consolidated" rel="noopener" class="out">US Department of Labor: Consolidated minimum wage table</a> (United States, federal and state; revised 5 November 2026: the highest applicable rate, federal, state or local)</li><li><a href="https://www.sba.gov/business-guide/manage-your-business/hire-manage-employees" rel="noopener" class="out">SBA: Hire and manage employees</a> (United States, federal; modified 27 October 2026: the steps to hire and pay employees; posters)</li><li><a href="https://uscis.gov/node/41765" rel="noopener" class="out">USCIS: Completing Section 1</a> and <a href="https://uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/40-completing-section-2-employer-review-and-verification" rel="noopener" class="out">USCIS: Handbook for Employers, completing Section 2</a> (United States, federal; no date shown: the first-day and three-business-day deadlines)</li><li><a href="https://www.eeoc.gov/employers/small-business/1-do-federal-employment-discrimination-laws-enforced-eeoc-apply-my" rel="noopener" class="out">EEOC: Do the federal employment discrimination laws enforced by EEOC apply to my business?</a> (United States, federal; no date shown, copy of 9 December 2026: coverage by number of employees; state and local laws may also apply)</li><li><a href="https://ncnewhires.ncdhhs.gov/reporting_fundamentals" rel="noopener" class="out">NC New Hire Reporting: Reporting fundamentals</a> (United States, state example; no date shown: 20 days)</li><li><a href="https://www.ic.nc.gov/wcinsrqmt.html" rel="noopener" class="out">NC Industrial Commission: Employers’ obligation to carry workers’ compensation</a> (United States, state example; no date shown, copy of 9 December 2026: generally three or more regular employees; exceptions in N.C. Gen. Stat. 97-13)</li><li><a href="https://ilga.gov/legislation/ilcs/documents/082000420K5.htm" rel="noopener" class="out">Illinois General Assembly: Artificial Intelligence Video Interview Act, 820 ILCS 42/5</a> and <a href="https://www.ilga.gov/legislation/PublicActs/View/103-0804" rel="noopener" class="out">Public Act 103-0804, amending the Illinois Human Rights Act (effective 1 January 2026)</a> (United States, state examples; read as the fetch tool’s summary, not the full text). Also the Act’s <a href="https://ilga.gov/legislation/ilcs/documents/082000420K20.htm" rel="noopener" class="out">section 20, 820 ILCS 42/20</a>, whose source note reads Public Act 102-47, effective 1 January 2022 (United States, state; copy of 11 December 2026, read as the fetch tool’s summary, not the full text: the yearly report of race and ethnicity data goes to the state’s Department of Commerce and Economic Opportunity; the Public Act’s own page could not be opened)</li><li><a href="https://squareup.com/help/us/en/article/5068-what-are-square-s-fees" rel="noopener" class="out">Square: What are Square’s fees</a> (one card processor’s in-person rate on its free plan, 2.6% + 15¢, used only as an example of a card fee, as in the guide on pricing a job; no date shown, copy of 9 December 2026; other processors charge differently)</li></ul>
+<p>The method of costing a trial against the contribution of its jobs and checking the reversal line against that cost is IBR’s own teaching summary of lessons BB5, BB9 and BB12, and an untested recommendation.</p>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<p>The tax figures and the dates of forms change; check them again at each new tax year.</p>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Checked</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Employer Social Security</th><td>6.2% of wages</td><td>9 December 2026</td><td>IRS Topic 751</td></tr><tr><th scope="row">Employer Medicare</th><td>1.45% of wages</td><td>9 December 2026</td><td>IRS Topic 751</td></tr><tr><th scope="row">Federal unemployment tax</th><td>6.0% of the first $7,000 a year; 0.6% after a credit of up to 5.4%</td><td>9 December 2026</td><td>IRS Topic 759</td></tr><tr><th scope="row">Federal unemployment tests</th><td>$1,500 of wages in a calendar quarter, or an employee on part of a day in 20 or more different weeks, in the year or the year before</td><td>9 December 2026</td><td>IRS Topic 759</td></tr><tr><th scope="row">Form 944</th><td>Filed once a year by employers whose yearly Social Security, Medicare and withheld income tax is $1,000 or less</td><td>9 December 2026</td><td>IRS</td></tr><tr><th scope="row">Federal minimum wage</th><td>$7.25 an hour since 24 July 2009</td><td>9 December 2026</td><td>US Department of Labor</td></tr><tr><th scope="row">Department of Labor rule on contractors</th><td>Effective 22 January 2027; published 23 November 2026</td><td>9 December 2026</td><td>Federal Register; US Department of Labor</td></tr><tr><th scope="row">Form 1099-NEC</th><td>$600 before 2026; $2,000 in 2026; adjusted after</td><td>9 December 2026</td><td>IRS</td></tr><tr><th scope="row">Form W-2 for 2026</th><td>Due 1 February 2027</td><td>9 December 2026</td><td>IRS instructions</td></tr><tr><th scope="row">Form I-9</th><td>Section 1 by the first day; Section 2 within 3 business days</td><td>9 December 2026</td><td>USCIS</td></tr><tr><th scope="row">EEOC coverage</th><td>Equal pay from 1 employee; most laws from 15; age from 20</td><td>9 December 2026</td><td>EEOC</td></tr><tr><th scope="row">North Carolina new-hire report</th><td>20 days</td><td>9 December 2026</td><td>NC New Hire Reporting</td></tr><tr><th scope="row">Card fee (one processor, example only)</th><td>2.6% + 15¢ a payment, in person</td><td>9 December 2026</td><td>Square</td></tr></tbody></table></div>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>Before you hire: an accountant or payroll professional for the cost, the registrations and the payroll calendar, and an employment attorney for classification and anything in the offer you are unsure of. Your state’s labor and revenue agencies publish what they require. Nothing in this guide depends on any particular service.</p>
+<nav class="pager" aria-labelledby="pp-grow-past-yourself"><p class="pathpos" id="pp-grow-past-yourself">Step 6 of 6 in <a href="../../academy/paths/grow-past-yourself.html">Grow past yourself</a></p><a rel="prev" href="../../academy/guides/read-your-numbers.html">← Read your numbers: one page a month</a><a rel="next" href="../../academy/paths/grow-past-yourself.html#after">After this path →</a></nav>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 54 minutes to read</dd><dt>Time for the work</dt><dd>About 2 hours to prepare before you advertise, then a meeting with an accountant or payroll professional</dd><dt>Cost</dt><dd>Free to prepare. Wages, payroll taxes and insurance are real costs; have a professional confirm each rate for your business and state</dd><dt>Level</dt><dd>Growing</dd><dt>Objectives</dt><dd>Work with other people</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>9 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>The method of costing a trial and testing it against the work applies anywhere. The rules are United States rules at three levels. Federal: the IRS on employment taxes and worker classification for federal tax, the Department of Labor on minimum wage and on classification under the Fair Labor Standards Act, USCIS on Form I-9, and the EEOC on discrimination against applicants, each described from the agency’s own pages. State: unemployment tax, income tax withholding, new-hire reporting, workers’ compensation, minimum wage and the state’s own classification tests differ by state; North Carolina and Illinois appear only as examples. Local: some cities and counties set a higher minimum wage or their own hiring rules; check yours. Other countries have different rules.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a><ol><li><a href="#the-department-of-labor-s-test-before-and-after-22-january-2027">The Department of Labor’s test, before and after 22 January 2027</a></li></ol></li><li><a href="#worked-example">Worked example</a><ol><li><a href="#rosa-what-the-trial-costs-once-a-rate-is-chosen">Rosa: what the trial costs once a rate is chosen</a></li><li><a href="#changing-one-assumption-a-higher-rate">Changing one assumption: a higher rate</a></li><li><a href="#kofi-a-product-business">Kofi: a product business</a></li></ol></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a><ol><li><a href="#when-the-method-does-not-fit">When the method does not fit</a></li></ol></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#prompts-for-an-ai-assistant">Prompts for an AI assistant</a></li><li><a href="#template">Template</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/working-with-other-people.html">Working with other people: what you ask, reward and check</a></li><li><a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/schedule-staff.html">Schedule staff</a></li><li><a href="../../academy/guides/write-down-your-three-main-jobs.html">Write down how you do your three main jobs</a></li><li><a href="../../academy/guides/read-your-numbers.html">Read your numbers: one page a month</a></li><li><a href="../../academy/guides/price-a-job.html">Price a job so it pays you</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#first-helper-plan">First helper plan</a> <small>v1.1</small></li></ul></section>
+
+
+<section class="panel"><h2>In these paths</h2><ul><li><a href="../../academy/paths/grow-past-yourself.html">Grow past yourself</a> (step 6 of 6, closing step)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Drafted. Rewritten for IBR on 9 December 2026 by an AI agent from the original Academy guide "Hire your first helper" (revision r1). The rewrite starts from the decision lesson BB12 already makes for Rosa and works out what her trial costs once a rate is chosen; it adds the ideas before the steps, the cost compared with what the work brings in, the reversal line checked against that cost, a higher-rate variation, Kofi’s case, the Department of Labor’s change of rule on 22 January 2027, and a template. Hours worked and overtime are left to the guide on scheduling staff. Every outside page was opened again on 9 December 2026 through a fetch tool that returns stored copies, some made earlier (the sources list gives the dates). No person has reviewed this guide: no employment attorney, payroll professional, accountant, business owner who has hired, teacher or reader has read it, and an AI agent’s own checks are not a review. Because most of it is employment and tax law, it needs an employment attorney’s and a payroll professional’s reading before it can be proposed for publication. This is general information, not legal, tax or payroll advice. Revision r2, 9 December 2026, after an independent AI review of r1 (an AI review, not a human one): an AI agent opened every outside page again that day and redated each source; attributed the words "a substantial likelihood" to the Department of Labor’s own page describing the new contractor rule, because no copy of the rule’s regulatory text could be opened; added hours worked outside the shifts as a cost line; counted the card fee in what each job brings in, which moves the break-even figures; stated the federal unemployment tests in full; added Form 944; quoted lesson BB12’s reversal line whole; and marked the text that must be checked again on or after 22 January 2027 and at each new tax year. No person has reviewed r2: an employment attorney’s and a payroll professional’s reading is still owed before it can be proposed for publication. Noted on 11 December 2026 by an AI agent: step 11 now names Public Act 102-47 (in effect since 1 January 2022) beside the Illinois video-interview act, from the act’s section 20 as the official site’s stored copy summarized it; the Public Act’s own page could not be opened. No person has reviewed this note, and an attorney’s reading of the Illinois sentences is still owed. Revision r3, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r2 without a new revision: on 11 December 2026, step 11 names Public Act 102-47 beside the Illinois video-interview act (already noted in this status). Nothing else was changed in this revision. No person has reviewed this guide, r3 included.</dd><dt>IBR revision</dt><dd>r3, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>GR6</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r3, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

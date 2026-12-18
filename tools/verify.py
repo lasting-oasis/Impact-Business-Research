@@ -22,7 +22,7 @@ class Page(HTMLParser):
         for attr in ('src','href','poster','action'):
             if attr in attrs:
                 self.links.append((tag,attr,attrs[attr]))
-        if tag in ('iframe','form','object','embed') or any(k.startswith('on') for k in attrs):
+        if tag in ('iframe','object','embed') or any(k.startswith('on') for k in attrs):
             raise ValueError('Unexpected active content')
 
 def inventory(folder, ignore_git=False):

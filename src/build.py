@@ -41,7 +41,7 @@ def build(out):
     for name in names:
         safe_path(name)
     additions = media.render(config['media'], names, {r[0] for r in data.DIVISIONS})
-    rendered = pages.render_all(additions)
+    rendered = pages.render_all(additions, set(transfers))
     if set(routes) != set(rendered) or len(routes + assets) != len(set(routes + assets)):
         raise ValueError('Presentation files disagree with release.json')
     payload = {name: rendered[name].encode('utf-8') for name in routes}

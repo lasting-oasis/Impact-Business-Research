@@ -1,0 +1,25 @@
+SERVICE SHEET
+Business name:                 What we do, in one sentence:
+Where we work (general area):  How to book:
+
+Service 1:
+  Includes:
+  Not included:
+  Price (fixed / from / quoted after a visit):
+  Conditions that change the price:
+
+Service 2:
+  Includes:
+  Not included:
+  Price:
+  Conditions:
+
+Add-ons:
+Insurance statement (only if true today, and checked on):
+License statement (only if true today, for which service and area):
+Sales tax: plus tax / tax included / none (who told me, and on what date):
+Prices from (month and day):
+
+BEFORE AND AFTER (counts from the month before the sheet and the month after)
+Question customers ask:          Count before:     Count after:
+What else changed that month:

@@ -1,0 +1,53 @@
+PROCEDURE: [job name]
+Version: ____   Date: ____   Next review: ____ (a date, and also after ____ jobs or any complaint, or any change of product or supplier)
+Form: procedure / checklist / note.   Chosen because:
+
+TRIGGER (what starts it, and what must be true first)
+Starts when:
+Not ready until:
+
+OWNER (one person answerable for it being done this way)
+Owner:
+Who else may do it:
+Takes about: ____ hours for ____ people
+
+BRING
+- 
+- 
+
+STEPS (one action each, starting with a verb; add "because ..." to any step someone might skip)
+1.
+2.
+3.
+CHECKPOINT A: before going on, check ____________________ (a yes or no)
+4.
+5.
+CHECKPOINT B: before going on, check ____________________ (a yes or no)
+6.
+
+WHEN SOMETHING IS DIFFERENT (if this, then that; surprises that have really happened)
+If:                         Then:
+If:                         Then:
+If you are not sure what to do: stop, take a photo, ask ____________________
+
+OUTPUT (what exists when it is done)
+What the customer sees or receives:
+Evidence you keep (photo, count, note):
+What this hands on to, and the record that connects them:
+
+CHECK (how anyone can tell, from a record, that it was done this way)
+Checked by:                 When:                 Against:
+
+SAFETY AND RULES (copy from the label, the safety data sheet or the food rules that apply to you; do not write from memory)
+Never mix:
+Wear:
+Data sheets, permit or license papers kept in:
+
+LEFT OUT ON PURPOSE (names, addresses and entry codes live in another file; say which)
+
+TEST RECORD (one block per practice run, by someone who has not watched you do the job; an untrained person does not use a hazardous product, and practice food is not sold)
+Followed by:                 On:
+Questions they asked:
+Mistakes they made without asking:
+Did the result match "done looks like"? (yes or no)
+Lines added or changed:

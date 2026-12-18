@@ -1,0 +1,30 @@
+BACKUP PLAN                                        Date: __________
+
+Decide first
+The first three things I would need back: ___________________________________
+How much recent work I could redo (days): ______   How long I could wait (days): ______
+
+What I cannot lose | Where it lives (computer / phone / app / paper) | Copy goes to | How often
+Customer list      |                                                 |              |
+Quotes & invoices  |                                                 |              |
+The books          |                                                 |              |
+Price list         |                                                 |              |
+Photos & permission log |                                            |              |
+Contracts          |                                                 |              |
+Other:             |                                                 |              |
+Where the printed recovery codes are (the place, never the codes): _____________
+Copies: how many ____  kinds of storage ____  one away from here: yes / no
+One copy not always connected: [ ] yes   Kept at: ______________
+A synced folder is one of my copies: yes / no   An earlier version restored on: __________
+
+RESTORE TEST                                       Date: __________
+File             | Size, date changed | Restored to a new folder | Opened, size matched | Time | What failed
+1.               |                    |                          |                 |      |
+2.               |                    |                          |                 |      |
+3.               |                    |                          |                 |      |
+Fixed and tested again on: __________   Test folder deleted: [ ]
+Yearly full restore (to a spare place): date ______   how long ______   what failed ______
+
+MONTHLY CHECK (on my calendar for: ________)
+[ ] App exports saved   [ ] Backup ran (date: ____)   [ ] A new file restored and opened: __________
+Files tested so far: ____    Failed: ____    Count again on: __________

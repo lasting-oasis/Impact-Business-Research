@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A menu or service sheet customers can read · Impact Business Research</title>
+<meta name="description" content="Write one page, or one board, that tells a customer what you offer, what each thing includes and does not include, how the price is set and what to do next, in words they can repeat. It is your offer written down once, so that the same answers do not have to be given again and again.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-marketing">Marketing and sales</a> <span aria-hidden="true">›</span> <span aria-current="page">A menu or service sheet customers can read</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Template</span><span class="tag">Marketing and sales</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">A menu or service sheet customers can read</h1>
+    <p class="phead-sum">Write one page, or one board, that tells a customer what you offer, what each thing includes and does not include, how the price is set and what to do next, in words they can repeat. It is your offer written down once, so that the same answers do not have to be given again and again.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Write a one-page sheet, or a board, for the three to six things you sell: in the customer’s words, with what each includes and does not include, how its price is set, the conditions that change the price, and how to book. You will also be able to check the sheet with one person from outside the business and to say when a sheet is the wrong tool.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>A customer choosing between you and someone else, or between you and doing it themselves, is comparing offers. The lesson <a href="../../academy/lessons/value.html">Products, services and value</a> calls what they could do instead your competing alternatives, and says a useful description of an offer names who it is for, the result they get and what makes yours the one to choose. A service sheet is that description with the price and the limits attached.</p>
+<p>It is also the first form of the promise. The lesson <a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a> says the promise made when selling is the standard for delivering, and that scope, price and timing drift in the hand-over. The "not included" lines are where you say, before the work, where the promise stops. The lesson <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a> describes a customer as a person at a particular moment: one who reads your sheet on a phone before bed wants to know the same four things as one who glances at your board across a table.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>An offer is a result, with its limits and its price.</strong> "Move-out clean" names a result. "Professional cleaning solutions" names nothing.</li><li><strong>What is not included is part of the offer.</strong> A line that says what is left out is the scope of the quote written before the job. IBR expects it to remove some arguments about whether something was included. It cannot remove all of them, and no number is promised: the exercise below counts them so you can see.</li><li><strong>A price on a sheet is a promise to charge it.</strong> Every price on the page must be one you will charge. If it says "from", the starting price must be available for the job described.</li><li><strong>Conditions belong beside the price.</strong> The FTC says to disclose the most important information, such as the terms affecting the cost of the offer, near the advertised price, clearly and conspicuously. A travel charge or a minimum in small print at the bottom fails that.</li><li><strong>A claim needs proof.</strong> The FTC says advertisers must have proof before an ad runs. Words such as "best", "licensed" and "insured" are claims. IBR’s advice is not to write "guaranteed" without a guarantee you will honor, and to say beside it what the guarantee is. Insurance and licensing are separate statements, each true or not for the service and the place shown.</li><li><strong>A sheet goes out of date.</strong> The date on it tells a customer, and you, whether to believe the prices.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Have your brand sheet (<a href="../../academy/guides/one-page-brand-sheet.html">Make a one-page brand sheet</a>): name, colors, lettering and voice.</li><li>Have your prices worked out (<a href="../../academy/guides/price-a-job.html">Price a job so it pays you</a>). The sheet shows them; it does not set them.</li><li>Write down every question a customer asked you last month, and count how many times each came up. The sheet should answer the common ones, and the count is your baseline for the check at the end.</li></ul>
+<h2 id="steps">Steps</h2>
+<p><strong>Decide first.</strong></p>
+<p><em>Is a sheet the right tool?</em> A sheet works when you sell a few things that repeat. If every job is different, a sheet of prices would be false; show instead how you quote and how quickly (see "When the method does not fit").</p>
+<p><em>Which of your prices do you show?</em> Show a price only if it is true for the job described, says what it includes and you will honor it. Where it depends on the job, say how it is set: a fixed price, a "from" price, or "quoted after a visit".</p>
+<p><strong>Then the sheet.</strong></p>
+<ol><li><strong>List three to six services, in the words customers use.</strong> "Move-out clean" beats "end-of-tenancy sanitation solution".</li><li><strong>For each service, write what is included and what is not.</strong> Short lists.</li><li><strong>Show how the price is set.</strong> A fixed price, a starting price, or "quoted after a visit". If your card fee is part of the price, show one price for every customer (<a href="../../academy/guides/price-a-job.html">Price a job</a> explains why).</li><li><strong>Put conditions next to the price,</strong> not in small print: a travel limit, a minimum charge, an extra fee. A fee the customer must pay belongs in the price. One state example, California’s law on advertised prices (read 9 December 2026), forbids advertising a price that leaves out mandatory fees, apart from government taxes and fees and, in some cases, shipping. Your state may have its own rule, or none; this is the example, not the rule for your place.</li><li><strong>Write only claims you can prove today.</strong> Leave out "best", "licensed" and "insured" unless you can show the proof, and never write "guaranteed" without a guarantee you will honor. Name a license or an insurance statement only if it is true for the service and the area shown.</li><li><strong>Say how to book, in one line, and where you work, in general terms:</strong> a city or a list of neighborhoods, not your home address.</li><li><strong>Lay it out with your brand sheet.</strong> One main color, readable text: at least 4.5 to 1 contrast for ordinary text against its background, which is the W3C’s figure (read 9 December 2026). Keep it to one page, or one board.</li><li><strong>Ask about sales tax before you print prices.</strong> Whether a service is taxed, and whether your price must include or add the tax, depends on your state and on the kind of work. One tax-software company’s overview of the states (a company page, not a state’s; read 9 December 2026) says no two states tax exactly the same services and advises asking the state’s department of revenue. Ask yours, or your accountant, and write down who said what. If tax applies, say "plus tax" or "tax included" beside the price.</li><li><strong>Date it.</strong> "Prices from April 1" at the bottom, so that an old copy is easy to spot.</li><li><strong>Test it on one person from outside the business.</strong> Hand it over and ask which service they would book and what it includes. Fix whatever they get wrong, and do this before you print or post it.</li></ol>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning and Kofi’s bakery stall are invented, and so are the prices, the phone number and the counts. They are not suggested prices and not typical. The phone number is a fictional test number. The move-out price is the one Rosa sets in the lesson <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a> from April 1; the other price is this example’s own.</p></div>
+<p><strong>Rosa</strong> has three lines on her sheet, from April 1:</p>
+<div class="table" tabindex="0" role="region" aria-label="Worked example, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Service</th><th scope="col">Includes</th><th scope="col">Not included</th><th scope="col">Price</th></tr></thead><tbody><tr><th scope="row">Move-out clean, a standard home (about 3 hours)</th><td>Kitchen with the inside of cupboards and the oven, bathrooms, all floors</td><td>Carpets, walls, outside windows</td><td>$175 fixed</td></tr><tr><th scope="row">Larger homes and deep cleans</th><td>The same list; a deep clean adds what we agree in advance</td><td>The same</td><td>Quoted after a visit</td></tr><tr><th scope="row">Add-on: inside the fridge</th><td>Shelves and drawers</td><td>Defrosting the freezer</td><td>$30</td></tr></tbody></table></div>
+<p>Below the table: "We work in our home city and nearby. Book by text or email: (555) 555-0142. Prices from April 1. One price for cash or card." No claim about insurance appears, because Rosa has not yet confirmed which statement her policy supports. Rosa wrote down the answer her state’s tax agency gave her about sales tax in her first month (see <a href="../../academy/guides/first-month-checklist.html">Your first-month checklist</a>); in this example it said no tax is added to her service, so the sheet says nothing about tax. Had the answer been otherwise, "plus tax" would sit beside each price.</p>
+<p>She counts the questions she answered last month about what a move-out includes, and counts again in the month after the sheet is out. Neither count proves the sheet did it: the months differ, and she notes what else changed.</p>
+<p><strong>Kofi</strong> has one price on a board at his stall, read from a step or two away: "Loaf $6.00. Same price cash or card. Custom cakes: tell us the date and we will tell you whether we can." The board is his sheet, shortened to what can be read in a glance: one product, one price, one way to ask for something that needs a quote. He has no "not included" column because a loaf has no scope to dispute; the cake line says a quote will state it. Rules on making and selling food differ by state and locality; they are not covered here, and none was read for this guide.</p>
+<p><strong>The same example, with one assumption changed.</strong> Suppose Rosa raises the standard move-out clean from $175 to $190 on July 1 (made-up figures). She does not only change the number. The sheet now carries "Prices from July 1", and she dates the new version and removes the April sheet from her card, her page and her phone. A quote she sent on June 20 at $175 holds until the date written on that quote, because the quote is the promise for that job. A printed copy she left with a landlord in May still says $175; if it comes back, she says the sheet has changed, and the quote states the current price. If the landlord holds her to the old price, she asks an attorney what an old dated sheet obliges her to. The difference: the number is one cell, and the work of the change is finding every copy that still says the old one.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Write the sheet for your three most common services. Before you show it to anyone, mark every price with the date you last checked it, every claim with the proof you could show today, and every line that says what is not included. Hand it to one person from outside the business and ask: which would you book, what does it include, what would you still ask? Write down what they asked. Add the answer to the sheet. After a month, count again the questions you counted in "Before you start" and see which came up less. Note what else changed in that month.</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>A price you will not charge,</strong> or a "from" price that is not available for the job described.</li><li><strong>Conditions in small print,</strong> or a fee that is not in the price.</li><li><strong>A claim you cannot prove,</strong> such as "best", "licensed" or "insured", and never "guaranteed" with no guarantee behind it.</li><li><strong>No "not included" line,</strong> so the scope is whatever the customer assumes.</li><li><strong>A home address on the sheet</strong> when customers do not visit.</li><li><strong>Text that cannot be read:</strong> a light color on a light background.</li><li><strong>An old sheet</strong> with no date.</li><li><strong>When the method does not fit.</strong> A sheet of prices fits a few things that repeat. It does not fit work where every job differs (then write how you quote and how quickly, and what a quote contains), prices that change faster than you can reprint (use a board you can change, and date each change), or customers who are businesses buying on contract terms (the contract, not the sheet, holds the price). A sheet also does not replace a quote: the quote (<a href="../../academy/guides/quote-template.html">A quote template</a>) is the promise for one job.</li><li>This guide is not legal advice and no attorney or accountant has read it. It covers the United States only. State rules on advertised prices and on taxing services differ, and the two read here are examples.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Every price on the sheet matches what you charge today, and the sheet is dated.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every service lists what is not included, or says a quote will.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Conditions that change the price sit beside that price.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No claim appears that you could not prove today.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You asked your state or your accountant about sales tax, and wrote down the answer.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Someone from outside the business picked a service and described it correctly from the sheet alone.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Prompts for an AI assistant</h2>
+<pre tabindex="0"><code>Here is my list of services with what each includes: [paste it]. Rewrite each
+service name and description in plain words a customer would use, under 15 words
+each. Keep every fact and price exactly as I gave it. Do not add claims,
+guarantees or credentials.</code></pre>
+<pre tabindex="0"><code>Here is my service sheet: [paste it]. List any question a customer would still
+have after reading it, and any claim I would need proof for. Do not rewrite it.</code></pre>
+<p>Check every line the assistant returns against your real prices and terms. Paste no customer’s name or details into an assistant. That is an IBR house rule, stricter than the law; <a href="../../academy/lessons/what-ai-tools-are.html">What AI tools are, and what they are not</a> says what the law requires.</p>
+<h2 id="template">Template</h2>
+<pre tabindex="0"><code>SERVICE SHEET
+Business name:                 What we do, in one sentence:
+Where we work (general area):  How to book:
+
+Service 1:
+  Includes:
+  Not included:
+  Price (fixed / from / quoted after a visit):
+  Conditions that change the price:
+
+Service 2:
+  Includes:
+  Not included:
+  Price:
+  Conditions:
+
+Add-ons:
+Insurance statement (only if true today, and checked on):
+License statement (only if true today, for which service and area):
+Sales tax: plus tax / tax included / none (who told me, and on what date):
+Prices from (month and day):
+
+BEFORE AND AFTER (counts from the month before the sheet and the month after)
+Question customers ask:          Count before:     Count after:
+What else changed that month:</code></pre>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Item</th><th scope="col">Figure or rule</th><th scope="col">Read</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Contrast for ordinary text</th><td>At least 4.5 to 1; large text at least 3 to 1</td><td>9 December 2026</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener" class="out">W3C: Understanding contrast (minimum), WCAG 2.2</a></td></tr><tr><th scope="row">Terms that affect cost</th><td>Disclose the most important information, such as the terms affecting the cost of the offer, near the advertised price, clearly and conspicuously</td><td>9 December 2026 (a copy the tool stored that day, 14:18 UTC)</td><td><a href="https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business" rel="noopener" class="out">FTC: advertising FAQs</a></td></tr><tr><th scope="row">Advertised prices, one state</th><td>California: an advertised price must include all mandatory fees, except government taxes and fees and, in some cases, reasonable shipping; in force from July 1, 2024</td><td>9 December 2026</td><td><a href="https://www.oag.ca.gov/hiddenfees" rel="noopener" class="out">California Attorney General: SB 478, hidden fees</a></td></tr></tbody></table></div>
+<h2 id="sources-and-references">Sources and references</h2>
+<p>All opened through a fetch tool on 9 December 2026, which returns a copy stored earlier.</p>
+<ul><li><a href="https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business" rel="noopener" class="out">FTC: advertising FAQs, a guide for small business</a> (advertising must be truthful and backed by proof before the ad runs; terms that affect cost near the price)</li><li><a href="https://www.oag.ca.gov/hiddenfees" rel="noopener" class="out">California Attorney General: SB 478, hidden fees</a> (one state’s rule on advertised prices; other states differ; the page does not say how it applies to a service sheet, so read it before relying on it)</li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener" class="out">W3C: Understanding contrast (minimum), WCAG 2.2</a> (4.5 to 1 for ordinary text; 3 to 1 for large text)</li><li><a href="https://www.avalara.com/learn/whitepapers/service-taxability-by-state" rel="noopener" class="out">Avalara: state-by-state guide to charging sales tax on services</a> (a tax-software company’s overview, not a state’s page: no two states tax the same services; ask the state’s department of revenue; the page’s own metadata gives a modified date of November 4, 2026)</li></ul>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>If you want the sheet designed or put on a page, that is work offered among others by Impact Business Solutions. If you are unsure whether a claim or a pricing condition is allowed in your trade or state, ask your state’s tax agency, your licensing board or an attorney. Nothing in this guide depends on it.</p>
+<nav class="pager" aria-labelledby="pp-look-like-one-business"><p class="pathpos" id="pp-look-like-one-business">Step 3 of 5 in <a href="../../academy/paths/look-like-one-business.html">Look like one business</a></p><a rel="prev" href="../../academy/guides/usable-phone-photos.html">← Take usable photos with a phone</a><a rel="next" href="../../academy/guides/what-to-print-first.html">Cards, flyers and signs: what to print first →</a></nav>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 22 minutes to read</dd><dt>Time for the work</dt><dd>About 2 hours</dd><dt>Cost</dt><dd>Free</dd><dt>Level</dt><dd>Running</dd><dt>Objectives</dt><dd>Get found and win customers</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>9 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>Federal: the FTC’s rule that advertising be truthful and backed by proof, and its advice to show the terms that affect cost near the price. State: some states have their own rules on advertised prices (California’s law on mandatory fees is the example read here), and states tax services differently, so whether you add sales tax is a state question. Local: a city or county may require a license to do the work and may add its own tax; rules on selling food differ by state and locality and were not read. Other countries differ.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#prompts-for-an-ai-assistant">Prompts for an AI assistant</a></li><li><a href="#template">Template</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/value.html">Products, services and value</a></li><li><a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a></li><li><a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/one-page-brand-sheet.html">Make a one-page brand sheet</a></li><li><a href="../../academy/guides/usable-phone-photos.html">Take usable photos with a phone</a></li><li><a href="../../academy/guides/what-to-print-first.html">Cards, flyers and signs: what to print first</a></li><li><a href="../../academy/guides/price-a-job.html">Price a job so it pays you</a></li><li><a href="../../academy/guides/quote-template.html">Write a quote that prevents arguments</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#service-sheet">Service sheet or price board</a> <small>v1.0</small></li></ul></section>
+
+
+<section class="panel"><h2>In these paths</h2><ul><li><a href="../../academy/paths/look-like-one-business.html">Look like one business</a> (step 3 of 5)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Revised on 9 December 2026 by an AI agent from the original Academy guide (drafted 4 December 2026). Every outside page named below was opened through a fetch tool on 9 December 2026; the tool returns a copy stored earlier, and the time of each copy is given where the tool gave one. The sales-tax sentence rests on one tax-software company’s overview of the states, which is not a state’s own page, and on advice to ask your state. No state’s food rules were read. No person has reviewed this guide, no one outside the business has tested it by choosing a service from a finished sheet, and no accountant or state tax office has read its sentence on sales tax. The examples are made up. Revised again on 9 December 2026 by an AI agent after an AI review: the sentence on guarantees is now marked as IBR’s advice, not the FTC’s rule, and its two questions under "Decide first" now show as intended. No person has reviewed this change. Revision r3, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r2 without a new revision: on 9 December 2026, one sentence on which promises to write on the sheet was reworded so that it advises against a promise you will not honor; on 11 December 2026, a second version of the worked example with one assumption changed was added. Nothing else was changed in this revision. No person has reviewed this guide, r3 included. Revision r4, 12 December 2026, by an AI agent after an AI review of the text added on 11 December 2026 (an AI review, not a review by a person): the changed-assumption variation says the quote is the promise for that job, as the guide’s ideas do, and sends the old-sheet question to an attorney. Nothing else was changed in this revision. No person has reviewed this guide, r4 included. Owed to a person: an attorney’s reading of the old-sheet sentence.</dd><dt>IBR revision</dt><dd>r4, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>BR3</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r4, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

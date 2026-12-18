@@ -1,0 +1,34 @@
+LISTING RECORD
+Correct details (copy these exactly):
+Business name:
+Phone:
+Website:
+Address shown, or service area (no home address if customers do not visit):
+Hours, each day, with closed days:
+Main service in one line:
+Date written:
+
+ONE ROW PER PLACE
+Place and web address:
+Claimed (yes / no / cannot):
+Account that holds it (name of account only; never a password):
+Name matches (yes / no, and what it says):
+Phone matches (yes / no, and what it says):
+Hours match (yes / no, and what it says):
+Website matches (yes / no, and what it says):
+Address or area matches (yes / no, and what it says):
+Action chosen (claim / correct / report duplicate / close / leave) and why:
+Fixed on:
+Waiting? Look again on:
+Last checked:
+
+(Repeat the row block for each place.)
+
+THE ROUTINE
+Trigger: every three months, and after any change to name, phone, hours, website or area
+Steps: open the record; look at each listing; compare; fix and date; add new places customers mention
+Output: the record, updated and dated
+Owner:                          Stand-in:
+Check: every row says "matches" with a date in the last three months, or says why not
+Next check:
+Counts: rows that match / rows;  customers who showed they had old details

@@ -1,0 +1,32 @@
+PRICE SHEET: [job or item]
+This is: a job, priced by its hours [ ]   an item made in batches, priced per item sold [ ]
+
+DIRECT COSTS
+For a job: materials, disposal, parking, tolls, rentals:
+For an item: cost of one batch (ingredients, packaging):        Items in a batch:
+   Over ____ selling days: batches made:      items made:      items sold:      thrown away or left:
+   Waste rate (thrown away or left ÷ made):
+   Direct cost per item made (batch cost ÷ items in a batch):
+   Direct cost per item sold (batch cost × batches made ÷ items sold):
+
+TIME
+Hours, every person (a job: its hours, including travel; an item: all the hours behind those selling days):
+Each person's hours × what their hour must pay, added up:
+Average rate, for the calculator (that total ÷ all hours):
+For an item: that total ÷ items sold = time per item sold:
+
+OVERHEAD
+Monthly overhead bills:
+For a job: billable hours a month:        Overhead per hour (bills ÷ hours):        × the job's hours:
+For an item: fixed cost per selling day (stall fee):        ÷ items sold on a usual day:
+   Monthly bills ÷ items sold in a usual month:
+
+PRICE
+Cost (direct costs + time + overhead, for the job or for one item sold):
+Margin I want:
+Price (cost ÷ (1 − margin)):
+Card fee rate and fixed fee:
+Price with card fee covered:
+Price I quote or charge:
+For an item: cost per item sold with one batch fewer:        with one batch more:
+Date I last checked these numbers:

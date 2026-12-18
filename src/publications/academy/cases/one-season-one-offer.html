@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>One season, one offer · Impact Business Research</title>
+<meta name="description" content="A larger fee per group can pay for a more personal service. To choose a strategy, you name the people each offer leaves out and decide what evidence would make you serve a different group.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>html:not(.learn-ready) .p-live,html:not(.learn-ready) .js-only{display:none}</style>
+<link rel="stylesheet" href="../../assets/practice.css?v=4cccce9f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/labs/index.html">Business labs</a> <span aria-hidden="true">›</span> <span aria-current="page">One season, one offer</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Case</span><span class="tag state">A draft, reviewed by no person</span><span class="tag state">Early edition, still under review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">One season, one offer</h1>
+    <p class="phead-sum">A larger fee per group can pay for a more personal service. To choose a strategy, you name the people each offer leaves out and decide what evidence would make you serve a different group.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<nav class="st-bar" aria-label="Steps in this case" hidden><div data-st-in><p class="st-pos" data-st-pos>Step 1 of 11: About this case</p><p class="st-row"><button type="button" class="btn" data-st-go="-1">Previous step</button> <button type="button" class="btn" data-st-go="1">Next step</button></p><details class="st-list"><summary>All 11 steps</summary><ol><li><a href="#about-this-case">About this case</a></li><li><a href="#the-situation">The situation and the decision</a></li><li><a href="#what-cannot-change">What cannot change and what is not known</a></li><li><a href="#the-choices">The choices and how to judge them</a></li><li><a href="#p-first-judgment">Your first judgment</a></li><li><a href="#p-audience">Work it out</a></li><li><a href="#p-decide">Decide</a></li><li><a href="#what-follows-under-each-possibility">What follows under each possibility</a></li><li><a href="#reflect">Reflect</a></li><li><a href="#what-this-case-leaves-out">What this case leaves out</a></li><li><a href="#step-summary">Your practice in this case</a></li></ol></details><p class="st-row"><a class="btn" href="#practice">Skip to the questions</a> <a class="btn" href="#p-decide">Skip to the decision</a> <button type="button" class="btn" data-st-focus aria-pressed="false">Focus mode</button></p></div><p class="st-row"><button type="button" class="btn" data-st-mode>Read as one page</button></p></nav>
+<p class="vh" aria-live="polite" data-st-live></p>
+<div data-block="h:about-this-case">
+<h2 id="about-this-case">About this case</h2>
+<div class="box caution" role="note"><p class="box-title">A draft case in an early edition</p><p>Written by an AI agent from an AI design. No educator, assessment specialist, accountant, attorney, accessibility specialist or learner has read it. Every figure is made up. It is part of an early edition that is still under review.</p></div>
+<p>A larger fee per group can pay for a more personal service. To choose a strategy, you name the people each offer leaves out and decide what evidence would make you serve a different group.</p>
+<p>It practices these outcomes. Each is marked evidenced or practiced. Evidenced: at least one question here that can count is at the outcome’s own level or above. Practiced: every question here that can count is below that level, so a right answer is evidence of a part of the outcome, not of the whole.</p>
+<ul><li><strong>Evidenced.</strong> <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a>: The difference between a customer, a market and demand, and why each is a separate question.</li><li><strong>Evidenced.</strong> <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a>: The difference between revenue, costs, profit and cash, and why each answers a different question.</li><li><strong>Evidenced.</strong> <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a>: Why a strategy is defined as much by what it rules out as by what it includes, and what taking on a refused request would use up and change.</li></ul>
+<p>Its tier is intermediate, as its author proposes; no person has confirmed it. Suggested before, and never required:</p>
+<ul><li>Strategy, taught in <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li><li>Target market, taught in <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li><li>Profit, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li></ul>
+<p>Work through it in order. You write down a first judgment before any figure is worked out, work out what the decision turns on, then decide. What follows under each possibility comes after the decision. Every figure is made up.</p>
+</div>
+<div data-block="h:the-situation">
+<h2 id="the-situation">The situation</h2>
+<p>Maristela runs an online music service. A part-time assistant checks the uploaded parts. Leaders select their own rehearsal tracks and ask the team for help with playback. The service streams throughout the season. An outside studio can finish only one version before rehearsals begin.</p>
+<p>There are 20 ensembles. Each will pay in advance for exactly the service it needs if that service opens. Independent leaders use only the accompaniment library at $60 per ensemble. The rest need a marked rehearsal plan and will buy only the guided service at $125. An ensemble whose offer is missing makes its own arrangements.</p>
+<p>Opening the library costs $150 plus $10 per buyer. Guided practice costs $350 to open and $25 per buyer. Each launch charge includes the studio and the assistant. These are all the costs. The service earns its fees this season. Profit is before any draw by Maristela.</p>
+<p>In past groups of the same size, at these prices, 4, 9 and 14 ensembles respectively requested guidance. This year some leaders are new. Nobody knows how many will want marked parts. The business and all records are fictional.</p>
+<p>Every fact Maristela knows, as the case gives it:</p>
+<div class="table" tabindex="0" role="region" aria-label="The situation, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Fact</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Ensembles in the pool</th><td>20</td></tr><tr><th scope="row">Library price per ensemble</th><td>$60</td></tr><tr><th scope="row">Library cost per enrollment</th><td>$10</td></tr><tr><th scope="row">Guided price per ensemble</th><td>$125</td></tr><tr><th scope="row">Guided cost per enrollment</th><td>$25</td></tr><tr><th scope="row">Library launch charge</th><td>$150</td></tr><tr><th scope="row">Guided launch charge</th><td>$350</td></tr><tr><th scope="row">Guided requests in the smallest past mix</th><td>4</td></tr><tr><th scope="row">Guided requests in the middle mix</th><td>9</td></tr><tr><th scope="row">Guided requests in the largest past mix</th><td>14</td></tr></tbody></table></div>
+</div>
+<div data-block="h:the-decision">
+<h2 id="the-decision">The decision</h2>
+<p><strong>Which service should Maristela commit to for the coming rehearsal season?</strong></p>
+<p>When: Today, before the production partner begins work and before ensemble leaders report what they need.</p>
+</div>
+<div data-block="h:what-cannot-change">
+<h2 id="what-cannot-change">What cannot change</h2>
+<ul><li>The studio can finish either version for all willing buyers. It cannot combine them or change versions during the season.</li><li>Each ensemble buys at most once. Maristela can fund either launch and must pay its full charge even with no orders.</li></ul>
+</div>
+<div data-block="h:what-is-not-known">
+<h2 id="what-is-not-known">What is not known</h2>
+<p><strong>How many ensembles would buy only the guided service?</strong></p>
+<p>The case does not say. It could be anything from 0 to 20. The case works out every choice under each of these possibilities:</p>
+<div class="table" tabindex="0" role="region" aria-label="What is not known, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Possibility</th><th scope="col">Ensembles needing guidance</th></tr></thead><tbody><tr><th scope="row">requests for guidance match the smallest past group</th><td>4</td></tr><tr><th scope="row">requests for guidance match the middle group</th><td>9</td></tr><tr><th scope="row">requests for guidance match the largest past group</th><td>14</td></tr></tbody></table></div>
+<p>How Maristela could find out: Leaders file their requests after trying the sample tracks next week. By then the production slot will be gone.</p>
+<p>What Maristela knows that bears on it:</p>
+<ul><li>Guided requests in the smallest past mix: 4</li><li>Guided requests in the middle mix: 9</li><li>Guided requests in the largest past mix: 14</li></ul>
+</div>
+<div data-block="h:the-choices">
+<h2 id="the-choices">The choices</h2>
+<ul><li><strong>Offer self-led rehearsal tracks.</strong> Let leaders choose practice tracks and set their own tempos. Decline requests for a marked rehearsal plan. Right for: An owner who expects most leaders to prefer running their own rehearsals and wants to keep launch costs low.</li><li><strong>Offer guided rehearsal plans.</strong> Mark the tempo changes for each ensemble and help its leader follow a plan. Leave the low-price library closed. Right for: An owner who expects enough leaders to pay for marked plans to cover the higher launch cost and earn more than the library.</li></ul>
+</div>
+<div data-block="h:how-to-judge-them">
+<h2 id="how-to-judge-them">How to judge them</h2>
+<ul><li><strong>Season profit.</strong> Compare receipts after each plan’s launch charge and the cost of serving its buyers.</li><li><strong>Who loses access.</strong> Which ensembles could manage without the offer they wanted? The records do not show whose rehearsals would suffer most. The case computes no figure for it: weigh it yourself.</li></ul>
+</div>
+<section id="practice" class="practice" aria-labelledby="practice-h" data-lesson="case-one-season-one-offer" data-set="3">
+<h2 id="practice-h">Work through the case</h2>
+<p>Your first judgment, the questions that work out what the decision turns on, and your decision. Every figure is made up. Nothing you type is saved or sent anywhere.</p>
+<p class="p-record"><strong>This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.</strong></p>
+<p class="p-note">Here: 5 questions. With scripts off, every question shows its answer and reasoning instead. <a href="../../academy/progress.html">Your progress in this browser</a>.</p>
+<p class="p-storage" role="status" data-text="This browser is not keeping your progress. Everything on the page still works; nothing will be remembered."></p>
+<p class="p-newer" role="status" hidden></p>
+<p class="p-dropped" role="status" hidden></p>
+<p class="p-resume js-only" hidden><a href="#practice" data-resume>Continue where you left off</a></p>
+<div class="p-item" id="p-first-judgment" data-block="i:first-judgment" data-item="first-judgment" data-type="worksheet" data-hash="ad0e9498feeb"><h3 class="p-h" id="p-first-judgment-h">1. Your first judgment</h3><p class="p-prompt">Before you work anything out: which choice would you make, and why? Write it down. You will compare it with your decision at the end.</p><div class="p-live"><p class="p-hint">Nothing you type here is saved or sent anywhere.</p><form class="p-form tr" novalidate autocomplete="off"><button type="submit" disabled hidden>Not sent</button><div class="tr-fields tr-plain"><div class="tr-field"><label for="p-first-judgment-choice">The choice you would make now</label><input type="text" autocomplete="off" id="p-first-judgment-choice" data-ws="choice" data-ws-input></div><div class="tr-field"><label for="p-first-judgment-why">Why, in a sentence or two</label><textarea rows="4" id="p-first-judgment-why" data-ws="why" data-ws-input></textarea></div></div></form></div><div class="p-static"><p>This worksheet needs scripts, but you can do it on paper. Write down:</p><ul><li>The choice you would make now</li><li>Why, in a sentence or two</li></ul></div><div class="p-live p-response"><p class="p-actions"><button type="button" class="btn p-compare">Compare with the criteria</button></p><div class="p-compare-body" hidden><p><strong>A good answer does these things.</strong> Check your own answer against each one.</p><ul class="plain p-criteria"><li>It names one of the choices.</li><li>It gives a reason, even a short one.</li><li>It is written before you work out any figure, so that you can see later what the figures changed.</li></ul><details class="p-model"><summary>Show a model answer</summary><p>There is no model first judgment, and any of the choices is a fair start. What matters is that you commit to one now, so that at the end you can compare it with your decision and see what the work changed.</p></details><p class="p-hint" id="p-first-judgment-selfhint">The button below stays off until you have written something. What you write is never stored.</p><p class="p-actions"><button type="button" class="btn p-selfcheck" disabled aria-describedby="p-first-judgment-selfhint">Record that I compared my answer</button></p><p class="p-selfchecked" role="status" aria-live="polite"></p></div></div><div class="p-static"><p class="p-prompt">Your first judgment</p><details class="p-static-answer"><summary>Show what a good answer does, and a model answer</summary><ul class="plain"><li>It names one of the choices.</li><li>It gives a reason, even a short one.</li><li>It is written before you work out any figure, so that you can see later what the figures changed.</li></ul><p>There is no model first judgment, and any of the choices is a fair start. What matters is that you commit to one now, so that at the end you can compare it with your decision and see what the work changed.</p></details></div><details class="p-why-always"><summary>Why this exercise is here</summary><p>Writing a first judgment down before the figures lets you see, at the end, what the figures changed and what they did not.</p></details></div><div class="p-item" id="p-audience" data-block="i:audience" data-item="audience" data-type="numeric" data-hash="a98344a0a25c"><h3 class="p-h" id="p-audience-h">2. Who would enroll?</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><div class="p-numeric"><label for="p-audience-in" class="p-prompt">If requests match the middle mix and Maristela opens the library, how many ensembles will actually buy?</label><p class="p-hint" id="p-audience-hint">Type a number; the unit is a count.</p><input type="text" inputmode="decimal" autocomplete="off" id="p-audience-in" class="p-in" aria-describedby="p-audience-hint" data-numeric></div><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-another" hidden>Try another version</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">If requests match the middle mix and Maristela opens the library, how many ensembles will actually buy?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> 11. You separated potential listeners from buyers at this offer.</p><p>Which groups would leave if their preferred offer were missing?</p><p>Take the ensembles asking for guidance out of the pool. That leaves 11 library buyers.</p><p>Other versions of this question:</p><ul class="plain"><li>If the group needing guidance is small and Maristela offers guided practice, how many ensembles make their own arrangements? Answer: 16.<p>Only the ensembles asking for guidance pay. The others, 16 ensembles, go elsewhere.</p></li></ul></details></div></div><div class="p-item" id="p-season" data-block="i:season" data-item="season" data-type="numeric" data-hash="4da1a8881146"><h3 class="p-h" id="p-season-h">3. The season result</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><div class="p-numeric"><label for="p-season-in" class="p-prompt">With the small guided group, what profit in dollars would the library earn?</label><p class="p-hint" id="p-season-hint">Type a number; the unit is dollars.</p><input type="text" inputmode="decimal" autocomplete="off" id="p-season-in" class="p-in" aria-describedby="p-season-hint" data-numeric></div><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-another" hidden>Try another version</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">With the small guided group, what profit in dollars would the library earn?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> $650. You charged for opening once and for serving each buyer.</p><p>Count only paying groups, then include both kinds of cost.</p><p>Start with all the ensembles and remove those who need marked plans. Charge the remaining groups for library access. Subtract the launch cost once and the service cost for each buyer. That leaves $650.</p><p>Other versions of this question:</p><ul class="plain"><li>With the large guided group, what profit in dollars would guided practice earn? Answer: $1,050.<p>Count just the ensembles needing a plan. Subtract the cost of serving each one from its fee, then subtract the guided launch cost once. The result is $1,050.</p></li></ul></details></div></div><div class="p-item" id="p-promise" data-block="i:promise" data-item="promise" data-type="choice" data-hash="dd55c0d0d1f4"><h3 class="p-h" id="p-promise-h">4. A narrower audience</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><fieldset><legend>Maristela wants the higher season profit if requests match the middle mix. Which service should she offer, knowing she must turn away everyone who needs the other service?</legend></fieldset><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Maristela wants the higher season profit if requests match the middle mix. Which service should she offer, knowing she must turn away everyone who needs the other service?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> Offer guided rehearsal plans</p><ul class="plain"><li><strong>Offer self-led rehearsal tracks</strong> (Not correct). More customers enroll here. Check what each leaves after service and what it costs to open.</li><li><strong>Offer guided rehearsal plans</strong> (Correct). Yes. The smaller paying group can still support this service.</li></ul><p>Opening guided practice rules out the independent leaders. They are the larger group here, but the contribution from those buying marked plans makes up for their absence and the higher launch cost.</p></details></div></div><div class="p-item" id="p-decide" data-block="i:decide" data-item="decide" data-type="case" data-hash="043f4559d1c4"><h3 class="p-h" id="p-decide-h">5. Decide</h3><p class="p-prompt">Choose a service before the leaders respond. What will you promise and which request will you turn away? Use the earlier mixes to explain your choice. What mix would change it? If you learned that a group could no longer rehearse without your help, how would that affect your decision?</p><div class="p-scenario"><details class="p-hint-box p-reveals" open data-reveals="audience season promise"><summary>What each choice leads to under each possibility<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>Give the objective, a comparison using different mixes and a reason why access matters for the people left out.</p>
+<p><strong>requests for guidance match the smallest past group</strong> (ensembles needing guidance: 4)</p>
+<ul><li><strong>Offer self-led rehearsal tracks.</strong> Season profit: $650.</li><li><strong>Offer guided rehearsal plans.</strong> Season profit: $50.</li></ul>
+<p><strong>requests for guidance match the middle group</strong> (ensembles needing guidance: 9)</p>
+<ul><li><strong>Offer self-led rehearsal tracks.</strong> Season profit: $400.</li><li><strong>Offer guided rehearsal plans.</strong> Season profit: $550.</li></ul>
+<p><strong>requests for guidance match the largest past group</strong> (ensembles needing guidance: 14)</p>
+<ul><li><strong>Offer self-led rehearsal tracks.</strong> Season profit: $150.</li><li><strong>Offer guided rehearsal plans.</strong> Season profit: $1,050.</li></ul></details></div><p class="p-hint">These questions check your reading of the evidence above. They are not counted as evidence of understanding.</p><div class="p-item p-embedded" id="p-decide--few" data-item="decide/few" data-type="choice" data-hash="158116dddddd"><h4 class="p-h" id="p-decide--few-h">Few requests for help</h4><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><fieldset><legend>Which offer leaves more profit with the small guided group?</legend></fieldset><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Which offer leaves more profit with the small guided group?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> Offer self-led rehearsal tracks</p><ul class="plain"><li><strong>Offer self-led rehearsal tracks</strong> (Correct). Yes. Many independent groups pay for the lower-priced offer.</li><li><strong>Offer guided rehearsal plans</strong> (Not correct). A high fee cannot offset so few enrollments here.</li></ul><p>The independent audience covers the library charge with more to spare.</p></details></div></div><div class="p-item p-embedded" id="p-decide--many" data-item="decide/many" data-type="choice" data-hash="72453cdfcda6"><h4 class="p-h" id="p-decide--many-h">A strong need for help</h4><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><fieldset><legend>Which offer earns more with the large guided group?</legend></fieldset><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">Which offer earns more with the large guided group?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> Offer guided rehearsal plans</p><ul class="plain"><li><strong>Offer self-led rehearsal tracks</strong> (Not correct). The few groups still interested leave little after launch.</li><li><strong>Offer guided rehearsal plans</strong> (Correct). Yes. The larger launch bill is covered by enough paying groups.</li></ul><p>The high-fee plan now has the larger audience as well.</p></details></div></div><div class="p-live p-response"><form class="p-written" autocomplete="off"><label for="p-decide-text">Your season plan</label><p class="p-hint" id="p-decide-hint">What you write stays on this page. It is not saved or sent anywhere.</p><textarea id="p-decide-text" rows="6" autocomplete="off" aria-describedby="p-decide-hint" data-ws-input></textarea></form><p class="p-hint p-case-warn" id="p-decide-cmpwarn">Comparing first means a question above not yet counted as evidence (unanswered, missed, or right after a miss) will not count afterward: the criteria and model answer can reveal answers.</p><p class="p-actions"><button type="button" class="btn p-compare" aria-describedby="p-decide-cmpwarn">Compare with the criteria</button></p><div class="p-compare-body" hidden><p><strong>A good answer does these things.</strong> Check your own answer against each one.</p><ul class="plain p-criteria"><li>State the goal and commit to an offer by the deadline.</li><li>Describe the promise, who it serves and which request you decline.</li><li>Compare results under different mixes and identify a mix that reverses the choice.</li><li>Explain how the loss of access for a particular group affects your decision.</li></ul><details class="p-model"><summary>Show a model answer</summary><p>More than one decision is defensible here. Each line below weighs the criteria differently.</p>
+<ol><li><strong>One defensible answer: Offer self-led rehearsal tracks.</strong> By season profit, “Offer self-led rehearsal tracks” is best if requests for guidance match the smallest past group. It also weighs who loses access. I would open the library if I expected few requests for guidance. It leaves $650. My concern is that a new leader might have no substitute for the marked plan. I would check that assumption before repeating this choice.</li><li><strong>One defensible answer: Offer guided rehearsal plans.</strong> By season profit, “Offer guided rehearsal plans” is best if requests for guidance match the largest past group. I would build the guided version if the new leaders need marked parts. With the large guided group it earns $1,050. I would tell independent leaders early that the lower-priced option will be unavailable.</li></ol></details><p class="p-hint" id="p-decide-selfhint">The button below stays off until you have written something. What you write is never stored.</p><p class="p-actions"><button type="button" class="btn p-selfcheck" disabled aria-describedby="p-decide-selfhint">Record that I compared my answer</button></p><p class="p-selfchecked" role="status" aria-live="polite"></p></div></div><div class="p-static"><p class="p-prompt">Your season plan</p><details class="p-static-answer"><summary>Show what a good answer does, and a model answer</summary><ul class="plain"><li>State the goal and commit to an offer by the deadline.</li><li>Describe the promise, who it serves and which request you decline.</li><li>Compare results under different mixes and identify a mix that reverses the choice.</li><li>Explain how the loss of access for a particular group affects your decision.</li></ul><p>More than one decision is defensible here. Each line below weighs the criteria differently.</p>
+<ol><li><strong>One defensible answer: Offer self-led rehearsal tracks.</strong> By season profit, “Offer self-led rehearsal tracks” is best if requests for guidance match the smallest past group. It also weighs who loses access. I would open the library if I expected few requests for guidance. It leaves $650. My concern is that a new leader might have no substitute for the marked plan. I would check that assumption before repeating this choice.</li><li><strong>One defensible answer: Offer guided rehearsal plans.</strong> By season profit, “Offer guided rehearsal plans” is best if requests for guidance match the largest past group. I would build the guided version if the new leaders need marked parts. With the large guided group it earns $1,050. I would tell independent leaders early that the lower-priced option will be unavailable.</li></ol></details></div><details class="p-why-always"><summary>Why this case is here<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>The promise has a cost. The studio deadline prevents the owner from serving both groups.</p></details></div>
+<div class="p-clear js-only" hidden><p>On this page, "this lesson" means this case: clearing removes your record of this case and of nothing else.</p><button type="button" class="btn p-clear-btn">Clear my progress for this lesson</button><div class="p-clear-confirm" hidden><p role="status">This removes your record for this lesson from this browser, including the mark that you were shown a question's reasoning. It cannot be undone.</p><button type="button" class="btn p-clear-yes">Yes, clear this lesson</button> <button type="button" class="btn p-clear-no">Cancel</button></div></div>
+<script type="application/json" id="practice-data">{"counts":{"cases":2,"evidence_questions":3,"exercises":0,"predictions":0,"questions":5,"tasks":0},"evidence":{"items":["audience","season","promise"],"rule":"A question counts as evidence of understanding when you answer it correctly on your first attempt, before you have been shown its reasoning. Starting a question again does not give it a new first attempt. Your first judgment and your decision are recorded on a separate line as self-reported, because only you checked them; they never count as evidence of understanding.","tasks":[]},"hashes":{"audience":"a98344a0a25c","decide":"043f4559d1c4","decide/few":"158116dddddd","decide/many":"72453cdfcda6","first-judgment":"ad0e9498feeb","promise":"dd55c0d0d1f4","season":"4da1a8881146"},"items":{"audience":{"ok":"You separated potential listeners from buyers at this offer.","other":"Which groups would leave if their preferred offer were missing?","tol":0,"type":"numeric","unit":"count","versions":[{"answer":11,"fresh":true,"id":"base","prompt":"If requests match the middle mix and Maristela opens the library, how many ensembles will actually buy?","why":"\u003cp\u003eTake the ensembles asking for guidance out of the pool. That leaves 11 library buyers.\u003c/p\u003e","wrong":[]},{"answer":16,"fresh":true,"id":"outside-guided","prompt":"If the group needing guidance is small and Maristela offers guided practice, how many ensembles make their own arrangements?","why":"\u003cp\u003eOnly the ensembles asking for guidance pay. The others, 16 ensembles, go elsewhere.\u003c/p\u003e","wrong":[]}]},"decide/few":{"predict":false,"type":"choice","versions":[{"fresh":false,"id":"base","options":{"guided":{"fb":"A high fee cannot offset so few enrollments here.","mis":null,"ok":false},"library":{"fb":"Yes. Many independent groups pay for the lower-priced offer.","mis":null,"ok":true}},"order":["library","guided"],"prompt":"Which offer leaves more profit with the small guided group?","text":{"guided":"Offer guided rehearsal plans","library":"Offer self-led rehearsal tracks"},"why":"\u003cp\u003eThe independent audience covers the library charge with more to spare.\u003c/p\u003e"}]},"decide/many":{"predict":false,"type":"choice","versions":[{"fresh":false,"id":"base","options":{"guided":{"fb":"Yes. The larger launch bill is covered by enough paying groups.","mis":null,"ok":true},"library":{"fb":"The few groups still interested leave little after launch.","mis":null,"ok":false}},"order":["library","guided"],"prompt":"Which offer earns more with the large guided group?","text":{"guided":"Offer guided rehearsal plans","library":"Offer self-led rehearsal tracks"},"why":"\u003cp\u003eThe high-fee plan now has the larger audience as well.\u003c/p\u003e"}]},"first-judgment":{"model":null,"self":true,"type":"worksheet"},"promise":{"predict":false,"type":"choice","versions":[{"fresh":false,"id":"base","options":{"guided":{"fb":"Yes. The smaller paying group can still support this service.","mis":null,"ok":true},"library":{"fb":"More customers enroll here. Check what each leaves after service and what it costs to open.","mis":null,"ok":false}},"order":["library","guided"],"prompt":"Maristela wants the higher season profit if requests match the middle mix. Which service should she offer, knowing she must turn away everyone who needs the other service?","text":{"guided":"Offer guided rehearsal plans","library":"Offer self-led rehearsal tracks"},"why":"\u003cp\u003eOpening guided practice rules out the independent leaders. They are the larger group here, but the contribution from those buying marked plans makes up for their absence and the higher launch cost.\u003c/p\u003e"}]},"season":{"ok":"You charged for opening once and for serving each buyer.","other":"Count only paying groups, then include both kinds of cost.","tol":0,"type":"numeric","unit":"USD","versions":[{"answer":650,"fresh":true,"id":"base","prompt":"With the small guided group, what profit in dollars would the library earn?","why":"\u003cp\u003eStart with all the ensembles and remove those who need marked plans. Charge the remaining groups for library access. Subtract the launch cost once and the service cost for each buyer. That leaves $650.\u003c/p\u003e","wrong":[]},{"answer":1050,"fresh":true,"id":"guide-season","prompt":"With the large guided group, what profit in dollars would guided practice earn?","why":"\u003cp\u003eCount just the ensembles needing a plan. Subtract the cost of serving each one from its fee, then subtract the guided launch cost once. The result is $1,050.\u003c/p\u003e","wrong":[]}]}},"lesson":"case-one-season-one-offer","misc":{},"models":{},"record_line":"This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.","review":[],"set":"3","tracked":{"items":["audience","season","promise","decide/few","decide/many"],"predictions":[],"self_checked":["first-judgment","decide"],"tasks":[],"transfer":[]}}</script>
+</section>
+<div data-block="h:what-follows-under-each-possibility">
+<h2 id="what-follows-under-each-possibility">What follows under each possibility</h2>
+<p>The case never says which possibility came true, and none of them is the answer. A decision is judged by what was known when it was made and how it was weighed, not by how it turned out.</p>
+</div>
+<div data-block="h:requests-for-guidance-match-the-smallest-past-group">
+<h3 id="requests-for-guidance-match-the-smallest-past-group">requests for guidance match the smallest past group</h3>
+<details class="p-hint-box p-reveals" open data-reveals="audience season promise"><summary>What each choice leads to here<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>By season profit, “Offer self-led rehearsal tracks” is best if requests for guidance match the smallest past group. When few need guidance, the library earns $650. Guided practice earns $50 after spreading the launch charge over a small group.</p>
+<div class="table" tabindex="0" role="region" aria-label="requests for guidance match the smallest past group, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Choice</th><th scope="col">Season profit</th></tr></thead><tbody><tr><th scope="row">Offer self-led rehearsal tracks</th><td>$650</td></tr><tr><th scope="row">Offer guided rehearsal plans</th><td>$50</td></tr></tbody></table></div></details>
+</div>
+<div data-block="h:requests-for-guidance-match-the-middle-group">
+<h3 id="requests-for-guidance-match-the-middle-group">requests for guidance match the middle group</h3>
+<details class="p-hint-box p-reveals" open data-reveals="audience season promise"><summary>What each choice leads to here<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>By season profit, “Offer guided rehearsal plans” is best if requests for guidance match the middle group. The library earns $400, against $550 for guided practice. More enrollments do not settle the profit comparison.</p>
+<div class="table" tabindex="0" role="region" aria-label="requests for guidance match the middle group, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Choice</th><th scope="col">Season profit</th></tr></thead><tbody><tr><th scope="row">Offer self-led rehearsal tracks</th><td>$400</td></tr><tr><th scope="row">Offer guided rehearsal plans</th><td>$550</td></tr></tbody></table></div></details>
+</div>
+<div data-block="h:requests-for-guidance-match-the-largest-past-group">
+<h3 id="requests-for-guidance-match-the-largest-past-group">requests for guidance match the largest past group</h3>
+<details class="p-hint-box p-reveals" open data-reveals="audience season promise"><summary>What each choice leads to here<span class="js-only p-case-warn">. If you open it while a question above is not yet counted as evidence (unanswered, missed, or right after a miss), that question will not count afterward.</span></summary><p>By season profit, “Offer guided rehearsal plans” is best if requests for guidance match the largest past group. The library now earns $150. Guided practice earns $1,050. Guided practice now has the larger audience as well as the higher contribution per ensemble. Each service still earns the same contribution per buyer as before.</p>
+<div class="table" tabindex="0" role="region" aria-label="requests for guidance match the largest past group, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Choice</th><th scope="col">Season profit</th></tr></thead><tbody><tr><th scope="row">Offer self-led rehearsal tracks</th><td>$150</td></tr><tr><th scope="row">Offer guided rehearsal plans</th><td>$1,050</td></tr></tbody></table></div></details>
+</div>
+<div data-block="h:reflect">
+<h2 id="reflect">Reflect</h2>
+<ul><li>Compare your first judgment with your decision. What changed it, or what kept it?</li><li>Name one other business that could face a decision like this one. What would be different there?</li><li>At what mix do the offers earn the same amount? What is the smallest change from that point that favors guidance?</li><li>Suppose independent leaders could switch to the guided offer. Which part of your calculation would you rebuild first?</li></ul>
+<p>Nothing you think here is recorded.</p>
+</div>
+<div data-block="h:what-this-case-leaves-out">
+<h2 id="what-this-case-leaves-out">What this case leaves out</h2>
+<ul><li>The earlier requests show possibilities without assigning odds. If some leaders accept a second choice, the demand calculation changes.</li><li>The figures do not measure musical progress, later referrals or the cost to ensembles that go elsewhere.</li><li>Refer any real question involving dealings with competitors over prices, customers or hiring to an attorney with antitrust knowledge.</li></ul>
+</div>
+<div data-block="h:the-ideas-it-uses">
+<h2 id="the-ideas-it-uses">The ideas it uses</h2>
+<ul><li>Strategy, taught in <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li><li>Target market, taught in <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li><li>Profit, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li>Fixed cost, taught in <a href="../../academy/lessons/money-in-a-business.html">Revenue, costs, profit and cash</a></li><li>Demand, taught in <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li></ul>
+</div>
+<span id="lesson-end" class="p-sentinel" aria-hidden="true"></span>
+<section class="st-sum" id="step-summary" data-st-sum aria-labelledby="st-sum-h" hidden><h2 id="st-sum-h">Your practice in this case</h2><p>What you have done here, outcome by outcome. Seeing a step is not evidence of understanding. This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.</p><div data-st-out data-st-words="{&quot;c&quot;:&quot;Counted&quot;,&quot;d&quot;:&quot;Done, not counted as evidence&quot;,&quot;f&quot;:&quot;Counted at the first try&quot;,&quot;h&quot;:&quot;Correct with help&quot;,&quot;k&quot;:&quot;Kept as it is, not counted here&quot;,&quot;n&quot;:&quot;Not yet tried&quot;,&quot;s&quot;:&quot;Self-reported&quot;,&quot;t&quot;:&quot;Tried, not yet correct&quot;}"><h3>The difference between a customer, a market and demand, and why each is a separate question.</h3><p>Evidenced here: a question that can count is at this outcome’s level or above. Milestones for this outcome are not defined yet.</p><dl class="st-states"><dt><a href="#p-audience">2. Who would enroll?</a></dt><dd data-st-state="audience"></dd></dl><h3>The difference between revenue, costs, profit and cash, and why each answers a different question.</h3><p>Evidenced here: a question that can count is at this outcome’s level or above. Milestones for this outcome are not defined yet.</p><dl class="st-states"><dt><a href="#p-season">3. The season result</a></dt><dd data-st-state="season"></dd><dt><a href="#p-decide--few">5. Decide (Few requests for help)</a></dt><dd data-st-state="decide/few"></dd><dt><a href="#p-decide--many">5. Decide (A strong need for help)</a></dt><dd data-st-state="decide/many"></dd></dl><h3>Why a strategy is defined as much by what it rules out as by what it includes, and what taking on a refused request would use up and change.</h3><p>Evidenced here: a question that can count is at this outcome’s level or above. Milestones for this outcome are not defined yet.</p><dl class="st-states"><dt><a href="#p-first-judgment">1. Your first judgment</a></dt><dd data-st-state="first-judgment"></dd><dt><a href="#p-promise">4. A narrower audience</a></dt><dd data-st-state="promise"></dd><dt><a href="#p-decide">5. Decide</a></dt><dd data-st-state="decide"></dd></dl></div><p data-st-fb hidden>The summary needs scripts; every question above shows what you have done with it.</p><p class="st-row"><button type="button" class="btn" data-st-mode>Read as one page</button> <a href="../../academy/progress.html">All your progress in this browser</a></p></section>
+<p class="st-row st-after" data-st-after hidden><button type="button" class="btn" data-st-go="-1">Previous step</button> <button type="button" class="btn" data-st-go="1">Next step</button></p>
+<script type="application/json" id="module-data">{"module":"case-one-season-one-offer","steps":[{"blocks":["h:about-this-case"],"id":"step-about","items":[],"title":"About this case","type":"opening"},{"blocks":["h:the-situation","h:the-decision"],"id":"step-situation","items":[],"title":"The situation and the decision","type":"read"},{"blocks":["h:what-cannot-change","h:what-is-not-known"],"id":"step-limits-and-unknown","items":[],"title":"What cannot change and what is not known","type":"read"},{"blocks":["h:the-choices","h:how-to-judge-them"],"id":"step-choices","items":[],"title":"The choices and how to judge them","type":"read"},{"blocks":[],"id":"step-first","items":["first-judgment"],"title":"Your first judgment","type":"practice"},{"blocks":[],"id":"step-work","items":["audience","season","promise"],"title":"Work it out","type":"practice"},{"blocks":[],"id":"step-decide","items":["decide"],"title":"Decide","type":"practice"},{"blocks":["h:what-follows-under-each-possibility","h:requests-for-guidance-match-the-smallest-past-group","h:requests-for-guidance-match-the-middle-group","h:requests-for-guidance-match-the-largest-past-group"],"id":"step-follows","items":[],"title":"What follows under each possibility","type":"read"},{"blocks":["h:reflect"],"id":"step-reflect","items":[],"title":"Reflect","type":"reflect"},{"blocks":["h:what-this-case-leaves-out","h:the-ideas-it-uses"],"id":"step-leaves-out","items":[],"title":"What this case leaves out","type":"read"},{"blocks":[],"fallback":"The summary needs scripts; every question above shows what you have done with it.","id":"step-summary","items":[],"title":"Your practice in this case","type":"summary"}],"version":3}</script>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>What it is</dt><dd>A case: one decision, with one fact missing</dd><dt>Tier</dt><dd>Intermediate, as its author proposes</dd><dt>Questions</dt><dd>3 that can count as evidence</dd><dt>Self-reported</dt><dd>Your first judgment and your decision, never counted</dd><dt>Records</dt><dd>In this browser only; nothing you type is kept</dd><dt>Status</dt><dd>A draft; no person has reviewed it</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#about-this-case">About this case</a></li><li><a href="#the-situation">The situation</a></li><li><a href="#the-decision">The decision</a></li><li><a href="#what-cannot-change">What cannot change</a></li><li><a href="#what-is-not-known">What is not known</a></li><li><a href="#the-choices">The choices</a></li><li><a href="#how-to-judge-them">How to judge them</a></li><li><a href="#practice">Work through the case</a></li><li><a href="#what-follows-under-each-possibility">What follows under each possibility</a></li><li><a href="#reflect">Reflect</a></li><li><a href="#what-this-case-leaves-out">What this case leaves out</a></li><li><a href="#the-ideas-it-uses">The ideas it uses</a></li></ol></nav>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Case revision 3. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+
+<script src="../../assets/core.js?v=18242e3c"></script>
+<script src="../../assets/practice.js?v=ab0f0c41"></script>
+<script src="../../assets/lesson.js?v=8997d15c"></script>
+<script src="../../assets/steps.js?v=01270adc"></script>
+</body>
+</html>

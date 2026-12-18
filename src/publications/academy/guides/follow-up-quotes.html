@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Follow up on open quotes · Impact Business Research</title>
+<meta name="description" content="Keep one list of every quote that has not been answered, send at most three polite follow-ups at set times, and stop the moment the customer says no, the price stops holding or the customer’s contact detail is on your Do not contact list.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-marketing">Marketing and sales</a> <span aria-hidden="true">›</span> <span aria-current="page">Follow up on open quotes</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Tutorial</span><span class="tag">Marketing and sales</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Follow up on open quotes</h1>
+    <p class="phead-sum">Keep one list of every quote that has not been answered, send at most three polite follow-ups at set times, and stop the moment the customer says no, the price stops holding or the customer’s contact detail is on your Do not contact list.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Keep one numbered list of every open quote, with the customer’s contact key and the dates of up to three follow-ups; have the list read your Do not contact tab before it calls any follow-up due; send three short messages by hand at set times; check five things before each message; stop on time, on every quote a person has open; and read the list once a month for patterns, such as a price or timing reason that keeps coming back.</p>
+<p>It is general information for the United States, not legal advice, and no attorney has read it. It covers messages you send by hand. <a href="../../academy/guides/appointment-reminders.html">Appointment reminders</a> says what automatic texts need.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>A customer who does not reply may not have decided yet, or may have forgotten. One polite reminder is service, not pressure. Without a list, follow-ups depend on memory: some customers are never followed up, and some are followed up after they said no. Nothing here promises that more quotes will be accepted; it makes sure none is lost by accident and nobody is chased.</p>
+<p>A follow-up is also a message to a person, and a person may have told you to stop. That stop may have been written on the day for a different quote, or in a different list. So the list does two jobs: it counts the days, and it looks for a stop before it lets you send.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>Follow-up is part of selling,</strong> and it ends when the promise is accepted or declined (lesson <a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a>).</li><li><strong>The price’s validity date is a hard stop.</strong> After it, there is no quote to follow up.</li><li><strong>Consent and channel.</strong> Use the way the customer chose. A person who asked for one quote has not joined a marketing list.</li><li><strong>A stop belongs to a person, not to a quote.</strong> The contact list guide (<a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a>) writes each contact detail one way, as a key, and keeps one Do not contact line for each key. This guide uses the same key and the same line. A person who stops, on one quote or in any other way, has stopped on every quote that carries their key.</li><li><strong>One list.</strong> The quote template (<a href="../../academy/guides/quote-template.html">Write a quote that prevents arguments</a>) numbers each quote, and this list carries that number. There is no second list of open quotes to keep in step with the first.</li><li><strong>Truthful urgency only.</strong> No invented deadlines, shortages or price rises.</li><li><strong>A record you can learn from:</strong> how each quote ended, and why, informs pricing and strategy (lesson <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a>).</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You send quotes in writing with a number, a date and a validity date (<a href="../../academy/guides/quote-template.html">Write a quote that prevents arguments</a>).</li><li>The customer asked for the quote and gave you a way to reply.</li><li>You keep, or will keep, a Do not contact tab as the contact list guide describes: eight columns, with the key in column A. If you have none, make that tab first (the contact list guide, steps 1 and 7), or start from the empty tab the Library workbook comes with (step 1). Without a tab of that name the sheet cannot look for a stop, and says so on every quote; and until you write a date (or the word none) in K2 of that tab, it says the stop list is not confirmed and holds every follow-up.</li><li>You can set two short reminders a week in a calendar.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol><li><strong>Put the sheet and your stop list in one workbook, and say that you did.</strong> There are two routes, and each needs the test at the end. One: use the Library workbook as it comes. It has two tabs, "Open quotes" and a tab named "Do not contact" that is empty except for the contact list’s headings, its Line check in column I and a label in K1. Paste the lines from your contact list’s Do not contact tab into it, as values, columns A to H only: column I is the Line check and stays as it is, and a paste across column I would overwrite it with frozen text. Keep Key in column A, count the lines on both tabs, and then write the date in K2. If you keep no stop list at all, write none in K2 instead. Write nothing else there: while K2 is blank, or holds anything but a date or the word none, every Stop check says STOP LIST NOT CONFIRMED and every follow-up holds, so a workbook used as it comes never looks as if it had read a list. (A date is anything with a digit in it, as in Decided on, so a note such as "redo on 3 Jan" would count as one: keep reminders somewhere else.) The sheet reads rows 2 to 2000 of the Do not contact tab, which is 1,999 lines. If any cell in columns A to H sits in rows 2001 to 20000, every Stop check says STOP LIST PAST ROW 2000 and every follow-up holds, because those lines are not read: move or end lines until the list fits. The check looks no further than row 20000. Treat this workbook as the home of the sheet and the stop list from then on. If another workbook keeps a copy, the contact list guide’s rule for one stop list applies: one master, each new line pasted into the other the same day, a count of the lines on each before every send. Two: in your contact list’s own workbook, make a tab named "Open quotes", type the headings from the template below, type the template’s formulas for row 2 (I2, J2, K2, N2, O2 and P2) and copy each down; your program may want semicolons where the template has commas. The formulas read cell K2 of the tab named Do not contact (not the K2 of Open quotes, which holds the third follow-up’s formula: write over that one and row 2 loses its third follow-up date), so write the date in K2 of the Do not contact tab too (and a label in K1) once that tab holds your whole stop list. Do not copy the Library’s "Open quotes" tab into your contact list’s workbook instead: in LibreOffice the copy kept reading the Library file’s own empty tab, not yours. Test whichever route you use before you rely on it: type a made-up line for a made-up key on the Do not contact tab, put a quote with that key in row 2, check that its Stop check shows STOP - check line, then remove the made-up line and quote. K2 only says what you wrote there: it checks that it holds a date or none, and does not check that you pasted the right list. Your spreadsheet program’s help pages say how to copy and paste a tab or cells; IBR did not read or try those steps. IBR tried both routes only in LibreOffice (the second through its programming interface, not by typing), not in Google Sheets or Excel, so the test is yours to run. If the sheet cannot find a tab with that name, its Stop check column says so on every quote, and no follow-up is shown as due. The CSV file holds one tab and no stop list: use the workbook.</li><li><strong>Add every quote the day you send it.</strong> Type the quote number from the quote (as text, so 0012 stays 0012), first name, job, amount, date sent, how they asked to be contacted (text, email or call), their contact key, and the date the price stops holding. The contact key is the detail you will use, written the way the contact list writes it: a phone as ten digits (5555550100) or an email in lower case (dana@example.com), in a cell formatted as plain text. A detail that is not plain, such as a number with an extension, has no key: write "check by hand" and search the Do not contact tab’s Name column yourself before each message.</li><li><strong>Set the three follow-up days:</strong> 2 working days, 7 days and 14 days after the quote, never after the price stops holding. For a large job, ask when the customer expects to decide, and follow up then instead. The spreadsheet can work out the dates; you still decide and send each message yourself.</li><li><strong>Follow-up 1, a check that it arrived:</strong> "Did the quote come through, and do you have any questions? If you would rather not hear more about it, just say so."</li><li><strong>Follow-up 2, something useful:</strong> answer the question customers most often ask about that job, or say which dates you have open.</li><li><strong>Follow-up 3, a clear close:</strong> say you will not follow up again and the door is open.</li><li><strong>Check before every message.</strong> Is the quote still open? Is the price still holding? Is the Stop check blank, so that no Do not contact line holds this contact key, is the Line check on that tab blank for every line, and have you searched the Name column for the name? Is this the channel and date they chose? If you are sending an email or a text, have you answered the questions in the section below the steps? If any answer is no or unsure, do not send. When the Stop check shows anything, the Due? column shows HOLD, and nothing is sent until you have read the line it found. After you have read it, step 8 says what you may do.</li><li><strong>Use the customer’s channel.</strong> If they emailed, email. If they texted, text. If they only called, call back. A follow-up is closest to a reply, so IBR treats it as one: a Do not contact line for a key holds the follow-up, for the channel it names or for all, and a line for another channel is read before you send, never skipped. Once you have read an OTHER CHANNEL line and its words go no further than that channel (a stop of calls from a person whose quote is by text, say), you may send on this quote’s own channel. Due? keeps showing HOLD for that quote, because the sheet records nothing about your reading, so take the day from Next follow-up. If you cannot tell whether the words go further, hold, and ask an attorney.</li><li><strong>Stop the moment they ask.</strong> "No thanks", "stop" or "we went with someone else" ends it. Write the date and their words in Ended how. If they asked you to stop contacting them, add a line to your Do not contact list the same day, with their exact words: one line for each key you have for them, and a channel of text, email, call or all. The Stop check then shows on every other open quote that carries the key; end each of them the same way, with the date and their words, because the sheet shows the stop but does not end the quote for you.</li><li><strong>A person who is already on the list and asks you for a quote</strong> has written to you. IBR’s advice is that the quote they asked for is the answer, and that follow-ups wait until they say in their own words that they want them. When they do, write their words and the date in Asked again on each of their lines, as the contact list guide describes, and write follow-ups in Resumed for with the date in Decided on (the date and your initials, never a note). That value lifts this sheet’s hold and nothing else: the contact list’s formula still shows ASKED AGAIN for the monthly email, which stays held until they say yes to it. It covers every quote that carries this key from the day you decide, later ones too. If their words were about one quote only, write reply instead, which leaves the sheet’s hold in place, and send that quote’s follow-ups by hand after you have read the line. Write all instead only if they asked for everything the line stopped, because all also puts them back on the monthly email, texts and calls. What their words must cover before follow-ups resume, and whether this is right in your state, are questions for an attorney, and the sheet holds the follow-up until a dated decision for follow-ups or all is on every one of their lines for this key.</li><li><strong>Write down how each quote ended:</strong> accepted, declined (with the reason if given), or no reply after three.</li><li><strong>Read the list once a month.</strong> If one reason keeps coming back, that tells you what to change. Do not change the price of a quote already sent unless the job changed.</li></ol>
+<h3 id="federal-state-and-local-rules-told-apart">Federal, state and local rules, told apart</h3>
+<p>The method does not depend on any of these, but you will meet all three levels, and they are not the same question. The two FTC pages named here were opened on 10 December 2026 through a fetch tool that returns stored copies. IBR is not an attorney, and the points below are what IBR read, not a finding about your messages.</p>
+<p><strong>Federal (United States), email.</strong> The FTC’s compliance guide to CAN-SPAM (published August 2023; its text says it was edited January 2024) says that what matters is the "primary purpose" of the message, that a message with only commercial content is commercial, and that a "transactional or relationship" message must consist only of content in five narrow categories, the first about a transaction the recipient has already agreed to. The page adds: "When an email contains both kinds of content, the primary purpose of the message is the deciding factor." A quote is offered before any agreement, and IBR does not know which side of that line a follow-up falls on. Follow-up 2 in the worked example answers a question and also says which dates are open, so it may mix the two kinds, and which is its primary purpose is a question for an attorney. If an attorney says yours count as commercial, the page’s own list of what each commercial email needs applies: header information that is not false or misleading, no deceptive subject line, an identification of the message as an ad, where you are located, a way to opt out, and honoring an opt-out within 10 business days. The page covers email only. Its text does not mention text messages.</p>
+<p><strong>Federal (United States), truthful claims.</strong> The FTC’s advertising guide for small business (its text says April 2001; the page’s data says it was last modified on 14 April 2026) says advertising "must be truthful and non-deceptive" and that advertisers must have evidence to back up their claims. The page has no passage on deadlines or on offers that end on a date; the nearest example is that advertising a "going out of business sale" when a store is not going out of business would be deceptive. The guide’s line against invented deadlines, shortages and price rises is IBR’s advice, drawing on that general principle.</p>
+<p><strong>Federal (United States), texts.</strong> Texts have their own federal rules. IBR did not read them for this guide; <a href="../../academy/guides/appointment-reminders.html">Appointment reminders</a> records what IBR read for reminders and says an attorney is needed before anything automatic.</p>
+<p><strong>State (United States).</strong> States may add rules on email, texts and sales practices. IBR has not read any state’s rules on following up a quote.</p>
+<p><strong>Local (United States).</strong> IBR knows of no city or county rule on following up quotes, and could not check every locality. Local rules about signs, licenses and advertising can still touch what you say to customers.</p>
+<p><strong>Questions to have answered before you send a follow-up by email or text,</strong> because IBR has not read the rules that answer them. They are owed to an attorney in your state; this guide does not answer them.</p>
+<ol><li>Is a follow-up to a quote the customer asked for a commercial email under the federal rule, and what must it then contain? If it mixes a reminder of the quote with an offer or a date, which is its primary purpose?</li><li>Is a follow-up text a marketing text, and what consent, beyond a number the customer gave for the quote, does it need?</li><li>Does my state add rules on follow-up emails or texts, on the hours they may be sent, or on how fast a "stop" must be honored?</li><li>May I follow up with a person on my Do not contact list who asks me for a quote, what ends that stop, and does a decision to follow up cover later quotes or only the one they asked about?</li><li>How should a stop that arrives by text, by call or on a form be recorded so that it holds for every quote?</li></ol>
+<p>Until you have answers, the guide’s holds stand: when anything is missing, unclear or in conflict, you send nothing.</p>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>The business, customers, quote numbers, keys and amounts are invented. The numbers belong to this example and are not the numbers on any other guide’s quote.</p></div>
+<p>Rosa’s Cleaning sends five quotes in one week.</p>
+<div class="table" tabindex="0" role="region" aria-label="Worked example, table, scrolls sideways if wide"><table><thead><tr><th scope="col">No.</th><th scope="col">Customer</th><th scope="col">Job</th><th scope="col">Quote</th><th scope="col">Sent</th><th scope="col">Follow-ups</th><th scope="col">How it ended</th></tr></thead><tbody><tr><th scope="row">0041</th><td>Dana</td><td>Move-out, 2 bed</td><td>$162</td><td>Mon 2nd</td><td>Wed 4th</td><td>Accepted on the 4th</td></tr><tr><th scope="row">0042</th><td>Lee</td><td>Deep clean</td><td>$140</td><td>Mon 2nd</td><td>Wed 4th, Mon 9th, Mon 16th</td><td>No reply after three</td></tr><tr><th scope="row">0043</th><td>Sam</td><td>Move-out, 1 bed</td><td>$118</td><td>Tue 3rd</td><td>Thu 5th</td><td>"Found someone cheaper"; reason noted</td></tr><tr><th scope="row">0044</th><td>Priya</td><td>Deep clean</td><td>$140</td><td>Thu 5th</td><td>Mon 9th, Thu 12th</td><td>Accepted on the 12th</td></tr><tr><th scope="row">0045</th><td>Ana</td><td>Oven only</td><td>$45</td><td>Fri 6th</td><td>Tue 10th</td><td>"Please stop"; stopped, added to Do not contact</td></tr></tbody></table></div>
+<p>Lee’s three messages:</p>
+<blockquote><ol><li>Hi Lee, it’s Rosa from Rosa’s Cleaning. Just checking the quote for the deep clean came through. Any questions,</li></ol>
+<p>just reply. If you would rather not hear more about it, just say so. Rosa</p></blockquote>
+<blockquote><ol><li>Hi Lee, a quick note in case it helps: the deep clean includes inside the oven and fridge, and I still have</li></ol>
+<p>Thursday the 12th open. Rosa</p></blockquote>
+<blockquote><ol><li>Hi Lee, I won’t keep messaging about this. The quote holds until the 31st if you want it, and you’re welcome to</li></ol>
+<p>get in touch any time. Rosa</p></blockquote>
+<p><strong>A missed follow-up: one assumption changed.</strong> Suppose Rosa had sent a quote with the price holding for 14 days and missed both early follow-ups. On day 15 the spreadsheet shows nothing due for that quote, because the price has stopped holding. She does not send a late reminder about a price that no longer stands.</p>
+<p><strong>A stop on one quote.</strong> Suppose that Ana had also asked, the day before, for a quote for a window clean, number 0046, with the same contact key, ana@example.com. When Ana writes "please stop" about the oven, Rosa adds a line to Do not contact for ana@example.com with channel all and Ana’s words. Her Stop check on both 0045 and 0046 now reads STOP - check line, and Due? reads HOLD on any date either would have come due. Rosa ends 0045 and then 0046, writing the date and Ana’s words in Ended how on each. If Ana’s line had said channel text, and 0046 was an email quote, the check would read OTHER CHANNEL - read line: Rosa reads the line and sends nothing until she has. If Ana’s words had been "stop calling me" and nothing more, Rosa could send the email follow-up once she had read them; Due? would still say HOLD, so she would take the day from Next follow-up. If the words were less clear, she would hold.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Put your last ten quotes on the list with their numbers and keys, or invent ten. Mark one as declined, one as "please stop" with a line on your Do not contact tab, one whose price has stopped holding, and one a second quote for the person who stopped. Then answer: which quotes should get a message today, and which must not? Check your answer against the spreadsheet’s Stop check and Due? columns, and say which quotes you still have to end by hand.</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Following up after the price stopped holding,</strong> even for a follow-up you missed.</li><li><strong>Following up after a "no"</strong> to say goodbye.</li><li><strong>Ending one quote and leaving the person’s other quote open.</strong> The sheet shows the stop; only you end the quote.</li><li><strong>Trusting a blank Stop check.</strong> A blank means no line holds this key. It does not mean the key was typed, or that the tab is the right one, and K2 says only what you wrote there. Look before you rely on one.</li><li><strong>A key typed another way, or no key.</strong> The sheet finds a line however it was typed (spaces, dashes, capitals, a leading 1), but a key not in key form shows NOT A KEY and one left empty shows NO KEY. "Check by hand" shows CHECK BY HAND: search the Name column yourself.</li><li><strong>Adding people who asked for a quote to a marketing list.</strong></li><li><strong>Inventing urgency:</strong> a deadline, shortage or price rise that is not real.</li><li><strong>Sending automatically</strong> without your own check before each message.</li><li><strong>The limits of the sheet.</strong> It reads rows 2 to 2000 of the Do not contact tab (1,999 lines), and only a tab of that name in its own workbook. A cell in columns A to H in rows 2001 to 20000 is not read, and shows as STOP LIST PAST ROW 2000 on every quote; the sheet does not look past row 20000. A line whose Channel is blank or misspelled holds, and a line whose Channel is text, email or call is read, not skipped, when the quote uses another channel. It was recalculated only in LibreOffice, not in Google Sheets or Excel; the CSV file holds the same formulas but no tab, and how a spreadsheet program treats its reference to a tab that is not there was not tried. Whether Excel and Google Sheets read the Do not contact tab after lines are pasted into the Library workbook’s tab, or after the formulas are typed into a tab of another workbook, is not known, and neither is what they do when a tab is copied across: run the test in step 1. Do not insert a row above row 1: the key check reads rows 1 to 100 of a cell one character at a time.</li><li>This guide covers messages you send by hand. Bulk or automated marketing has its own consent rules; get advice first.</li></ul>
+<h3 id="when-the-method-does-not-fit">When the method does not fit</h3>
+<ul><li><strong>You quote few jobs.</strong> A stall that sells from a board, as Kofi’s does, has no quotes to list; the list is for the custom orders he quotes by date, if any, and a paper page with the same columns does the same job.</li><li><strong>You keep your stop list somewhere else.</strong> Then the sheet cannot read it. Keep one master copy, write each new line in the workbook’s Do not contact tab the same day, and count the lines in both before you send.</li><li><strong>Outside the United States.</strong> The method holds; every legal point named here is a United States point and does not apply.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Every quote sent this month is on the list with its number and contact key.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The sheet sits in the workbook that holds your Do not contact tab, and no Stop check says it cannot read the tab.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No quote has more than three follow-ups, and none was sent after the price stopped holding.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nobody who said no or stop was contacted again, and every other quote that carries their key was ended.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Before each message you checked the five questions in step 7.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every quote that is over has an ending written down.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The questions in the section on rules are written down for an attorney, if you send follow-ups by email or text.</span></label></li></ul>
+<h2 id="template">Template</h2>
+<pre tabindex="0"><code>OPEN QUOTES (spreadsheet, the file in the Resource Library). Row 1 holds these headings; quotes start in row 2.
+A Quote number (text: the number on the quote)   B First name   C Job   D Amount   E Sent (a date)
+F Contact by (text / email / call)   G Contact key (text: a phone as ten digits, an email in lower case, or "check by hand")
+H Price holds to (a date)   I FU1 date   J FU2 date   K FU3 date   L Ended how (blank while open)
+M Follow-ups sent (0 to 3, typed by you after each one)   N Next follow-up   O Stop check   P Due?
+
+Put these in row 2 and copy them down:
+I2  =IF(OR(E2="",H2="",L2&lt;&gt;""),"",IF(WORKDAY(E2,2)&gt;H2,"",WORKDAY(E2,2)))
+J2  =IF(OR(E2="",H2="",L2&lt;&gt;""),"",IF(E2+7&gt;H2,"",E2+7))
+K2  =IF(OR(E2="",H2="",L2&lt;&gt;""),"",IF(E2+14&gt;H2,"",E2+14))
+N2  =IF(OR(E2="",L2&lt;&gt;"",M2&gt;=3),"",CHOOSE(M2+1,I2,J2,K2))
+O2  =IFERROR(IF(OR(L2&lt;&gt;"",COUNTA(A2:H2)=0),"",IF(COUNTA('Do not contact'!$A$2001:$H$20000)+0*LEN('Do not contact'!$K$2&amp;"")&gt;0,"STOP LIST PAST ROW 2000 - lines below it are not read",IF(NOT(OR(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM(SUBSTITUTE('Do not contact'!$K$2&amp;"",UNICHAR(160),"")),"0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))&lt;LEN(TRIM(SUBSTITUTE('Do not contact'!$K$2&amp;"",UNICHAR(160),""))),LOWER(TRIM(SUBSTITUTE('Do not contact'!$K$2&amp;"",UNICHAR(160),"")))="none")),"STOP LIST NOT CONFIRMED - see Do not contact K2",IF(TRIM(G2&amp;"")="","NO KEY - type one or write check by hand",IF(LOWER(TRIM(G2&amp;""))="check by hand","CHECK BY HAND - search the name",IF(NOT(OR(IFERROR(AND(LEN(G2&amp;"")=10,TEXT(VALUE(G2&amp;""),"0000000000")=G2&amp;""),FALSE),AND(G2&amp;""&lt;&gt;"",LEN(G2)&lt;=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(G2)&amp;REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,EXACT(G2&amp;"",LOWER(G2&amp;"")),LEN(G2)-LEN(SUBSTITUTE(G2,"@",""))=1,LEFT(G2,1)&lt;&gt;"@",ISNUMBER(SEARCH(".",MID(G2,SEARCH("@",G2)+2,200))),RIGHT(G2,1)&lt;&gt;"."))),"NOT A KEY - retype",CHOOSE(ROUNDUP(LOG10(SUMPRODUCT(ISNUMBER(FIND("|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|","|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(G2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&lt;&gt;"")*(((TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&amp;"",UNICHAR(160),""))="")*1000000+(TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&amp;"",UNICHAR(160),""))&lt;&gt;"")*(1-(((LOWER(TRIM('Do not contact'!$G$2:$G$2000&amp;""))="all")+(LOWER(TRIM('Do not contact'!$G$2:$G$2000&amp;""))="follow-ups"))*(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$H$2:$H$2000&amp;"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))&lt;LEN('Do not contact'!$H$2:$H$2000&amp;""))))*1000)*(1-(((LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))="text")+(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))="email")+(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))="call"))*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))&lt;&gt;LOWER(TRIM(F2&amp;"")))*((LOWER(TRIM(F2&amp;""))="text")+(LOWER(TRIM(F2&amp;""))="email")+(LOWER(TRIM(F2&amp;""))="call"))))+(((TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&amp;"",UNICHAR(160),""))="")*1000000+(TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&amp;"",UNICHAR(160),""))&lt;&gt;"")*(1-(((LOWER(TRIM('Do not contact'!$G$2:$G$2000&amp;""))="all")+(LOWER(TRIM('Do not contact'!$G$2:$G$2000&amp;""))="follow-ups"))*(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$H$2:$H$2000&amp;"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))&lt;LEN('Do not contact'!$H$2:$H$2000&amp;""))))*1000)&gt;0)*(((LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))="text")+(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))="email")+(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))="call"))*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))&lt;&gt;LOWER(TRIM(F2&amp;"")))*((LOWER(TRIM(F2&amp;""))="text")+(LOWER(TRIM(F2&amp;""))="email")+(LOWER(TRIM(F2&amp;""))="call")))))+1)/3,0)+1,"","OTHER CHANNEL - read line","ASKED AGAIN - decide","STOP - check line"))))))),"CANNOT READ THE Do not contact TAB")
+P2  =IF(N2="","",IF(AND(N2&lt;=TODAY(),TODAY()&lt;=H2),IF(O2="","Due","HOLD - see Stop check"),""))
+Format E, H, I, J, K and N as dates, and A and G as plain text. A blank date means no follow-up: the quote is closed,
+the price has stopped holding, the dates are missing, or three are done. Due? is a reminder, not a send. It never shows
+once the price has stopped holding, even for a follow-up you missed, and it shows HOLD, not Due, whenever Stop check
+shows anything.
+
+STOP CHECK reads the tab named Do not contact in the same workbook (the contact list's template gives its columns:
+A Key, B Channel, C Date, D Exact words, E Name, F Asked again, G Resumed for, H Decided on; the Library workbook's own
+Do not contact tab has them, with the contact list's Line check in I, a label in K1 and your own entry in K2: the date you
+pasted or counted the stop list, or none if you keep none). While K2 is blank, or holds anything but a date (anything with a digit) or
+the word none, it shows STOP LIST NOT CONFIRMED on every open quote; while any cell in columns A to H of that tab sits in rows 2001 to
+20000, it shows STOP LIST PAST ROW 2000 on every open quote. It finds Contact key in
+column A however the line was typed, and shows one of: STOP - check line (a line for this key holds this channel: its
+channel is all, or the channel in Contact by, or is blank or misspelled); ASKED AGAIN - decide (the person asked to be
+contacted again, and no dated decision resumes follow-ups or all); OTHER CHANNEL - read line (a line for this key names text, email or call
+and this quote uses another channel); NO KEY; NOT A KEY - retype; CHECK BY HAND - search the name; CANNOT READ THE Do not
+contact TAB (no tab of that name, or an error in it); or nothing. A decision to reply, or to resume marketing email, does
+not lift a follow-up: only a dated decision for follow-ups or all does, on a line that holds the person's own words, and a
+Decided on is a date only if it holds a digit, as in the contact list (initials alone, or a word such as pending, are not a date;
+a no-break space alone is not the person's words). A closed quote
+is not checked. A blank proves nothing: look before you rely on one.
+A name match is never shown: search the Do not contact tab's Name column for each name before each message.
+No-break space: a copy from a web page or a message can bring one, and the formula reads it as UNICHAR(160). UNICHAR is in
+Google Sheets and in Excel 2013 or later (older Excel shows #NAME? in every cell, which holds every row).
+
+BEFORE EACH FOLLOW-UP
+1 The quote is open.  2 The price still holds.  3 Stop check is blank, and you searched the name.  4 This is the
+channel and date they chose.  5 If it is an email or a text, the questions below the steps are answered.
+Any no, and any "not sure", is a hold.
+
+RULES
+- Only quotes the customer asked for.
+- Three follow-ups at most, never after the price stops holding.
+- Stop the moment they say no or stop. Write the date and their words, and end every other open quote with their key.
+- No invented deadlines, shortages or price rises.
+- QUESTIONS FOR AN ATTORNEY: Is a follow-up to a quote a commercial email, and what must it contain? If it mixes a reminder with an offer, which is its primary purpose? Is a follow-up text a
+  marketing text, and what consent does it need? What does my state add, including hours and how fast a stop must be
+  honored? May I follow up with a person on my Do not contact list who asks me for a quote, and does that cover later quotes?</code></pre>
+<h2 id="sources-and-references">Sources and references</h2>
+<p>All opened on 10 December 2026 through a fetch tool that returns stored copies (retrieved on 9 December; the CAN-SPAM copy’s time was 16:45 UTC).</p>
+<ul><li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="noopener" class="out">FTC: CAN-SPAM Act, a compliance guide for business</a> (United States, federal: when an email counts as commercial and what it must contain; the page is about email and does not mention text messages; the text says August 2023, edited January 2024)</li><li><a href="https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business" rel="noopener" class="out">FTC: Advertising FAQs, a guide for small business</a> (United States, federal: advertising must be truthful and non-deceptive and backed by evidence; the page has no passage on deadlines; the text says April 2001, and its data says last modified 14 April 2026)</li></ul>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>If you send many quotes a week and want reminders set up for you, that is professional work, offered among others by Impact Business Solutions; any automatic sending should still stop the moment a customer says no. Nothing in this guide depends on it.</p>
+<nav class="pager" aria-labelledby="pp-grow-past-yourself"><p class="pathpos" id="pp-grow-past-yourself">Step 3 of 6 in <a href="../../academy/paths/grow-past-yourself.html">Grow past yourself</a></p><a rel="prev" href="../../academy/guides/customer-contact-list.html">← A simple contact list of every customer</a><a rel="next" href="../../academy/guides/email-past-customers.html">Email past customers once a month →</a></nav>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 46 minutes to read</dd><dt>Time for the work</dt><dd>45 minutes to set up, then 10 minutes twice a week</dd><dt>Cost</dt><dd>Free</dd><dt>Level</dt><dd>Running</dd><dt>Objectives</dt><dd>Get found and win customers, Price, quote and get paid</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>10 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>The method (one list, set follow-up days, a hard stop at the price’s date, a stop that outlasts memory) applies anywhere. The rules are United States rules at three levels. Federal: the FTC’s compliance guide to commercial email (CAN-SPAM) and its advertising guidance on truthful claims; texts have separate federal rules that IBR did not read for this guide. State: states may add rules on email, texts and sales practices; IBR has not read any state’s rules on following up a quote. Local: IBR knows of no city or county rule on following up quotes but could not check every locality. Other countries have different rules.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a><ol><li><a href="#federal-state-and-local-rules-told-apart">Federal, state and local rules, told apart</a></li></ol></li><li><a href="#worked-example">Worked example</a></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a><ol><li><a href="#when-the-method-does-not-fit">When the method does not fit</a></li></ol></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#template">Template</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/selling-and-delivering.html">Selling and delivering are different jobs</a></li><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/quote-template.html">Write a quote that prevents arguments</a></li><li><a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a></li><li><a href="../../academy/guides/appointment-reminders.html">Appointment reminders</a></li><li><a href="../../academy/guides/invoices-that-get-paid.html">Invoices that get paid, and reminders that stop on time</a></li><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decide what to automate first</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#open-quotes">Open quotes and follow-up dates</a> <small>v2.3</small></li></ul></section>
+<section class="panel" aria-labelledby="bp-h"><h2 id="bp-h">Part of a Blueprint</h2><p><small>A Blueprint joins several guides into one working system.</small></p><ul><li><a href="../../blueprints/customer-management.html">A small-business customer management system</a> <small>BP01</small></li></ul></section>
+
+<section class="panel same" aria-label="The same idea elsewhere"><h2>The same idea elsewhere</h2><p><small>Other places that teach, apply or investigate an idea this page also works with. Each entry names the ideas it shares with this page.</small></p><h3>Blueprints</h3><ul><li><a href="../../blueprints/financial-system.html">A small-business financial system</a> <small>Shares: Written quote</small></li></ul><h3>Library</h3><ul><li><a href="../../library/index.html#quote-template">Quote template</a> <small>Shares: Written quote</small></li></ul><h3>Research questions</h3><ul><li><a href="../../research/index.html#q2"><span class="ref">Q2</span> Do written exclusions on a quote reduce disputes about scope? What would count as evidence?</a> <small>Shares: Written quote</small></li></ul></section>
+<section class="panel"><h2>In these paths</h2><ul><li><a href="../../academy/paths/grow-past-yourself.html">Grow past yourself</a> (step 3 of 6)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Drafted 4 December 2026 from an original guide, revised on 6 December 2026 (r2) after an AI review. Revision r5, written on 10 December 2026 by an AI agent after an AI re-check of r4, changes the guide and its spreadsheet once more: the workbook (Library version 2.2) shows STOP LIST NOT CONFIRMED on every open quote, and holds every follow-up, until the reader writes a date (or the word none) in cell K2 of its Do not contact tab, because r4’s workbook, used as it came, showed Due for a person on the reader’s real stop list; step 1 names columns A to H for the paste, because a paste across column I overwrote the tab’s Line check; a line for call (a stop of calls alone, now a channel of the contact list too) is read as another channel, as a line for text or email is; step 10 says that a decision for follow-ups covers every later quote with the same key and what to write when it should not, and question 4 for an attorney asks whether it should; and the headings of the federal, state and local paragraphs name the United States. The changed Stop check was recalculated by IBR in LibreOffice only, not in Google Sheets or Excel. Revision r4, written the same day after an AI re-check of r3, changed the guide and its spreadsheet again: the workbook now ships with an empty Do not contact tab, because in LibreOffice the r3 workbook, which had none, never read a stop list by the routes the guide gave (copying its tab into the contact list’s workbook left the copy reading the Library file’s own tab); the Stop check reads a Decided on as a date only if it holds a digit, as the contact list guide does, and does not count a no-break space as a person’s words; Resumed for may be follow-ups, which lifts only this sheet’s hold; step 1 gives two routes to join the sheet to a stop list, warns against copying the tab across, and gives a test to run; the federal email paragraph now quotes the FTC page’s sentence on a message with both kinds of content, read again on 10 December 2026 from the stored copy of 9 December (16:45 UTC); and a question for an attorney asks which is the primary purpose of a mixed follow-up. The two routes and the new Stop check were recalculated by IBR in LibreOffice only. Revision r3, written the same day, changes the guide and its spreadsheet. The spreadsheet gains a quote number, a contact key written in the form the contact list guide uses, and a Stop check column that reads the Do not contact tab by key and by channel; the list is now the only open-quotes list, and the quote template carries the same number. The statement about review in the guide’s earlier record is replaced by this one. The guide now says where it applies, separates federal, state and local rules, names the questions a reader must answer before an email or a text follow-up, and corrects a line about the FTC’s advertising page, which has no passage on deadlines. Both FTC pages were opened on 10 December 2026 through a fetch tool that returns stored copies (copies retrieved on 9 December). The follow-up dates, as r2 had them, and the new Stop check were recalculated by IBR in LibreOffice only, not in Google Sheets or Excel, and the CSV file’s cross-tab formula was not run anywhere. Nothing was sent to a real customer. No person has reviewed this guide, r5 included, and no attorney has read its wording or the legal questions it raises: no attorney, privacy professional, spreadsheet builder, business owner who keeps such a list, teacher or reader has read it, and an AI agent’s own checks and an AI review are not a review by a person. It needs an attorney’s reading before it can be proposed for publication. Revision r6, written on 10 December 2026 by an AI agent after an AI re-check of r5 (not a review by a person), changes the guide and its workbook (Library version 2.3): cell K2 of the Do not contact tab now releases the hold only when it holds a date (anything with a digit) or the word none, and anything else holds, as a blank does; a cell in columns A to H of that tab in rows 2001 to 20000, which no formula reads, now shows STOP LIST PAST ROW 2000 on every quote and holds, and the words give the exact rows (2 to 2000, which is 1,999 lines); step 1 names the two cells called K2 apart; and steps 7 and 8 and the worked example say what to do once an OTHER CHANNEL line has been read (send on the quote’s own channel if its words go no further than the other channel, take the day from Next follow-up because Due? keeps showing HOLD, and hold when unsure). The changed Stop check was recalculated by IBR in LibreOffice only, not in Google Sheets or Excel. No person has reviewed this guide, r6 included, and no attorney has read it. Revision r7, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r6 without a new revision: on 10 December 2026, one formula printed in the guide’s sheet instructions was changed so that a missing Do not contact tab is reported as unreadable; on 11 December 2026, a second version of the worked example with one assumption changed was added. Nothing else was changed in this revision. No person has reviewed this guide, r7 included.</dd><dt>IBR revision</dt><dd>r7, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>GR1</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r7, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

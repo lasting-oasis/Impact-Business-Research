@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Email past customers once a month · Impact Business Research</title>
+<meta name="description" content="Send one short, useful email a month to customers who said yes, built from your contact list by the same steps every time, with a way to stop that works and every stop honored. General information for the United States, not legal advice.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-marketing">Marketing and sales</a> <span aria-hidden="true">›</span> <span aria-current="page">Email past customers once a month</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Tutorial</span><span class="tag">Marketing and sales</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Email past customers once a month</h1>
+    <p class="phead-sum">Send one short, useful email a month to customers who said yes, built from your contact list by the same steps every time, with a way to stop that works and every stop honored. General information for the United States, not legal advice.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Send a short email, once a month, to the customers who said yes to it; build the list it goes to by the same steps every time; put the things the FTC’s page asks for into every message; make the way to stop work and honor every stop the same day; and write down, before you send, what you expect it to do and what you will count, so you can tell afterward whether it did.</p>
+<p>This guide covers email only. It is general information for the United States, not legal advice, and no attorney has read it yet. It does not choose an email service for you: the FTC’s page says that when someone else sends for you, you stay responsible.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>A monthly email is the cheapest way to stay in front of people who already know your work. It is also the one place where a small business most easily breaks a promise: a person said stop and got the next email, an address went to someone who never agreed, or a message that looked like a service note turned out to be an advertisement.</p>
+<p>The method is the same one every send. You do not decide each month who is on the list: the steps do, and they are the steps in <a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a>, which are the same words as in <a href="../../academy/guides/form-to-contact-list.html">Connect a form to your contact list</a>. What this guide adds is what goes in the message, what the FTC’s page requires of it, and how to tell whether it did anything.</p>
+<p>Lesson <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a> is the reason for the second half: an email to people who bought is not evidence that more people will buy. It is a message to a group you have already chosen.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>Send to people who said yes, and prove it.</strong> The list for each send is built from the contact list by its steps: a recorded yes, a plain address, no match on the stop list, no unchecked name match, each address once. The guide on the contact list says why each step is there. If anything is unclear, the row is held, and a held row costs you one month’s email, which is cheap.</li><li><strong>The federal email rules (United States) are about what is in the message and what you do when someone says stop.</strong> On the FTC’s page, the eight requirements for commercial email are: no false or misleading header information; no deceptive subject line; identify the message as an ad; tell recipients where you are located; tell recipients how to opt out; remember that people who already get email from you regularly, or belong to something you run, can opt out of marketing email too; honor opt-out requests promptly; and monitor what others are doing on your behalf. The FTC’s page lists the ad identification for every commercial message. The Act itself, read in its text at an online legal reference site on 10 December 2026 (not an FTC page), says that requirement does not apply "if the recipient has given prior affirmative consent to receipt of the message", and everyone on this guide’s list gave a recorded yes. IBR’s advice is to include the line anyway: it costs one sentence and does not depend on that reading, which an attorney should check. A recorded yes is IBR’s advice, stricter than the federal email rule: the FTC’s page gives an opt-out rule and does not state a general rule that permission must come first.</li><li><strong>A stop is an internal control.</strong> Lesson <a href="../../academy/lessons/processes-and-systems.html">Processes and systems</a> describes a step that works without anyone remembering as a control. Recording each stop the same day on two tabs, and rebuilding the list from the tabs each month, is one.</li><li><strong>This guide treats a message that mixes a service note and an advertisement as an advertisement (IBR’s advice).</strong> The FTC’s page (read on 10 December 2026 from a stored copy of 9 December) says: "When an email contains both kinds of content, the primary purpose of the message is the deciding factor." It then gives two tests, in these pieces: whether a recipient "reasonably interpreting the subject line would likely conclude" that the message "contains an advertisement or promotion for a commercial product or service", and whether "the message’s transactional or relationship content does not appear mainly at the beginning of the message", in which case "the primary purpose of the message is commercial". Which side of that line a particular message falls on is a question for an attorney. So the monthly email holds nothing about one person’s job. A message about a job someone booked is a separate message, and the guide on <a href="../../academy/guides/follow-up-quotes.html">following up on open quotes</a> and the guide on <a href="../../academy/guides/appointment-reminders.html">appointment reminders</a> cover those.</li><li><strong>A count is a prompt, not a result.</strong> Lesson <a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a> asks you to compare a count with a baseline and with what else changed. With a short list a count is a few people, and each reply is better read than counted.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>You have a contact list with a Marketing email column and a Do not contact tab, as in <a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a>, and the send list steps have been followed at least once.</li><li>You have an address you can put in every email. The FTC’s page accepts your current street address, a post office box you have registered with the U.S. Postal Service, or a private mailbox registered with a commercial mail receiving agency under Postal Service regulations. Do not use a home address you want kept private; a registered box solves that.</li><li>You have chosen how you will send, and written down why. For a handful of people, your business email can send to each one on its own, which lets you use their first name. For a longer list, putting every address in the BCC box works if the To and CC boxes are empty (one address in the wrong box shows the list to everyone), but then everyone gets the same greeting. An email service can add a link to stop; read its current plan and terms yourself, and check how it records and honors a stop, because on the FTC’s page you remain responsible for what is sent for you.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol class="checks"><li><strong>Keep it to email.</strong> This guide covers email only. Do not send the monthly message by text: marketing texts have their own consent rules, and <a href="../../academy/guides/appointment-reminders.html">Appointment reminders</a> says what they need.</li><li><strong>Build this month’s send list from the contact list,</strong> by its steps, in its order. Write the count in your send record. Add any stop you received since last month to both tabs first.</li><li><strong>Pick one useful thing for this month.</strong> A seasonal reminder, a common question answered, a change to your hours. One topic, not five.</li><li><strong>Write a subject line that says what is inside.</strong> "December: book move-out cleans before the holidays". Never "Re:", "Your account", or anything that pretends to be personal or urgent.</li><li><strong>Send from your business name and an address you read.</strong> The From line must identify who is sending.</li><li><strong>Say plainly that it is a marketing email from your business.</strong> One line in the footer is enough: "You’re getting this monthly marketing email from Rosa’s Cleaning because you said yes when we finished your job." The FTC’s page says the disclosure must be clear and conspicuous, and leaves how to do it to you.</li><li><strong>Put your mailing address in the footer</strong> of every email, one of the three kinds the FTC’s page lists.</li><li><strong>Give a clear way to stop.</strong> Reply STOP, or a link that works. The FTC’s page says it must work for at least 30 days after you send, must cost the person nothing, and cannot ask for more than an email address; the only steps you may require are a reply email or a visit to one web page.</li><li><strong>Honor every stop, in whatever words it comes.</strong> "Unsubscribe", "no more emails" and "please stop" all count. The FTC’s page allows 10 business days; IBR’s advice is the same day, on both tabs of the contact list, with their exact words. Never add them back. After a stop, do not sell or transfer the address: the FTC’s page says you cannot, except to a company you hired to help you comply.</li><li><strong>Check it before it goes.</strong> Send it to yourself first, read it on a phone, and tick the list in the template.</li><li><strong>Send once a month, on roughly the same day,</strong> and never more often than you said.</li><li><strong>Write down what you expect, then what you count.</strong> Before you send, write what you expect it to bring (replies, questions, a booking that mentions it), what you will count, the baseline (the same count in the month before) and the date you will look. After that date, read each reply, write the count, and write what else changed that month. Do not change two things at once.</li></ol>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning, her customers and every number here are invented. The phone number and address are fictional. This is one December and the January after it, standing alone: it is not part of the story the lessons tell about her. Dates have no year; they fit 2027.</p></div>
+<h3 id="rosa-her-first-two-sends">Rosa: her first two sends</h3>
+<p>From her December list (the contact list guide’s example), the send list has 2 addresses: Dana K and Priya S. Ana’s stop is on both tabs, so her row never reached the send list, and the second Sam R is held until Rosa has asked him. Rosa writes in her record, before she sends: "I expect one reply or question about the 18th or the 20th. I will count replies and bookings that name the email. Baseline: none, because this is the first." She sends each of the two on its own, so each has a first name:</p>
+<pre tabindex="0"><code>From: Rosa's Cleaning &lt;hello@example.com&gt;
+Subject: December: book move-out cleans before the holidays
+
+Hi Dana,
+
+Moving before the holidays? The end of the month fills first.
+I have Saturday the 18th and Monday the 20th open for move-out cleans.
+
+A tip that saves time on the day: empty the fridge the night before
+and leave the door open so it airs out.
+
+Reply to this email or text (555) 555-0142 to book.
+
+Rosa
+Rosa's Cleaning
+
+You're getting this monthly marketing email from Rosa's Cleaning because
+you said yes when we finished your job. To stop, reply STOP to this email.
+Rosa's Cleaning, PO Box 0000, Your Town, ST 00000</code></pre>
+<p>That evening Priya replies "STOP". Rosa sets her Marketing email to "no" and adds a line for priya@example.com to Do not contact, channel "email", with the exact words, both the same night. Dana replies and books the 20th. Rosa writes: 2 sent, 1 stop recorded the same day, 1 reply, 1 booking that names the email.</p>
+<p>She does not read that as the email working. One booking out of two recipients is one customer, and Dana may have booked anyway. What she can say is that nothing went wrong: the stop was honored, and a booking happened that mentioned the email. She leaves the expectation unchanged for January.</p>
+<p>In January, three customers said yes at the end of a job in December. Rosa checks each against the stop list by key and by name, and the send list has 4 addresses: Dana K and the three new ones. She writes 4 in the record. There were no stops in January.</p>
+<h3 id="kofi-a-stall">Kofi: a stall</h3>
+<p>Kofi’s list is the paper sheet from the contact list guide’s example: 8 readable addresses from the month’s 9 lines. "Once a month" does not match his week, which is a market every Saturday, so he reads it as a ceiling, not a schedule. He keeps the paper sheets, or a photo of each with its heading, so he can show the words they agreed to. He sends only when he has something to say that a customer needs: the dates he is taking custom cake orders, or a new loaf. His footer says why they are getting it, "because you wrote your address on our sheet at the stall", how to stop, and a postal address: the FTC’s page requires one, and a stall owner who works from home is the reader most likely to need a registered post office box or private mailbox rather than a home address. A customer who buys a loaf and nothing else is not on the list, and he does not add one. In a month when nothing has changed he sends nothing, and writes that in the record.</p>
+<p><strong>The same example, with one assumption changed.</strong> Suppose that of the three customers who said yes at the end of a job in December, one said "yes, text me" and gave a phone number but no email address. Rosa checks each against the stop list by key and by name. The first two are on the send list. The third said yes to texts, and this guide’s email cannot use that: by IBR’s advice, a yes belongs to the channel it was given for. The send list has 3 addresses, not 4: Dana K and two of the new ones, and Rosa writes 3 in the record. She does not send the third customer an email she has no address for, and does not send a text, because the monthly message is an email and the yes was for a different kind of message. The difference: the same count of yeses and one fewer address, because the channel decides.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Use your own business, or one you know well, with made-up customers; nothing you write here is stored.</p>
+<ol><li>Build a send list of eight made-up rows by the contact list’s steps. Write the count, and why each row left.</li><li>Write one email from the template, with a subject that says what is inside. Check it against the list in the template.</li><li>Write your expectation, what you will count, the baseline and the date you will look, before you imagine the result.</li><li>Suppose one recipient replies "stop" and another replies "no more please, I’m moving". Write what you record on each tab, and when.</li><li>Now suppose the count after a month is one reply. Write two things that might explain it other than the email.</li></ol>
+<h2 id="prompts-for-an-ai-assistant">Prompts for an AI assistant</h2>
+<p>Optional. An assistant can help you draft the body of an email and check it against a list. It cannot know whether your facts, dates and offers are true, and it cannot send anything: you read every email before it goes, and you send it.</p>
+<p><strong>IBR house rule, stricter than the law:</strong> nothing that identifies a customer goes into an assistant, so a prompt names no customer, address or phone number, and leaves your footer to you.</p>
+<pre tabindex="0"><code>Write a monthly email for [business name] to past customers. Topic: [one topic].
+Voice: [three brand words]. Include one practical tip about [subject]. The subject
+line must say plainly what is inside. Under 120 words in the body. Do not invent
+dates, prices, offers or facts I have not given you. Leave the footer to me.</code></pre>
+<pre tabindex="0"><code>Here is my monthly email: [paste the email, without any customer's name]. Check it
+against this list and tell me what is missing: honest subject line; clear who it is
+from; says it is a marketing email; mailing address in the footer; a clear way to
+stop; nothing about one person's job; no claim I have not given proof for.</code></pre>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Sending to the contact list instead of the send list.</strong> The list has everyone; the send list has only the people who passed the steps this month.</li><li><strong>Putting a person’s job in the email.</strong> A reminder about one customer’s booking in a marketing email can make it a commercial message: the FTC’s page says the primary purpose decides, and a message that mixes commercial and service content is commercial if the subject line or the placement of the content points that way.</li><li><strong>No working way to stop, or one that asks for more than an address.</strong> The way to stop must work for 30 days after you send and cost nothing.</li><li><strong>Honoring a stop late or in part.</strong> The FTC’s limit is 10 business days; IBR’s advice is the same day, both tabs.</li><li><strong>Using a home address you want kept private.</strong> A registered box is allowed.</li><li><strong>Reading a count as proof.</strong> A short list gives a small count. Read the replies.</li><li><strong>Letting an email service run unchecked.</strong> On the FTC’s page, you are responsible for what is sent on your behalf, and you cannot contract that away.</li><li><strong>This guide’s limits.</strong> It covers email only and the federal rules IBR read at the FTC’s page. It does not cover state laws on commercial email or privacy, texting, or sending to people outside the United States. It does not say how to choose an email service or what one costs. The expectation and the count are IBR’s own method, untested.</li></ul>
+<h3 id="when-the-method-does-not-fit">When the method does not fit</h3>
+<ul><li><strong>A weekly or daily business.</strong> "Once a month" is a ceiling and a habit, not a rule of law. Send when you have something to say that the reader needs, and no more often than you said.</li><li><strong>Your list is a handful.</strong> With five or ten addresses, you will read every reply. A count adds nothing; the record of stops and the checks still do.</li><li><strong>You want to email people who never said yes.</strong> This guide does not cover that. The FTC’s page describes an opt-out rule for commercial email, and other rules, state or industry, may differ; ask an attorney before you do.</li><li><strong>Outside the United States.</strong> The method holds; every legal rule named here is a United States rule.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>It goes only to the send list you built this month, by the contact list’s steps, and you wrote its count in your send record.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The subject line says what is inside, and the From line identifies you.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The email says plainly that it is a marketing email and who it is from.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Your mailing address is in the footer, and it is not a home address you want kept private.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The way to stop works; you tested it. It asks for nothing but an address, and costs nothing.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Everyone who stopped since last month is on both tabs, with their exact words, and none was added back.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nothing in it is about one person’s job.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every fact, date and offer in it is true.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You wrote what you expected and what you would count before you sent, and the date you will look.</span></label></li></ul>
+<h2 id="template">Template</h2>
+<pre tabindex="0"><code>SHARED RULES (the same words in the contact list, the inquiry form sheet and the monthly email)
+KEY     One contact detail, written one way: a phone as ten digits (5555550100), an email in lower case
+        (dana@example.com). A key is text: format the key cells as plain text before you type or paste one. A key
+        names a detail, not a person: a household can share a phone, and one person can have two details. A detail
+        that is not plain (an extension, two addresses in one box, a number from another country, handwriting you
+        cannot read) has no key. It is "check by hand". The sheets find a Do not contact line however it was typed
+        (spaces, dashes, capitals, +1), and the line check on that tab flags a line that is not in key form, so you
+        can retype it. Paste a key as a value (Paste special, values only), so that no formula or formatting comes
+        with it.
+HOLD    When anything is missing, unclear or in conflict, you start no contact. That covers no answer, "unknown",
+        a yes with no usable address, two records that disagree, and any match on a Do not contact line for the
+        channel you are about to use. A detail with no
+        key holds the channel it belongs to: an email with no key holds email, a phone with no key holds calls and
+        texts to that number, and neither holds the other. A hold is not a finding about the law, and it deletes
+        nothing.
+STOP    Do not contact has one line for each key: key, channel (text, email, call or all), date, the person's exact
+        words, name. A key match takes the row out of the send, or holds it. A name match holds the row until
+        you have checked by hand whether it is the same person; it never removes a row on its own. Nothing
+        deletes a line, and a line holds the key it names, for the channel it names. A line for another channel
+        than the one you are about to use does not remove the row by itself, and is never skipped: read it. If its
+        words go further than its channel, or you cannot tell, hold. Whether a person who stopped one channel may
+        still be reached on another is a question for an attorney. Only the person can ask to
+        be contacted again, in their own words: write the words and the date in Asked again. Then you decide
+        by hand what resumes, and write it in Resumed for, with the date in Decided on: reply (answer what they
+        sent, on the channel they chose, and nothing more), marketing email (the monthly email too) or all
+        (everything the line stopped). A reply lifts nothing else. A fourth value, follow-ups, lifts follow-ups on open
+        quotes and nothing else. The line stays, and a new stop from the same
+        person is a new line. A new yes from a person on the list is that
+        person asking again: record it on their line and decide; never add a stop line for it. IBR's advice,
+        stricter than the federal email rule as IBR reads it: a new inquiry, a new job, a ticked box or the passing
+        of time does not reverse a line by itself, and if you are unsure whether you may answer someone on the list
+        who contacts you first, you do not, until an attorney has said.
+YES     A yes is a record, not a guess. Marketing email is yes only when the person said yes to that purpose, on
+        that channel, and gave the address. The row holds the date, how they said it and the address. A phone
+        number, an old job and silence are not a yes.
+BLANK   A blank cell proves nothing: its formula may be missing, or the list may not have been searched. Look
+        before you rely on one.
+BEFORE ANY SEND OR REPLY
+        1 The detail you will use has a key.  2 The key is not on a Do not contact line for the channel you are
+        about to use, and you have read any line it is on for another channel.  3 The name is not on Do not
+        contact, or you checked by hand that it is another person.  4 The row records the yes for what you are
+        about to send: marketing email for a marketing email, the channel they chose for a reply to their inquiry.
+        Any no, and any "not sure", is a hold.
+
+MONTHLY EMAIL (one topic, one tip; sent to each person on its own, or by BCC with the To and CC boxes empty)
+From:      [business name] &lt;[an address you read every day]&gt;
+Subject:   [what is inside, in plain words]
+
+Hi [first name],
+
+[One useful thing, two or three sentences.]
+
+[One practical tip.]
+
+[How to book or reply.]
+
+[Your name]
+[Business name]
+
+You're getting this monthly marketing email from [business name] because you said yes when [how and when they agreed].
+To stop, reply STOP to this email or use this link: [link, if your email service gives you one].
+[Business name], [street address, or a post office box or private mailbox registered as the Postal Service requires]
+
+BUILD THE SEND LIST (the contact list's SEND LIST, in the same order; the shared rules above apply to every row)
+Marketing email = yes  -&gt;  has a plain email key  -&gt;  On Do not contact? blank  -&gt;  name checked by hand where it matched
+-&gt;  each address once  -&gt;  count it and write the count in the record below. Anything not sure is a hold.
+
+BEFORE IT GOES (tick each)
+[ ] Sent to me first and read on a phone.             [ ] The From name and address are the business's.
+[ ] The subject says what is inside.                  [ ] It says plainly that it is a marketing email.
+[ ] The street address or registered box is in it.    [ ] The way to stop works; I tested it.
+[ ] Nothing in it is about one person's job (a message about a booked job is a separate message).
+[ ] Every fact, date and offer in it is true.         [ ] Every stop since last month is on both tabs.
+
+STOPS (the same day; the law's limit is 10 business days, and the way to stop must work for at least 30 days after sending)
+Every stop, in whatever words: Marketing email becomes no, and a Do not contact line is added with the key and the exact words.
+Never add the person back yourself: only their own words can (the shared rules say how). Reply to a stop with a plain confirmation or not at all; never with more.
+
+SEND RECORD
+Date sent | Sent to (the count from the send list) | Stops received | Stops recorded on (date) | Replies | Bookings that mention it
+
+WHAT I EXPECT, BEFORE I SEND
+What I expect it to bring:                 What I will count:                   Baseline (the same count before it):
+Date I will look:                          What else changed in that time:
+A small count is a reason to read each reply, not a result.
+
+QUESTIONS FOR AN ATTORNEY
+1  Does my wording and address meet the federal rules on commercial email, and do my state's rules add anything?
+2  Is my record of a yes enough, and how long must I keep it?
+3  If I use an email service, what must I check about how it records and honors stops?
+4  May I answer a person on Do not contact who writes to me first, by email, to answer what they sent? And does a new yes
+   from them, in their own words, let me email them again?</code></pre>
+<h2 id="sources-and-references">Sources and references</h2>
+<p>The FTC’s page was opened on 9 December 2026 through a fetch tool, which returns a stored copy and may summarize it.</p>
+<ul><li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="noopener" class="out">FTC: CAN-SPAM Act, a compliance guide for business</a> (United States, federal; copy of 9 December 2026, 16:45 UTC; published August 2023, edited January 2024: the eight requirements; opt-outs honored within 10 business days; the way to opt out works for at least 30 days, costs nothing and asks only for an email address; no sale or transfer of an address after an opt-out; the three kinds of postal address; a message mixing commercial and transactional content is generally treated as commercial; you cannot contract away responsibility for what others send for you; penalties up to $53,088 for each email, adjusted for inflation; the page does not state a general rule that permission must come first); read again 10 December 2026 for the eight headings</li><li><a href="https://www.law.cornell.edu/uscode/text/15/7704" rel="noopener" class="out">15 U.S.C. 7704, an online copy of the statute</a> (United States, federal statute as a legal reference site prints it, not an FTC page; copy of 9 December 2026, 19:43 UTC, read 10 December 2026 through a fetch tool that quoted it in parts: subsection (a)(5)(A)(i), the advertisement identifier, and (a)(5)(B), "does not apply ... if the recipient has given prior affirmative consent")</li><li><a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="noopener" class="out">FTC: Protecting personal information, a guide for business</a> (United States, federal; copy of 9 December 2026, 11:09 UTC; the contact list guide uses it)</li></ul>
+<p>The expectation, the count and the rule that a name match holds a row are IBR’s own and untested. The state laws on commercial email were not read.</p>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Checked</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Opt-out honored</th><td>Within 10 business days</td><td>9 December 2026</td><td>FTC compliance guide</td></tr><tr><th scope="row">Opt-out mechanism works</th><td>For at least 30 days after the message is sent</td><td>9 December 2026</td><td>FTC compliance guide</td></tr><tr><th scope="row">Penalty</th><td>Up to $53,088 for each email in violation; adjusted for inflation, so it can change</td><td>9 and 10 December 2026</td><td>FTC compliance guide</td></tr></tbody></table></div>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>An attorney can say whether your wording, your address and your records meet the federal rules and any state rule that applies to you. If you use an email service, its own help pages say how it records and honors a stop. Nothing in this guide depends on any particular service.</p>
+<nav class="pager" aria-labelledby="pp-grow-past-yourself"><p class="pathpos" id="pp-grow-past-yourself">Step 4 of 6 in <a href="../../academy/paths/grow-past-yourself.html">Grow past yourself</a></p><a rel="prev" href="../../academy/guides/follow-up-quotes.html">← Follow up on open quotes</a><a rel="next" href="../../academy/guides/read-your-numbers.html">Read your numbers: one page a month →</a></nav>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 39 minutes to read</dd><dt>Time for the work</dt><dd>About 1 hour to set up, then about 30 minutes a month</dd><dt>Cost</dt><dd>Free to write. An email service may charge as your list grows; IBR did not check any plan or price</dd><dt>Level</dt><dd>Growing</dd><dt>Objectives</dt><dd>Get found and win customers</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>10 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>The method of sending one useful message to people who agreed to it, and stopping the moment they ask, applies anywhere. The rules are United States rules at three levels. Federal: the FTC’s rules on commercial email (CAN-SPAM), described from the FTC’s own page; texts have separate federal rules, which the guide on appointment reminders summarizes. State: IBR did not survey state laws on commercial email or on privacy, and some states have them; an attorney can say which reach you. Local: IBR knows of no city or county rule on email to customers but could not check every locality. Other countries have different rules.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a><ol><li><a href="#rosa-her-first-two-sends">Rosa: her first two sends</a></li><li><a href="#kofi-a-stall">Kofi: a stall</a></li></ol></li><li><a href="#exercise">Exercise</a></li><li><a href="#prompts-for-an-ai-assistant">Prompts for an AI assistant</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a><ol><li><a href="#when-the-method-does-not-fit">When the method does not fit</a></li></ol></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#template">Template</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li><li><a href="../../academy/lessons/processes-and-systems.html">Processes and systems</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a></li><li><a href="../../academy/guides/form-to-contact-list.html">Connect a form to your contact list</a></li><li><a href="../../academy/guides/follow-up-quotes.html">Follow up on open quotes</a></li><li><a href="../../academy/guides/appointment-reminders.html">Appointment reminders</a></li><li><a href="../../academy/guides/ask-for-reviews.html">Ask for reviews and answer them</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#monthly-email">Monthly email, send list and send record</a> <small>v1.1</small></li></ul></section>
+<section class="panel" aria-labelledby="bp-h"><h2 id="bp-h">Part of a Blueprint</h2><p><small>A Blueprint joins several guides into one working system.</small></p><ul><li><a href="../../blueprints/customer-management.html">A small-business customer management system</a> <small>BP01</small></li></ul></section>
+
+<section class="panel"><h2>In these paths</h2><ul><li><a href="../../academy/paths/grow-past-yourself.html">Grow past yourself</a> (step 4 of 6)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Drafted. Revision r5, written on 10 December 2026 by an AI agent after an AI re-check of r4. r5 changes the shared rules it carries, in the same words as the contact list guide’s r6 (a stop of calls alone has its own channel, call), and two sentences in its ideas that read as settled federal law: the one on what the law requires now says it is about the federal email rules of the United States, and the one on a message that mixes a service note and an advertisement is now labeled IBR’s advice, quotes the FTC page’s primary-purpose sentence and its two tests in pieces (the page was opened again on 10 December 2026 through a fetch tool that returns stored copies) and says which side of the line a message falls on is a question for an attorney. r4, written the same day, changed only the shared rules it carries: they now say that a match on a Do not contact line for the channel you are about to use holds the send, that a line for another channel is read and never skipped, and that Resumed for may also be follow-ups, which does not return a person to the monthly email, as the contact list guide’s r5 says. r3, written the same day after an AI re-check of r2, answered that re-check. r2 was written the same day from r1 of 9 December 2026, which was itself a rewrite for IBR of the original Academy guide "Email past customers once a month"; r2 answered an AI review of r1. r3 answers the re-check of r2 only where it touches this guide: the shared rules it carries now say that a decision to reply to a person on the list does not return them to the monthly email, and to paste a key as a value. Its own text is otherwise as at r2: it lists all eight requirements on the FTC’s page, says what the Act itself says about the advertisement line for people who agreed beforehand, narrows the mixed-message sentence to the FTC’s primary-purpose test, adds the postal address to Kofi’s footer, and labels IBR’s own advice as advice. Nothing was sent to test it, and no email service was chosen, read or connected. The FTC page was opened on 9 and 10 December 2026 through a fetch tool that returns stored copies. No person has reviewed this guide, r5 included: no attorney, no one who has sent such an email, no business owner, teacher or reader has read it, and an AI agent’s own checks and an AI review are not a review by a person. It needs an attorney’s reading of the federal and state email rules and a send test to the owner’s own addresses before it can be proposed for publication. Revision r6, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r5 without a new revision: on 11 December 2026, a second version of the worked example with one assumption changed was added. Nothing else was changed in this revision. No person has reviewed this guide, r6 included. Revision r7, 12 December 2026, by an AI agent after an AI review of the text added on 11 December 2026 (an AI review, not a review by a person): the changed-assumption variation says the channel rule is IBR’s advice. Nothing else was changed in this revision. No person has reviewed this guide, r7 included. Owed to a person: an attorney’s reading of the channel rule.</dd><dt>IBR revision</dt><dd>r7, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>GR4</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r7, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

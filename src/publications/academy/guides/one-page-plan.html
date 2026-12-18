@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Write a one-page plan you can check · Impact Business Research</title>
+<meta name="description" content="Put your objectives, what you will not do, the belief your plan rests on, your cash floor and up to three decisions on one page, each written so that a date, a count or a refused request can show whether it held. A service business and a product business fill it in differently, because their evidence arrives at different speeds.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-strategy">Strategy and planning</a> <span aria-hidden="true">›</span> <span aria-current="page">Write a one-page plan you can check</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Template</span><span class="tag">Strategy and planning</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">Write a one-page plan you can check</h1>
+    <p class="phead-sum">Put your objectives, what you will not do, the belief your plan rests on, your cash floor and up to three decisions on one page, each written so that a date, a count or a refused request can show whether it held. A service business and a product business fill it in differently, because their evidence arrives at different speeds.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Write one page that says what your business is trying to reach by which date, what it will not do, which belief the plan rests on and what record would show that belief wrong, the lowest balance your account may reach, and up to three decisions the plan makes, each with the result you expect and the line that would make you reverse it. You will also be able to read the page again on a date you chose and say, from your own records, which parts held. The page does not forecast your results and promises none.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>Most small businesses decide all the time and write almost nothing down. A request comes in, the owner says yes or no, and months later nobody can say whether the answer was right, because nobody wrote what "right" would have looked like. A page you can check turns a feeling ("business was slow this spring") into a question with an answer ("the plan said sixteen cleans a month and I had fourteen; here is what I turned down").</p>
+<p>The lesson <a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a> teaches the three ideas this page holds: an objective, a strategy with its "will not" half, and a decision recorded before its result. This guide puts them on one sheet. The lesson <a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a> teaches the second half of the habit: choose a few measures tied to a decision, change one thing at a time and look again. The page uses it to decide what you count.</p>
+<p>The U.S. Small Business Administration describes the short kind of plan in the same terms: a "lean startup" plan, which is the SBA’s format for starting a business, "focus[es] on summarizing only the most important points of the key elements of your plan", and such plans "can take as little as one hour to make and are typically only one page" (the page says traditional plans "can be dozens of pages long"). Their lean startup plan has its own sections. IBR’s page is built differently, around a review date, and nothing here is a substitute for a plan a lender or a landlord asks you for.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>An objective can be checked on a date.</strong> "Grow" cannot. "At least sixteen paid cleans in each of three months, looked at on 1 February" can. Two or three at a time is plenty (<a href="../../academy/lessons/objectives-strategies-decisions.html">BB9</a>). Staying the size you are is an objective too, if you say what size and until when.</li><li><strong>A strategy has two halves.</strong> What you do, and what you will not do because of it. The second half is the one that makes a request easy to answer. A refusal you keep a tally of becomes evidence.</li><li><strong>A refusal that piles up is a question about the belief.</strong> Every strategy rests on a belief about customers or money. If the same refusal keeps coming, the belief may be wrong. BB9’s counterexample, a picture framer who turned down nine office requests correctly one at a time, is the case: question the belief as a decision of its own, not the next request.</li><li><strong>A cash floor is a decision about risk.</strong> It is IBR’s name, from BB9, for the lowest balance you have decided the account must not reach. It is a cushion with a price, because money kept back is money not used. If you keep a twelve-week sheet (<a href="../../academy/guides/twelve-week-cash-flow.html">a cash-flow sheet for the next twelve weeks</a>), the floor is the line on it.</li><li><strong>A decision gives something up as well as commits something.</strong> Time or money spent on one option cannot also go to another. Name the best option you are not taking and what it would have brought.</li><li><strong>Write what you expect before you know.</strong> Afterwards, memory adjusts what you expected to fit what happened. The reversal line is written for the day it is crossed; reversing on that day is the page doing its job, not an admission that you were wrong to begin.</li><li><strong>Count what you can, and ask about what you cannot.</strong> A page asks for something to count. A change that mostly affects a person shows in a number only after the harm is done, so write what you will ask them, and what answer would change your mind.</li><li><strong>Judge the decision by the page, not by the outcome.</strong> A sound decision can turn out badly through bad luck, and a careless one can turn out well.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Two or three months of your own records: how many jobs or sales, what you turned down, and your account’s lowest balance in a week. Rough counts are better than none; say they are rough.</li><li>A list of the requests you refused in that time and why. If you did not write them down, write what you remember and mark it as memory. From now on keep the tally.</li><li>If you have a twelve-week cash sheet, its floor. If not, choose a floor in Step 5.</li><li>A time of about three hours without interruption, and a calendar you will open again.</li><li>If a lease, a loan, a license or a franchise agreement limits what you can choose, have it beside you.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol><li><strong>Write at most three objectives.</strong> Each is a count or an amount, with a date to look. Test each one: could someone who knows nothing about your business say, on that date, whether it was reached? Set each where reaching or missing it would teach you something; a target nobody expects to reach teaches nothing. If you want to stay the size you are, write the size.</li><li><strong>Write what you do.</strong> Who you serve, what you do for them, where and when, in two sentences. Name the people narrowly enough that you could count them (<a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a>).</li><li><strong>Write what you will not do, and count what you turned down.</strong> From your list of refusals, write the kinds of request your strategy rules out, with a number for each kind. Write beside the tally the number at which you would stop and question the strategy, and a date to read it.</li><li><strong>Name the belief and the record that would show it wrong.</strong> Finish this sentence: "This plan works only if ...". Then write the record you already keep, or will start keeping, that would show it false: quotes declined and why, a month below the floor, jobs that ran over time, loaves unsold. If no record could show it false, it is a hope; say so, and decide whether to start a record.</li><li><strong>Set the cash floor, and the one number you read each week or market day.</strong> The floor is the lowest balance you have decided the account must not reach. Write what it is for (what you must be able to pay, and when). Choose the single number that would warn you first; keep it to one.</li><li><strong>Write up to three decisions the plan makes.</strong> Choose decisions that are costly to undo or that repeat. For each, fill in the lines on the template: the decision; the objective it serves; the options, including doing nothing; the evidence; what you expect; when you will look again; what would make you reverse it; and who it touches. Add the best option you are not taking and what it would have brought. A choice you can undo tomorrow at no cost needs a try and a look, not a page.</li><li><strong>Say who the plan touches and what you will ask them.</strong> Customers, a helper, a supplier, a neighbor, the person at home whose mornings or evenings change. For each, write who tells them, when, and one question whose answer would change a decision.</li><li><strong>Read it as a stranger.</strong> Cover everything but the objectives and ask of each line: can this be checked on a date from a record? Cut or rewrite any line that cannot. If the page runs over one sheet, cut the decisions you could undo tomorrow.</li><li><strong>Put the review dates in your calendar.</strong> One for the whole page, and one for each decision if it differs. At the review, change nothing until you have read each line against your records and written what you found.</li></ol>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning and Kofi’s bakery stall, their plans and every number are invented. Their goals are theirs, not a promise of what the method will find for you. These plans are written for a later season than the lesson’s examples, and share none of its figures.</p></div>
+<h3 id="a-service-business-rosa-s-page">A service business: Rosa’s page</h3>
+<p>Rosa writes her page in October for the next three months. She has two months of quote notes to count from.</p>
+<div class="table" tabindex="0" role="region" aria-label="A service business: Rosa’s page, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Rosa’s page</th></tr></thead><tbody><tr><th scope="row">Objectives</th><td>(1) At least 16 paid move-out cleans in each of November, December and January; look on 1 February. (2) The bank never below her $750 floor in any week through January</td></tr><tr><th scope="row">What she does</th><td>Move-out cleans of about 3 hours, in three neighborhoods, at fixed prices, for renters and for property managers</td></tr><tr><th scope="row">What she will not do</th><td>Weekly cleans, and same-day requests. Tally for the last two months: 4 requests for weekly cleans, 2 for same-day cleans, 6 in all</td></tr><tr><th scope="row">The belief</th><td>"This plan works only if enough move-outs keep coming from the same three neighborhoods to fill 16 slots a month."</td></tr><tr><th scope="row">The record that would show it wrong</th><td>The quotes she is asked for each week, and how many she declines because the date is full, and why. Question the belief if more than 9 weekly-clean requests are refused between 1 November and 1 February</td></tr><tr><th scope="row">Cash floor</th><td>$750, the line on her twelve-week sheet. She chose it below the sheet’s suggested floor because in a tight week she would rather pay herself a few days late than keep more cash idle</td></tr><tr><th scope="row">Number she reads each week</th><td>The bank balance on Friday, against the floor</td></tr></tbody></table></div>
+<p>Her first decision, in the eight lines of the record and one more:</p>
+<div class="table" tabindex="0" role="region" aria-label="A service business: Rosa’s page, table 2, scrolls sideways if wide"><table><thead><tr><th scope="col">Record</th><th scope="col">Rosa’s entry</th></tr></thead><tbody><tr><th scope="row">The decision</th><td>Ask the two property managers who send most requests for at least 7 days’ notice of a move-out date, for November and December</td></tr><tr><th scope="row">The objective it serves</th><td>At least 16 paid cleans a month; a full date is the reason she turns work away</td></tr><tr><th scope="row">The options considered</th><td>Ask both managers for 7 days’ notice; ask only the larger one; keep declining full dates and change nothing</td></tr><tr><th scope="row">The evidence</th><td>Last month she declined 8 quotes because the date was full; most came from the two managers, for a date within a week</td></tr><tr><th scope="row">What she expects</th><td>At most 4 quotes a month declined because the date is full, in November and in December</td></tr><tr><th scope="row">When she will look again</th><td>1 January</td></tr><tr><th scope="row">What would make her reverse it</th><td>8 or more declined for a full date in November, as many as last month</td></tr><tr><th scope="row">What the best option not taken would have brought</th><td>Change nothing: the managers keep sending a request the day they have it, which costs them no effort and which she cannot count; a request for notice may change it</td></tr><tr><th scope="row">Who it touches</th><td>The two property managers, called on 25 October and asked how many of their move-outs they know a week ahead; customers who ask for a date inside a week, who still hear "full"</td></tr></tbody></table></div>
+<p>She also writes a second decision in one line: "On 1 February, read the weekly-clean tally against the 9. If it is above, decide whether to test a weekly clean on its own, by the method of <a href="../../academy/guides/test-before-launch.html">Test a new service or product before you launch it</a>."</p>
+<p>On 1 January she looks. She declined 5 quotes for a full date in November and 5 in December. She writes what she found beside the lines, not over them: the expectation of at most 4 was missed by one in each month, and the reversal line of 8 was not crossed. The lines were written first, so she does not move them. The two months are not enough to say whether asking works, so she writes the next decision as its own, in the same eight lines: keep asking for notice through January; expect at most 4 declined for a full date; reverse if 8 or more; look on 1 February.</p>
+<h3 id="a-product-business-kofi-s-page">A product business: Kofi’s page</h3>
+<p>Kofi’s evidence arrives as one count at the end of each market day, so his page waits for enough of them.</p>
+<div class="table" tabindex="0" role="region" aria-label="A product business: Kofi’s page, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Kofi’s page</th></tr></thead><tbody><tr><th scope="row">Objectives</th><td>(1) On at least 6 of the next 8 market days, no more than 12 of the 120 loaves he bakes are unsold at 2 p.m. (2) The bank never below his $250 floor after he pays Thursday’s ingredient invoice. Look after the eighth market day</td></tr><tr><th scope="row">What he does</th><td>Bread baked to a count ordered on Tuesday, sold at the Saturday market</td></tr><tr><th scope="row">What he will not do</th><td>Bake extra on a hunch; take a second market day. Tally for the last two months: 4 regulars asked him to come to a Wednesday market. He questions the belief if more than 7 ask before the eighth market day, and reads the tally then</td></tr><tr><th scope="row">The belief</th><td>"This plan works only if one market day a week is what the oven and my mornings can carry."</td></tr><tr><th scope="row">The record that would show it wrong</th><td>Loaves baked, sold and unsold each market day, the time he sold out, and the regulars who ask for a second day</td></tr><tr><th scope="row">Cash floor</th><td>$250: Thursday’s invoice for the next bake, with a little over</td></tr><tr><th scope="row">Number he reads each market day</th><td>Loaves unsold at 2 p.m.</td></tr></tbody></table></div>
+<p>His decision serves objective 1, which his last four market days have not met:</p>
+<div class="table" tabindex="0" role="region" aria-label="A product business: Kofi’s page, table 2, scrolls sideways if wide"><table><thead><tr><th scope="col">Record</th><th scope="col">Kofi’s entry</th></tr></thead><tbody><tr><th scope="row">The decision</th><td>From the next market day, mark the loaves still unsold at 1 p.m. down to half price</td></tr><tr><th scope="row">The objective it serves</th><td>Objective 1: no more than 12 loaves unsold at 2 p.m.</td></tr><tr><th scope="row">The options considered</th><td>Half price from 1 p.m.; a bag of three loaves for a set price from 1 p.m.; change nothing</td></tr><tr><th scope="row">The evidence</th><td>Loaves unsold at 2 p.m. on the last 4 market days: 15, 13, 16 and 14</td></tr><tr><th scope="row">What he expects</th><td>12 or fewer unsold at 2 p.m. on at least 3 of the first 4 market days</td></tr><tr><th scope="row">When he will look again</th><td>After the fourth market day</td></tr><tr><th scope="row">What would make him reverse it</th><td>More than 12 unsold at 2 p.m. on at least 3 of the first 4 market days</td></tr><tr><th scope="row">What the best option not taken would have brought</th><td>Full price on the loaves that would have sold between 1 and 2 p.m. anyway, which he cannot tell apart from the ones the markdown moved</td></tr><tr><th scope="row">Who it touches</th><td>The regulars who pay full price before 1 p.m., asked on the first market day whether they would now wait until 1 p.m.; the neighbor stall, told that morning</td></tr></tbody></table></div>
+<p>He also writes a second decision in one line: "At the eighth market day, read the tally of requests for a Wednesday market against the 7. If it is above, decide whether to test a second market day, by the method of <a href="../../academy/guides/test-before-launch.html">Test a new service or product before you launch it</a>." If 2 of the first 4 market days are under the limit and 2 are over, neither of the decision’s lines is crossed: he looks again and decides, in writing.</p>
+<p>The difference between the two pages is the speed of the evidence. Rosa’s quotes arrive in a few a week, so a bad month shows soon. Kofi’s result is one count a day, and a single market day is a thin sample, so his review date is set at the eighth market day, not the second. His floor is also about stock: he pays for ingredients before he knows how many loaves he will sell.</p>
+<p><strong>The same example, with one assumption changed.</strong> Suppose Rosa writes her page in her first month, with no quote notes to count from. She cannot write "the last two months: 4 requests for weekly cleans, 2 for same-day cleans", and she does not invent them. Her "what she will not do" line reads: "Weekly cleans and same-day requests. Tally starts today; question the belief if more than 3 requests for weekly cleans arrive in the first four weeks; read on 1 December." Her objective is smaller and about learning: a quote log with every request in it by 1 December. The decision about asking property managers for notice is left unwritten, because she has no evidence line for it, and her one decision is "start the quote log today". The difference: a shorter page that is true, with the review set at four weeks, not three months.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Write your own page with the template. Use real counts from your last two or three months. Then take one line of your page and write what you would see on your review date if it had held, and what you would see if it had not. If you cannot write the second, the line is not yet checkable.</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Objectives that cannot miss.</strong> "Keep growing" is reached whatever happens. Write a count and a date.</li><li><strong>A "will not" half that is empty.</strong> If you refused nothing, your strategy has not met a request yet, or you are not counting. Read your last two months of messages.</li><li><strong>Counting refusals once and never reading them.</strong> The tally is for the review date. If it is above its line, treat it as a decision, not as noise.</li><li><strong>Setting the floor from a guess about the worst case.</strong> Set it from what you must pay and when; the floor is a cushion with a price, so a higher floor is not safer by definition. If you keep a twelve-week sheet, <a href="../../academy/guides/twelve-week-cash-flow.html">its guide</a> suggests one week of usual costs plus your next owner pay, and says you may choose less if you write why, as Rosa does.</li><li><strong>Changing the reversal line after the result.</strong> If you want to move the line when you read the result, write that you did, and why, beside the original.</li><li><strong>Treating the page as a forecast.</strong> The expected counts are what you wrote before you knew. They are not predictions of anyone’s results, and they promise nothing.</li><li><strong>A page for every choice.</strong> A choice you can undo tomorrow at no cost needs a try and a look. The page is for decisions that cost something to undo or that repeat.</li><li><strong>Leaving out the people.</strong> The count shows what a business can count. How a regular customer takes a change, or what it does to a helper’s week, you learn by asking. The page has a line for the question.</li><li><strong>A one-off emergency.</strong> Act first and write it up afterwards, marked as written then.</li><li><strong>Other people’s rules.</strong> A lease, a loan agreement or a franchise agreement may fix an objective before you set it. Read them first and ask the office or professional that keeps them.</li><li><strong>When the method does not fit.</strong> The page assumes a business that can count. A business with no history has no tally of refusals and no quote notes, so its "evidence" and "belief" lines are guesses, and a page of guesses written as if they were records is false precision. The method also does not fit when evidence arrives too slowly to check on the date you wrote (one large job a month cannot show anything in eight weeks), and when others’ paper sets the plan, such as a lease. For a new business, write objectives as things to learn, start the records the page names, and set an early review date. Write the date of the look by how many counts you need, not only by the calendar. Where a lease or loan fixes the objective, read it first.</li><li><strong>Untested method.</strong> The limit of three, the tally read against a belief, and the layout are IBR’s own and untested. They have not been tried on a real business.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Each objective is a count or an amount with a date, and someone who does not know your business could say on that date whether it was reached.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No more than three objectives and three decisions are on the page, and the page fits one sheet.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The "will not" half names kinds of request, each with a number from your own records, and a number at which you would question the plan.</span></label></li><li class="tick"><label><input type="checkbox"> <span>"This plan works only if ..." is finished, and a record you keep, or will start keeping, could show it false.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The cash floor says what it is for, and the one number you read is a single number.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Each decision names the options (doing nothing among them), what you expect written before the result, the date you look again, what would make you reverse it, what the best option not taken would have brought, and who it touches.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every review date is in your calendar.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cover everything but one decision’s expected line and its reversal line, and ask: are they different numbers, so that I can tell which side of each a result falls on?</span></label></li></ul>
+<h2 id="template">Template</h2>
+<p>The page is also in the Resource Library, where it can be downloaded as a file.</p>
+<pre tabindex="0"><code>ONE-PAGE PLAN
+Business:                      Written on:                 Look at the whole page on:
+
+OBJECTIVES (at most three; each a count or an amount, with a date to look)
+1.
+2.
+3.
+
+WHAT I DO (who I serve, what I do for them, where and when)
+
+WHAT I WILL NOT DO
+Kind of request refused | Number refused, from ___ to ___ | Number at which I question the plan | Date I read it
+
+THE BELIEF
+This plan works only if:
+The record that would show it false (and who keeps it, and how often I read it):
+
+MONEY
+Cash floor: $____     What it is for (what I must pay, and when):
+The one number I read each week or market day:
+
+DECISIONS THIS PLAN MAKES (at most three; one block each)
+Decision:
+Objective it serves:
+Options considered (include "do nothing"):
+Evidence:
+What I expect to happen (written now, before the result):
+When I will look again:
+What would make me reverse it:
+What the best option I am not taking would have brought:
+Who it touches, who tells them, and when:
+
+WHO THE PLAN TOUCHES, AND WHAT I WILL ASK THEM
+Person | Who tells them, and when | One question whose answer would change a decision
+
+AT THE REVIEW (write beside each line, not over it)
+What the records show:
+Which lines held, which did not, and which I cannot tell:
+What I change, as a decision of its own:</code></pre>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Checked</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Length of a lean business plan</th><td>"typically only one page"; "as little as one hour to make"</td><td>2026-12-10</td><td><a href="https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan" rel="noopener" class="out">U.S. Small Business Administration: write your business plan</a></td></tr></tbody></table></div>
+<p>The fetch tool used on 10 December 2026, twice, returned the page’s text; the page shows no date in its body, and its metadata gave a modified date of 1 December 2026. The two sentences are quoted from the tool’s answer, which may summarize.</p>
+<h2 id="sources-and-references">Sources and references</h2>
+<ul><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a>: the objective, the strategy with its "will not" half, the decision record, what a choice gives up, the cash floor, and the counterexample of a refusal that piles up.</li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a>: choose a few measures tied to a decision, and change one thing at a time.</li><li><a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a>: naming customers narrowly enough to count them.</li><li><a href="https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan" rel="noopener" class="out">U.S. Small Business Administration: write your business plan</a> (a federal agency’s page, opened on 10 December 2026 through a fetch tool, which returns a stored copy and may summarize it, and opened again the same day for revision r2; used only for the length of a lean startup plan, and for the name of its format)</li><li>The page’s layout, the limits of three, the tally read against a belief, the one number and the reversal line written before the result are IBR’s own teaching. They are not a standard and have not been tested on a real business.</li></ul>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>A person who knows your business can read your page and ask which line they could not check from a record: a teacher of small business, an accountant for the cash floor and the numbers behind it, or someone who has run a business like yours. Nothing in this guide depends on any particular person or service; the page is yours to write and to read without one.</p>
+
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 33 minutes to read</dd><dt>Time for the work</dt><dd>About three hours for the first page, in one afternoon; then 20 minutes at each review date</dd><dt>Cost</dt><dd>Free. Paper or a notes app, and the last two or three months of your own records</dd><dt>Level</dt><dd>Running</dd><dt>Objectives</dt><dd>Organize the work, Know your numbers</dd><dt>Where it applies</dt><dd>Anywhere</dd><dt>Outside figures last checked</dt><dd>10 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>The method applies anywhere. If a lease, a loan agreement, a license or the law fixes an objective or rules out an option before you weigh it, read that document first and ask the office or professional that keeps it; this guide does not teach any country’s rules.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a><ol><li><a href="#a-service-business-rosa-s-page">A service business: Rosa’s page</a></li><li><a href="#a-product-business-kofi-s-page">A product business: Kofi’s page</a></li></ol></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#template">Template</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objectives, strategies and decisions</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decide what to automate first</a></li><li><a href="../../academy/guides/read-your-numbers.html">Read your numbers: one page a month</a></li><li><a href="../../academy/guides/twelve-week-cash-flow.html">A cash-flow sheet for the next twelve weeks</a></li><li><a href="../../academy/guides/price-a-job.html">Price a job so it pays you</a></li><li><a href="../../academy/guides/test-before-launch.html">Test a new service or product before you launch it</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#one-page-plan">One-page plan</a> <small>v1.0</small></li></ul></section>
+
+
+<section class="panel same" aria-label="The same idea elsewhere"><h2>The same idea elsewhere</h2><p><small>Other places that teach, apply or investigate an idea this page also works with. Each entry names the ideas it shares with this page.</small></p><h3>Blueprints</h3><ul><li><a href="../../blueprints/appointments-and-communication.html">A small-business appointment and communication system</a> <small>Shares: Decision record</small></li></ul><h3>Library</h3><ul><li><a href="../../library/index.html#automation-scoring-sheet">Automation scoring sheet and decision record</a> <small>Shares: Decision record</small></li></ul></section>
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Revision r2, 10 December 2026, by an AI agent after an AI review (which is not a review by a person). Revision r1 was written the same day by an AI agent from the lesson Objectives, strategies and decisions (BB9), to give the discipline Strategy and planning, which had no applied guide, its first ones. Revision r2 changed the worked example, because the review found that Rosa’s and Kofi’s first decisions rebuilt a practice question of that lesson: both characters now have a different decision, with new made-up counts that the lesson’s practice does not use. It gave Kofi’s page the question line and date that step 3 asks for, wrote Rosa’s January decision with its own lines, gave Rosa’s cash floor the reason her twelve-week sheet gives, corrected the name of the SBA’s plan format and removed a wrong day of the week. The page’s layout, the limit of three objectives and three decisions, the tally of refusals read against a belief, and the rule that a decision’s reversal line is written before its result are IBR’s own teaching and untested. The one outside figure (how long a lean startup plan usually is) was read on 10 December 2026 through a fetch tool that returns a stored copy and may summarize it; the page was opened again for r2. Nobody has filled in this page for a real business. No person has reviewed this guide, and no business educator has read it. Revision r3, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r2 without a new revision: on 11 December 2026, a point headed When the method does not fit and a second version of the worked example with one assumption changed were added. Nothing else was changed in this revision. No person has reviewed this guide, r3 included. Revision r4, 12 December 2026, by an AI agent after an AI review of the text added on 11 December 2026 (an AI review, not a review by a person): the changed-assumption variation’s objective is a learning objective. Nothing else was changed in this revision. No person has reviewed this guide, r4 included.</dd><dt>IBR revision</dt><dd>r4, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>SP1</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r4, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

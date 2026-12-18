@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The program that checks the files · Impact Business Research</title>
+<meta name="description" content="Automation and supervision or dependency.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+.rubric{display:grid;gap:1rem}.rubric-criterion{margin:0;padding:.75rem 1rem;border:2px solid var(--ink);border-radius:.5rem}.rubric-criterion legend{padding:0 .35rem;font-weight:800}.rubric-levels{display:grid;gap:.6rem;padding:0!important;list-style:none!important}.rubric-levels li{display:grid;grid-template-columns:1.5rem 1fr;gap:.15rem .5rem;margin:0!important}.rubric-levels input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}.rubric-levels label{cursor:pointer}.rubric-feedback{grid-column:2;color:var(--ink-soft);font-size:.92rem}.rubric-self{font-size:.9rem;color:var(--ink-soft)}.worksheet input{width:100%;min-width:8rem;min-height:2.5rem;padding:.3rem .5rem;border:2px solid var(--ink);border-radius:.4rem;font:inherit}@media print{.worksheet input{border-width:0 0 1px;border-radius:0}}
+</style>
+<style>html:not(.learn-ready) .p-live,html:not(.learn-ready) .js-only{display:none}</style>
+<link rel="stylesheet" href="../../assets/practice.css?v=4cccce9f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/projects.html">Projects</a> <span aria-hidden="true">›</span> <span aria-current="page">The program that checks the files</span></nav>
+    <p class="phead-tags"><span class="tag">Dialectical</span><span class="tag">Exercise</span><span class="tag state">A draft, reviewed by no person</span><span class="tag state">Early edition, still under review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">The program that checks the files</h1>
+    <p class="phead-sum">Automation and supervision or dependency.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<p>A dialectical exercise sets two defensible sides against each other in a made-up business. You write an answer in seven steps and read it against the rubric yourself; more than one position can be defended, and your written answer is never counted as evidence. A few questions with one right answer come after it.</p>
+<h2 id="scenario">Scenario</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Petronella runs a small label printing studio. She prints jar labels and other product labels, to order, for small food and drink makers, who send their own artwork and reorder when they run low. Bram, her part-time helper, runs the printer and packs the orders. The makers pay 30 days after each order is delivered. The printer could take more work than she gets; her own hours are what is short.</p>
+<p>Until last month, Petronella checked every artwork file by hand before it was printed: its size, its margins, how sharp the images are, its color settings, and whether the label fits the maker’s jar. That took about 6 minutes a file. Last month she began using the file-checking program that came with her printing software. It checks size, margins, sharpness and color settings and flags any problem it finds. It cannot tell whether a label fits a jar.</p>
+<p>For that month she ran both. Of 240 files, her own check found 12 with a problem that would have spoiled a print run. The program flagged 9 of those 12. The 3 it missed were labels drawn for the wrong jar size. A spoiled run costs about $45 to print again, in label stock and press time.</p>
+<p>Bram has never checked a file himself. Petronella would like her hours back to look for new customers.</p></div>
+<h2 id="the-question">The question</h2>
+<p>Should Petronella stop checking files herself and rely on the program, keep checking every file as before, or do something else? Make the strongest case for letting the program do the checking, make the strongest case for keeping a person in the check, and then decide what you would do in her place and under which conditions.</p>
+<h2 id="how-to-work-through-it">How to work through it</h2>
+<ol><li><strong>The thesis.</strong> State the case for relying on the program in one or two sentences, using the facts above.</li><li><strong>The antithesis.</strong> State the strongest case for keeping a person checking the files. Make it as strong as you can: think about what the program cannot see, and about who could check if the program stopped working.</li><li><strong>Test the evidence and the assumptions.</strong> Work out what each side rests on. Which figures decide it? What has to be true for each side to be right, and how much does one month of records tell you?</li><li><strong>The objective.</strong> Say what Petronella is trying to achieve, and whose objective that is.</li><li><strong>A conditional decision.</strong> Decide, and say under which conditions your decision holds and what would change it.</li><li><strong>The uncertainty.</strong> Name what you do not know, as a range or a condition, and what you would watch.</li><li><strong>Reflect.</strong> Which part of your answer came from the figures, and which from your own view of risk or of machines?</li></ol>
+<h2 id="how-this-is-checked">How this is checked</h2>
+<p>Two questions below have keys, because arithmetic settles them. Your written answer has no single right answer: more than one position can be defended, and the rubric describes what a well-reasoned answer shows. You compare your answer with the rubric yourself. What you find is self-reported, and it is never counted as evidence of understanding. People who judge their own work tend to rate it more kindly than others would, and they get better at it with clear criteria and practice (Brown and Harris, 2014). IBR does not keep what you write.</p>
+<h2 id="rubric" tabindex="-1">Rubric</h2><div class="rubric" id="rubric-automation-and-supervision"><p class="rubric-reading">Read each criterion on its own and find the row that matches your answer. If your answer does more than the "In part" row describes but not everything the "Shown" row names, it is at "In part" for that criterion.</p><fieldset class="rubric-criterion"><legend>1. Both sides at full strength</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-automation-and-supervision-1-1-both-sides-at-full-strength" id="rubric-automation-and-supervision-1-1-both-sides-at-full-strength-not-yet" value="Not yet"><label for="rubric-automation-and-supervision-1-1-both-sides-at-full-strength-not-yet"><b>Not yet.</b> States one side only, or answers the other with a general remark such as "machines make mistakes" and no fact from the scenario.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>A general remark about machines is easy to dismiss. Find the facts that make each side strong here: what the program caught, what it missed, and what kind of problem the misses were.</p></li><li><input type="radio" name="rubric-automation-and-supervision-1-1-both-sides-at-full-strength" id="rubric-automation-and-supervision-1-1-both-sides-at-full-strength-in-part" value="In part"><label for="rubric-automation-and-supervision-1-1-both-sides-at-full-strength-in-part"><b>In part.</b> States both sides, but one rests on a general belief ("the program saves time", "a person should always check") instead of this studio’s figures and facts.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Tie each side to the scenario: the hours Petronella’s own check takes for the program’s side, and the three wrong jar sizes it could not see for the other side.</p></li><li><input type="radio" name="rubric-automation-and-supervision-1-1-both-sides-at-full-strength" id="rubric-automation-and-supervision-1-1-both-sides-at-full-strength-shown" value="Shown"><label for="rubric-automation-and-supervision-1-1-both-sides-at-full-strength-shown"><b>Shown.</b> States the case for the program with the hours it frees and the case for a person with the kind of problem the program cannot see, and names who would notice if the program stopped flagging.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>Both sides now rest on facts, and the second one names the dependence on the program as well as its misses.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>2. Evidence and assumptions tested</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested" id="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested-not-yet" value="Not yet"><label for="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested-not-yet"><b>Not yet.</b> Uses no figures, or repeats the scenario’s figures without working out what the misses cost or what the hand check takes in a month.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Work out the two quantities the decision turns on: the hours of hand checking in a month and the cost of printing again the runs the program missed.</p></li><li><input type="radio" name="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested" id="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested-in-part" value="In part"><label for="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested-in-part"><b>In part.</b> Works out the hours or the cost of the misses, but treats one month and 12 problems as a settled rate, or leaves out the cost the $45 does not count.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>You have a figure. Say how much one month can tell you (3 misses out of 12 is a small count), and what the $45 leaves out, such as a maker’s trust or a long run printed wrong.</p></li><li><input type="radio" name="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested" id="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested-shown" value="Shown"><label for="rubric-automation-and-supervision-2-2-evidence-and-assumptions-tested-shown"><b>Shown.</b> Works out both the hours (24 a month) and the cost of the misses ($135 a month), says that both rest on one month’s count, and shows how a different count or a costlier miss would change the comparison.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>You have separated what the figures settle from what they rest on, which is what lets the decision be tested later.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>3. Objective and conditional decision</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-automation-and-supervision-3-3-objective-and-conditional-decision" id="rubric-automation-and-supervision-3-3-objective-and-conditional-decision-not-yet" value="Not yet"><label for="rubric-automation-and-supervision-3-3-objective-and-conditional-decision-not-yet"><b>Not yet.</b> Gives a decision ("use the program", "keep checking") without the objective it serves, or with no reason for preferring it.</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Say what Petronella is trying to achieve: her hours, fewer spoiled runs, a studio that still works if the program fails. Then test your decision against that.</p></li><li><input type="radio" name="rubric-automation-and-supervision-3-3-objective-and-conditional-decision" id="rubric-automation-and-supervision-3-3-objective-and-conditional-decision-in-part" value="In part"><label for="rubric-automation-and-supervision-3-3-objective-and-conditional-decision-in-part"><b>In part.</b> States an objective and a decision but no condition: nothing says what result would make Petronella change course.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Add a condition with a figure or an event in it, for example a number of misses in a month, or a new kind of problem the program does not flag.</p></li><li><input type="radio" name="rubric-automation-and-supervision-3-3-objective-and-conditional-decision" id="rubric-automation-and-supervision-3-3-objective-and-conditional-decision-shown" value="Shown"><label for="rubric-automation-and-supervision-3-3-objective-and-conditional-decision-shown"><b>Shown.</b> States Petronella’s objective as hers, decides with at least one stated condition, and names a first step she can check, such as who checks the jar size and how misses are recorded.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>Your decision can be acted on and checked, and it says when it would stop holding.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>4. Uncertainty and reflection</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-automation-and-supervision-4-4-uncertainty-and-reflection" id="rubric-automation-and-supervision-4-4-uncertainty-and-reflection-not-yet" value="Not yet"><label for="rubric-automation-and-supervision-4-4-uncertainty-and-reflection-not-yet"><b>Not yet.</b> Names no uncertainty, or names it only in vague words such as "there is always some risk".</label><p class="rubric-feedback"><span class="vh">Feedback for Not yet: </span>Name one thing you do not know, for example how often the program will miss in a busier month, and how much it would change your answer.</p></li><li><input type="radio" name="rubric-automation-and-supervision-4-4-uncertainty-and-reflection" id="rubric-automation-and-supervision-4-4-uncertainty-and-reflection-in-part" value="In part"><label for="rubric-automation-and-supervision-4-4-uncertainty-and-reflection-in-part"><b>In part.</b> Names an uncertainty but gives no range, condition or basis, and does not say which part of the answer came from a view of machines or of risk.</label><p class="rubric-feedback"><span class="vh">Feedback for In part: </span>Put the uncertainty as a range or a condition with its basis (for example "if the misses ran at 3 to 6 a month"), and say which part of your answer is your own view.</p></li><li><input type="radio" name="rubric-automation-and-supervision-4-4-uncertainty-and-reflection" id="rubric-automation-and-supervision-4-4-uncertainty-and-reflection-shown" value="Shown"><label for="rubric-automation-and-supervision-4-4-uncertainty-and-reflection-shown"><b>Shown.</b> Names the main unknown as a range or a condition with its basis, says what Petronella would watch and what she would do if it moved, and separates what the figures say from the answer’s own view of risk or of machines.</label><p class="rubric-feedback"><span class="vh">Feedback for Shown: </span>You have kept the figures and your preference apart. In experiments in the United Kingdom, stating uncertainty as a number range lowered people’s trust in the figures only a little; the small drop came mostly when uncertainty was put in vague words (van der Bles and others, 2020).</p></li></ul></fieldset><p class="rubric-self">Choosing a level is for you only: this page does not keep, send or count it, and it is gone when you leave the page.</p></div>
+<h2 id="accepted-positions">Accepted positions</h2>
+<p>These are positions that can be defended. None is the answer. Yours may differ from all of them and still be sound, if it shows what the rubric describes.</p>
+<h3 id="position-a-let-the-program-check-and-keep-a-narrow-check-of-what-it-cannot-see">Position A: Let the program check, and keep a narrow check of what it cannot see</h3>
+<p><strong>Defensible because.</strong> In the month both ran, the hand check took about 24 hours and the program’s misses cost about $135 to print again. The misses were all of one kind, a wrong jar size, which the program says it cannot check. A short check of that one thing on each file, kept by a person, removes most of the cost of the misses for a small part of the hours. A review of studies of decision support, mostly in health care, found that people followed wrong advice from it more often than they would have acted without it, and listed ways to reduce that, among them making a person accountable and presenting the output as information rather than as a recommendation (Goddard and others, 2012). Keeping a named person responsible for the jar size, and treating the program’s flags as information, follows that.</p>
+<p><strong>It must still show.</strong> Who does the narrow check, how long it takes, and how the misses are counted each month so that a new kind of miss is noticed.</p>
+<p><strong>It stops being defensible if.</strong> The misses turn out not to be of one kind, or nobody records them, so that a problem the program does not flag would only be found when a maker complains.</p>
+<h3 id="position-b-keep-a-person-checking-every-file-for-now">Position B: Keep a person checking every file for now</h3>
+<p><strong>Defensible because.</strong> One month and 12 problems are a small count: the program’s real miss rate could be higher than 3 in 12, and a single spoiled long run, or a maker who leaves, could cost far more than $45. If Petronella stops checking, nobody in the studio keeps the skill: Bram has never checked a file. An argument about the operators of automated industrial processes, not a study of small businesses, holds that people left only to watch a machine for rare faults are badly placed to catch them, and that skills not used decline; it calls monitoring for unlikely abnormalities "humanly impossible" (Bainbridge, 1983). Carried to a studio, that is a reason to keep the skill in use until there is more evidence, not a finding about studios.</p>
+<p><strong>It must still show.</strong> For how long the full check continues, and what evidence would end it (for example, a number of months with no miss of a new kind).</p>
+<p><strong>It stops being defensible if.</strong> The full check goes on with no end and no measure, while Petronella’s hours are what stops the studio from growing and a narrow check would catch the same misses.</p>
+<h3 id="position-c-teach-bram-to-check-and-let-him-supervise-the-program">Position C: Teach Bram to check, and let him supervise the program</h3>
+<p><strong>Defensible because.</strong> It answers the dependence directly: a second person who can check means the studio does not rest on the program or on Petronella alone, and her hours come back.</p>
+<p><strong>It must still show.</strong> How long the teaching takes, whether Bram has the hours, and how Petronella will know his check works, for example by checking a sample of his files herself for a while.</p>
+<p><strong>It stops being defensible if.</strong> Bram only confirms what the program says instead of looking for what it cannot see, which is the pattern Position A guards against, or his part-time hours cannot carry it.</p>
+<p>The two questions below are items of existing types (<code>numeric</code> and <code>classify</code>). Their keys are computed by the site’s build from the model below; a typed key that disagrees with the computation fails the check.</p><span id="lesson-end" class="p-sentinel" aria-hidden="true"></span>
+<section id="practice" class="practice" aria-labelledby="practice-h" data-lesson="exercise-dx-automation-supervision" data-set="2">
+<h2 id="practice-h">The parts with a key</h2>
+<p>Questions with one right answer, worked from the scenario. Every figure is made up. Nothing you type is saved or sent anywhere.</p>
+<p class="p-record"><strong>This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.</strong></p>
+<p class="p-note">Here: 2 questions. With scripts off, every question shows its answer and reasoning instead. <a href="../../academy/progress.html">Your progress in this browser</a>.</p>
+<p class="p-storage" role="status" data-text="This browser is not keeping your progress. Everything on the page still works; nothing will be remembered."></p>
+<p class="p-newer" role="status" hidden></p>
+<p class="p-dropped" role="status" hidden></p>
+<p class="p-resume js-only" hidden><a href="#practice" data-resume>Continue where you left off</a></p>
+<div class="p-item" id="p-dx4-missed" data-item="dx4-missed" data-type="numeric" data-hash="7f01d774e037"><h3 class="p-h" id="p-dx4-missed-h">1. What the program’s misses cost</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><div class="p-numeric"><label for="p-dx4-missed-in" class="p-prompt">In one month Petronella’s own check found 12 artwork files with a problem that would have spoiled a print run. The file-checking program flagged 9 of those 12. A spoiled run costs $45 to print again. If she had relied on the program alone that month, how much would it have cost to print again the runs it missed?</label><p class="p-hint" id="p-dx4-missed-hint">Type a number; the unit is dollars.</p><input type="text" inputmode="decimal" autocomplete="off" id="p-dx4-missed-in" class="p-in" aria-describedby="p-dx4-missed-hint" data-numeric></div><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-another" hidden>Try another version</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">In one month Petronella’s own check found 12 artwork files with a problem that would have spoiled a print run. The file-checking program flagged 9 of those 12. A spoiled run costs $45 to print again. If she had relied on the program alone that month, how much would it have cost to print again the runs it missed?</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><p><strong>Answer:</strong> $135. Right. Only the problems the program did not flag would have reached the printer, and each of those costs one reprint.</p><p>Common wrong answers:</p><ul class="plain"><li>$540: This counts every problem her check found. The program flagged most of them, so only the ones it missed would have been printed wrong.</li><li>$405: This is the cost of the problems the program caught. Those would have been fixed before printing; the cost of relying on it comes from the ones it missed.</li></ul><p>Count the problems the program would have let through: those her check found and the program did not flag. Each costs one reprint.</p><p>The program would have let 12 - 9 = 3 problems through. Each costs $45 to print again: 3 x $45 = $135 in the month. Against that, her own check took 240 files x 6 minutes = 24 hours. The comparison favors the program on these figures, but it rests on one month, a count of 3, and a cost that leaves out what a maker thinks of a wrong label.</p><p>Other versions of this question:</p><ul class="plain"><li>In one month another studio’s own check found 20 artwork files with a problem that would have spoiled a print run. Its file-checking program flagged 16 of those 20. A spoiled run costs $60 to print again. If the studio had relied on the program alone that month, how much would it have cost to print again the runs it missed? Answer: $240.<p>The program would have let 20 - 16 = 4 problems through to the printer. Each costs $60 to print again: 4 x $60 = $240.</p></li></ul></details></div></div><div class="p-item" id="p-dx4-sides" data-item="dx4-sides" data-type="classify" data-hash="9edecf4c1534"><h3 class="p-h" id="p-dx4-sides-h">2. What each change moves</h3><p class="p-status-line"><span class="p-status" data-status>Not yet answered</span></p><div class="p-live"><form class="p-form" novalidate><fieldset><legend>In Petronella’s studio, the case for relying on the program rests on the hours her own check takes each month, and the case for keeping a person in the check rests on what the program’s misses cost. For each change, say what it moves in that arithmetic.</legend><ul class="p-rows"></ul></fieldset><p class="p-actions"><button type="submit" class="btn p-check">Check</button></p></form><div class="p-feedback"></div><div class="p-detail"></div><p class="p-actions p-after"><button type="button" class="btn p-showwrong" hidden>Show which are wrong</button><button type="button" class="btn p-reveal" hidden>Show the reasoning</button><button type="button" class="btn p-restart" hidden>Start this question again</button></p><div class="p-pre" role="status"></div><details class="p-why" hidden><summary>Why</summary><div class="p-why-body"></div></details><p class="p-stale" role="status" hidden>This question changed since you last answered it.</p></div><div class="p-static"><p class="p-prompt">In Petronella’s studio, the case for relying on the program rests on the hours her own check takes each month, and the case for keeping a person in the check rests on what the program’s misses cost. For each change, say what it moves in that arithmetic. Groups: The hours of her own check only, The cost of the misses only, Both, Neither.</p><details class="p-static-answer"><summary>Show the answer and the reasoning</summary><ul class="plain"><li><strong>An update lets the program flag 11 of the 12 problems instead of 9.</strong>: The cost of the misses only. Fewer problems get through, so the cost of relying on the program falls. Her own check would take as long as before.</li><li><strong>Petronella finds a quicker way to check: 4 minutes a file instead of 6.</strong>: The hours of her own check only. Her check costs fewer hours, which weakens the case for dropping it. The program misses the same problems.</li><li><strong>Orders double to 480 files a month, with problems in the same share: 24, of which the program flags 18.</strong>: Both. More files mean more hours of checking and more misses getting through, so both sides grow.</li><li><strong>Bram has never checked a file himself.</strong>: Neither. Nothing in this arithmetic changes. It matters to the judgment, though: it is the dependence on the program and on Petronella that the written answer asks you to weigh.</li><li><strong>She moves to a dearer label stock, so a spoiled run costs $80 to print again.</strong>: The cost of the misses only. Each miss now costs more, so relying on the program costs more. The hours of checking do not change.</li></ul><p>The two sides rest on different quantities: the hours depend on how many files there are and how long each check takes; the cost of the misses depends on how many problems the program lets through and what a reprint costs. A fact can matter to the decision and still move neither, which is why the written answer asks about dependence as well as the figures.</p></details></div></div>
+<div class="p-clear js-only" hidden><button type="button" class="btn p-clear-btn">Clear my progress for this lesson</button><div class="p-clear-confirm" hidden><p role="status">This removes your record for this lesson from this browser, including the mark that you were shown a question's reasoning. It cannot be undone.</p><button type="button" class="btn p-clear-yes">Yes, clear this lesson</button> <button type="button" class="btn p-clear-no">Cancel</button></div></div>
+<script type="application/json" id="practice-data">{"counts":{"cases":0,"evidence_questions":2,"exercises":0,"predictions":0,"questions":2,"tasks":0},"evidence":{"items":["dx4-missed","dx4-sides"],"rule":"Only these questions can count, and only in this exercise's own record.","tasks":[]},"hashes":{"dx4-missed":"7f01d774e037","dx4-sides":"9edecf4c1534"},"items":{"dx4-missed":{"ok":"Right. Only the problems the program did not flag would have reached the printer, and each of those costs one reprint.","other":"Count the problems the program would have let through: those her check found and the program did not flag. Each costs one reprint.","tol":0,"type":"numeric","unit":"USD","versions":[{"answer":135,"fresh":true,"id":"base","prompt":"In one month Petronella’s own check found 12 artwork files with a problem that would have spoiled a print run. The file-checking program flagged 9 of those 12. A spoiled run costs $45 to print again. If she had relied on the program alone that month, how much would it have cost to print again the runs it missed?","why":"\u003cp\u003eThe program would have let 12 - 9 = 3 problems through. Each costs $45 to print again: 3 x $45 = $135 in the month. Against that, her own check took 240 files x 6 minutes = 24 hours. The comparison favors the program on these figures, but it rests on one month, a count of 3, and a cost that leaves out what a maker thinks of a wrong label.\u003c/p\u003e","wrong":[{"fb":"This counts every problem her check found. The program flagged most of them, so only the ones it missed would have been printed wrong.","mis":null,"v":540},{"fb":"This is the cost of the problems the program caught. Those would have been fixed before printing; the cost of relying on it comes from the ones it missed.","mis":null,"v":405}]},{"answer":240,"fresh":true,"id":"v1","prompt":"In one month another studio’s own check found 20 artwork files with a problem that would have spoiled a print run. Its file-checking program flagged 16 of those 20. A spoiled run costs $60 to print again. If the studio had relied on the program alone that month, how much would it have cost to print again the runs it missed?","why":"\u003cp\u003eThe program would have let 20 - 16 = 4 problems through to the printer. Each costs $60 to print again: 4 x $60 = $240.\u003c/p\u003e","wrong":[{"fb":"This counts every problem the studio’s check found. The program flagged most of them, so only the ones it missed would have been printed wrong.","mis":null,"v":1200},{"fb":"This is the cost of the problems the program caught, which would have been fixed before printing.","mis":null,"v":960}]}]},"dx4-sides":{"cat_order":["hours-only","misses-only","both","neither"],"cats":{"both":"Both","hours-only":"The hours of her own check only","misses-only":"The cost of the misses only","neither":"Neither"},"order":["r1","r2","r3","r4","r5"],"rows":{"r1":{"answer":"misses-only","fb":"Fewer problems get through, so the cost of relying on the program falls. Her own check would take as long as before.","mis":null,"text":"An update lets the program flag 11 of the 12 problems instead of 9."},"r2":{"answer":"hours-only","fb":"Her check costs fewer hours, which weakens the case for dropping it. The program misses the same problems.","mis":null,"text":"Petronella finds a quicker way to check: 4 minutes a file instead of 6."},"r3":{"answer":"both","fb":"More files mean more hours of checking and more misses getting through, so both sides grow.","mis":null,"text":"Orders double to 480 files a month, with problems in the same share: 24, of which the program flags 18."},"r4":{"answer":"neither","fb":"Nothing in this arithmetic changes. It matters to the judgment, though: it is the dependence on the program and on Petronella that the written answer asks you to weigh.","mis":null,"text":"Bram has never checked a file himself."},"r5":{"answer":"misses-only","fb":"Each miss now costs more, so relying on the program costs more. The hours of checking do not change.","mis":null,"text":"She moves to a dearer label stock, so a spoiled run costs $80 to print again."}},"type":"classify","versions":[{"fresh":false,"id":"base","why":"\u003cp\u003eThe two sides rest on different quantities: the hours depend on how many files there are and how long each check takes; the cost of the misses depends on how many problems the program lets through and what a reprint costs. A fact can matter to the decision and still move neither, which is why the written answer asks about dependence as well as the figures.\u003c/p\u003e"}]}},"lesson":"exercise-dx-automation-supervision","misc":{},"models":{},"record_line":"This is a record of your practice in this browser. It is not a test result, a grade or a credential, and no person has reviewed your answers.","set":"2","tracked":{"items":["dx4-missed","dx4-sides"],"predictions":[],"self_checked":[],"tasks":[],"transfer":[]}}</script>
+</section>
+<h2 id="sources">Sources</h2>
+<p>Reused by id from IBR’s dialectical records; not reopened for this exercise. Each was opened on the date shown by the author of the record named.</p>
+<ul><li>[S28] Goddard, Roudsari and Wyatt (2012), Journal of the American Medical Informatics Association 19(1) [automation bias: systematic review]. https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751. Opened 7 December 2026 (original, stored copy of 3 December 2026). Supports, in position A: in a systematic review of 74 papers, erroneous advice from decision support was followed more often (risk ratio 1.26); mitigations included training, accountability, showing confidence, and giving information rather than recommendations. The studies are of clinical decision support, not of a print studio.</li><li>[S29] Bainbridge (1983), Automatica 19(6), 775-779 [ironies of automation]. https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf. Opened 7 December 2026 (original, mirror copy stored 6 December 2026). Supports, in position B: people are left the tasks the designer could not automate, their skills decline, and it is "humanly impossible to carry out the basic function of monitoring for unlikely abnormalities". An argument about operators of industrial processes, not a study of small businesses.</li><li>[S22] Brown and Harris (2014), Frontline Learning Research 2(1), 22-30 [student self-assessment]. https://files.eric.ed.gov/fulltext/EJ1090831.pdf. Opened 7 December 2026 (original, ERIC copy stored 6 December 2026). Supports, in "How this is checked": self-assessment agrees with other measures "moderate at best", tends to optimism and improves with criteria and practice; the authors recommend "not using self-assessments for grading, reporting, or accountability purposes".</li><li>[N8] van der Bles et al. (2020), PNAS 117(14), 7672-7683 [experiments on communicating uncertainty and trust in facts and numbers]. https://pmc.ncbi.nlm.nih.gov/articles/PMC7149229. Opened 7 December 2026 (full text). Supports, in the rubric’s criterion 4: in UK experiments (total n = 5,780), communicating uncertainty numerically had only a minor effect on trust; the small decrease came mostly with verbal statements of uncertainty.</li></ul>
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>What it is</dt><dd>A dialectical exercise: automation and supervision or dependency</dd><dt>Your answer</dt><dd>Self-reported against the rubric, never counted</dd><dt>Records</dt><dd>The keyed questions only, in this browser only</dd><dt>Status</dt><dd>A draft; no person has reviewed it</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#scenario">Scenario</a></li><li><a href="#the-question">The question</a></li><li><a href="#how-to-work-through-it">How to work through it</a></li><li><a href="#how-this-is-checked">How this is checked</a></li><li><a href="#rubric">Rubric</a></li><li><a href="#accepted-positions">Accepted positions</a></li><li><a href="#practice">The parts with a key</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<section class="panel"><h2>Lessons it draws on</h2><ul><li><a href="../../academy/lessons/the-tools-that-hold-your-records.html">The tools that hold your records</a></li></ul></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Exercise revision r2. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+
+<script src="../../assets/core.js?v=18242e3c"></script>
+<script src="../../assets/practice.js?v=ab0f0c41"></script>
+<script src="../../assets/lesson.js?v=8997d15c"></script>
+</body>
+</html>

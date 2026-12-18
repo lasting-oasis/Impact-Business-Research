@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A referral offer that follows the rules · Impact Business Research</title>
+<meta name="description" content="Decide whether a thank-you for customers who send you work is worth having, check first whether your trade or field restricts it, and write a small offer that is earned only by a paid job, is disclosed to the people it reaches and has nothing to do with reviews or testimonials. Then count whether it does more than word of mouth already did.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Early edition: under review, corrections in progress</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../academy/index.html" aria-current="page">Academy</a>
+      <a href="../../research/index.html">Research</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../library/index.html">Library</a>
+      <a href="../../build-log/index.html">Build Log</a>
+      <a href="../../certification/index.html">Certification concept</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Browse the Academy</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="You are here"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academy</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-marketing">Marketing and sales</a> <span aria-hidden="true">›</span> <span aria-current="page">A referral offer that follows the rules</span></nav>
+    <p class="phead-tags"><span class="tag form">Applied</span><span class="tag">Guide</span><span class="tag">Marketing and sales</span><span class="tag state">IBR revision. No human or professional review</span><span class="tag state">Early edition · under review</span></p>
+    <h1 class="d">A referral offer that follows the rules</h1>
+    <p class="phead-sum">Decide whether a thank-you for customers who send you work is worth having, check first whether your trade or field restricts it, and write a small offer that is earned only by a paid job, is disclosed to the people it reaches and has nothing to do with reviews or testimonials. Then count whether it does more than word of mouth already did.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>Decide whether a referral offer is worth having for your business at all, by counting how many customers already come by recommendation. Check first whether your trade or field limits rewards for referrals. If it does not, write a small offer in one paragraph: earned only when the new customer books and pays, told to everyone it reaches, kept apart from reviews and honored on its own terms. Record every referral and every reward, and after three months compare what you got with what you would have had without the offer.</p>
+<p>This is your own business’s offer to your own customers. IBR does not run, track or pay any referral offer; this guide teaches how to write and check yours.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>The lesson <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a> explains why recommendations matter: for a service bought rarely, a customer cannot judge quality in advance, and the word of someone they already trust does much of that work. That trust is also what a referral offer puts at risk. A friend’s recommendation is worth something because the friend gains nothing from it. Once the friend gets a reward, the person hearing it should know, or the recommendation misleads.</p>
+<p>The lesson <a href="../../academy/lessons/working-with-other-people.html">Working with other people</a> describes what an incentive does: it rewards what it measures, whether or not you meant it to, and the more a measure is used to decide things, the more it bends the work it was meant to measure. A reward for each referral rewards referrals. It does not, by itself, reward a good fit between your business and the friend, and it pays just as much for a recommendation that would have happened anyway.</p>
+<p>The lesson <a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a> asks for a baseline before a change. Without knowing how many customers came by recommendation before the offer, you cannot tell whether the offer brought anyone.</p>
+<h2 id="the-ideas-underneath">The ideas underneath</h2>
+<ul><li><strong>Count before you offer.</strong> Your customers may already recommend you. Ask every new customer how they heard of you, as <a href="../../academy/guides/claim-your-local-listing.html">Claim and fill in your local business listing</a> suggests, and count the ones who name a customer. That count is your baseline, and the offer has to beat it to be worth its cost.</li><li><strong>Some trades and fields restrict referral payments.</strong> Federal law bars payment for referrals in some fields. The HHS Office of Inspector General’s page (read 10 December 2026) describes the Anti-Kickback Statute as a criminal law against paying "remuneration", which includes anything of value, to induce or reward referrals of business paid for by federal health care programs. The rule under RESPA (12 CFR 1024.14(b), the CFPB’s copy, read 10 December 2026) says no person shall give or accept a fee, kickback or other thing of value for referring settlement-service business on a federally related mortgage loan. Licensing law can do the same. The Texas Real Estate Commission’s questions and answers (read 10 December 2026; Sources names the two pages and says how to find each answer) answer "No" to whether a license holder may offer or pay cash to an unlicensed person for referring a potential lessee or buyer. On a $50 gift card they say gifts of merchandise worth $50 or less are not valuable consideration, that a bank gift card convertible to cash "is not permissible", and that "Any amount of cash or a credit or bonus toward rent owed is also not allowed as a reward for a referral". The commission’s rule on this (22 Tex. Admin. Code 535.20(a), read 10 December 2026) lists as valuable consideration "money", "gifts of merchandise having a retail value greater than $50", "rent bonuses" and "discounts". Those are examples, not a survey. They show that the form of a reward can decide the question: a board may treat a credit, a discount or a gift the same as cash. Whether your trade, your board or your state restricts a reward, and in what form, is a question for your licensing board and an attorney, asked before you offer anything.</li><li><strong>A reward is a connection, and connections are disclosed.</strong> The Endorsement Guides (16 CFR 255.5(a), read 10 December 2026) say a connection between an endorser and the seller that might affect the weight or credibility of the endorsement is disclosed, that it can include "the provision of free or discounted products" "regardless of whether the advertiser requires an endorsement in return", and that it needs disclosing when a significant minority of the audience does not understand or expect it. Section 255.1(d) makes an advertiser answerable "for failing to disclose unexpected material connections between themselves and their endorsers", and an example in 255.5 (example 11) says a blogger who receives a portion of each sale made through a link should disclose it, the nearest published case to a credit earned only when a referred person pays. The FTC’s questions and answers on the Guides (read 10 December 2026) give "getting a discount on a future purchase" as a benefit that calls for disclosure, and say a disclosure should be placed where people are not likely to miss it, and that one in the comments under a post is easily missed. The Guides define an endorsement as an "advertising, marketing, or promotional message" (255.0(b)); whether a customer’s word to a friend in private is one is a question for an attorney. IBR’s advice is simpler: tell everyone. The offer asks customers to say they get a credit, and you tell each new customer yourself.</li><li><strong>You answer for what is said for you.</strong> Two answers in the FTC’s questions and answers on the Guides bear on this. To a company whose social media program is run by a public relations firm, the page says "Your company is ultimately responsible for what others do on your behalf". To "What kind of monitoring program do we need?" it says advertisers need reasonable programs to train and monitor the people in their network. Both are about companies and their agents or paid endorsers, not about a small offer to customers. IBR’s reading for a small offer: tell customers what to say, and if you see a post about you that hides the credit, ask them to add it.</li><li><strong>The offer itself is advertising.</strong> The FTC’s advertising questions for small businesses (read 10 December 2026) say advertising must be truthful and non-deceptive and that advertisers must have evidence to back up their claims. Write only terms you will honor, and no claim about your work you cannot show.</li><li><strong>Reviews stay outside it.</strong> The FTC’s rule on consumer reviews and testimonials, 16 CFR 465.4 (read on the eCFR on 10 December 2026; its page said it was up to date as of 12/08/2026), reads: "It is an unfair or deceptive act or practice and a violation of this part for a business to provide compensation or other incentives in exchange for, or conditioned expressly or by implication on, the writing or creation of consumer reviews expressing a particular sentiment, whether positive or negative, regarding the product, service, or business that is the subject of the review." What those words reach is a question for an attorney, and IBR does not answer it: for example, whether a credit, a discount or a gift given for a review is "compensation or other incentives in exchange for" it when nobody is asked for a particular sentiment. The FTC’s press release of 14 August 2024 and its questions and answers (both read 10 December 2026) speak of incentives conditioned on a review’s sentiment, expressly or by implication, and the questions and answers say that failing to disclose any incentive for a review could violate the FTC Act. A "consumer review" in the rule is one published to a website or platform that receives and displays evaluations (465.1(d)). Google’s policy for reviews (read 10 December 2026), a company’s rule and not law, bars offering incentives in exchange for posting any review.</li><li><strong>The IBR house rule, stricter than the law: no incentive for a review or a testimonial.</strong> It is not a legal requirement. It is IBR’s house rule, and this guide does not present it as the law; whether the law asks the same of a review or a testimonial is for an attorney to say. The two texts IBR read are these. For a review, 16 CFR 465.4 is quoted in full above, with its words "compensation or other incentives in exchange for, or conditioned expressly or by implication on," a review "expressing a particular sentiment". For a testimonial, 16 CFR 255.5(a) (read on the eCFR on 10 December 2026) says a connection that "might materially affect the weight or credibility of the endorsement" and "is not reasonably expected by the audience" "must be disclosed clearly and conspicuously", and it lists "the provision of free or discounted products" among such connections. IBR does not say what either text reaches: whether an incentive you have in mind is allowed is a question for an attorney. <a href="../../academy/guides/collect-three-testimonials.html">Collect three testimonials</a> sets out the testimonial side. A referral credit is not a reward for a review or a testimonial, and it must never become one. Never tie a reward to a review, a testimonial, a quote, a rating, a star count or a post about you, and never ask for a review or a testimonial in the same message as the offer. That keeps the credit from being a reward for either. It does not remove the connection, which the next point is about. The referral credit itself stays what this guide teaches: a disclosed offer for a new customer who books and pays.</li><li><strong>A customer who earned a credit still has a connection to you.</strong> If they later review you, or you put their quote in your own material, such as a service sheet, the audience may not expect it. The FTC’s answer to a restaurant owner who invites family and friends to eat for free (questions and answers on the Guides, read 10 December 2026) is about what they post. Asked whether people who talk about their meals "on social media" should disclose it, it says that if you give free meals to people "and seek their endorsement," "they should disclose this fact because, again, it would be relevant to people reading those reviews", and that "Even if you didn’t specifically ask for an endorsement, people reading those social media messages" "would probably want to know that the meal was on the house". The answer names no review site. IBR reads a review by a customer who earned a credit the same way; that is IBR’s reading and not the page’s words, and an attorney should confirm it. A credit is like a discount, and 255.5(a) names "free or discounted products". The offer asks customers who post about you to say they get a credit; that covers a review a customer writes of their own accord, which the offer never asks for. IBR’s advice, as in <a href="../../academy/guides/collect-three-testimonials.html">Collect three testimonials</a>: leave out of your own material any quote from a customer who has earned a credit, used or not. If you want to use one anyway, which that guide does not suggest, state the connection and ask an attorney first. That is IBR’s advice, not a rule of law and not the IBR house rule above (no incentive for a review or a testimonial), which is about what you offer; this is about what you may quote.</li><li><strong>Ask for your number to be passed on, not a friend’s.</strong> The friend decides whether to contact you. A friend’s phone or email that they did not give you is not yours to collect, and <a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a> keeps only people who agreed to hear from you.</li></ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>At least three months of new customers, each with a note of how they heard of you. Without it, start the notes now and come back when you have a baseline.</li><li>The name of the board or office that licenses your trade, if any. If your trade needs no license, the city or county office that issued your business license.</li><li>An idea of what you could give for each new paying customer, and whether you could keep doing it for a year.</li><li>If you already pass customers to another business, read <a href="../../academy/guides/referral-arrangement.html">Set up a referral arrangement with a neighboring business</a>: that guide is about two businesses, and it assumes nothing is paid. This guide is about your own customers.</li></ul>
+<h2 id="steps">Steps</h2>
+<p><strong>Decide first.</strong></p>
+<p><em>How many new customers already come by recommendation?</em> Count them for the last three months. That is the number the offer must beat.</p>
+<p><em>What would count as this working, and what would make me stop?</em> Write both now, with a number and a date, such as "at least 6 new customers who name a customer in 3 months, or I end the offer with a month’s notice".</p>
+<p><strong>Then the offer.</strong></p>
+<ol><li><strong>Ask whether your trade or field restricts referral rewards,</strong> before you offer anything: your licensing board, or, if there is none, the office that issued your business license, and an attorney if either is unsure or your work touches a regulated field such as health care, insurance, real estate or lending. Ask about the form you plan, not only whether rewards are allowed: a board may treat a credit, a discount or a gift the same as cash. Write who answered, the date and what they said.</li><li><strong>Choose a small reward.</strong> A credit off the customer’s next job is usually simplest to record and to explain. That is a point about records, not about the rules: a board may count a credit or a discount as it counts cash, so choose the form only after the answer to step 1. Cash is a different thing to record and may raise a tax question; IBR opened no tax page, so ask an accountant before you pay cash.</li><li><strong>Decide what earns it: the new customer books and pays for a job.</strong> Not passing on a name, not a click, not a post. Decide the awkward cases now: the job is refunded or cancelled (no reward); two customers send the same person (the one the new customer names); someone refers themselves or their own household (no reward).</li><li><strong>Keep it apart from reviews and testimonials.</strong> Write the offer so that nothing about a review, a testimonial, a rating or a post appears in it, except, if you like, a line saying it has nothing to do with them. Send any request for a review separately, the same way to every customer, as <a href="../../academy/guides/ask-for-reviews.html">Ask for reviews and answer them</a> describes, and any request for a testimonial as <a href="../../academy/guides/collect-three-testimonials.html">Collect three testimonials</a> describes. Keeping the credit apart from a review or a testimonial does not end the connection: a customer who has earned a credit and writes a review, or whose quote you would use, has one still.</li><li><strong>Write the terms in plain words, in one paragraph:</strong> the reward, what earns it, any limit, how long the offer runs, that you will give notice of a change or an end, and that a credit already earned stays good on the terms it was earned under.</li><li><strong>Put the disclosure in the offer.</strong> Ask customers who mention you to say they get a credit, especially anywhere in public, and in the post itself, not in a comment under it.</li><li><strong>Tell each referred customer yourself</strong> when they book: who sent them, if they named someone, and that that customer gets a credit. Then treat them exactly as you treat anyone else: same price, same care, same reply time.</li><li><strong>Give customers your card or a message to forward.</strong> Do not ask them for a friend’s contact details, and do not contact anyone who has not contacted you.</li><li><strong>Record every referral and every reward the day it happens</strong> (the template), with "earned" and "used" kept apart: a credit is earned when the new customer’s job is paid, and used when the referrer next books.</li><li><strong>Look at it after three months.</strong> Count both periods the same way, then compare the customers who named a customer with your baseline, and the cost of the credits with the difference. Keep the offer, change it with notice, or end it with notice.</li></ol>
+<h2 id="worked-example">Worked example</h2>
+<div class="box example"><p class="box-title">Made-up example</p><p>Rosa’s Cleaning and Kofi’s bakery stall are invented, and so are the customers, the counts, the credit and the dates. The counts are not typical, and they are no expectation of what an offer will bring.</p></div>
+<p><strong>Rosa</strong> asks every new customer how they heard of her. In the 3 months before any offer, 4 new customers named a customer who had recommended her. She counts a new customer who named someone the same way in both periods, whether or not the job has been paid yet; the credits follow paid jobs only. Cleaning needs no state license where she works, so she asked her city’s business license office whether any rule limits a referral reward, and wrote down the date and the name of the person who answered: none they knew of. She writes what would count: at least 6 new customers who name a customer in the next 3 months, or she ends the offer with a month’s notice.</p>
+<p>Her offer, on the back of her card and in her thank-you message:</p>
+<blockquote><p>Know someone moving out? Pass on our number. When someone you send our way books and pays for a clean, we’ll take $15 off your next clean as a thank-you. One credit for each new customer, not for your own household, and none if the clean is refunded. It has nothing to do with reviews or testimonials. If you mention us to anyone, please say you get a credit for it, and if you post about us, say so in the post. The offer runs until June 30; we’ll give a month’s notice of any change, and credits you have already earned stay good.</p></blockquote>
+<p>When a referred customer books, she tells them: "Dana gets a $15 credit because you came through her. Nothing about your clean changes."</p>
+<p>After 3 months, 6 new customers named a customer. 5 of them booked and paid, so 5 credits were earned, $75 in all; 3 have been used. The sixth is booked for next month, so no credit is earned yet. The count meets what she wrote, so she keeps going. She does not read it as 6 customers brought by the offer: 4 came the same way before it, so, if the 3 months before were a fair guide, the most the offer can claim is about 2, which puts the $75 at about $37.50 for each customer it may have added. And 6 against 4 is too small a difference, over too short a time, to say the offer caused it. She runs it 3 more months on the same rule and counts again.</p>
+<p><strong>Kofi</strong> writes on each custom cake order how the customer heard of him. Two months is short of the three this guide asks for, but it is enough to decide not to start, because a no costs nothing and he counts again. In 2 months he took 5 cake orders, and 3 of those customers said a friend told them. He decides not to make an offer, for three reasons he writes down. Recommendations already bring most of his cake orders, so a reward would mostly pay for what happens anyway. His cakes are baked around the oven and his early mornings, which already limit his bread, so more orders are not what he needs. And most stall customers are strangers, so at a busy table he could not reliably record who sent whom. He looks again in 3 months, and if he ever wants an offer, he starts from step 1.</p>
+<p><strong>The same example, with one assumption changed.</strong> Suppose that in the 3 months before any offer, 6 new customers, not 4, named a customer who had recommended her. After the 3 months of the offer, 6 new customers name a customer again, and 5 of them book and pay, so $75 of credits are earned, as before. Her line, "at least 6 new customers who name a customer", is met. But 6 against 6 is no difference, so the most the offer can claim is about 0, and the $75 has paid for what would have happened anyway. She cannot say the offer failed from one short period either. The line is the problem: she set it at 6 as in the original, when the count from before was already 6. She rewrites the line for the next 3 months as more than 6, and runs it again, or ends it with a month’s notice. The difference: the same count, and a line that no longer proves anything.</p>
+<h2 id="exercise">Exercise</h2>
+<p>Count your new customers of the last three months and how many named someone who recommended you. Then write who you would ask about referral rewards in your trade, and what you would ask them. Last, draft your offer in one paragraph and read it three times: is the reward earned only by a paid job; does it say how people are told about the reward; does it mention reviews and testimonials only to say it has nothing to do with them? If your count shows most new customers already come by recommendation, write whether an offer is worth its cost at all.</p>
+<h2 id="common-mistakes-and-limits">Common mistakes and limits</h2>
+<ul><li><strong>Offering before asking.</strong> A trade, a board or a field may restrict referral rewards, and the answer comes first.</li><li><strong>A reward for a review, a testimonial, a rating or a post,</strong> or a request for a review or a testimonial in the same message as the offer.</li><li><strong>A hidden reward.</strong> A recommendation from someone who gets something, without saying so, can mislead the person hearing it.</li><li><strong>A reward for a name, not a paid job.</strong> It rewards passing on names.</li><li><strong>Asking customers for their friends’ phone numbers or emails.</strong></li><li><strong>Treating referred customers differently,</strong> in price, care or reply time.</li><li><strong>Reading "no tie to a review or a testimonial" as "no connection".</strong> A customer who has earned a credit, used or not, still has a connection to you when they review you or when you use their quote.</li><li><strong>Reading every referral as the offer’s result.</strong> Compare with the baseline; some would have come anyway.</li><li><strong>Changing or ending the offer without notice,</strong> or not honoring a credit already earned.</li><li><strong>This guide’s limits.</strong> It is general information for the United States and is not legal or tax advice. No attorney has read it. It names three federal examples and one state agency’s answer in one field, and it is no survey of any trade or state. The FTC’s pages may have changed since 10 December 2026.</li><li><strong>When the method does not fit.</strong> A business in a regulated field may be barred from rewards for referrals altogether, as the examples above show for health care paid by federal programs, mortgage lending and real estate in one state; IBR opened nothing on other fields, insurance among them, so ask. A business whose customers mostly come by recommendation already, or that cannot take more work, may gain little and pay for what would have happened anyway. A business that sells to other businesses may find that the customer’s company forbids its staff from accepting rewards. A business with mostly strangers, such as a stall, may not be able to record who sent whom.</li></ul>
+<h2 id="check-your-work">Check your work</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>You counted how many new customers came by recommendation before the offer, and wrote what would count as it working.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You asked your licensing board or license office, and an attorney if needed, and wrote who answered and when.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The reward is earned only by a booked and paid job.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The offer asks customers to say they get a credit, and you tell each referred customer yourself.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nothing in the offer is tied to a review, a testimonial, a rating or a post, and no request for a review or a testimonial travels with it.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You know that a customer who has earned a credit, used or not, still has a connection to you when they review you, and you leave out a quote from one, or state the connection and ask an attorney first.</span></label></li><li class="tick"><label><input type="checkbox"> <span>The terms fit in one paragraph and you would honor every word, including credits already earned.</span></label></li><li class="tick"><label><input type="checkbox"> <span>You never ask customers for a friend’s contact details.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Every referral and reward is recorded, and the three-month comparison has a date.</span></label></li></ul>
+<h2 id="template">Template</h2>
+<pre tabindex="0"><code>REFERRAL OFFER (your own; not legal advice)
+Who I asked whether my trade or field restricts referral rewards (name, office, date, what they said):
+New customers in the last 3 months (a new customer is someone who booked a job with me for the first time; count the same way each period):        of whom named a customer who recommended me (baseline):
+What would count as this working (a number and a date):           What would make me end it:
+Reward:
+Earned when: the new customer books and pays for a job
+Not earned when: the job is refunded or cancelled; the customer refers themselves or their household
+Two people send the same customer: the reward goes to the one the new customer names
+Limits:
+Runs until:                    Notice of a change or an end:          Credits already earned: stay good
+How people are told: the offer asks customers to say they get a credit (in a post, in the post itself, a review they write of their own accord included);
+  I tell each referred customer when they book
+Kept apart from reviews and testimonials (IBR house rule: no incentive for a review or a testimonial; stricter than the law): nothing in the offer about reviews, testimonials, ratings or posts; requests for either sent separately
+A customer who has earned a credit (used or not) who reviews me or whose quote I would use: IBR's advice is to leave the quote out; if I would use it, the connection is stated and I ask an attorney first
+
+REFERRAL RECORD
+Referred by (first name) | New customer (first name) | Booked and paid? | Credit earned (amount, date) | Used on
+
+THREE-MONTH LOOK (date: ________)
+Named a customer this period (counted as the baseline was):      Baseline:      Difference:
+Credits earned (number and total):      Credits used:
+Keep / change with notice / end with notice, and why:</code></pre>
+<h2 id="outside-figures-this-guide-uses">Outside figures this guide uses</h2>
+<div class="table" tabindex="0" role="region" aria-label="Outside figures this guide uses, table, scrolls sideways if wide"><table><thead><tr><th scope="col">Item</th><th scope="col">Figure or rule</th><th scope="col">Read</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">The rule on consumer reviews and testimonials</th><td>In effect from 21 October 2024; the questions and answers speak of an incentive conditioned on a review’s sentiment, stated or implied; 16 CFR 465.4 is quoted in full in the guide</td><td>10 December 2026 (page published 8 November 2024, last modified 1 May 2025; copy stored 9 December 2026, 05:53 UTC)</td><td><a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers" rel="noopener" class="out">FTC: questions and answers on the rule</a></td></tr><tr><th scope="row">Texas rule on referrals by license holders</th><td>"Valuable consideration" includes money, gifts of merchandise with a retail value greater than $50, rent bonuses and discounts; the commission’s answers add that a credit or bonus toward rent is not allowed as a reward for a referral</td><td>10 December 2026 (22 Tex. Admin. Code 535.20(a), last amended effective 11 June 2023, copy stored 9 December 2026, 15:19 UTC; the commission’s answers, on pages node/470 and node/471, copies stored 29 November and 4 December 2026; Sources says which answer is relied on and how to find it)</td><td><a href="https://www.law.cornell.edu/regulations/texas/22-Tex-Admin-Code-SS-535-20" rel="noopener" class="out">Legal Information Institute: 22 TAC 535.20</a></td></tr></tbody></table></div>
+<h2 id="sources-and-references">Sources and references</h2>
+<p>All opened through a fetch tool on 10 December 2026, which returns a copy stored earlier and answers questions about it; the time of the copy is given where the tool gave one. Where a sentence is in quotation marks it is the tool’s report of the page’s words.</p>
+<ul><li><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking" rel="noopener" class="out">FTC: Endorsement Guides, what people are asking</a> (a connection people would not expect is disclosed clearly and conspicuously; a discount on a future purchase calls for a disclosure; placement, and a disclosure in comments is easily missed; the two answers on responsibility, to a public relations firm’s client and to "What kind of monitoring program do we need?"; a restaurant that gave free meals; the page has no question on referral programs; published 7 September 2017, last modified 15 July 2025; read in full, 111,518 characters in two parts, on 9 December 2026 (copy stored 14:49 UTC), and read again to 100,000 of 111,402 characters on 10 December 2026 (copy stored 01:18 UTC))</li><li><a href="https://www.law.cornell.edu/cfr/text/16/255.5" rel="noopener" class="out">16 CFR 255.0, 255.1 and 255.5, the Endorsement Guides, Legal Information Institute</a> (the definition of an endorsement; advertiser liability for unexpected material connections; material connections, "the provision of free or discounted products", the audience that does not expect them, and example 11; the pages show no date; copies stored 9 December 2026, 23:13 UTC, 7 December 2026, 22:35 UTC and 8 December 2026, 19:40 UTC)</li><li><a href="https://www.law.cornell.edu/cfr/text/16/465.4" rel="noopener" class="out">16 CFR 465.1 and 465.4, the rule on consumer reviews and testimonials, Legal Information Institute</a> (the definition of a consumer review; compensation in exchange for or conditioned on a review’s sentiment; the pages show no date; copies stored 6 December 2026, 05:29 UTC and 10 December 2026, 01:50 UTC)</li><li><a href="https://www.ecfr.gov/current/title-16/section-465.4" rel="noopener" class="out">16 CFR 465.4, buying positive or negative consumer reviews, eCFR</a> (the section’s text as the fetch tool returned it, in four pieces under the title "§ 465.4 Buying positive or negative consumer reviews.", which together are the one sentence quoted in full above; "Displaying title 16, up to date as of 12/08/2026."; the tool gave no time for its copy; read 10 December 2026)</li><li><a href="https://www.ecfr.gov/current/title-16/section-465.1" rel="noopener" class="out">16 CFR 465.1, definitions, eCFR</a> (paragraph (d), "consumer review": the tool returned the definition in five pieces; "up to date as of 12/08/2026"; the tool gave no time for its copy; read 10 December 2026)</li><li><a href="https://www.ecfr.gov/current/title-16/section-255.5" rel="noopener" class="out">16 CFR 255.5, disclosure of material connections, eCFR</a> (paragraph (a): the tool would not print the paragraph whole and returned it in pieces; the strings GR3 quotes were each returned in a piece or confirmed by the tool as present, which is weaker than a piece; "up to date as of 12/08/2026", last amended 11/18/2026; the tool gave no time for its copy; read 10 December 2026)</li><li><a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials" rel="noopener" class="out">FTC: press release on the final rule banning fake reviews and testimonials, 14 August 2024</a> (incentives conditioned on a review’s sentiment, expressly or implicitly; last modified 20 August 2024; copy stored 9 December 2026, 17:28 UTC)</li><li><a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers" rel="noopener" class="out">FTC: consumer reviews and testimonials rule, questions and answers</a> (no incentive may depend on a review’s sentiment; failing to disclose an incentive could violate the FTC Act; the page does not address referral programs; copy stored 9 December 2026, 05:53 UTC)</li><li><a href="https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business" rel="noopener" class="out">FTC: advertising FAQ’s, a guide for small business</a> (advertising must be truthful and non-deceptive, with evidence for claims; last modified 14 April 2026; copy stored 9 December 2026, 14:18 UTC)</li><li><a href="https://support.google.com/contributionpolicy/answer/7400114" rel="noopener" class="out">Google: prohibited and restricted content for reviews</a> (no incentives in exchange for posting any review; no selective asking for positive reviews; no date shown; copy stored 9 December 2026, 13:23 UTC)</li><li><a href="https://www.oig.hhs.gov/compliance/physician-education/fraud-abuse-laws/" rel="noopener" class="out">HHS Office of Inspector General: fraud and abuse laws</a> (the Anti-Kickback Statute and what remuneration includes; published 1 September 2021, modified 5 October 2021; copy stored 8 December 2026, 23:45 UTC)</li><li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1024/14/" rel="noopener" class="out">CFPB: 12 CFR 1024.14, prohibition against kickbacks and unearned fees</a> (paragraph (b), no referral fees for settlement services on federally related mortgage loans; the page calls it the current regulation and shows no date; copy stored 9 December 2026, 17:23 UTC)</li><li><a href="https://www.trec.texas.gov/node/471" rel="noopener" class="out">Texas Real Estate Commission: questions and answers, page node/471</a> (the answer GR3 relies on for cash, to the question "Can a license holder offer or pay cash to an unlicensed person for referring a potential lessee or buyer?": "No. The person who made the referral and received cash would be considered an unlicensed person" engaged in the business of real estate brokerage, citing TRELA 1101.351(a); one state, one field; no date; the page’s title is the question on a $50 gift card; the tool’s text held the cash answer as one entry in a list of questions, after one on a gift giveaway and before one on a cruise drawing, and did not hold the page’s own question as an entry; read in two parts; copy stored 4 December 2026, 18:05 UTC; read again 10 December 2026 with the same result)</li><li><a href="https://www.trec.texas.gov/node/470" rel="noopener" class="out">Texas Real Estate Commission: questions and answers, page node/470</a> (the answer GR3 relies on for a gift card, to the question "Can a license holder offer to give a $50 gift card to an unlicensed person for referring a potential lessee or buyer?": merchandise of $50 or less is not valuable consideration, a bank gift card convertible to cash is not permissible, and "Any amount of cash or a credit or bonus toward rent owed is also not allowed as a reward for a referral", citing Rule 535.20(a); no date; the page’s title is the question on cash; the tool’s text held the gift-card answer as one entry in a list and did not hold the page’s own question as an entry; read in two parts, 120,000 characters in all, and neither part held the page’s own entry; copy stored 29 November 2026, 04:43 UTC; read again 10 December 2026 with the same result). The titles and the answers the tool found on the two pages do not match, so each answer here is the one found in the page’s text. <strong>How to find each answer:</strong> open node/471 and use the browser’s find command for "offer or pay cash", and open node/470 and find "$50 gift card". A reader who follows the titles would try the other page first, and if the answer is not on the page you open, try the other. Each page’s list is the same list without the page’s own question (node/470’s has no cash entry, and node/471’s has no gift-card entry), so each page may well show its own answer in a part the tool’s text did not hold; IBR could not confirm that. A person with a browser must still confirm whether node/470 shows the cash answer and node/471 the gift-card answer as their own; if so, each answer should be cited to the page that shows it as its own, and this finding aid dropped</li><li><a href="https://www.law.cornell.edu/regulations/texas/22-Tex-Admin-Code-SS-535-20" rel="noopener" class="out">Texas: 22 Tex. Admin. Code 535.20, Legal Information Institute</a> (paragraph (a), what counts as valuable consideration; last amended effective 11 June 2023; copy stored 9 December 2026, 15:19 UTC)</li><li>The lessons <a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a>, <a href="../../academy/lessons/working-with-other-people.html">Working with other people</a> and <a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a></li></ul>
+<p>The offer wording, the baseline and the three-month comparison, the advice to tell everyone and the advice to prefer a credit to cash are IBR’s own reasoning. IBR read 16 CFR 255.0(b), 255.1(d), 255.5, 465.1(d) and 465.4 and did not read the rest of the Endorsement Guides (16 CFR Part 255) or of the review rule (16 CFR Part 465), the Anti-Kickback Statute or RESPA themselves, any licensing board’s page other than the one named, any state’s law other than that board’s rule 535.20, or any tax authority’s page on referral rewards.</p>
+<h2 id="if-you-want-help">If you want help</h2>
+<p>Before you offer anything, ask your licensing board or license office, and an attorney if your work touches a regulated field. If you would rather have the offer’s card printed or the record set up in a spreadsheet for you, work of that kind is offered among others by Impact Business Solutions. Nothing in this guide depends on it, and the paragraph and the record are yours to write without it.</p>
+
+    </article>
+    <aside class="side" aria-label="About this page">
+<section class="panel"><h2>At a glance</h2><dl><dt>Form</dt><dd>Applied</dd><dt>Reading time</dt><dd>About 49 minutes to read</dd><dt>Time for the work</dt><dd>About 1 hour to check and write, then about 2 minutes a referral and 15 minutes every three months</dd><dt>Cost</dt><dd>Free to set up. The reward is whatever you choose to give</dd><dt>Level</dt><dd>Growing</dd><dt>Objectives</dt><dd>Get found and win customers</dd><dt>Where it applies</dt><dd>United States: federal, state and local rules</dd><dt>Outside figures last checked</dt><dd>10 December 2026</dd></dl></section>
+<section class="panel"><h2>Where this applies</h2><p>The method applies anywhere. Federal: the FTC Act’s rule that advertising be truthful, the FTC’s Endorsement Guides, and its answers to questions about them, on disclosing a connection such as a discount on a future purchase, and its rule on consumer reviews and testimonials (16 CFR 465.4, quoted in full below), which bars compensation or other incentives in exchange for, or conditioned on, a review expressing a particular sentiment; in some fields federal law bars payment for referrals, such as federal health care programs (the Anti-Kickback Statute) and settlement services on federally related mortgage loans (RESPA). State: licensing laws and boards can restrict or bar paying for referrals in particular trades and professions, and consumer-protection laws apply; IBR read one state agency’s page and has not surveyed the rest. Local: a city or county may license a trade; IBR opened none. Google’s review policy is a company’s rule, not law. Other countries differ. This is not legal advice.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#the-ideas-underneath">The ideas underneath</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#steps">Steps</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#exercise">Exercise</a></li><li><a href="#common-mistakes-and-limits">Common mistakes and limits</a></li><li><a href="#check-your-work">Check your work</a></li><li><a href="#template">Template</a></li><li><a href="#outside-figures-this-guide-uses">Outside figures this guide uses</a></li><li><a href="#sources-and-references">Sources and references</a></li><li><a href="#if-you-want-help">If you want help</a></li></ol></nav>
+<section class="panel"><h2>The ideas behind it</h2><ul><li><a href="../../academy/lessons/working-with-other-people.html">Working with other people: what you ask, reward and check</a></li><li><a href="../../academy/lessons/customers-and-markets.html">Customers, markets and demand</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Measuring, improving, and where technology fits</a></li></ul></section>
+<section class="panel"><h2>Related learning</h2><ul><li><a href="../../academy/guides/referral-arrangement.html">Set up a referral arrangement with a neighboring business</a></li><li><a href="../../academy/guides/ask-for-reviews.html">Ask for reviews and answer them</a></li><li><a href="../../academy/guides/customer-contact-list.html">A simple contact list of every customer</a></li><li><a href="../../academy/guides/collect-three-testimonials.html">Collect three testimonials</a></li><li><a href="../../academy/guides/claim-your-local-listing.html">Claim and fill in your local business listing</a></li></ul></section>
+<section class="panel"><h2>Resources</h2><ul><li><a href="../../library/index.html#referral-offer">Referral offer, record and three-month look</a> <small>v1.2</small></li></ul></section>
+
+
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">Where this came from</h2><dl><dt>Adapted from</dt><dd>The Impact Business Network Academy’s draft material, as published on 5 December 2026</dd><dt>What has and has not been checked</dt><dd>Revised on 10 December 2026 by an AI agent from the original Academy guide (drafted 4 December 2026), and revised again on 10 December 2026 by an AI agent after an AI review. Every outside page named below was opened through a fetch tool on 10 December 2026, the texts of 16 CFR 255.0, 255.1, 255.5, 465.1 and 465.4 and of the Texas rule on referrals among them; the tool returns a copy stored earlier and answers questions about it, and the time of each copy is given where the tool gave one. IBR opened one state agency’s pages and one of its rules on referral payments in one licensed field (real estate in Texas) and no other state’s law, no other licensing board’s page and no tax authority’s page on referral rewards. The offer wording, the record and the three-month comparison are IBR’s own and were not walked through with any business or customer. A third revision on 10 December 2026, by an AI agent after an AI re-check of the second, changed the advice on a quote from a customer who has earned a credit (leave it out, as the testimonial guide says), the place where the FTC’s restaurant answer is quoted (it is about posts, and IBR’s reading for reviews is said to be IBR’s), the way the two Texas answers are cited (by their questions, with both pages named), and the house rule, which now covers testimonials as well as reviews; the agent opened the FTC’s questions and answers on the Guides and both Texas pages again on that day. IBR could not tell from its tool which Texas page shows which answer as its own, and no person has opened the two pages in a browser to confirm it. A fourth revision on 10 December 2026, by an AI agent after an AI re-check of the third, changed the label on the house rule where the advice on a credit holder’s quote refers back to it, what that advice says it shares with the testimonial guide, the reason given for why the house rule is not a legal requirement (it now says what 16 CFR 465.4 and 255.5(a) each say, from the eCFR on that day), and how much of the first Texas page the tool read; the agent opened 16 CFR 465.4 and 255.5 and both Texas pages again on that day. A fifth revision on 10 December 2026, by an AI agent after an AI re-check of the fourth, changed the sentences on the rule on consumer reviews: 16 CFR 465.4 is now quoted in full, the sentence that said it bars only compensation conditioned on a review’s sentiment, and the one that said neither text bars every incentive, are gone, and what 16 CFR 465.4 and 255.5(a) reach is put to an attorney as a question and not read by IBR; the house rule is still IBR’s own and is not presented as the law. The eCFR pages for 16 CFR 465.1, 465.4 and 255.5 are now in the sources, and the agent opened them, and the FTC’s press release and its questions and answers on the rule, again on that day through a fetch tool, which returns a copy stored earlier, so no page was seen by IBR itself. No person has reviewed this guide, and no attorney has read it, including its reading of the FTC’s rules and pages, its sentences on referral payments in licensed trades and regulated fields, and its advice on telling people about the reward. Because it reads federal rules, an attorney must read it before any learner sees it. The examples are made up. Revision r6, 12 December 2026, by an AI agent so that the revision matches the text, which had been changed after r5 without a new revision: on 11 December 2026, a second version of the worked example with one assumption changed was added. Nothing else was changed in this revision. No person has reviewed this guide, r6 included. Revision r7, 12 December 2026, by an AI agent after an AI review of the text added on 11 December 2026 (an AI review, not a review by a person): the changed-assumption variation says both assumptions. Nothing else was changed in this revision. No person has reviewed this guide, r7 included.</dd><dt>IBR revision</dt><dd>r7, 12 December 2026</dd><dt>IBR status</dt><dd>IBR revision. No human or professional review</dd><dt>Original reference</dt><dd>GR3</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">The Impact family</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Professional services: systems built and delivered for you.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automation and AI workflows. Its automation services are in development.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>You are here. Education and research.</span></a>
+    </div>
+    <p class="contact" id="contact">Contact: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revision r7, prepared 12 December 2026. Early edition · under review. Early edition: under review, corrections in progress.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>
