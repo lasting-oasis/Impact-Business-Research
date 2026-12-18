@@ -1,5 +1,5 @@
 # Impact Business Research
-The public presentation is a Python-built static site. It uses the division paths and build entry convention of the full platform. This edition offers the home page with its four-stage interactive figure and the early edition of the learning material in every division, carried as renderer outputs under `src/publications/`. The learning pages are marked as an early edition under review. All assets are local.
+The public presentation is a Python-built static site. It uses the division paths and build entry convention of the full platform. This edition offers the home page with its four-stage interactive figure and the early edition of the learning material in every division, carried as renderer outputs under `src/publications/`. The learning pages are marked as an early edition under review. A machine-translated Spanish copy, not yet reviewed by a person, is carried under `es/`. All assets are local.
 
 ## Build and verify
 From a clean checkout using Python 3.9 or newer, choose a new directory outside the repository.

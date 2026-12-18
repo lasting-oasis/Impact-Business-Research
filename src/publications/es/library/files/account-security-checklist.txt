@@ -1,0 +1,22 @@
+ACCOUNT SECURITY CHECKLIST                         Date: __________
+
+Account         | Password in manager | Two-step on (type) | Printed codes (where) | Who else has a login
+Email           |                     |                    |                       |
+Bank            |                     |                    |                       |
+Card payments   |                     |                    |                       |
+Books / payroll |                     |                    |                       |
+Domain / site   |                     |                    |                       |
+Social media    |                     |                    |                       |
+Other:          |                     |                    |                       |
+
+IF I LOSE MY PHONE TONIGHT
+Email:  I would use ______________________   It is kept at ______________________
+Bank:   I would use ______________________   It is kept at ______________________
+Card payments: I would use ________________   It is kept at ______________________
+Second method set up on (another device or a key): ____________________________
+Who else could help me back in, if anyone: ___________________________________
+Where the printed codes are (the place, never the codes): ______________________
+
+MY COUNT                                  Date: __________
+Accounts I have: ____    With two-step sign-in on: ____
+Look again on: __________   Then: accounts ____   with two-step on ____

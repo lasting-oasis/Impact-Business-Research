@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Recordatorios de citas · Impact Business Research</title>
+<meta name="description" content="Envíe a cada cliente un recordatorio breve antes de su cita, a mano y solo por un canal que haya aceptado, lleve un registro del consentimiento y de las solicitudes de no recibir más mensajes, y averigüe qué cambia, legal y prácticamente, antes de enviar cualquier recordatorio de forma automática. Se necesita un abogado o abogada antes de cualquier envío automático.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/appointment-reminders.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-ai">IA y automatización</a> <span aria-hidden="true">›</span> <span aria-current="page">Recordatorios de citas</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Guía de automatización</span><span class="tag">IA y automatización</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Recordatorios de citas</h1>
+    <p class="phead-sum">Envíe a cada cliente un recordatorio breve antes de su cita, a mano y solo por un canal que haya aceptado, lleve un registro del consentimiento y de las solicitudes de no recibir más mensajes, y averigüe qué cambia, legal y prácticamente, antes de enviar cualquier recordatorio de forma automática. Se necesita un abogado o abogada antes de cualquier envío automático.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Enviar un recordatorio fijo a cada cliente el día antes de su cita, a mano, por el canal que aceptó; llevar un registro de contacto que muestre a qué accedió cada persona y qué le pidió que dejara de hacer; atender usted mismo o misma cada respuesta; y decidir, con criterios, si vale la pena considerar una versión automática. También sabrá qué cambia cuando los recordatorios se vuelven automáticos y qué preguntas llevar a un abogado o abogada.</p>
+<div class="box caution"><p class="box-title">No es asesoría legal. Se necesita un abogado o abogada antes de cualquier envío automático.</p><p>Los puntos legales que siguen son la lectura que IBR hace de fuentes públicas, leídas el 6 de diciembre de 2026, y no han sido verificados por un abogado o abogada. Las reglas sobre llamadas y textos automáticos están cambiando y se aplican de forma distinta de un estado a otro. No active ningún recordatorio, texto o correo electrónico automático hasta que un abogado o abogada, y el servicio que lo enviaría, hayan confirmado qué se aplica a su negocio y a sus clientes. Si usted es un proveedor de atención de la salud, vea la sección sobre proveedores más abajo.</p></div>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Un recordatorio ayuda al cliente que se olvidó y le ahorra a usted un viaje en vano. Un recordatorio equivocado hace lo contrario: dice el día equivocado, llega a alguien que le pidió que parara o se envía a cien personas a la vez. Hacerlo a mano primero cuesta unos minutos al día, y produce lo que cualquier decisión posterior necesita: cuántos recordatorios envía realmente, cuántas respuestas requieren su atención, cuántos clientes no le han dicho cómo contactarlos.</p>
+<p>La lección <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a> explica por qué un paso funciona a mano antes de automatizarse, y da las cuatro condiciones que esta guía aplica: frecuente, bien definido, fácil de verificar y de bajo daño. Un recordatorio que llega a muchos clientes sin que una persona lo revise tiene un costo de error mayor que una tarea que solo toca sus propios registros. La lección <a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a> importa aquí en un aspecto: una herramienta de IA puede redactar el texto, pero un recordatorio que sale sin que una persona intervenga cada vez es automatización, no redacción, y nada en esa lección lo hace más seguro.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Un recordatorio trata de algo que el cliente ya reservó.</strong> Es información, no publicidad. Manténgalo así: sin precios, ofertas, enlaces ni "ya que estamos". Añadir una promoción puede cambiar el tipo de mensaje que es legalmente.</li><li><strong>Para el método manual que enseña esta guía, IBR recomienda preguntar a cada cliente qué canales de comunicación acepta usar, registrar sus preferencias y respetar las solicitudes posteriores de no recibir más mensajes.</strong> Esta es una práctica recomendada conservadora, no una declaración de requisitos legales universales. Si dar un número al reservar cuenta como aceptación de textos automáticos sobre esa reserva es una cuestión legal: la FCC ha tratado desde hace tiempo un número dado a sabiendas como permiso para llamar a ese número, dentro de límites que un abogado o abogada puede explicar. La práctica recomendada no se apoya en esa lectura. El método manual de aquí pregunta a cada cliente y anota la respuesta: texto, correo electrónico, llamada, o más de uno.</li><li><strong>Las solicitudes de no recibir más mensajes son específicas, y prevalecen.</strong> "No me envíe más textos" detiene los textos. "No me llame más" detiene las llamadas. "No me contacte" detiene todo. Si tiene dudas, trátelo como todo. Anote exactamente qué se dijo, y la fecha. Esa lectura de un canal frente a otro es de IBR, y si una persona que detuvo un canal puede ser contactada por otro es una pregunta para un abogado o abogada.</li><li><strong>Manual y automático son cosas distintas.</strong> Escribir un recordatorio y enviarlo usted mismo es el método de esta guía. Un sistema que envía según un horario, a todas las personas con cita, sin importar lo que usted haya verificado, es automatización, y traslada un error de un cliente a todos.</li><li><strong>La herramienta no conoce sus promesas.</strong> El software de reservas envía lo que se configuró para enviar. No lee sus registros de contacto ni su lista de personas que pidieron no ser contactadas, a menos que usted lo incorpore y lo pruebe.</li><li><strong>Lo mínimo necesario.</strong> Un recordatorio necesita el negocio, el día, la franja de horas y cómo cambiarlo. No necesita el motivo de la visita, nada privado, ni ningún código.</li></ul>
+<h3 id="the-rules-in-three-levels">Las reglas, en tres niveles</h3>
+<p><strong>Federal (Estados Unidos).</strong> Las reglas de la FCC bajo la Telephone Consumer Protection Act abarcan las llamadas y los textos hechos con un sistema de marcado telefónico automático, o con una voz artificial o pregrabada. Según la lectura que IBR hace del texto de 47 CFR 64.1200 (leído el 6 de diciembre de 2026 a través de un sitio de información legal, cuya copia puede estar desfasada respecto de la oficial), una llamada o texto de ese tipo a un número inalámbrico necesita el consentimiento expreso previo de la persona llamada cuando es informativo, y el consentimiento expreso previo por escrito cuando es publicitario o de telemercadeo. Una alerta de un despacho de abogados de octubre de 2026 enumera los recordatorios de citas entre los mensajes informativos. Si una herramienta en particular o un mensaje que usted escribe cuenta como "automático" es una pregunta para un abogado o abogada.</p>
+<p>La cancelación del consentimiento cambió de nuevo en una regla que la FCC adoptó el 30 de septiembre de 2026 y publicó en el Federal Register el 26 de octubre de 2026, para entrar en vigor 30 días después. Resúmenes de despachos de abogados sitúan la fecha en el 25 de noviembre de 2026. Según la lectura que IBR hace del texto publicado y de esos resúmenes:</p>
+<ul><li>quien envía puede indicar una o más formas exclusivas de cancelar (una opción hablada o de pulsar una tecla en una llamada automática, una palabra estándar en la respuesta a un texto, o un sitio web o un número de teléfono que designe), si las informa con claridad. Quien envía y no designa ninguna debe respetar cualquier solicitud razonable de detener los mensajes;</li><li>las palabras estándar son "stop", "quit", "end", "revoke", "opt out", "cancel" y "unsubscribe". Quien envía puede informar una de ellas, pero debe reconocerlas todas;</li><li>las solicitudes deben atenderse en un plazo razonable, no más de diez días hábiles después de recibirlas;</li><li>en las llamadas y textos informativos, quien envía puede tratar la cancelación como si abarcara solo esa categoría (por ejemplo, los recordatorios de pago pero no los recordatorios de citas). En la publicidad o el telemercadeo, la cancelación abarca todos los mensajes futuros de ese tipo de quien envía;</li><li>la FCC ha pedido comentarios, en un aviso aparte, sobre otros cambios, entre ellos un plazo más corto y la prohibición de los textos que no permiten respuestas. El resumen de un despacho de abogados da el 25 de noviembre de 2026 como la fecha límite para los comentarios. Estas son propuestas, no reglas.</li></ul>
+<p>El correo electrónico tiene sus propias reglas federales. La FTC dice que un mensaje cuyo propósito principal es confirmar o llevar a cabo una transacción que el cliente aceptó se trata de manera distinta a un mensaje comercial, que cuando un correo contiene ambos tipos de contenido, decide su propósito principal, y que estas categorías se leen de forma estricta. El correo comercial debe respetar una cancelación en 10 días hábiles.</p>
+<p><strong>Estatal (Estados Unidos).</strong> Algunos estados tienen sus propias leyes de telemercadeo o de mensajes de texto, a veces llamadas leyes "mini-TCPA". Fuentes secundarias leídas el 6 de diciembre de 2026 nombran a Florida (promulgada en 2021), Oklahoma y Washington (2022), Nueva York (una ley de no llamar modificada, 2023) y Texas (una enmienda de 2025 que extiende su ley de solicitación telefónica al mercadeo por texto). Están formuladas en torno al telemercadeo y la solicitación. IBR no pudo saber a partir de esas fuentes si cada una abarca un recordatorio sencillo, ni cuándo. Eso depende del estado y de si el mensaje contiene algo promocional. También pueden aplicarse leyes estatales de privacidad de la salud. IBR no ha examinado los estados: pregunte a un abogado o abogada por cada estado donde vivan sus clientes.</p>
+<p><strong>Local (Estados Unidos).</strong> IBR no conoce ninguna regla de ciudad o condado sobre recordatorios de citas. No pudo revisar todas las localidades, así que pregunte al abogado o abogada si su propia ciudad o condado tiene algo sobre el contacto con clientes.</p>
+<h3 id="if-you-are-a-health-care-provider">Si usted es un proveedor de atención de la salud</h3>
+<p>Los proveedores de atención de la salud, y los negocios que manejan información de salud para ellos, tienen reglas de privacidad adicionales. En el nivel federal son HIPAA y sus reglas, y las reglas de la FCC dan un trato aparte a ciertos mensajes de atención de la salud. Algunos estados añaden reglas propias. HHS dice que una comunicación hecha para el tratamiento de una persona no es "mercadeo" bajo HIPAA, lo que significa que un recordatorio sobre un tratamiento puede tratarse de manera distinta a un anuncio, pero si lo es, y qué puede decir y cómo debe enviarse, depende de hechos que esta guía no puede juzgar. Esta guía no enseña estas reglas. No aplique la guía a pacientes sin antes consultar a un abogado o abogada de privacidad de la salud o a un profesional de cumplimiento, y no ponga el motivo de una visita en un recordatorio.</p>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Sus citas están en un solo calendario, no repartidas entre una agenda de papel y un teléfono.</li><li><strong>De cada cliente ha anotado cómo aceptó ser contactado</strong> al reservar: texto, correo electrónico, una llamada, o más de uno. Si no lo sabe, pregúntelo cuando confirme la reserva. Si no se acordó ningún canal, no hay recordatorio por ese canal.</li><li>Conoce su texto sobre cancelaciones, si lo tiene. No invente un cargo en un recordatorio.</li><li>Usted no es un proveedor de atención de la salud, o ya consultó antes a un profesional.</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Escriba un recordatorio y una respuesta de reprogramación</strong> (plantilla más abajo). Cada uno nombra el negocio, el día y la franja de horas, y cómo cambiarlo. Sin precios, ofertas ni enlaces.</li><li><strong>Guarde solo lo que necesita un recordatorio</strong> en un registro de contacto: nombre de pila, teléfono o correo electrónico, los canales que aceptó, la hora de la cita y la ciudad o la calle. Sin códigos de portón o de alarma, notas de salud, ni nada sobre quién está en casa. Si además lleva la lista de clientes en <a href="../../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de cada cliente</a>, la misma suspensión estaría en dos lugares. Consejo de IBR: anote cada suspensión primero en la pestaña No contactar de esa lista y cópiela en la celda Excluido de este registro el mismo día. Este registro guarda a qué accedió cada persona, con la fecha y sus palabras; la pestaña guarda las suspensiones. Si lleva solo este registro, su celda Excluido es la principal.</li><li><strong>Pida el consentimiento cuando el cliente reserve,</strong> con palabras sencillas: "¿Puedo enviarle un texto de recordatorio el día antes?" Anote su respuesta y la fecha. Si dice que no, pregunte qué prefiere.</li><li><strong>Cada tarde, abra el calendario de mañana.</strong> Para cada cliente, lea el registro de contacto: ¿qué canal aceptó, y le ha pedido que deje de usar alguno? Envíe solo por un canal que haya aceptado y no haya suspendido. Si no hay ninguno, omita el recordatorio.</li><li><strong>Envíe a mano,</strong> completando los espacios en blanco, durante su horario de trabajo, y marque cada uno en el registro diario. Hágalo durante al menos dos semanas. Eso prueba el texto y muestra cuántas respuestas requieren su atención.</li><li><strong>Atienda usted mismo o misma cada respuesta.</strong> Una reprogramación, una pregunta o una queja nunca se responde con una plantilla. Primero mueva la cita en el calendario, luego responda, por un canal que el cliente haya aceptado y no haya suspendido.</li><li><strong>Anote las solicitudes de no recibir más mensajes exactamente como se dijeron,</strong> con la fecha. Si alguien responde con una de las palabras estándar, o con algo que suene a detener, suspenda ese canal de inmediato y no espere diez días. Anote qué pidió que dejara de hacer: texto, correo electrónico o llamada. Si no está seguro de a cuál se refería, anote todos y trátelo como todo contacto. La regla manual de IBR es no enviar nada de vuelta por ese canal. La regla federal permite un texto que solo confirme la cancelación, sin mercadeo, y presume aceptable el que se envíe en un plazo de cinco minutos; un servicio automático puede enviar uno, lo cual es una pregunta para el abogado o abogada.</li><li><strong>Si un recordatorio falla</strong> (un correo rebotado, un texto no entregado), no siga reenviando. Use otro canal solo si el cliente lo aceptó.</li><li><strong>Lleve un recuento de dos semanas:</strong> recordatorios enviados, recordatorios omitidos y por qué (no se acordó canal, o el cliente pidió no ser contactado), solicitudes de reprogramación, cancelaciones de consentimiento, recordatorios con una hora equivocada y citas perdidas.</li><li><strong>Luego decida si vale la pena considerar lo automático,</strong> con los criterios de abajo.</li></ol>
+<h3 id="deciding-whether-to-automate">Cómo decidir si automatizar</h3>
+<p>Puntúe la tarea con el método de <a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a>. Un recordatorio puede cumplir las dos primeras condiciones (frecuente, bien definido). Es menos obvio que sea fácil de verificar, y su daño no es bajo. Use la tabla.</p>
+<div class="table" tabindex="0" role="region" aria-label="Decidir si automatizar, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Forma de enviar</th><th scope="col">Lo que necesita antes de empezar</th><th scope="col">Riesgo principal</th><th scope="col">Quién verifica</th></tr></thead><tbody><tr><th scope="row">A mano (el método de esta guía)</th><td>Un calendario, un registro de contacto, de 5 a 10 minutos al día</td><td>Un recordatorio omitido o tardío</td><td>Usted, cada tarde</td></tr><tr><th scope="row">Correo electrónico automático desde un calendario o una herramienta de reservas</th><td>Cada cliente con cita ha aceptado el correo electrónico; usted ha probado qué envía y cuándo; puede apagarlo; un abogado o abogada ha dicho que el texto y sus registros de consentimiento bastan</td><td>Llega a todas las personas con cita, incluido un cliente que pidió no recibir más mensajes; un solo ajuste equivocado se repite para todos</td><td>Usted, cada vez que alguien reserva y cada vez que alguien pide no recibir más mensajes</td></tr><tr><th scope="row">Texto automático desde un servicio de mensajes de texto</th><td>Todo lo anterior, más un servicio que registre y respete las solicitudes de no recibir más mensajes en la forma que la regla exige; las reglas propias del servicio para el registro ante los operadores</td><td>Textos automáticos no deseados, con consecuencias legales además de prácticas</td><td>Usted y el servicio; y un abogado o abogada antes del primer mensaje</td></tr></tbody></table></div>
+<p>Si no puede marcar cada punto de "Lo que necesita antes de empezar" en una fila, use la fila de arriba. "Quedarse con el método manual" es un buen resultado.</p>
+<p><strong>Ejemplo de producto, tomado de páginas de ayuda y no recorrido.</strong> Las páginas de ayuda de Google, leídas el 6 de diciembre de 2026, dicen que una cuenta personal de Google puede crear una página de reservas de citas, enumeran los recordatorios automáticos por correo electrónico como una función de ciertos planes de pago, y dicen que el texto del correo de recordatorio no se puede editar, con hasta cinco recordatorios por horario. IBR no probó nada de eso. Si usa una herramienta como esta, pruébela con una reserva hecha para usted, con una dirección que sea suya: verifique que llegue exactamente una confirmación y un recordatorio, cada uno a la hora correcta, que apagar el recordatorio funcione, y si puede omitir a un solo cliente. Una confirmación sale cuando alguien reserva, antes de que usted pueda verificar nada. Los recordatorios son el caso que necesita el sí previo del cliente: si activa recordatorios que la herramienta envía por sí sola, dé el enlace de reservas solo a los clientes cuyo registro diga que aceptaron el correo electrónico, porque cada persona que reserve recibirá uno. Qué hacer con una confirmación que no se puede apagar se decide en <a href="../../academy/guides/booking-page.html">Prepare un calendario desde el que los clientes puedan reservar</a>.</p>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning, sus clientes y sus números son inventados. El texto del recordatorio es ilustrativo y no ha sido verificado por un abogado o abogada.</p></div>
+<p>Rosa tiene tres trabajos el jueves. El miércoles 1 de diciembre a las 3 p. m. abre su calendario y sus registros de contacto. Dos clientes aceptaron textos al reservar. Uno, Jordan, aceptó solo llamadas, así que Rosa llama a Jordan. Envía dos textos desde su teléfono:</p>
+<blockquote><p>Hola, Sam, le escribe Rosa’s Cleaning. Le recordamos que tenemos cita entre las 9 y las 11 a. m. el jueves. Para cambiar la hora, responda a este mensaje. Para dejar de recibir estos textos, responda STOP.</p></blockquote>
+<p>Sam pide pasar al viernes; Rosa lo mueve en el calendario y luego responde. Alex responde "no me envíe más textos". Alex había aceptado textos y llamadas, así que Rosa anota "no textos desde el 1 de diciembre, palabras exactas ’no me envíe más textos’; llamadas bien" en el registro de contacto, no envía nada de vuelta por texto y la próxima vez llama.</p>
+<p>En las dos semanas siguientes, cuatro reservas más requieren una decisión:</p>
+<div class="table" tabindex="0" role="region" aria-label="Ejemplo resuelto, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Cliente</th><th scope="col">Registro de contacto</th><th scope="col">La decisión de Rosa</th></tr></thead><tbody><tr><th scope="row">Rui</th><td>Aceptó textos</td><td>Texto</td></tr><tr><th scope="row">Alex</th><td>Aceptó textos y llamadas; "no me envíe más textos" el 1 de diciembre</td><td>Llamada</td></tr><tr><th scope="row">Lee</th><td>"No me contacte" el 30 de noviembre</td><td>Nada. El trabajo sigue agendado a menos que Lee lo cancele</td></tr><tr><th scope="row">Max</th><td>Reservó por teléfono; no se anotó ningún canal</td><td>Nada. Le pregunta a Max cómo quiere ser contactado la próxima vez que Max llame</td></tr></tbody></table></div>
+<p>Su recuento de dos semanas: 10 reservas, 8 recordatorios enviados (6 textos, 2 llamadas), 2 omitidos (Lee había pedido que no lo contactaran, y a Max no se le había registrado ningún canal), 3 solicitudes de reprogramación, 1 cancelación de textos, 0 horas equivocadas. Son unos cinco recordatorios por semana, uno por cada trabajo.</p>
+<p>Luego puntúa los recordatorios con <a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a>. Frecuente: sí. Bien definido: sí. Fácil de verificar: en parte, porque un recordatorio equivocado solo se notaría cuando un cliente respondiera. Daño: no bajo, porque un recordatorio llegaría también a Alex y a Lee a menos que el sistema respetara sus cancelaciones, y Max no tiene un canal registrado. Decide quedarse con el método manual, anota la fecha en que volverá a mirar y enumera las preguntas que llevaría a un abogado o abogada (en la plantilla). Una herramienta automática que enviara según el horario del calendario habría vuelto a enviar un texto a Alex en la siguiente reserva, porque no habría sabido de la cancelación.</p>
+<p>El puesto de panadería de Kofi no tiene citas, pero un pedido de pastel personalizado tiene un día de recogida, y el mismo registro le sirve: el nombre de pila de su cliente, cómo aceptó que se le avisara (texto, o una llamada si no dio un número de celular), el día de recogida y la franja de horas. Envía una línea fija el día antes, a mano, y anota cualquier respuesta. Nada en el registro es una receta ni un precio.</p>
+<p><strong>El mismo ejemplo, con un supuesto cambiado.</strong> Supongamos que Max hubiera aceptado textos al reservar por teléfono, porque Rosa hizo la pregunta del paso 3. En el recuento de dos semanas los números cambian en uno. Recordatorios enviados: 9, no 8 (7 textos y 2 llamadas). Omitidos: 1, no 2, y el único es Lee, que pidió no ser contactado. En la tabla de decisiones, la fila de Max dice "Aceptó textos: texto". La tarde de Rosa dura aproximadamente un minuto más. La puntuación de <a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a> no se mueve: el daño sigue sin ser bajo, porque una herramienta que enviara según el horario del calendario volvería a enviar un texto a Alex y seguiría llegando a Lee, cuya suspensión no conocería. La diferencia está en el paso 3, no en el último paso: el consentimiento al reservar decide quién recibe un recordatorio, y una herramienta no lo habría cambiado.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Haga un registro de contacto para seis clientes inventados: dos que aceptaron textos, uno que aceptó solo llamadas, uno solo correo electrónico, uno que dijo "no me envíe más textos" y uno sin canal registrado. Escriba la lista de mañana. Para cada cliente, diga si envía un recordatorio y cómo. Luego añada un séptimo que responde "STOP" a un texto, y escriba qué anota y qué responde (nada). Compare su lista con la tabla del ejemplo resuelto.</p>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Enviar un texto a alguien cuyo consentimiento no anotó.</strong> Pregunte por canal al reservar y anote la respuesta.</li><li><strong>Tratar una cancelación como si fuera de un solo canal cuando decía más.</strong> En caso de duda, suspenda todo y anote por qué.</li><li><strong>Responder a una cancelación con algo más que una confirmación sencilla,</strong> como una despedida, una oferta o una petición de que lo reconsidere. El método manual de esta guía no responde nada.</li><li><strong>Poner un precio, una oferta o un enlace en un recordatorio,</strong> lo cual puede convertir información en mercadeo.</li><li><strong>Poner el motivo de la visita en un recordatorio.</strong> El teléfono de un cliente no es un lugar privado.</li><li><strong>Confiar en los valores predeterminados de una herramienta.</strong> Pruebe qué envía, a quién y cuándo, y si se puede detener para un solo cliente.</li><li><strong>Activar recordatorios de texto automáticos porque los manuales salieron bien.</strong> Ese es el momento en que se necesita un abogado o abogada, no el momento en que puede dejar de preguntar.</li><li><strong>Usar un asistente de IA para decidir si puede contactar a alguien.</strong> Un asistente puede redactar texto. No puede decirle qué le está permitido enviar (<a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a>).</li><li><strong>Aplicar esta guía a pacientes sin un profesional.</strong> Vea la sección sobre proveedores de atención de la salud.</li><li><strong>Cuando el método no encaja.</strong> Un recordatorio del día antes enviado a mano cada tarde encaja con un puñado de citas al día. Engaña cuando las reservas se hacen el mismo día o la noche anterior (la revisión de la tarde no las ve), cuando la mayoría de los clientes no tiene un canal acordado (entonces los omitidos superan a los enviados y el recordatorio es sobre todo una lista de excepciones), y cuando el trabajo es de atención de la salud, donde se aplican reglas de privacidad adicionales (la sección "Si usted es un proveedor de atención de la salud" más arriba) y primero va un profesional. Si en su recuento de dos semanas los omitidos superan a los enviados, corrija el paso del consentimiento al reservar antes de pensar en software. Si el volumen es más de lo que puede atender en 10 minutos al día, se aplican las filas automáticas de la tabla de "Cómo decidir si automatizar" más arriba, y piden un abogado o abogada antes del primer mensaje.</li><li>Las reglas están cambiando. La regla federal descrita aquí entró en vigor a fines de noviembre de 2026, se han propuesto más cambios, y un abogado o abogada debe confirmar qué se aplica hoy.</li></ul>
+<h2 id="check-your-work">Verifique su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Su recordatorio nombra el negocio, la franja de horas y cómo cambiarla, y no tiene precio, oferta ni enlace.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada cliente de la lista de mañana tiene un canal acordado anotado, o fue omitido.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada cancelación de su registro dice qué canal, o "todos", con la fecha y las palabras exactas, y después de ella no salió nada por ese canal.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Su registro de contacto no guarda códigos ni notas privadas sobre las casas de los clientes.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Después de dos semanas su recuento muestra recordatorios enviados, omitidos, reprogramados, cancelaciones y enviados con una hora equivocada. Si las horas equivocadas no fueron cero, usted sabe por qué.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Puntuó los recordatorios con las cuatro condiciones, y anotó si se quedará con el método manual y cuándo volverá a mirar.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Si consideró un recordatorio automático, tiene una lista escrita de preguntas para un abogado o abogada y no ha activado nada antes de las respuestas.</span></label></li></ul>
+<h2 id="template">Plantilla</h2>
+<p>El texto del recordatorio, el registro de contacto y las preguntas para el abogado o abogada también están en la Biblioteca de recursos, donde pueden descargarse como archivo.</p>
+<pre tabindex="0"><code>REGISTRO DE CONTACTO (uno por cliente)
+Nombre de pila | Teléfono | Correo electrónico | Aceptó al reservar: texto / correo electrónico / llamada (fecha, sus palabras) | Excluido de: texto / correo electrónico / llamada / todo (fecha, palabras exactas)
+
+RECORDATORIO (enviado a mano; el texto fijo, aprobado el [fecha])
+Hola, [nombre de pila], le escribe [negocio]. Le recordamos que tenemos cita entre las [inicio] y las [fin] el [día]. Para cambiar la hora, responda a este mensaje. Para dejar de recibir estos textos, responda STOP.
+
+RESPUESTA DE REPROGRAMACIÓN (después de moverla en el calendario)
+Gracias, [nombre de pila]. Ahora tiene cita entre las [inicio] y las [fin] el [día].
+
+REGISTRO DIARIO
+Fecha | Cliente (solo nombre de pila) | Cita | Canal acordado | Enviado (hora, canal) u omitido (por qué) | Respuesta | ¿Cancelación? | Acción tomada
+
+RECUENTO DE DOS SEMANAS
+Recordatorios enviados | Omitidos (no se acordó canal, o pidió no ser contactado) | Solicitudes de reprogramación | Cancelaciones | Enviados con una hora equivocada | Citas perdidas
+
+ANTES DE CUALQUIER ENVÍO AUTOMÁTICO (no es asesoría legal; antes se necesita un abogado o abogada)
+[ ] Un abogado o abogada ha leído el texto de mi recordatorio, mis registros de consentimiento y cómo manejo las cancelaciones.
+[ ] Puedo decir a qué accedió cada cliente, cuándo y con qué palabras.
+[ ] El servicio que usaría registra las cancelaciones y las respeta, y lo he visto hacerlo en una prueba.
+[ ] Sé cómo apagarlo en un solo paso, y lo probé.
+[ ] Sé qué pasa cuando alguien responde, y quién ve la respuesta.
+[ ] Cada reserva que pondría en él ha aceptado ese canal y no ha pedido no recibir más mensajes.
+
+PREGUNTAS PARA EL ABOGADO O ABOGADA
+1. ¿Mi plan de enviar recordatorios automáticamente cae bajo las reglas federales sobre llamadas y textos automáticos, y qué
+   consentimiento necesito para ello?
+2. ¿En qué estados están mis clientes, y alguno añade reglas?
+3. ¿Mi ciudad o condado añade algo?
+4. ¿El texto de mi recordatorio es puramente informativo? ¿Qué puedo añadir?
+5. ¿Cómo debe ofrecerse e informarse la cancelación, y con qué rapidez debo respetarla?
+6. ¿Debo registrarme ante los operadores, o debe hacerlo mi servicio de mensajes de texto?
+7. ¿Manejo alguna información de salud, de modo que se apliquen reglas de privacidad de la salud?
+8. ¿Se puede contactar por otro canal (por ejemplo, llamadas) a una persona que detuvo uno (por ejemplo, textos)?</code></pre>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Todas las páginas siguientes se leyeron el 6 de diciembre de 2026, salvo que se indique otra cosa.</p>
+<ul><li><a href="https://public-inspection.federalregister.gov/2026-21821.pdf" rel="noopener" class="out">Federal Register, FCC final rule, "Enhancing the Ability of Consumers to Control the Robocalls" (CG Docket No. 02-278), published 26 October 2026</a> (Estados Unidos, federal: adoptada el 30 de septiembre de 2026; cancelaciones informativas y de mercadeo; métodos exclusivos. Esta es la copia de inspección pública del documento. IBR no pudo abrir la página del Federal Register para el documento el 6 de diciembre de 2026)</li><li><a href="https://www.bhfs.com/insight/new-tcpa-revocation-of-consent-rules-take-effect-on-november-25/" rel="noopener" class="out">Brownstein Hyatt Farber Schreck: New TCPA revocation of consent rules take effect on November 25</a> (resumen de un despacho de abogados: la fecha de entrada en vigor, las palabras estándar, las propuestas aún abiertas)</li><li><a href="https://www.manatt.com/insights/newsletters/client-alert/fcc-replaces-revoke-all-rule-and-permits-callers-to-designate-an-exclusive-revocation-method" rel="noopener" class="out">Manatt: FCC replaces "revoke all" rule and permits callers to designate an exclusive revocation method</a> (alerta de un despacho de abogados de principios de octubre de 2026: los recordatorios de citas como ejemplo de mensajes informativos)</li><li><a href="https://www.law.cornell.edu/cfr/text/47/64.1200" rel="noopener" class="out">47 CFR 64.1200, Cornell Legal Information Institute</a> (consentimiento para llamadas y textos informativos y publicitarios a números inalámbricos; el límite de diez días hábiles. Un sitio de información legal, no el texto oficial, y su copia puede estar desfasada)</li><li><a href="https://www.govinfo.gov/content/pkg/FR-2024-03-05/pdf/2024-04587.pdf" rel="noopener" class="out">Federal Register: FCC rule on revoking consent, March 2024</a> (la regla de 2024: medios razonables; las palabras estándar)</li><li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="noopener" class="out">FTC: CAN-SPAM Act, a compliance guide for business</a> (Estados Unidos, federal: correo electrónico transaccional y comercial; respetar las cancelaciones en 10 días hábiles)</li><li><a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/marketing/index.html" rel="noopener" class="out">HHS: Marketing under HIPAA</a> (una comunicación hecha para el tratamiento de una persona no es mercadeo; la página no nombra los recordatorios de citas)</li><li><a href="https://goodwinlaw.com/en/insights/publications/2023/02/02_28-mini-tcpa-laws-you-should-know" rel="noopener" class="out">Goodwin: 28 "mini-TCPA" laws you should know</a> (un artículo de un despacho de abogados de febrero de 2023; estados nombrados; formulado en torno al telemercadeo)</li><li><a href="https://www.bytebacklaw.com/2026/07/looking-back-on-the-last-year-of-state-level-tcpa-updates/" rel="noopener" class="out">Byte Back: Looking back on the last year of state-level TCPA updates</a> (un blog de un despacho de abogados de julio de 2026: Texas, 2025)</li><li><a href="https://support.google.com/calendar/answer/16287038" rel="noopener" class="out">Google Calendar Help: compare premium features for appointment schedules</a> y <a href="https://support.google.com/calendar/answer/10729749" rel="noopener" class="out">Google Calendar Help: create an appointment schedule</a> (solo un ejemplo de producto: una página de reservas en una cuenta personal, recordatorios automáticos por correo electrónico en ciertos planes, el texto del recordatorio no se puede editar, hasta cinco recordatorios; leído, no probado)</li><li>Sin hacer: una revisión por un abogado o abogada, un recorrido de cualquier producto de calendario o de mensajes de texto, y una revisión de las leyes de cualquier estado o localidad.</li></ul>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Si quiere que los recordatorios de texto se envíen automáticamente, o recordatorios vinculados a una herramienta de reservas que ya paga, la primera ayuda que conviene buscar es la de un abogado o abogada. Preparar la herramienta después es trabajo profesional, que ofrece, entre otros, Impact Business Solutions. Nada en esta guía depende de ello: el método manual está completo sin eso.</p>
+<nav class="pager" aria-labelledby="pp-win-back-an-hour-a-day"><p class="pathpos" id="pp-win-back-an-hour-a-day">Paso 5 de 5 en <a href="../../academy/paths/win-back-an-hour-a-day.html">Recupere una hora al día</a></p><a rel="prev" href="../../academy/guides/text-back-missed-calls.html">← Responda con un mensaje de texto a las llamadas perdidas</a><a rel="next" href="../../academy/paths/win-back-an-hour-a-day.html#after">Después de esta ruta →</a></nav>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 40 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Unos 30 minutos para prepararlo, luego dos semanas a mano</dd><dt>Costo</dt><dd>Gratis a mano. Los recordatorios automáticos pueden requerir un plan o servicio de pago; IBR no comprobó ningún precio</dd><dt>Nivel</dt><dd>Crecer</dd><dt>Objetivos</dt><dd>Decida qué automatizar</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>6 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método manual se aplica en cualquier lugar. Federal: las reglas de la FCC bajo la Telephone Consumer Protection Act sobre llamadas y textos automáticos, consentimiento y cancelación del consentimiento, con una regla publicada en octubre de 2026 que entró en vigor a fines de noviembre de 2026, y las reglas de la FTC sobre el correo electrónico de mercadeo. Estatal: algunos estados tienen sus propias leyes de telemercadeo o de mensajes de texto, y algunas leyes de privacidad de la salud, que IBR no ha examinado. Local: IBR no conoce ninguna regla de ciudad o condado sobre recordatorios de citas, pero no pudo revisar todas las localidades. Otros países difieren. Los proveedores de atención de la salud tienen reglas de privacidad adicionales. Se necesita un abogado o abogada antes de cualquier recordatorio automático; esto no es asesoría legal.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a><ol><li><a href="#the-rules-in-three-levels">Las reglas, en tres niveles</a></li><li><a href="#if-you-are-a-health-care-provider">Si usted es un proveedor de atención de la salud</a></li></ol></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a><ol><li><a href="#deciding-whether-to-automate">Cómo decidir si automatizar</a></li></ol></li><li><a href="#worked-example">Ejemplo resuelto</a></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a></li><li><a href="#check-your-work">Verifique su trabajo</a></li><li><a href="#template">Plantilla</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li><li><a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a></li><li><a href="../../academy/guides/text-back-missed-calls.html">Responda con un mensaje de texto a las llamadas perdidas</a></li><li><a href="../../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Configure un asistente de IA para redactar sus mensajes a clientes</a></li><li><a href="../../academy/guides/follow-up-quotes.html">Dé seguimiento a las cotizaciones abiertas</a></li><li><a href="../../academy/guides/a-weekly-task-board.html">Un tablero semanal de tareas</a></li><li><a href="../../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de todos sus clientes</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#appointment-reminders">Texto del recordatorio de citas y registro de consentimiento</a> <small>v1.2</small></li></ul></section>
+<section class="panel" aria-labelledby="bp-h"><h2 id="bp-h">Parte de un Plano</h2><p><small>Un Plano une varias guías en un sistema de trabajo.</small></p><ul><li><a href="../../blueprints/appointments-and-communication.html">Un sistema de citas y comunicación para un negocio pequeño</a> <small>BP02</small></li></ul></section>
+
+<section class="panel"><h2>En estas rutas</h2><ul><li><a href="../../academy/paths/win-back-an-hour-a-day.html">Recupere una hora al día</a> (paso 5 de 5, paso final)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Redactada a partir de la guía original de la Academia, que tuvo una revisión independiente de IA el 4 de diciembre de 2026 (una revisión de IA, no una revisión de una persona ni de un profesional). Reescrita el 6 de diciembre de 2026: la regla federal sobre la cancelación del consentimiento se leyó a través de su texto del Federal Register tal como se publicó para inspección pública y a través de resúmenes de despachos de abogados, y los puntos estatales y de privacidad de la salud a través de páginas secundarias y de agencias. No la ha leído un abogado o abogada, y los puntos sobre mensajes de texto, estatales y de privacidad de la salud necesitan que alguien lo haga antes de usar cualquier envío automático. No se recorrió ningún producto de calendario ni de mensajes de texto; las páginas de ayuda de productos que se citan se leyeron, no se probaron. El 6 de diciembre de 2026 (r2) los conteos del ejemplo resuelto se ajustaron al resto de la historia de Rosa (unos cinco trabajos agendados por semana, no doce), y la regla sobre el consentimiento se rotuló como regla de la casa de IBR; una edición de IA, no una revisión. Más tarde ese mismo día se corrigió el motivo de los dos recordatorios omitidos en el recuento (un cliente había pedido que no lo contactaran, y a otro no se le había registrado ningún canal); los conteos no cambian. El 10 de diciembre de 2026 (r3) un agente de IA, tras una nueva verificación de IA de la guía de la página de reservas, cambió una frase del párrafo sobre el producto para que limite el enlace de reservas según los recordatorios y no según la confirmación, y remite a la guía de la página de reservas para una confirmación que no se puede desactivar; nada más cambió en esta guía, y la etiqueta del consentimiento sigue como estaba. Ninguna persona ha revisado esta guía, r3 incluida, y las verificaciones propias de un agente de IA y una revisión de IA no son una revisión de una persona. El 10 de diciembre de 2026 (r4) un agente de IA, tras una revisión de IA del Plano de citas y comunicación (no una revisión de una persona), dio a la suspensión de llamadas su propia palabra en el registro de contacto, en el párrafo sobre las solicitudes de no recibir más mensajes y en el paso 7, indicó qué lista guarda la suspensión cuando también se lleva una lista de clientes (consejo de IBR), hizo que la columna del recuento incluyera tanto omitir a un cliente que pidió que no lo contactaran como a uno sin canal acordado, y reescribió la primera frase de este estado para decir solo qué se revisó y por quién; la etiqueta del consentimiento y cada frase legal siguen como estaban. El 10 de diciembre de 2026 (r5) un agente de IA, tras una nueva verificación de IA de r4 (no una revisión de una persona), dijo en la idea sobre las solicitudes de no recibir más mensajes que la forma en que la suspensión de un canal se lee frente a otro es lectura de IBR y una pregunta para un abogado o abogada, y añadió esa pregunta a la lista de la plantilla para el abogado; la etiqueta del consentimiento y cada frase legal siguen como estaban. Ninguna persona ha revisado esta guía, r5 incluida, y ningún abogado o abogada la ha leído. La revisión r6, escrita el 10 de diciembre de 2026 por un agente de IA tras una nueva verificación de IA de r5 (no una revisión de una persona), rotula los párrafos estatal y local de la sección sobre la ley con "(Estados Unidos)", como ya lo estaba el párrafo federal; la etiqueta del consentimiento y cada frase legal siguen como estaban. Ninguna persona ha revisado esta guía, r6 incluida, y ningún abogado o abogada la ha leído. Revisión r7, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había cambiado después de r6 sin una nueva revisión: el 11 de diciembre de 2026 se añadieron un punto titulado Cuando el método no encaja y una segunda versión del ejemplo resuelto con un supuesto cambiado. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r7 incluida. Revisión r8, 12 de diciembre de 2026, por un agente de IA tras una revisión de IA del texto añadido el 11 de diciembre de 2026 (una revisión de IA, no una revisión de una persona): el punto titulado Cuando el método no encaja da la razón propia de la guía para la atención de la salud y remite a la sección y la tabla correctas, y la variación nombra el paso 3. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r8 incluida. Pendiente de una persona: la lectura de un profesional de privacidad y de un abogado o abogada sobre la frase de la atención de la salud. Revisión r9, 12 de diciembre de 2026, por un agente de IA, por decisión de la persona dueña del 12 de diciembre de 2026 (no una revisión de una persona): el punto sobre el consentimiento, que las revisiones r2 a r8 rotulaban como regla de la casa de IBR, ahora lleva la redacción de la persona dueña como práctica recomendada conservadora, no como una declaración de requisitos legales universales, y se eliminó la frase que decía que la ley establece el mínimo y la práctica pide más; el párrafo sobre las solicitudes de no recibir más mensajes, las preguntas para un abogado o abogada y los límites de los mensajes automáticos siguen como estaban, y no se añadió ninguna frase legal. Ninguna persona ha revisado esta guía, r9 incluida, y ningún abogado o abogada la ha leído. Pendiente de una persona: la lectura de un abogado o abogada sobre el punto del consentimiento.</dd><dt>Revisión de IBR</dt><dd>r9, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>AI4</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r9, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

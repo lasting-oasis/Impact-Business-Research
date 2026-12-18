@@ -1,0 +1,30 @@
+QUOTE NUMBER: [the next number on your running list, such as 0012; write it on its line of the open-quotes sheet too]
+Date:
+From: (business name, phone, email)
+For: (customer first name)
+Job: (what, where)
+
+Included:
+-
+-
+Not included:
+-
+-
+Fixed quote or estimate:
+Price: $
+Tax, if it applies: $
+Total: $
+Extra work: agreed and priced before it is done
+This price is good until: (date)
+To accept: (reply yes / sign and return)
+Earliest start date:
+Payment: (due on completion / due in __ days), by (check / bank transfer / cash)
+Deposit, if any: $____, due ____; what happens to it if the job is cancelled: ____
+  (have an attorney check this wording before you use it)
+For a repeat service: price per visit, how often, start date, end date, what happens to a
+  skipped visit, and how either side ends it (have an attorney read this too)
+
+FOR THE OPEN-QUOTES SHEET (the same day; not part of what the customer sees)
+Quote number | First name | Job | Amount | Sent | Contact by (text / email / call) | Contact key | Price holds to
+(the sheet is in the Resource Library, with the follow-up guide; Contact key is a phone as ten digits or an email in
+lower case, or "check by hand")

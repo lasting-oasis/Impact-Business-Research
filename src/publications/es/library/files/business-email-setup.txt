@@ -1,0 +1,38 @@
+BUSINESS EMAIL SETUP                               Date: __________
+
+Domain: ______________________   Registrar (where I bought it): ______________
+Registrar login has two-step sign-in on:  [ ]    Domain renews: __________
+Provider: _____________________   Plan: ___________   Renews: __________
+Who needs an address: ____________________   Address(es): ____________________
+
+Decide first
+Who writes to me, and does the address matter to them: ________________________
+Who looks after the domain's renewal and records: ____________________________
+
+Records that were there before I changed anything (copy them to a file too)
+Type | Name | Value | What it is for (or "ask")
+     |      |       |
+     |      |       |
+Website or another mail service uses the domain:  yes / no   Which records: ______
+Every service that sends mail as my domain (provider, form mail, invoicing, newsletter, devices): ________________________
+
+
+Steps                                                       Done on
+[ ] Verification record added; domain shows verified        ______
+[ ] Old mail still arriving there moved first               ______
+[ ] Mail record added; every old MX record removed          ______
+[ ] Other records left alone unless my provider names them   ______
+[ ] Mail turned on in the provider's admin screen           ______
+SPF record already there (v=spf1):  yes / no
+[ ] One SPF record now (changed, not added twice), naming every sender still in use, on          ______
+[ ] DKIM added (before the tests)                           ______
+[ ] Test 1: in from another provider arrived                ______
+[ ] Test 2: my reply arrived                                ______
+[ ] Test 3: from the new address to my old one arrived      ______
+    (a test not there: junk folder checked first)
+DMARC record (_dmarc) already there:  yes / no
+[ ] DMARC added or updated, report only; checked the reports on        ______
+[ ] Address changed on: card / invoices / listings / website / signature
+
+Messages still arriving at the old address, by week:  ____  ____  ____  ____
+Look again on: __________

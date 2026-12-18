@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Una oferta por referidos que cumple las reglas · Impact Business Research</title>
+<meta name="description" content="Decida si vale la pena un agradecimiento para los clientes que le envían trabajo, verifique primero si su oficio o campo lo restringe, y redacte una oferta pequeña que se gane solo con un trabajo pagado, que se informe a las personas a quienes llega y que no tenga nada que ver con reseñas ni testimonios. Después cuente si logra más de lo que ya lograba el boca a boca.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/referral-offer.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-marketing">Mercadeo y ventas</a> <span aria-hidden="true">›</span> <span aria-current="page">Una oferta por referidos que cumple las reglas</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Guía</span><span class="tag">Mercadeo y ventas</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Una oferta por referidos que cumple las reglas</h1>
+    <p class="phead-sum">Decida si vale la pena un agradecimiento para los clientes que le envían trabajo, verifique primero si su oficio o campo lo restringe, y redacte una oferta pequeña que se gane solo con un trabajo pagado, que se informe a las personas a quienes llega y que no tenga nada que ver con reseñas ni testimonios. Después cuente si logra más de lo que ya lograba el boca a boca.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Decidir si una oferta por referidos vale la pena para su negocio, contando cuántos clientes ya llegan por recomendación. Verificar primero si su oficio o campo limita las recompensas por referidos. Si no lo hace, redactar una oferta pequeña en un párrafo: que se gane solo cuando el cliente nuevo reserva y paga, que se informe a todas las personas a quienes llega, que se mantenga aparte de las reseñas y que se cumpla en sus propios términos. Registrar cada referido y cada recompensa, y después de tres meses comparar lo que obtuvo con lo que habría tenido sin la oferta.</p>
+<p>Esta es la oferta de su propio negocio para sus propios clientes. IBR no administra, no da seguimiento ni paga ninguna oferta por referidos; esta guía enseña a redactar y verificar la suya.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>La lección <a href="../../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a> explica por qué importan las recomendaciones: en un servicio que se compra pocas veces, el cliente no puede juzgar la calidad de antemano, y la palabra de alguien en quien ya confía hace gran parte de ese trabajo. Esa confianza es también lo que una oferta por referidos pone en riesgo. La recomendación de una amistad vale algo porque la amistad no gana nada con ella. Cuando la amistad recibe una recompensa, la persona que la escucha debe saberlo, o la recomendación engaña.</p>
+<p>La lección <a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas</a> describe lo que hace un incentivo: premia lo que mide, lo haya querido usted o no, y cuanto más se usa una medida para decidir cosas, más deforma el trabajo que pretendía medir. Una recompensa por cada referido premia los referidos. No premia, por sí sola, que haya un buen ajuste entre su negocio y la amistad, y paga lo mismo por una recomendación que habría ocurrido de todos modos.</p>
+<p>La lección <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a> pide una línea de base antes de un cambio. Sin saber cuántos clientes llegaron por recomendación antes de la oferta, no puede saber si la oferta trajo a alguien.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Cuente antes de ofrecer.</strong> Es posible que sus clientes ya lo recomienden. Pregunte a cada cliente nuevo cómo supo de usted, como sugiere <a href="../../academy/guides/claim-your-local-listing.html">Reclame y complete la ficha de su negocio local</a>, y cuente a quienes nombran a un cliente. Ese conteo es su línea de base, y la oferta tiene que superarla para valer su costo.</li><li><strong>Algunos oficios y campos restringen los pagos por referidos.</strong> La ley federal prohíbe pagar por referidos en algunos campos. La página de la Office of Inspector General del HHS (leída el 10 de diciembre de 2026) describe el Anti-Kickback Statute como una ley penal contra el pago de "remuneration" (remuneración), que incluye cualquier cosa de valor, para inducir o recompensar referidos de negocios pagados por programas federales de atención médica. La norma de RESPA (12 CFR 1024.14(b), la copia de la CFPB, leída el 10 de diciembre de 2026) dice que nadie dará ni aceptará una tarifa, comisión ilegal u otra cosa de valor por referir negocios de servicios de liquidación en un préstamo hipotecario con relación federal. La ley de licencias puede hacer lo mismo. Las preguntas y respuestas de la Texas Real Estate Commission (leídas el 10 de diciembre de 2026; Fuentes nombra las dos páginas e indica cómo encontrar cada respuesta) responden "No" a si una persona con licencia puede ofrecer o pagar efectivo a una persona sin licencia por referir a un posible arrendatario o comprador. Sobre una tarjeta de regalo de $50, dicen que los regalos de mercancía de $50 o menos no son contraprestación valiosa, que una tarjeta de regalo bancaria convertible en efectivo "is not permissible" (no está permitida), y que "Any amount of cash or a credit or bonus toward rent owed is also not allowed as a reward for a referral" (cualquier cantidad de efectivo, o un crédito o bonificación sobre el alquiler adeudado, tampoco se permite como recompensa por un referido). La norma de la comisión sobre esto (22 Tex. Admin. Code 535.20(a), leída el 10 de diciembre de 2026) enumera como contraprestación valiosa "money" (dinero), "gifts of merchandise having a retail value greater than $50" (regalos de mercancía con un valor de venta al público superior a ese monto), "rent bonuses" (bonificaciones de alquiler) y "discounts" (descuentos). Son ejemplos, no un estudio completo. Muestran que la forma de una recompensa puede decidir la cuestión: una junta puede tratar un crédito, un descuento o un regalo igual que el efectivo. Si su oficio, su junta o su estado restringe una recompensa, y en qué forma, es una pregunta para su junta de licencias y para un abogado, que debe hacerse antes de ofrecer cualquier cosa.</li><li><strong>Una recompensa es una conexión, y las conexiones se divulgan.</strong> Las Endorsement Guides (16 CFR 255.5(a), leídas el 10 de diciembre de 2026) dicen que una conexión entre quien respalda y el vendedor que pueda afectar el peso o la credibilidad del respaldo se divulga, que puede incluir "the provision of free or discounted products" (el suministro de productos gratuitos o con descuento) "regardless of whether the advertiser requires an endorsement in return" (sin importar si el anunciante exige un respaldo a cambio), y que debe divulgarse cuando una minoría significativa de la audiencia no la entiende ni la espera. La sección 255.1(d) hace responder al anunciante "for failing to disclose unexpected material connections between themselves and their endorsers" (por no divulgar conexiones materiales inesperadas entre ellos y quienes los respaldan), y un ejemplo de 255.5 (ejemplo 11) dice que un bloguero que recibe una parte de cada venta hecha mediante un enlace debe divulgarlo, el caso publicado más cercano a un crédito que se gana solo cuando paga la persona referida. Las preguntas y respuestas de la FTC sobre las Guías (leídas el 10 de diciembre de 2026) dan "getting a discount on a future purchase" (obtener un descuento en una compra futura) como un beneficio que exige divulgación, y dicen que la divulgación debe colocarse donde es poco probable que la gente la pase por alto, y que una en los comentarios bajo una publicación se pasa por alto con facilidad. Las Guías definen un respaldo como un "advertising, marketing, or promotional message" (mensaje publicitario, de mercadotecnia o promocional) (255.0(b)); si la palabra de un cliente a una amistad en privado lo es, es una pregunta para un abogado. El consejo de IBR es más simple: informe a todos. La oferta pide a los clientes que digan que reciben un crédito, y usted mismo se lo dice a cada cliente nuevo.</li><li><strong>Usted responde por lo que se dice en su nombre.</strong> Dos respuestas de las preguntas y respuestas de la FTC sobre las Guías son pertinentes. A una empresa cuyo programa de redes sociales lo maneja una firma de relaciones públicas, la página le dice "Your company is ultimately responsible for what others do on your behalf" (su empresa es en última instancia responsable de lo que otros hagan en su nombre). A "What kind of monitoring program do we need?" (¿Qué clase de programa de supervisión necesitamos?) responde que los anunciantes necesitan programas razonables para capacitar y supervisar a las personas de su red. Ambas tratan de empresas y de sus agentes o personas pagadas que respaldan, no de una oferta pequeña para clientes. La lectura de IBR para una oferta pequeña: diga a los clientes qué decir, y si ve una publicación sobre usted que oculta el crédito, pídales que lo añadan.</li><li><strong>La oferta misma es publicidad.</strong> Las preguntas de la FTC sobre publicidad para pequeños negocios (leídas el 10 de diciembre de 2026) dicen que la publicidad debe ser veraz y no engañosa y que los anunciantes deben tener pruebas que respalden sus afirmaciones. Escriba solo términos que va a cumplir, y ninguna afirmación sobre su trabajo que no pueda demostrar.</li><li><strong>Las reseñas quedan fuera.</strong> La norma de la FTC sobre reseñas y testimonios de consumidores, 16 CFR 465.4 (leída en el eCFR el 10 de diciembre de 2026; su página decía estar actualizada al 12/08/2026), dice: "It is an unfair or deceptive act or practice and a violation of this part for a business to provide compensation or other incentives in exchange for, or conditioned expressly or by implication on, the writing or creation of consumer reviews expressing a particular sentiment, whether positive or negative, regarding the product, service, or business that is the subject of the review." (Es un acto o práctica desleal o engañosa y una violación de esta parte que un negocio dé compensación u otros incentivos a cambio de la redacción o creación de reseñas de consumidores que expresen un sentido determinado, positivo o negativo, sobre el producto, servicio o negocio objeto de la reseña, o condicionados a ellas expresamente o por implicación.) Qué alcanzan esas palabras es una pregunta para un abogado, y IBR no la responde: por ejemplo, si un crédito, un descuento o un regalo dado por una reseña es "compensation or other incentives in exchange for" (compensación u otros incentivos a cambio de) ella cuando a nadie se le pide un sentido determinado. El comunicado de prensa de la FTC del 14 de agosto de 2024 y sus preguntas y respuestas (ambos leídos el 10 de diciembre de 2026) hablan de incentivos condicionados al sentido de una reseña, expresamente o por implicación, y las preguntas y respuestas dicen que no divulgar cualquier incentivo por una reseña podría violar la Ley de la FTC. Una "consumer review" (reseña de consumidor) en la norma es una publicada en un sitio web o plataforma que recibe y muestra evaluaciones (465.1(d)). La política de Google sobre reseñas (leída el 10 de diciembre de 2026), una regla de una empresa y no una ley, prohíbe ofrecer incentivos a cambio de publicar cualquier reseña.</li><li><strong>La regla de la casa de IBR, más estricta que la ley: ningún incentivo por una reseña ni por un testimonio.</strong> No es un requisito legal. Es la regla de la casa de IBR, y esta guía no la presenta como la ley; si la ley pide lo mismo para una reseña o un testimonio es algo que debe decir un abogado. Los dos textos que IBR leyó son estos. Para una reseña, 16 CFR 465.4 se cita completo arriba, con sus palabras "compensation or other incentives in exchange for, or conditioned expressly or by implication on," una reseña "expressing a particular sentiment". Para un testimonio, 16 CFR 255.5(a) (leído en el eCFR el 10 de diciembre de 2026) dice que una conexión que "might materially affect the weight or credibility of the endorsement" (podría afectar materialmente el peso o la credibilidad del respaldo) y "is not reasonably expected by the audience" (la audiencia no espera razonablemente) "must be disclosed clearly and conspicuously" (debe divulgarse de forma clara y destacada), y enumera "the provision of free or discounted products" entre esas conexiones. IBR no dice qué alcanza cada texto: si un incentivo que tiene en mente está permitido es una pregunta para un abogado. <a href="../../academy/guides/collect-three-testimonials.html">Reúna tres testimonios</a> expone el lado de los testimonios. Un crédito por referido no es una recompensa por una reseña ni por un testimonio, y nunca debe llegar a serlo. Nunca ate una recompensa a una reseña, un testimonio, una cita, una calificación, un número de estrellas ni una publicación sobre usted, y nunca pida una reseña o un testimonio en el mismo mensaje que la oferta. Eso evita que el crédito sea una recompensa por cualquiera de los dos. No elimina la conexión, de la que trata el punto siguiente. El crédito por referido mismo sigue siendo lo que enseña esta guía: una oferta divulgada para un cliente nuevo que reserva y paga.</li><li><strong>Un cliente que ganó un crédito sigue teniendo una conexión con usted.</strong> Si después le escribe una reseña, o si usted pone su cita en su propio material, como una hoja de servicios, es posible que la audiencia no lo espere. La respuesta de la FTC a la dueña de un restaurante que invita a familiares y amistades a comer gratis (preguntas y respuestas sobre las Guías, leídas el 10 de diciembre de 2026) trata de lo que publican. Al preguntarse si quienes hablan de sus comidas "on social media" (en las redes sociales) deben divulgarlo, dice que si usted da comidas gratis a personas "and seek their endorsement," (y busca su respaldo), "they should disclose this fact because, again, it would be relevant to people reading those reviews" (deben divulgar este hecho porque, de nuevo, sería pertinente para quienes lean esas reseñas), y que "Even if you didn’t specifically ask for an endorsement, people reading those social media messages" (aun si usted no pidió específicamente un respaldo, quienes lean esos mensajes en redes sociales) "would probably want to know that the meal was on the house" (probablemente querrían saber que la comida fue gratis). La respuesta no nombra ningún sitio de reseñas. IBR lee igual una reseña de un cliente que ganó un crédito; esa es la lectura de IBR y no las palabras de la página, y un abogado debe confirmarla. Un crédito es como un descuento, y 255.5(a) nombra "free or discounted products". La oferta pide a los clientes que publiquen sobre usted que digan que reciben un crédito; eso abarca una reseña que un cliente escribe por su propia iniciativa, que la oferta nunca pide. El consejo de IBR, como en <a href="../../academy/guides/collect-three-testimonials.html">Reúna tres testimonios</a>: deje fuera de su propio material cualquier cita de un cliente que haya ganado un crédito, usado o no. Si de todos modos quiere usar una, cosa que esa guía no sugiere, declare la conexión y consulte antes a un abogado. Ese es un consejo de IBR, no una regla legal ni la regla de la casa de IBR de arriba (ningún incentivo por una reseña ni por un testimonio), que trata de lo que usted ofrece; esto trata de lo que usted puede citar.</li><li><strong>Pida que pasen su número, no el de una amistad.</strong> La amistad decide si lo contacta. El teléfono o correo de una amistad que esta no le dio no es suyo para recopilar, y <a href="../../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de cada cliente</a> conserva solo a las personas que aceptaron saber de usted.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Al menos tres meses de clientes nuevos, cada uno con una nota de cómo supo de usted. Sin ella, empiece a tomar las notas ahora y vuelva cuando tenga una línea de base.</li><li>El nombre de la junta u oficina que otorga licencia a su oficio, si la hay. Si su oficio no necesita licencia, la oficina de la ciudad o del condado que le expidió su licencia comercial.</li><li>Una idea de lo que podría dar por cada cliente nuevo que pague, y si podría seguir haciéndolo durante un año.</li><li>Si ya pasa clientes a otro negocio, lea <a href="../../academy/guides/referral-arrangement.html">Establezca un acuerdo de referidos con un negocio vecino</a>: esa guía trata de dos negocios y supone que no se paga nada. Esta guía trata de sus propios clientes.</li></ul>
+<h2 id="steps">Pasos</h2>
+<p><strong>Primero decida.</strong></p>
+<p><em>¿Cuántos clientes nuevos ya llegan por recomendación?</em> Cuéntelos de los últimos tres meses. Ese es el número que la oferta debe superar.</p>
+<p><em>¿Qué contaría como que esto funciona, y qué me haría parar?</em> Escriba ambas cosas ahora, con un número y una fecha, por ejemplo "al menos 6 clientes nuevos que nombren a un cliente en 3 meses, o termino la oferta con un mes de aviso".</p>
+<p><strong>Después la oferta.</strong></p>
+<ol><li><strong>Pregunte si su oficio o campo restringe las recompensas por referidos,</strong> antes de ofrecer cualquier cosa: a su junta de licencias o, si no hay, a la oficina que le expidió su licencia comercial, y a un abogado si alguna de las dos no está segura o si su trabajo toca un campo regulado como la atención médica, los seguros, los bienes raíces o los préstamos. Pregunte por la forma que planea, no solo si se permiten recompensas: una junta puede tratar un crédito, un descuento o un regalo igual que el efectivo. Anote quién respondió, la fecha y lo que dijo.</li><li><strong>Elija una recompensa pequeña.</strong> Un crédito sobre el siguiente trabajo del cliente suele ser lo más simple de registrar y de explicar. Eso es un punto sobre registros, no sobre las reglas: una junta puede contar un crédito o un descuento como cuenta el efectivo, así que elija la forma solo después de la respuesta al paso 1. El efectivo es otra cosa para registrar y puede plantear una cuestión tributaria; IBR no abrió ninguna página tributaria, así que consulte a un contador antes de pagar efectivo.</li><li><strong>Decida qué la gana: el cliente nuevo reserva y paga un trabajo.</strong> No pasar un nombre, ni un clic, ni una publicación. Decida ahora los casos incómodos: el trabajo se reembolsa o se cancela (sin recompensa); dos clientes envían a la misma persona (el que nombre el cliente nuevo); alguien se refiere a sí mismo o a su propio hogar (sin recompensa).</li><li><strong>Manténgala aparte de las reseñas y los testimonios.</strong> Redacte la oferta de modo que no aparezca nada sobre una reseña, un testimonio, una calificación o una publicación, salvo, si lo desea, una línea que diga que no tiene nada que ver con ellos. Envíe por separado cualquier solicitud de reseña, de la misma manera a todos los clientes, como describe <a href="../../academy/guides/ask-for-reviews.html">Pida reseñas y respóndalas</a>, y cualquier solicitud de testimonio como describe <a href="../../academy/guides/collect-three-testimonials.html">Reúna tres testimonios</a>. Mantener el crédito aparte de una reseña o un testimonio no termina la conexión: un cliente que ganó un crédito y escribe una reseña, o cuya cita usted usaría, todavía la tiene.</li><li><strong>Escriba los términos en palabras sencillas, en un párrafo:</strong> la recompensa, qué la gana, cualquier límite, cuánto dura la oferta, que usted avisará de un cambio o de un final, y que un crédito ya ganado sigue vigente en los términos bajo los que se ganó.</li><li><strong>Ponga la divulgación en la oferta.</strong> Pida a los clientes que lo mencionen que digan que reciben un crédito, especialmente en cualquier lugar público, y en la publicación misma, no en un comentario debajo de ella.</li><li><strong>Dígale usted mismo a cada cliente referido</strong> cuando reserve: quién lo envió, si nombró a alguien, y que ese cliente recibe un crédito. Luego trátelo exactamente como a cualquier otro: mismo precio, mismo cuidado, mismo tiempo de respuesta.</li><li><strong>Dé a los clientes su tarjeta o un mensaje para reenviar.</strong> No les pida los datos de contacto de una amistad, y no contacte a nadie que no lo haya contactado a usted.</li><li><strong>Registre cada referido y cada recompensa el día en que ocurre</strong> (la plantilla), con "ganado" y "usado" por separado: un crédito se gana cuando se paga el trabajo del cliente nuevo, y se usa cuando quien lo refirió reserva de nuevo.</li><li><strong>Revíselo a los tres meses.</strong> Cuente ambos periodos de la misma manera, luego compare los clientes que nombraron a un cliente con su línea de base, y el costo de los créditos con la diferencia. Mantenga la oferta, cámbiela con aviso o termínela con aviso.</li></ol>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning y el puesto de panadería de Kofi son inventados, y también lo son los clientes, los conteos, el crédito y las fechas. Los conteos no son típicos, y no son una expectativa de lo que traerá una oferta.</p></div>
+<p><strong>Rosa</strong> pregunta a cada cliente nuevo cómo supo de ella. En los 3 meses antes de cualquier oferta, 4 clientes nuevos nombraron a un cliente que la había recomendado. Cuenta de la misma manera en ambos periodos a un cliente nuevo que nombró a alguien, se haya pagado o no ya el trabajo; los créditos siguen solo a los trabajos pagados. La limpieza no necesita licencia estatal donde ella trabaja, así que preguntó a la oficina de licencias comerciales de su ciudad si alguna regla limita una recompensa por referidos, y anotó la fecha y el nombre de la persona que respondió: ninguna que supieran. Escribe qué contaría: al menos 6 clientes nuevos que nombren a un cliente en los próximos 3 meses, o termina la oferta con un mes de aviso.</p>
+<p>Su oferta, en el reverso de su tarjeta y en su mensaje de agradecimiento:</p>
+<blockquote><p>¿Conoce a alguien que se muda? Pase nuestro número. Cuando alguien que usted nos envíe reserve y pague una limpieza, le descontaremos $15 de su próxima limpieza como agradecimiento. Un crédito por cada cliente nuevo, no por su propio hogar, y ninguno si la limpieza se reembolsa. No tiene nada que ver con reseñas ni testimonios. Si nos menciona a alguien, por favor diga que usted recibe un crédito por ello, y si publica sobre nosotros, dígalo en la publicación. La oferta dura hasta el 30 de junio; avisaremos con un mes de anticipación de cualquier cambio, y los créditos que ya haya ganado siguen vigentes.</p></blockquote>
+<p>Cuando un cliente referido reserva, ella le dice: "Dana recibe un crédito de $15 porque usted llegó por ella. Nada de su limpieza cambia."</p>
+<p>A los 3 meses, 6 clientes nuevos nombraron a un cliente. 5 de ellos reservaron y pagaron, así que se ganaron 5 créditos, $75 en total; se han usado 3. El sexto está reservado para el mes próximo, así que todavía no se gana ningún crédito. El conteo cumple lo que escribió, así que continúa. No lo lee como 6 clientes traídos por la oferta: 4 llegaron de la misma manera antes de ella, así que, si los 3 meses anteriores eran una guía justa, lo máximo que la oferta puede reclamar es unos 2, lo que pone los $75 en unos $37.50 por cada cliente que pudo haber añadido. Y 6 frente a 4 es una diferencia demasiado pequeña, en un tiempo demasiado corto, para decir que la oferta la causó. La mantiene 3 meses más con la misma regla y cuenta de nuevo.</p>
+<p><strong>Kofi</strong> anota en cada pedido de pastel personalizado cómo supo de él el cliente. Dos meses es menos de los tres que pide esta guía, pero basta para decidir no empezar, porque un no no cuesta nada y él vuelve a contar. En 2 meses recibió 5 pedidos de pastel, y 3 de esos clientes dijeron que se lo había dicho una amistad. Decide no hacer una oferta, por tres razones que anota. Las recomendaciones ya traen la mayoría de sus pedidos de pastel, así que una recompensa pagaría sobre todo lo que ocurre de todos modos. Sus pasteles se hornean alrededor del horno y de sus madrugadas, que ya limitan su pan, así que más pedidos no son lo que necesita. Y la mayoría de los clientes del puesto son desconocidos, así que en una mesa llena no podría registrar de forma confiable quién envió a quién. Vuelve a mirar en 3 meses, y si alguna vez quiere una oferta, empieza desde el paso 1.</p>
+<p><strong>El mismo ejemplo, con un supuesto cambiado.</strong> Supongamos que en los 3 meses antes de cualquier oferta, 6 clientes nuevos, no 4, nombraron a un cliente que la había recomendado. Después de los 3 meses de la oferta, 6 clientes nuevos nombran de nuevo a un cliente, y 5 de ellos reservan y pagan, así que se ganan $75 de créditos, como antes. Su línea, "al menos 6 clientes nuevos que nombren a un cliente", se cumple. Pero 6 frente a 6 no es ninguna diferencia, así que lo máximo que la oferta puede reclamar es unos 0, y los $75 han pagado lo que habría ocurrido de todos modos. Tampoco puede decir que la oferta fracasó a partir de un solo periodo corto. El problema es la línea: la fijó en 6 como en el original, cuando el conteo de antes ya era 6. Reescribe la línea para los próximos 3 meses como más de 6, y la corre de nuevo, o la termina con un mes de aviso. La diferencia: el mismo conteo, y una línea que ya no prueba nada.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Cuente sus clientes nuevos de los últimos tres meses y cuántos nombraron a alguien que los recomendó. Luego escriba a quién preguntaría sobre las recompensas por referidos en su oficio, y qué le preguntaría. Por último, redacte su oferta en un párrafo y léala tres veces: ¿la recompensa se gana solo con un trabajo pagado?; ¿dice cómo se informa a las personas de la recompensa?; ¿menciona las reseñas y los testimonios solo para decir que no tiene nada que ver con ellos? Si su conteo muestra que la mayoría de los clientes nuevos ya llegan por recomendación, escriba si una oferta vale su costo.</p>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Ofrecer antes de preguntar.</strong> Un oficio, una junta o un campo puede restringir las recompensas por referidos, y la respuesta va primero.</li><li><strong>Una recompensa por una reseña, un testimonio, una calificación o una publicación,</strong> o una solicitud de reseña o de testimonio en el mismo mensaje que la oferta.</li><li><strong>Una recompensa oculta.</strong> Una recomendación de alguien que recibe algo, sin decirlo, puede engañar a quien la escucha.</li><li><strong>Una recompensa por un nombre, no por un trabajo pagado.</strong> Premia que se pasen nombres.</li><li><strong>Pedir a los clientes los teléfonos o correos de sus amistades.</strong></li><li><strong>Tratar distinto a los clientes referidos,</strong> en precio, cuidado o tiempo de respuesta.</li><li><strong>Leer "ningún vínculo con una reseña o un testimonio" como "ninguna conexión".</strong> Un cliente que ganó un crédito, usado o no, sigue teniendo una conexión con usted cuando le escribe una reseña o cuando usted usa su cita.</li><li><strong>Leer cada referido como resultado de la oferta.</strong> Compare con la línea de base; algunos habrían llegado de todos modos.</li><li><strong>Cambiar o terminar la oferta sin aviso,</strong> o no cumplir un crédito ya ganado.</li><li><strong>Los límites de esta guía.</strong> Es información general para Estados Unidos y no es asesoría legal ni tributaria. Ningún abogado la ha leído. Nombra tres ejemplos federales y la respuesta de una agencia estatal en un campo, y no es un estudio de ningún oficio ni estado. Las páginas de la FTC pueden haber cambiado desde el 10 de diciembre de 2026.</li><li><strong>Cuando el método no encaja.</strong> Un negocio en un campo regulado puede tener prohibidas por completo las recompensas por referidos, como muestran los ejemplos de arriba para la atención médica pagada por programas federales, los préstamos hipotecarios y los bienes raíces en un estado; IBR no abrió nada sobre otros campos, entre ellos los seguros, así que pregunte. Un negocio cuyos clientes ya llegan en su mayoría por recomendación, o que no puede aceptar más trabajo, puede ganar poco y pagar por lo que habría ocurrido de todos modos. Un negocio que vende a otros negocios puede encontrar que la empresa del cliente prohíbe a su personal aceptar recompensas. Un negocio con mayoría de desconocidos, como un puesto, puede no poder registrar quién envió a quién.</li></ul>
+<h2 id="check-your-work">Revise su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Contó cuántos clientes nuevos llegaron por recomendación antes de la oferta, y escribió qué contaría como que funciona.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Preguntó a su junta de licencias u oficina de licencias, y a un abogado si hacía falta, y anotó quién respondió y cuándo.</span></label></li><li class="tick"><label><input type="checkbox"> <span>La recompensa se gana solo con un trabajo reservado y pagado.</span></label></li><li class="tick"><label><input type="checkbox"> <span>La oferta pide a los clientes que digan que reciben un crédito, y usted le dice a cada cliente referido.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nada en la oferta está atado a una reseña, un testimonio, una calificación ni una publicación, y ninguna solicitud de reseña o de testimonio viaja con ella.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Sabe que un cliente que ganó un crédito, usado o no, sigue teniendo una conexión con usted cuando le escribe una reseña, y deja fuera una cita de uno, o declara la conexión y consulta antes a un abogado.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Los términos caben en un párrafo y usted cumpliría cada palabra, incluidos los créditos ya ganados.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nunca pide a los clientes los datos de contacto de una amistad.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada referido y cada recompensa está registrado, y la comparación de tres meses tiene fecha.</span></label></li></ul>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>OFERTA POR REFERIDOS (propia; no es asesoría legal)
+A quién pregunté si mi oficio o campo restringe las recompensas por referidos (nombre, oficina, fecha, qué dijo):
+Clientes nuevos en los últimos 3 meses (un cliente nuevo es alguien que reservó un trabajo conmigo por primera vez; cuente igual cada periodo):        de los cuales nombraron a un cliente que me recomendó (línea de base):
+Qué contaría como que funciona (un número y una fecha):           Qué me haría terminarla:
+Recompensa:
+Se gana cuando: el cliente nuevo reserva y paga un trabajo
+No se gana cuando: el trabajo se reembolsa o se cancela; el cliente se refiere a sí mismo o a su hogar
+Dos personas envían al mismo cliente: la recompensa es para quien nombre el cliente nuevo
+Límites:
+Dura hasta:                    Aviso de un cambio o de un final:          Créditos ya ganados: siguen vigentes
+Cómo se informa a las personas: la oferta pide a los clientes que digan que reciben un crédito (en una publicación, en la publicación misma, incluida una reseña que escriban por su propia iniciativa);
+  yo le digo a cada cliente referido cuando reserva
+Aparte de reseñas y testimonios (regla de la casa de IBR: ningún incentivo por una reseña ni por un testimonio; más estricta que la ley): nada en la oferta sobre reseñas, testimonios, calificaciones ni publicaciones; las solicitudes de unos u otros se envían por separado
+Un cliente que ganó un crédito (usado o no) que me escribe una reseña o cuya cita yo usaría: el consejo de IBR es dejar la cita fuera; si la usara, se declara la conexión y consulto antes a un abogado
+
+REGISTRO DE REFERIDOS
+Referido por (nombre de pila) | Cliente nuevo (nombre de pila) | ¿Reservó y pagó? | Crédito ganado (monto, fecha) | Usado el
+
+REVISIÓN DE TRES MESES (fecha: ________)
+Nombraron a un cliente en este periodo (contados como la línea de base):      Línea de base:      Diferencia:
+Créditos ganados (número y total):      Créditos usados:
+Mantener / cambiar con aviso / terminar con aviso, y por qué:</code></pre>
+<h2 id="outside-figures-this-guide-uses">Cifras externas que usa esta guía</h2>
+<div class="table" tabindex="0" role="region" aria-label="Cifras externas que usa esta guía, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Elemento</th><th scope="col">Cifra o regla</th><th scope="col">Leído</th><th scope="col">Fuente</th></tr></thead><tbody><tr><th scope="row">La norma sobre reseñas y testimonios de consumidores</th><td>En vigor desde el 21 de octubre de 2024; las preguntas y respuestas hablan de un incentivo condicionado al sentido de una reseña, declarado o implícito; 16 CFR 465.4 se cita completo en la guía</td><td>10 de diciembre de 2026 (página publicada el 8 de noviembre de 2024, última modificación el 1 de mayo de 2025; copia almacenada el 9 de diciembre de 2026, 05:53 UTC)</td><td><a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers" rel="noopener" class="out">FTC: questions and answers on the rule</a></td></tr><tr><th scope="row">Norma de Texas sobre referidos por personas con licencia</th><td>"Valuable consideration" (contraprestación valiosa) incluye dinero, regalos de mercancía con un valor de venta al público superior a $50, bonificaciones de alquiler y descuentos; las respuestas de la comisión añaden que un crédito o bonificación sobre el alquiler no se permite como recompensa por un referido</td><td>10 de diciembre de 2026 (22 Tex. Admin. Code 535.20(a), última modificación con vigencia desde el 11 de junio de 2023, copia almacenada el 9 de diciembre de 2026, 15:19 UTC; las respuestas de la comisión, en las páginas node/470 y node/471, copias almacenadas el 29 de noviembre y el 4 de diciembre de 2026; Fuentes dice en qué respuesta se apoya y cómo encontrarla)</td><td><a href="https://www.law.cornell.edu/regulations/texas/22-Tex-Admin-Code-SS-535-20" rel="noopener" class="out">Legal Information Institute: 22 TAC 535.20</a></td></tr></tbody></table></div>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Todas se abrieron mediante una herramienta de consulta el 10 de diciembre de 2026, que devuelve una copia almacenada con anterioridad y responde preguntas sobre ella; la hora de la copia se indica donde la herramienta la dio. Donde una oración está entre comillas, es el informe de la herramienta sobre las palabras de la página.</p>
+<ul><li><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking" rel="noopener" class="out">FTC: Endorsement Guides, what people are asking (preguntas frecuentes)</a> (una conexión que la gente no esperaría se divulga de forma clara y destacada; un descuento en una compra futura exige divulgación; ubicación, y una divulgación en los comentarios se pasa por alto con facilidad; las dos respuestas sobre responsabilidad, al cliente de una firma de relaciones públicas y a "What kind of monitoring program do we need?"; un restaurante que dio comidas gratis; la página no tiene ninguna pregunta sobre programas de referidos; publicada el 7 de septiembre de 2017, última modificación el 15 de julio de 2025; leída completa, 111,518 caracteres en dos partes, el 9 de diciembre de 2026 (copia almacenada 14:49 UTC), y leída de nuevo hasta 100,000 de 111,402 caracteres el 10 de diciembre de 2026 (copia almacenada 01:18 UTC))</li><li><a href="https://www.law.cornell.edu/cfr/text/16/255.5" rel="noopener" class="out">16 CFR 255.0, 255.1 and 255.5, the Endorsement Guides, Legal Information Institute</a> (la definición de respaldo; la responsabilidad del anunciante por conexiones materiales inesperadas; conexiones materiales, "the provision of free or discounted products", la audiencia que no las espera, y el ejemplo 11; las páginas no muestran fecha; copias almacenadas el 9 de diciembre de 2026, 23:13 UTC, el 7 de diciembre de 2026, 22:35 UTC y el 8 de diciembre de 2026, 19:40 UTC)</li><li><a href="https://www.law.cornell.edu/cfr/text/16/465.4" rel="noopener" class="out">16 CFR 465.1 and 465.4, the rule on consumer reviews and testimonials, Legal Information Institute</a> (la definición de reseña de consumidor; compensación a cambio del sentido de una reseña o condicionada a él; las páginas no muestran fecha; copias almacenadas el 6 de diciembre de 2026, 05:29 UTC y el 10 de diciembre de 2026, 01:50 UTC)</li><li><a href="https://www.ecfr.gov/current/title-16/section-465.4" rel="noopener" class="out">16 CFR 465.4, buying positive or negative consumer reviews, eCFR</a> (el texto de la sección tal como lo devolvió la herramienta de consulta, en cuatro partes bajo el título "§ 465.4 Buying positive or negative consumer reviews.", que juntas son la única oración citada completa en la guía; "Displaying title 16, up to date as of 12/08/2026."; la herramienta no dio hora de su copia; leída el 10 de diciembre de 2026)</li><li><a href="https://www.ecfr.gov/current/title-16/section-465.1" rel="noopener" class="out">16 CFR 465.1, definitions, eCFR</a> (párrafo (d), "consumer review": la herramienta devolvió la definición en cinco partes; "up to date as of 12/08/2026"; la herramienta no dio hora de su copia; leída el 10 de diciembre de 2026)</li><li><a href="https://www.ecfr.gov/current/title-16/section-255.5" rel="noopener" class="out">16 CFR 255.5, disclosure of material connections, eCFR</a> (párrafo (a): la herramienta no quiso imprimir el párrafo completo y lo devolvió en partes; las cadenas que cita GR3 se devolvieron cada una en una parte o la herramienta confirmó que estaban presentes, lo cual es más débil que una parte; "up to date as of 12/08/2026", última modificación 11/18/2026; la herramienta no dio hora de su copia; leída el 10 de diciembre de 2026)</li><li><a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials" rel="noopener" class="out">FTC: press release on the final rule banning fake reviews and testimonials, 14 August 2024</a> (incentivos condicionados al sentido de una reseña, expresa o implícitamente; última modificación el 20 de agosto de 2024; copia almacenada el 9 de diciembre de 2026, 17:28 UTC)</li><li><a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers" rel="noopener" class="out">FTC: consumer reviews and testimonials rule, questions and answers (regla sobre reseñas y testimonios de consumidores, preguntas y respuestas)</a> (ningún incentivo puede depender del sentido de una reseña; no divulgar un incentivo podría violar la Ley de la FTC; la página no trata de programas de referidos; copia almacenada el 9 de diciembre de 2026, 05:53 UTC)</li><li><a href="https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business" rel="noopener" class="out">FTC: advertising FAQ’s, a guide for small business</a> (la publicidad debe ser veraz y no engañosa, con pruebas de las afirmaciones; última modificación el 14 de abril de 2026; copia almacenada el 9 de diciembre de 2026, 14:18 UTC)</li><li><a href="https://support.google.com/contributionpolicy/answer/7400114" rel="noopener" class="out">Google: prohibited and restricted content for reviews</a> (ningún incentivo a cambio de publicar cualquier reseña; no pedir reseñas positivas de forma selectiva; no muestra fecha; copia almacenada el 9 de diciembre de 2026, 13:23 UTC)</li><li><a href="https://www.oig.hhs.gov/compliance/physician-education/fraud-abuse-laws/" rel="noopener" class="out">HHS Office of Inspector General: fraud and abuse laws</a> (el Anti-Kickback Statute y lo que incluye la remuneración; publicada el 1 de septiembre de 2021, modificada el 5 de octubre de 2021; copia almacenada el 8 de diciembre de 2026, 23:45 UTC)</li><li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1024/14/" rel="noopener" class="out">CFPB: 12 CFR 1024.14, prohibition against kickbacks and unearned fees</a> (párrafo (b), ninguna tarifa por referidos para servicios de liquidación en préstamos hipotecarios con relación federal; la página la llama la regulación vigente y no muestra fecha; copia almacenada el 9 de diciembre de 2026, 17:23 UTC)</li><li><a href="https://www.trec.texas.gov/node/471" rel="noopener" class="out">Texas Real Estate Commission: questions and answers, page node/471</a> (la respuesta en la que se apoya GR3 sobre el efectivo, a la pregunta "Can a license holder offer or pay cash to an unlicensed person for referring a potential lessee or buyer?": "No. The person who made the referral and received cash would be considered an unlicensed person" que ejerce el negocio de corretaje de bienes raíces, citando TRELA 1101.351(a); un estado, un campo; sin fecha; el título de la página es la pregunta sobre una tarjeta de regalo de $50; el texto de la herramienta tenía la respuesta sobre el efectivo como una entrada en una lista de preguntas, después de una sobre un sorteo de regalo y antes de una sobre el sorteo de un crucero, y no tenía la pregunta propia de la página como entrada; leída en dos partes; copia almacenada el 4 de diciembre de 2026, 18:05 UTC; leída de nuevo el 10 de diciembre de 2026 con el mismo resultado)</li><li><a href="https://www.trec.texas.gov/node/470" rel="noopener" class="out">Texas Real Estate Commission: questions and answers, page node/470</a> (la respuesta en la que se apoya GR3 sobre una tarjeta de regalo, a la pregunta "Can a license holder offer to give a $50 gift card to an unlicensed person for referring a potential lessee or buyer?": la mercancía de $50 o menos no es contraprestación valiosa, una tarjeta de regalo bancaria convertible en efectivo no está permitida, y "Any amount of cash or a credit or bonus toward rent owed is also not allowed as a reward for a referral", citando la Regla 535.20(a); sin fecha; el título de la página es la pregunta sobre el efectivo; el texto de la herramienta tenía la respuesta sobre la tarjeta de regalo como una entrada en una lista y no tenía la pregunta propia de la página como entrada; leída en dos partes, 120,000 caracteres en total, y ninguna parte tenía la entrada propia de la página; copia almacenada el 29 de noviembre de 2026, 04:43 UTC; leída de nuevo el 10 de diciembre de 2026 con el mismo resultado). Los títulos y las respuestas que la herramienta encontró en las dos páginas no coinciden, así que cada respuesta aquí es la que se encontró en el texto de la página. <strong>Cómo encontrar cada respuesta:</strong> abra node/471 y use el comando de búsqueda del navegador para "offer or pay cash", y abra node/470 y busque "$50 gift card". Quien siga los títulos probaría primero la otra página, y si la respuesta no está en la página que abre, pruebe la otra. La lista de cada página es la misma lista sin la pregunta propia de la página (la de node/470 no tiene entrada sobre efectivo, y la de node/471 no tiene entrada sobre tarjeta de regalo), así que cada página bien puede mostrar su propia respuesta en una parte que el texto de la herramienta no tenía; IBR no pudo confirmarlo. Una persona con un navegador debe todavía confirmar si node/470 muestra la respuesta sobre el efectivo y node/471 la de la tarjeta de regalo como propias; si es así, cada respuesta debe citarse a la página que la muestra como propia, y debe eliminarse esta ayuda para encontrarlas</li><li><a href="https://www.law.cornell.edu/regulations/texas/22-Tex-Admin-Code-SS-535-20" rel="noopener" class="out">Texas: 22 Tex. Admin. Code 535.20, Legal Information Institute</a> (párrafo (a), qué cuenta como contraprestación valiosa; última modificación con vigencia desde el 11 de junio de 2023; copia almacenada el 9 de diciembre de 2026, 15:19 UTC)</li><li>Las lecciones <a href="../../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a>, <a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas</a> y <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li></ul>
+<p>El texto de la oferta, la línea de base y la comparación de tres meses, el consejo de informar a todos y el consejo de preferir un crédito al efectivo son razonamiento propio de IBR. IBR leyó 16 CFR 255.0(b), 255.1(d), 255.5, 465.1(d) y 465.4 y no leyó por sí misma el resto de las Endorsement Guides (16 CFR Part 255) ni de la norma sobre reseñas (16 CFR Part 465), ni el Anti-Kickback Statute ni RESPA, ninguna página de ninguna junta de licencias aparte de la nombrada, ninguna ley de ningún estado aparte de la norma 535.20 de esa junta, ni ninguna página de una autoridad tributaria sobre recompensas por referidos.</p>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Antes de ofrecer cualquier cosa, pregunte a su junta de licencias u oficina de licencias, y a un abogado si su trabajo toca un campo regulado. Si prefiere que le impriman la tarjeta de la oferta o que le preparen el registro en una hoja de cálculo, Impact Business Solutions ofrece, entre otros, trabajos de ese tipo. Nada en esta guía depende de ello, y el párrafo y el registro son suyos para escribirlos sin eso.</p>
+
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 56 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Aproximadamente 1 hora para verificar y redactar, luego unos 2 minutos por cada referido y 15 minutos cada tres meses</dd><dt>Costo</dt><dd>Gratis de configurar. La recompensa es lo que usted decida dar</dd><dt>Nivel</dt><dd>Crecer</dd><dt>Objetivos</dt><dd>Hágase encontrar y gane clientes</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>10 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método se aplica en cualquier lugar. Federal: la regla de la Ley de la FTC de que la publicidad sea veraz, las Endorsement Guides de la FTC (guías sobre respaldos publicitarios) y sus respuestas a preguntas sobre ellas, sobre divulgar una conexión como un descuento en una compra futura, y su norma sobre reseñas y testimonios de consumidores (16 CFR 465.4, citada completa abajo), que prohíbe la compensación u otros incentivos a cambio de una reseña que exprese un sentido determinado, o condicionados a ella; en algunos campos la ley federal prohíbe pagar por referidos, como los programas federales de atención médica (Anti-Kickback Statute) y los servicios de liquidación de préstamos hipotecarios con relación federal (RESPA). Estatal: las leyes de licencias y las juntas pueden restringir o prohibir el pago por referidos en ciertos oficios y profesiones, y se aplican las leyes de protección del consumidor; IBR leyó la página de una agencia estatal y no ha examinado el resto. Local: una ciudad o un condado puede exigir licencia para un oficio; IBR no abrió ninguna. La política de reseñas de Google es una regla de una empresa, no una ley. Otros países difieren. Esto no es asesoría legal.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a></li><li><a href="#worked-example">Ejemplo resuelto</a></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a></li><li><a href="#check-your-work">Revise su trabajo</a></li><li><a href="#template">Plantilla</a></li><li><a href="#outside-figures-this-guide-uses">Cifras externas que usa esta guía</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas: lo que usted pide, recompensa y verifica</a></li><li><a href="../../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/referral-arrangement.html">Establezca un acuerdo de referidos con un negocio vecino</a></li><li><a href="../../academy/guides/ask-for-reviews.html">Pida reseñas y respóndalas</a></li><li><a href="../../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de todos sus clientes</a></li><li><a href="../../academy/guides/collect-three-testimonials.html">Reúna tres testimonios</a></li><li><a href="../../academy/guides/claim-your-local-listing.html">Reclame y complete la ficha de su negocio local</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#referral-offer">Oferta por referidos, registro y revisión a tres meses</a> <small>v1.2</small></li></ul></section>
+
+
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Revisada el 10 de diciembre de 2026 por un agente de IA a partir de la guía original de la Academia (redactada el 4 de diciembre de 2026), y revisada de nuevo el 10 de diciembre de 2026 por un agente de IA después de una revisión de IA. Cada página externa mencionada abajo se abrió mediante una herramienta de consulta el 10 de diciembre de 2026, entre ellas los textos de 16 CFR 255.0, 255.1, 255.5, 465.1 y 465.4 y de la norma de Texas sobre referidos; la herramienta devuelve una copia almacenada con anterioridad y responde preguntas sobre ella, y la hora de cada copia se indica donde la herramienta la dio. IBR abrió las páginas de una agencia estatal y una de sus normas sobre pagos por referidos en un campo con licencia (bienes raíces en Texas) y ninguna ley de otro estado, ninguna página de otra junta de licencias y ninguna página de una autoridad tributaria sobre recompensas por referidos. El texto de la oferta, el registro y la comparación de tres meses son propios de IBR y no se repasaron con ningún negocio ni cliente. Una tercera revisión el 10 de diciembre de 2026, por un agente de IA después de una nueva verificación de IA de la segunda, cambió el consejo sobre la cita de un cliente que ha ganado un crédito (omitirla, como dice la guía de testimonios), el lugar donde se cita la respuesta de la FTC sobre restaurantes (trata de publicaciones, y se dice que la lectura para reseñas es de IBR), la forma de citar las dos respuestas de Texas (por sus preguntas, nombrando las dos páginas) y la regla de la casa, que ahora cubre también los testimonios y no solo las reseñas; el agente abrió de nuevo ese día las preguntas y respuestas de la FTC sobre las Guías y ambas páginas de Texas. IBR no pudo saber, con su herramienta, cuál página de Texas muestra cada respuesta como propia, y ninguna persona ha abierto las dos páginas en un navegador para confirmarlo. Una cuarta revisión el 10 de diciembre de 2026, por un agente de IA después de una nueva verificación de IA de la tercera, cambió la etiqueta de la regla de la casa donde el consejo sobre la cita de quien tiene un crédito remite a ella, lo que ese consejo dice que comparte con la guía de testimonios, el motivo por el que la regla de la casa no es un requisito legal (ahora dice lo que dicen 16 CFR 465.4 y 255.5(a), según el eCFR de ese día) y cuánto de la primera página de Texas leyó la herramienta; el agente abrió de nuevo ese día 16 CFR 465.4 y 255.5 y ambas páginas de Texas. Una quinta revisión el 10 de diciembre de 2026, por un agente de IA después de una nueva verificación de IA de la cuarta, cambió las oraciones sobre la norma de reseñas de consumidores: 16 CFR 465.4 ahora se cita completo, desapareció la oración que decía que solo prohíbe la compensación condicionada al sentido de una reseña y la que decía que ninguno de los textos prohíbe todo incentivo, y lo que alcanzan 16 CFR 465.4 y 255.5(a) se plantea a un abogado como pregunta y no lo lee IBR; la regla de la casa sigue siendo propia de IBR y no se presenta como la ley. Las páginas del eCFR para 16 CFR 465.1, 465.4 y 255.5 ahora figuran en las fuentes, y el agente las abrió, junto con el comunicado de prensa de la FTC y sus preguntas y respuestas sobre la norma, de nuevo ese día mediante una herramienta de consulta, que devuelve una copia almacenada con anterioridad, de modo que IBR no vio ninguna página por sí misma. Ninguna persona ha revisado esta guía y ningún abogado la ha leído, incluida su lectura de las normas y páginas de la FTC, sus oraciones sobre pagos por referidos en oficios con licencia y campos regulados, y su consejo sobre informar a las personas acerca de la recompensa. Como interpreta normas federales, un abogado debe leerla antes de que la vea cualquier persona estudiante. Los ejemplos son inventados. Revisión r6, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había cambiado después de r5 sin una nueva revisión: el 11 de diciembre de 2026 se añadió una segunda versión del ejemplo resuelto con un supuesto cambiado. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r6 incluida. Revisión r7, 12 de diciembre de 2026, por un agente de IA después de una revisión de IA del texto añadido el 11 de diciembre de 2026 (una revisión de IA, no una revisión por una persona): la variación con supuesto cambiado menciona ambos supuestos. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r7 incluida.</dd><dt>Revisión de IBR</dt><dd>r7, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>GR3</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r7, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

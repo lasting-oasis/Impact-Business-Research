@@ -1,0 +1,18 @@
+CARD PROCESSOR COMPARISON      Processor 1    Processor 2    Processor 3
+Page I read it on, and date:
+Fee in person (tap/insert):
+Fee for an online invoice:
+Fee for a typed-in card:
+Monthly fee:
+Days until money reaches bank:
+Card reader needed, and its cost:
+
+MY CARD RULES
+Processor I chose:                       Date:
+Deposits go to: business account ending ____
+Customers pay by: tap at the job / invoice link (never a card number by text or phone)
+Payment app: business profile linked to the business account (never personal)
+Each payment recorded as: full price = income, fee = cost
+Refunds: processor returns its fee?  yes / no / partly
+Dispute evidence kept in: (quote, job-finished message, photos)
+Yearly statements and 1099-K saved in:

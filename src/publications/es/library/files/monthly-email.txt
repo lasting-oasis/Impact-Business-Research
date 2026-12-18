@@ -1,0 +1,92 @@
+SHARED RULES (the same words in the contact list, the inquiry form sheet and the monthly email)
+KEY     One contact detail, written one way: a phone as ten digits (5555550100), an email in lower case
+        (dana@example.com). A key is text: format the key cells as plain text before you type or paste one. A key
+        names a detail, not a person: a household can share a phone, and one person can have two details. A detail
+        that is not plain (an extension, two addresses in one box, a number from another country, handwriting you
+        cannot read) has no key. It is "check by hand". The sheets find a Do not contact line however it was typed
+        (spaces, dashes, capitals, +1), and the line check on that tab flags a line that is not in key form, so you
+        can retype it. Paste a key as a value (Paste special, values only), so that no formula or formatting comes
+        with it.
+HOLD    When anything is missing, unclear or in conflict, you start no contact. That covers no answer, "unknown",
+        a yes with no usable address, two records that disagree, and any match on a Do not contact line for the
+        channel you are about to use. A detail with no
+        key holds the channel it belongs to: an email with no key holds email, a phone with no key holds calls and
+        texts to that number, and neither holds the other. A hold is not a finding about the law, and it deletes
+        nothing.
+STOP    Do not contact has one line for each key: key, channel (text, email, call or all), date, the person's exact
+        words, name. A key match takes the row out of the send, or holds it. A name match holds the row until
+        you have checked by hand whether it is the same person; it never removes a row on its own. Nothing
+        deletes a line, and a line holds the key it names, for the channel it names. A line for another channel
+        than the one you are about to use does not remove the row by itself, and is never skipped: read it. If its
+        words go further than its channel, or you cannot tell, hold. Whether a person who stopped one channel may
+        still be reached on another is a question for an attorney. Only the person can ask to
+        be contacted again, in their own words: write the words and the date in Asked again. Then you decide
+        by hand what resumes, and write it in Resumed for, with the date in Decided on: reply (answer what they
+        sent, on the channel they chose, and nothing more), marketing email (the monthly email too) or all
+        (everything the line stopped). A reply lifts nothing else. A fourth value, follow-ups, lifts follow-ups on open
+        quotes and nothing else. The line stays, and a new stop from the same
+        person is a new line. A new yes from a person on the list is that
+        person asking again: record it on their line and decide; never add a stop line for it. IBR's advice,
+        stricter than the federal email rule as IBR reads it: a new inquiry, a new job, a ticked box or the passing
+        of time does not reverse a line by itself, and if you are unsure whether you may answer someone on the list
+        who contacts you first, you do not, until an attorney has said.
+YES     A yes is a record, not a guess. Marketing email is yes only when the person said yes to that purpose, on
+        that channel, and gave the address. The row holds the date, how they said it and the address. A phone
+        number, an old job and silence are not a yes.
+BLANK   A blank cell proves nothing: its formula may be missing, or the list may not have been searched. Look
+        before you rely on one.
+BEFORE ANY SEND OR REPLY
+        1 The detail you will use has a key.  2 The key is not on a Do not contact line for the channel you are
+        about to use, and you have read any line it is on for another channel.  3 The name is not on Do not
+        contact, or you checked by hand that it is another person.  4 The row records the yes for what you are
+        about to send: marketing email for a marketing email, the channel they chose for a reply to their inquiry.
+        Any no, and any "not sure", is a hold.
+
+MONTHLY EMAIL (one topic, one tip; sent to each person on its own, or by BCC with the To and CC boxes empty)
+From:      [business name] <[an address you read every day]>
+Subject:   [what is inside, in plain words]
+
+Hi [first name],
+
+[One useful thing, two or three sentences.]
+
+[One practical tip.]
+
+[How to book or reply.]
+
+[Your name]
+[Business name]
+
+You're getting this monthly marketing email from [business name] because you said yes when [how and when they agreed].
+To stop, reply STOP to this email or use this link: [link, if your email service gives you one].
+[Business name], [street address, or a post office box or private mailbox registered as the Postal Service requires]
+
+BUILD THE SEND LIST (the contact list's SEND LIST, in the same order; the shared rules above apply to every row)
+Marketing email = yes  ->  has a plain email key  ->  On Do not contact? blank  ->  name checked by hand where it matched
+->  each address once  ->  count it and write the count in the record below. Anything not sure is a hold.
+
+BEFORE IT GOES (tick each)
+[ ] Sent to me first and read on a phone.             [ ] The From name and address are the business's.
+[ ] The subject says what is inside.                  [ ] It says plainly that it is a marketing email.
+[ ] The street address or registered box is in it.    [ ] The way to stop works; I tested it.
+[ ] Nothing in it is about one person's job (a message about a booked job is a separate message).
+[ ] Every fact, date and offer in it is true.         [ ] Every stop since last month is on both tabs.
+
+STOPS (the same day; the law's limit is 10 business days, and the way to stop must work for at least 30 days after sending)
+Every stop, in whatever words: Marketing email becomes no, and a Do not contact line is added with the key and the exact words.
+Never add the person back yourself: only their own words can (the shared rules say how). Reply to a stop with a plain confirmation or not at all; never with more.
+
+SEND RECORD
+Date sent | Sent to (the count from the send list) | Stops received | Stops recorded on (date) | Replies | Bookings that mention it
+
+WHAT I EXPECT, BEFORE I SEND
+What I expect it to bring:                 What I will count:                   Baseline (the same count before it):
+Date I will look:                          What else changed in that time:
+A small count is a reason to read each reply, not a result.
+
+QUESTIONS FOR AN ATTORNEY
+1  Does my wording and address meet the federal rules on commercial email, and do my state's rules add anything?
+2  Is my record of a yes enough, and how long must I keep it?
+3  If I use an email service, what must I check about how it records and honors stops?
+4  May I answer a person on Do not contact who writes to me first, by email, to answer what they sent? And does a new yes
+   from them, in their own words, let me email them again?

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Conecte un formulario a su lista de contactos · Impact Business Research</title>
+<meta name="description" content="Haga que cada formulario de consulta llegue sin tocar a su propia hoja, con una vista de trabajo que convierte los datos en claves, retiene a quien pidió no ser contactado y no envía nada. Primero el patrón, luego un ejemplo con fecha. Información general para Estados Unidos, no asesoría legal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/form-to-contact-list.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-ai">IA y automatización</a> <span aria-hidden="true">›</span> <span aria-current="page">Conecte un formulario a su lista de contactos</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Guía de automatización</span><span class="tag">IA y automatización</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Conecte un formulario a su lista de contactos</h1>
+    <p class="phead-sum">Haga que cada formulario de consulta llegue sin tocar a su propia hoja, con una vista de trabajo que convierte los datos en claves, retiene a quien pidió no ser contactado y no envía nada. Primero el patrón, luego un ejemplo con fecha. Información general para Estados Unidos, no asesoría legal.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Configurar un formulario para que cada consulta llegue, sin volver a escribirla, a una hoja de cálculo propia; construir encima una vista de trabajo que muestre cada teléfono y correo como una clave, señale las consultas repetidas, retenga a cualquier persona de su lista Do not contact o cuyos datos no estén claros, y enumere solo los canales que cada persona eligió; probar todo con respuestas inventadas en una copia que nadie más pueda usar; revisar cada fila nueva antes de responderla; y apagar el formulario, borrar las respuestas de una persona y corregir un dato sin romper la hoja.</p>
+<p>Esto es automatización sin IA: el formulario escribe una fila y las fórmulas la leen, y una persona decide cada respuesta. La lección <a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a> dice que no deben confundirse las dos cosas. Es información general para Estados Unidos, no asesoría legal, y todavía ningún abogado o abogada la ha leído.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Una consulta es el momento en que alguien le dice cómo localizarlo, y el momento en que es más probable que pierda el dato o lo maneje mal: un número escrito con un punto, un correo que son dos correos, una repetición de alguien a quien ya respondió, una persona que meses atrás le pidió que parara. Volver a escribir cada una a mano es lento, y tiene los mismos errores.</p>
+<p>Un formulario traslada la escritura al cliente, que es donde el error cuesta menos: conoce su propio número. También crea un segundo problema. Un formulario escribe en una hoja haya o no alguien mirando, así que un error en la forma en que la hoja lee una fila se repite en cada fila hasta que alguien lo nota. Toda esta guía trata de notar: un registro que el formulario escribe y nadie edita, una vista que solo lo lee, y una verificación que usted hace antes de actuar sobre una fila.</p>
+<p>La lección <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a> da las condiciones en que vale la pena automatizar una tarea: frecuente, bien definida, fácil de verificar y de bajo daño. Un formulario que llena una lista cumple las tres primeras; la cuarta es la razón por la que aquí nada envía nada, y por la que cada respuesta es suya.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Conserve el registro que escribe el formulario, y nunca lo edite.</strong> La hoja que llena el formulario es el registro de lo que se dijo y cuándo. La lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> trata un registro como parte de un sistema: si lo cambia, pierde la capacidad de verificar cualquier cosa contra él. Ponga todo lo que haga con él en otro lugar.</li><li><strong>Una vista de trabajo lee; no escribe.</strong> La vista de encima son fórmulas que leen el registro fila por fila. Si la vista está mal, usted arregla la vista; el registro queda intacto.</li><li><strong>Una clave nombra un dato, no una persona.</strong> El mismo diseño que en la guía de <a href="../../academy/guides/customer-contact-list.html">la lista de contactos</a>: un teléfono como diez dígitos y un correo en minúsculas, y "check by hand" para todo lo que no sea sencillo. Dos consultas con la misma clave son un aviso para mirar, no una prueba de que sea una sola persona.</li><li><strong>Cuando falte algo, retenga.</strong> Ningún canal elegido, un canal elegido sin su dato, una clave poco clara y cualquier coincidencia con la lista de no contactar significan que no responde desde la hoja. La guía de la lista de contactos da la regla; esta guía la aplica a una fila.</li><li><strong>Un blanco no prueba nada.</strong> Una celda de fórmula que no muestra nada puede ser una celda cuya fórmula ya no está. Por eso la verificación diaria mira la fórmula, no solo el resultado, y una celda en la parte de arriba le avisa si las columnas del formulario se han movido.</li><li><strong>Pida menos.</strong> Cada campo de un formulario es algo que usted debe mantener seguro, y lo que nunca recoge no puede quedar expuesto. La lección <a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a> lo llama minimización de datos, y el formulario pide un nombre, uno o dos datos de contacto y el trabajo, nada más.</li><li><strong>Una prueba es cerrada.</strong> Pruebe con respuestas inventadas, en una copia que solo usted pueda usar, y bórrela después. Las consultas reales nunca comparten hoja con las pruebas.</li><li><strong>Diga lo que la automatización no hace.</strong> La lección <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a> le pide fijar de antemano el límite de una automatización. Esta escribe filas y muestra señales. No envía nada.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Una herramienta de formularios y una herramienta de hojas de cálculo que se puedan vincular. El ejemplo de aquí es una de cada una (de Google), tal como sus páginas de ayuda decían el 9 de diciembre de 2026. Otro par sirve si puede conservar las respuestas del formulario como un registro que usted no edita y dejar que una segunda hoja lo lea; las fórmulas usan funciones que tienen tanto Google Sheets como Excel 2013 o posterior, e IBR las ha ejecutado solo en LibreOffice.</li><li>Si hizo la lista de contactos en <a href="../../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de cada cliente</a>, téngala abierta. La pestaña Do not contact de esta guía es la misma lista: una sola lista de no contactar para ambas, con las mismas columnas y la misma forma de clave (una clave es texto, un teléfono como diez dígitos y un correo en minúsculas). Es una sola pestaña solo si las respuestas del formulario van a la hoja de cálculo de la lista de contactos (paso 5); de lo contrario es una segunda copia, y el paso 5 dice cómo mantener iguales las dos.</li><li>Decida qué necesita preguntar realmente. Cada pregunta adicional es un dato personal más que usted debe cuidar.</li><li>Tenga una segunda cuenta propia, para la prueba.</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol class="checks"><li><strong>Escriba las cuatro partes antes de abrir una herramienta.</strong> El registro: la hoja que escribe el formulario, dejada exactamente como se escribe. La lista de no contactar: la pestaña Do not contact, una línea por cada clave. La vista de trabajo: fórmulas que leen el registro y la lista de no contactar, una fila por cada consulta. La verificación: lo que mira antes de responder. Todo lo que sigue construye esas cuatro.</li><li><strong>Pruebe primero, solo con respuestas inventadas, y mantenga la prueba cerrada para todos los demás.</strong> Un enlace sin compartir no es un candado. En Google Forms, según la página de ayuda de Google sobre cómo publicar (sin fecha en la página; leída el 9 de diciembre de 2026; no recorrida), haga clic en <strong>Publicar</strong>, luego en <strong>Administrar</strong>, añada como <strong>Respondiente</strong> solo una segunda cuenta de Google que sea suya, y desmarque <strong>Notificar a las personas</strong> para que no salga ningún correo; luego abra el enlace del formulario en una ventana privada del navegador, sin haber iniciado sesión, y compruebe que lo rechace (esa comprobación es propia de IBR, no un paso de la página de ayuda). Si su herramienta no tiene forma de restringir quién puede responder, o la comprobación sin sesión iniciada le deja entrar, no publique un formulario de prueba: haga en su lugar una hoja de cálculo de prueba sencilla, ponga a una pestaña el nombre "Form Responses 1", escriba usted mismo en ella las respuestas inventadas bajo los mismos encabezados, y pruebe allí las fórmulas. De cualquier modo, haga cada paso siguiente en la prueba, luego borre los archivos de prueba y construya el real de la misma manera.</li><li><strong>Pregunte solo lo que necesita:</strong> un nombre, un teléfono, un correo, la ciudad y de qué trata el trabajo. Pida el teléfono y el correo como dos preguntas separadas, ambas opcionales, con la descripción "Give at least one of phone or email". Una sola casilla para "teléfono o correo" invita a poner dos datos en una casilla, y ninguna fórmula lo resuelve de forma confiable. No pida fechas de nacimiento, códigos de portón o de alarma, ni nada sobre la salud. Ponga un aviso breve en la descripción del formulario que diga quién recoge los datos, para qué, y cómo pedir que se corrijan o se eliminen (la plantilla trae uno; haga que un abogado o abogada revise la redacción). Busque en su herramienta de formularios cualquier ajuste que permita a quienes llenan el formulario ver un resumen de las respuestas de otras personas, y desactívelo; luego compruébelo en su prueba llenando el formulario con la segunda cuenta. (Un borrador anterior de esta guía nombraba un ajuste de Google Forms para esto. Las páginas de ayuda que abrió IBR no mencionan ninguno, así que esta guía no nombra ninguno.)</li><li><strong>Pregunte cómo quieren ser contactados, y pregunte aparte sobre las novedades.</strong> Primero una pregunta con casillas que la persona marca: "How may we contact you about this inquiry? Text message / Phone call / Email / No contact, please". No la haga obligatoria: alguien puede querer solo dejar sus datos. Sin responder, "No contact, please", o un canal sin su dato (Email marcado y ningún correo dado) significan retener: no se envía nada, y nunca usa otro teléfono u otro correo que casualmente tenga. Un número de teléfono no es permiso para enviar mensajes de texto. Luego, por separado y opcional, solo si quiere enviar novedades u ofertas más adelante: una sola casilla, sin marcar al inicio, "You may also email me occasional news and offers." Aceptar ser contactado sobre esta consulta no es aceptar marketing. Cuando cambie las palabras del formulario, copie las palabras anteriores y la fecha en el registro de redacción, porque un sí registrado significa las palabras vigentes cuando se dio.</li><li><strong>Envíe las respuestas a una hoja.</strong> En Google Forms, según la página de ayuda de Google sobre las respuestas de formularios (una copia del 2026-11-19; leída el 9 de diciembre de 2026; no recorrida): abra el formulario, <strong>Respuestas</strong>, <strong>Resumen</strong>, luego <strong>Más</strong>, <strong>Seleccionar destino de las respuestas</strong>, luego <strong>Crear una hoja de cálculo nueva</strong>. Las respuestas nuevas van allí. Google le pone a la pestaña el nombre "Form Responses 1". El mismo menú ofrece <strong>Seleccionar hoja de cálculo existente</strong>, que guarda las respuestas en una hoja de cálculo que ya tiene (la página se leyó de nuevo el 10 de diciembre de 2026, de una copia almacenada de ese día). Si hizo la lista de contactos, elija su hoja de cálculo: la pestaña del formulario y la pestaña Do not contact quedan entonces en un solo libro, y hay una sola lista de no contactar. La página no dice cómo se llama la pestaña de las respuestas en una hoja de cálculo existente: compruebe que se llame "Form Responses 1", el nombre que leen las fórmulas, y si no, cambie el nombre en cada fórmula y en O1 para que coincida, y pruebe. Si en cambio crea una hoja de cálculo nueva, esta recibe una segunda pestaña Do not contact, y nada mantiene iguales las dos. Entonces el consejo de IBR es: la pestaña de la lista de contactos es la maestra; pegue cada línea nueva en la otra pestaña el mismo día, como valor; antes de las respuestas de cada día, cuente las líneas de ambas (<code>=COUNTA(A2:A2000)</code>); y si los dos números difieren, no responda a nadie hasta haber encontrado la línea. Una detención en una sola pestaña solo protege a la hoja que lee esa pestaña. La página de ayuda de Google también dice que los colaboradores del formulario obtienen acceso a una hoja de respuestas nueva, y que los permisos del formulario y de la hoja deben cambiarse por separado.</li><li><strong>Deje en paz "Form Responses 1".</strong> No escriba en ella, no la ordene, no mueva columnas ni borre filas. El formulario escribe allí, y la vista de trabajo la lee fila por fila. Mire su fila de encabezados: en la plantilla, la columna A es "Timestamp", C es "Phone", D es "Email", G es la pregunta "How may we contact you" y H es "News and offers". Si recoge direcciones de correo en los ajustes del formulario, o añade o mueve una pregunta, las letras serán distintas.</li><li><strong>Añada una pestaña llamada "Do not contact"</strong> (si las respuestas del formulario están en la hoja de cálculo de su lista de contactos, esa pestaña ya está ahí: no añada una segunda) con las columnas de la lista de no contactar de la guía de la lista de contactos: Key, Channel, Date, Exact words, Name, Asked again, Resumed for, Decided on y Line check. Mantenga Key en la columna A, donde la leen las fórmulas, y dele formato de texto sin formato antes de pegar una clave en ella; pegue una clave como valor (Paste special, values only). Resumed for admite reply, marketing email, follow-ups o all, como dice la guía de la lista de contactos (follow-ups solo lo lee la hoja de cotizaciones abiertas y nunca levanta una respuesta). Pegue la fórmula de Line check en la fila 2 de la columna I y cópiela hacia abajo. Una línea por cada clave, así que una persona con dos datos tiene dos líneas. Nunca quite una línea porque la misma persona vuelva a escribir. Una línea escrita de otra manera (con guiones, espacios o mayúsculas) la encuentran igualmente las fórmulas, y la columna Line check le dice que la vuelva a escribir.</li><li><strong>Haga una tercera pestaña, "Working",</strong> y pegue las fórmulas de la plantilla, una por celda: A2 a K2 en la fila 2, y la verificación de columnas en O1. Leen las columnas A a H de la pestaña del formulario; si las suyas difieren, cambie esas letras, y los encabezados de O1 para que coincidan exactamente con su fila de encabezados. Copie la fila 2 hasta la fila 500 ahora, antes de que llegue ninguna respuesta; las fórmulas no muestran nada en una fila sin respuesta todavía y se llenan a medida que llegan las respuestas. Añada los encabezados en la fila 1, y sus propias columnas después de Notes. Cuando las respuestas pasen de la fila 450, copie las fórmulas otras 500 filas hacia abajo. Si O1 llega a mostrar un mensaje STOP, se añadió o movió una pregunta: arregle las letras antes de responder a nadie. No inserte, borre ni ordene filas en esta pestaña: cada fila lee la fila del formulario con el mismo número, así que una fila movida mostraría la respuesta de otra persona junto a sus Notes. Para ver las filas en otro orden, use una vista de filtro. Las fórmulas leen un espacio de no separación (el espacio que puede traer una copia de una página web) como UNICHAR(160), una función que tiene Google Sheets y que tiene Excel desde 2013; el Excel más antiguo muestra #NAME?, lo que retiene cada fila.</li><li><strong>Lea cada columna como un aviso, no como un veredicto.</strong> El "How to read the columns" de la plantilla las enumera. Una coincidencia de clave con una consulta anterior puede ser un hogar que comparte un número, así que lea ambas filas y no fusione nada. Un STOP significa que la hoja no ofrece ninguna respuesta; lea el canal de la línea, que retiene la clave que nombra para el canal que nombra. ASKED AGAIN significa que la línea contiene las propias palabras posteriores de la persona: esta hoja nunca levanta una línea, así que usted la lee y decide a mano. Un CHECK BY HAND significa que el dato no es sencillo, y usted no adivina; si la misma fila también tiene una detención, la celda muestra ambas. En esta hoja un CHECK BY HAND retiene toda la fila, aunque la regla compartida retiene solo el canal al que pertenece ese dato: puede responder por el otro dato a mano si es sencillo y no está en la lista, y anotar por qué en Notes. NEWS YES aparece solo cuando la casilla está marcada, el correo es sencillo, Do not contact está en blanco y "No contact, please" no está marcado. Todavía no es un registro de la lista de contactos, que contiene a los clientes que usted ha atendido: el sí se queda en esta hoja, y cuando termine el primer trabajo de esa persona la añade a la lista de contactos con la marca de tiempo del formulario, las palabras de la casilla y la dirección en Consent noted (<a href="../../academy/guides/customer-contact-list.html">la guía de la lista de contactos</a>, paso 10). May reply by aún puede decir HOLD en una fila así, porque las novedades son una pregunta aparte; un blanco en la columna News no es un sí, y no es prueba de un no.</li><li><strong>Pruébelo en la copia de prueba.</strong> Escriba en orden las filas de prueba de la plantilla, añada la única línea Do not contact que nombra, y compruebe cada fila contra lo que la plantilla dice que debería mostrar. Luego pruebe las dos brechas que ninguna fórmula cubre, como las describe la plantilla: una persona que está en la lista por teléfono y escribe solo un correo no muestra STOP, y buscar en la columna de nombres de la lista de no contactar la encuentra; y si borra una fórmula STOP, su STOP desaparece aunque la persona esté en la lista. Luego borre la respuesta del formulario de la primera fila de prueba, y compruebe que cada fila de abajo siga mostrando su propia respuesta: la vista de trabajo lee por número de fila, y por eso las respuestas de una persona se borran en la hoja vaciando la fila, no eliminándola (paso 13). Luego borre el formulario de prueba y su hoja; borrar uno no borra la otra.</li><li><strong>Revíselo una vez al día, con la misma verificación que en todas partes.</strong> Use una vista de filtro para ver las filas nuevas. Antes de responder a cualquier fila: O1 está en blanco; las celdas A a K de la fila contienen todas sus fórmulas (haga clic en cada una y lea la barra de fórmulas); Do not contact está en blanco y May reply by muestra un canal, no HOLD; buscó el nombre de la persona en la columna de nombres de la lista de no contactar; y la columna Line check de la lista de no contactar está en blanco en cada línea. Cualquier "no" o "no estoy seguro" es una retención. Responda usted mismo, por un canal que May reply by enumere. Una fila que muestra HOLD no recibe respuesta de la hoja. Hay tres excepciones, y cada una es una decisión tomada a mano y anotada en Notes con el motivo: un CHECK BY HAND solo, cuando responde por el otro dato porque es sencillo y no está en la lista (paso 9); una fila STOP cuya línea no le deja ninguna duda, porque nombra una clave y un canal distintos de los que usaría; y una fila ASKED AGAIN cuyas líneas para la clave que usaría digan todas reply, marketing email o all en Resumed for, con una fecha en Decided on, cuando responde solo lo que enviaron, por un canal que muestre Channels ticked. Si alguna de las tres le deja alguna duda, no responde. Ese es un consejo de IBR, más estricto que la regla federal de correo electrónico tal como la lee IBR; <a href="../../academy/guides/customer-contact-list.html">la guía de la lista de contactos</a> dice qué dice la ley federal de correo electrónico al respecto y qué partes son para un abogado o abogada. Cuando una persona de la lista escribe primero, copie sus palabras y la marca de tiempo del formulario en Asked again en cada una de sus líneas para las claves que usa, de modo que la siguiente decisión tenga el registro. Si luego decide responder, escriba reply en Resumed for y la fecha en Decided on, en cada una de esas líneas: es una decisión solo sobre esta respuesta, y la fila es entonces la tercera excepción de arriba (la hoja sigue mostrando ASKED AGAIN y HOLD). En la lista de contactos no levanta nada para el correo mensual, que necesita una decisión fechada de marketing email o all sobre las propias palabras de la persona, y esta hoja nunca levanta una línea en ningún caso. Registre cualquier detención en la pestaña Do not contact el mismo día (y en su otra copia, si lleva dos), una línea por cada teléfono y correo que sepa que la persona usa.</li><li><strong>Conozca el interruptor de apagado.</strong> Anote en la plantilla dónde deja su herramienta de aceptar respuestas y dónde deja de llenarse la hoja. En Google Forms, según la página de ayuda sobre las respuestas de formularios (una copia del 2026-12-04; no recorrida), <strong>Publicado</strong>, y luego desactivar <strong>Aceptando respuestas</strong>, detiene las respuestas nuevas y muestra a las personas un mensaje que usted puede editar; <strong>Más</strong>, <strong>Desvincular formulario</strong> detiene el llenado de la hoja y conserva lo que ya está allí. Pruebe una de estas una vez a propósito, y anote la fecha.</li><li><strong>Maneje a mano las correcciones y las solicitudes de eliminación.</strong> Para un teléfono o correo corregido, escríbalo en Notes en la fila de Working y compruebe el dato nuevo contra la lista de no contactar antes de usarlo; no edite la pestaña del formulario. Para una solicitud de eliminar los datos de alguien, borre su respuesta en la herramienta de formularios, luego en la hoja vacíe las celdas de esa fila en "Form Responses 1" sin eliminar la fila, para que la vista de trabajo siga alineada, y vacíe sus Notes. Quite los mismos datos de cualquier otra copia que haya hecho: los contactos de su teléfono, correos, una lista impresa. Escriba "deleted on request" y la fecha en Status. No prometa borrar todo: si pidieron no ser contactados, conserve la línea breve de detención para poder cumplir esa promesa, y conserve cualquier cosa que exija la ley. Qué conserva, y por cuánto tiempo, es una pregunta para un abogado o abogada; escriba la respuesta en la plantilla.</li><li><strong>Mantenga el acceso restringido, en ambos lugares.</strong> Comparta la hoja solo con las personas que responden consultas. Según las páginas de ayuda de Google, un colaborador se quita del formulario y de la hoja por separado. Cuando alguien se vaya, quítelo de ambos y revise ambas listas de uso compartido.</li></ol>
+<p><strong>Lo que esto no hace, a propósito.</strong></p>
+<ul><li>No envía ningún mensaje a nadie. Si más adelante añade una respuesta automática, debe usar una redacción fija que usted aprobó, ir solo por un canal que la persona marcó, y revisar primero la lista de no contactar. <a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a> dice qué debe ver un abogado o abogada antes de cualquier cosa automática.</li><li>No copia a otra aplicación. Vincular dos aplicaciones le da a un conector acceso a ambas. Dele el menor acceso que aún funcione, y compruebe qué hace con las repeticiones y las eliminaciones en ambos lados antes de fiarse de él.</li><li>Si el formulario o la hoja dejan de funcionar, nada vuelve a intentarlo por sí solo. Por eso importa la verificación diaria, y por eso <a href="../../academy/guides/check-what-an-automation-is-doing.html">Verifique qué está haciendo una automatización</a> pide una revisión regular de todo lo que se ejecuta sin usted.</li></ul>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning, su formulario y cada número aquí son inventados. Los números de teléfono son números de prueba ficticios y las direcciones están en example.com. Es una semana de su formulario, por sí sola: no es parte de la historia que cuentan las lecciones sobre ella. Su pestaña Do not contact es la del ejemplo de la guía de la lista de contactos, así que Sam R y Ana P aparecen en ella otra vez; por lo demás, un nombre que aparece en otro ejemplo no es la misma persona.</p></div>
+<h3 id="rosa-the-first-week-of-the-form">Rosa: la primera semana del formulario</h3>
+<p>El formulario de Rosa tiene las preguntas de la plantilla y su aviso en la descripción. En su primera semana la vista de trabajo tiene 8 filas.</p>
+<div class="table" tabindex="0" role="region" aria-label="Rosa: la primera semana del formulario, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Fila</th><th scope="col">Quién</th><th scope="col">Lo que mostró la vista de trabajo</th><th scope="col">Lo que hizo Rosa</th></tr></thead><tbody><tr><th scope="row">1</th><td>Max</td><td>Puede responder por Texto</td><td>Le envió un mensaje de texto sobre el trabajo.</td></tr><tr><th scope="row">2</th><td>Noor</td><td>Puede responder por Llamada</td><td>La llamó por una limpieza a fondo.</td></tr><tr><th scope="row">3</th><td>Noor otra vez</td><td>Consultas anteriores 1; Puede responder por Llamada</td><td>Leyó ambas filas: la del lunes era una cocina, la del jueves un horno. Conservó ambas y cotizó las dos en una llamada.</td></tr><tr><th scope="row">4</th><td>Teo</td><td>REVISAR A MANO</td><td>Teo había escrito "555-0177 after 5pm" y no dio ningún correo. Rosa no pudo precisar el número, así que escribió "no usable contact" y no adivinó.</td></tr><tr><th scope="row">5</th><td>Sam R</td><td>No contactar: STOP - revisar lista; Puede responder por HOLD</td><td>La línea de Sam es para su correo, para el canal email, y él había marcado Phone call y dado un número que no está en la lista. Rosa leyó la línea: nombra su correo, para el canal email, y el número que dio ahora es una clave distinta. No tuvo duda, así que, por su propio criterio y no por ninguna regla que haya leído sobre llamadas, llamó a ese número solo por esta consulta, y no envió ningún correo. Anotó la pregunta en su lista para un abogado o abogada.</td></tr><tr><th scope="row">6</th><td>Ana P</td><td>STOP - revisar lista; Puede responder por HOLD</td><td>Las líneas de Ana son para "all". Rosa no respondió, no quitó la línea, y escribió "STOP: all, no reply" en Notes. Copió las palabras del formulario y su marca de tiempo en Asked again en ambas líneas de Ana, para que la siguiente decisión tenga el registro; la hoja muestra entonces ASKED AGAIN, que sigue siendo una retención. La pregunta está en su lista para un abogado o abogada. Si más adelante decide responder a Ana por correo, escribe reply en Resumed for y la fecha en Decided on, en ambas líneas; la hoja sigue mostrando ASKED AGAIN, y Rosa responde a mano, por el canal que Ana marcó, como permite la tercera excepción. El sí anterior de Ana al correo mensual no se restablece con eso.</td></tr><tr><th scope="row">7</th><td>Ravi</td><td>Puede responder por HOLD</td><td>Ravi marcó Email pero dio solo un teléfono. Rosa tenía un teléfono pero ninguna marca para él, así que no usó nada.</td></tr><tr><th scope="row">8</th><td>Kim</td><td>Puede responder por Correo electrónico; News NEWS YES</td><td>Respondió por correo sobre el trabajo. Kim todavía no es clienta, así que su sí a las novedades se queda en esta hoja, con la marca de tiempo del formulario; cuando Rosa termine el primer trabajo de Kim la añade a la lista de contactos y copia la marca de tiempo, las palabras de la casilla y la dirección en Consent noted.</td></tr></tbody></table></div>
+<p>Cuatro filas mostraron un canal y cuatro mostraron HOLD. El lunes la celda O1 de la vista de trabajo mostró un mensaje STOP: Rosa había añadido una pregunta al formulario el domingo, y cada letra posterior se había movido. Arregló las letras antes de responder a nadie.</p>
+<h3 id="kofi-a-cake-inquiry-form">Kofi: un formulario de consulta de pasteles</h3>
+<p>Kofi hornea en el puesto y no puede contestar un teléfono, así que un formulario en una tarjeta en el puesto es un buen lugar para que la gente deje una consulta de pastel (el formulario pide la fecha deseada, como última pregunta, después de la casilla de novedades, para que ninguna letra de la plantilla se mueva). En un mes lo usaron 3 personas. Dos dieron un teléfono sencillo y eligieron Phone call. Una pidió un sábado y no dio ni teléfono ni correo; la vista de trabajo mostró NO CONTACT GIVEN y HOLD. Kofi no pudo localizar a esa persona, y la regla de retención dice que no adivina: el costo es un pastel que no hizo. La regla de retención es la parte de esta guía que más le importa. Las fórmulas, las filas de prueba y la verificación diaria son las mismas que las de Rosa; él hace la verificación una vez al día, por la tarde, después de hornear.</p>
+<p><strong>El mismo ejemplo, con un supuesto cambiado.</strong> Supongamos que el formulario de Rosa acepta solo diez dígitos en la pregunta del teléfono (suponga que la herramienta de formularios puede exigirlo), y que añade una última pregunta, "Best time to call", después de la casilla de novedades, para que ninguna letra de la plantilla se mueva. Teo ya no puede escribir "555-0177 after 5pm" en la casilla del teléfono, y un número de siete dígitos también sería rechazado, porque la clave de teléfono de la plantilla necesita diez dígitos. Escribe 5555550177, marca Phone call, y escribe "after 5pm" en la pregunta nueva. En la tabla de esa semana la fila 4 ahora muestra la clave de teléfono 5555550177 y dice "May reply by Call", y Rosa puede actuar. El conteo cambia: cinco filas muestran un canal y tres muestran HOLD, no cuatro y cuatro. La diferencia es que la redacción del formulario pidió el número completo y quitó una retención, y que el arreglo no costó nada en la vista de trabajo, porque la pregunta nueva es la última. Una pregunta nueva colocada antes habría movido cada letra posterior, como lo hizo el cambio del domingo.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Use solo una copia de prueba, y respuestas inventadas; nada de lo que escriba aquí se guarda.</p>
+<ol><li>Escriba con sus propias palabras las cuatro partes del paso 1 para su propio negocio, antes de abrir una herramienta.</li><li>Construya la copia de prueba. Escriba las filas de prueba de la plantilla y compruebe cada resultado contra la plantilla.</li><li>Añada una fila propia que deba mostrar CHECK BY HAND, una que deba mostrar HOLD, y una de una persona de su lista Do not contact con una clave distinta. Anote lo que espera antes de mirar.</li><li>Borre una fórmula y vea qué ya no puede ver. ¿Cómo lo habría detectado la verificación diaria?</li><li>Escriba la primera línea de la respuesta a "¿puedo responder a alguien de mi lista de no contactar que llena mi formulario?" No tiene que responderla: escriba a quién preguntaría, y escriba las tres partes por separado: por correo, para responder lo que enviaron; por teléfono o mensaje de texto, cuando su línea dice all; y si su formulario cuenta como un sí posterior.</li><li>Escriba una línea Do not contact como podría hacerlo una persona: un número con guiones y un espacio al final. Compruebe que la vista de trabajo siga mostrando STOP y que la columna Line check le pida volver a escribirla.</li></ol>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Escribir en la pestaña del formulario.</strong> Ordenar o borrar una fila allí aleja de su respuesta a cada fila de abajo en la vista de trabajo. La pestaña del formulario es el registro; déjela en paz.</li><li><strong>Fiarse de un blanco.</strong> Una celda STOP en blanco significa algo solo si su fórmula está en la fila. La verificación diaria mira la fórmula.</li><li><strong>Una prueba que no es cerrada.</strong> Un enlace sin compartir no es un candado. Un formulario de prueba que cualquiera puede llenar es un formulario real con datos falsos.</li><li><strong>Leer "Earlier inquiries" como una prueba.</strong> Un hogar puede compartir un número. Es un aviso para leer ambas filas.</li><li><strong>Tratar NEWS YES como permiso para todo.</strong> Muestra que se marcó una casilla en un formulario cuyas palabras puede encontrar en el registro de redacción. No es aceptación de nada que el formulario no dijera.</li><li><strong>Quitar a una persona del formulario y no de la hoja.</strong> Son dos listas.</li><li><strong>Escribir una línea de detención de una manera distinta cada vez.</strong> Las fórmulas la encuentran, pero el Line check le pide volver a escribirla, y una hoja con una sola forma de clave es más fácil de leer.</li><li><strong>Dos copias de la lista de no contactar que se desajustan.</strong> Una detención escrita en una pestaña solo protege a la hoja que la lee. Mantenga las respuestas del formulario en la hoja de cálculo de la lista de contactos, o cuente cada día las líneas de ambas pestañas.</li><li><strong>Mover filas en Working.</strong> Insertar, borrar u ordenar filas allí empareja el Status y las Notes de una fila con la respuesta de otra persona. Use una vista de filtro.</li><li><strong>Los límites de esta guía.</strong> Las fórmulas se ejecutaron solo en LibreOffice, no en Google Sheets ni en Excel. Los pasos de Google provienen de páginas de ayuda y no se recorrieron. Los puntos legales son la lectura que hace IBR de páginas de agencias, no asesoría legal, y ningún abogado o abogada ha leído el aviso, la redacción del consentimiento ni las líneas de conservación. Las fórmulas leen números de diez dígitos de Estados Unidos y una dirección de correo sencilla formada por letras, dígitos y los signos . _ - + y @; cualquier otra cosa muestra CHECK BY HAND. Leen las filas 2 a 2000 de la pestaña Do not contact (1,999 líneas); una celda en las columnas A a H en las filas 2001 a 20000 no se lee, y cada fila muestra entonces LIST PAST ROW 2000 y retiene.</li></ul>
+<h3 id="when-the-method-does-not-fit">Cuando el método no encaja</h3>
+<ul><li><strong>Recibe consultas por teléfono, mensaje de texto o en persona.</strong> El formulario ayuda solo con las que llegan por él. La clave, la regla de retención y la lista de no contactar se siguen aplicando a las demás; escríbalas a mano en la lista de contactos.</li><li><strong>Su herramienta escribe directamente en su lista de contactos.</strong> Si una herramienta cambia la lista por sí misma, el registro contra el que puede verificar desaparece. Elija una que conserve las respuestas originales, o ponga una copia en medio.</li><li><strong>No usa ninguna hoja de cálculo.</strong> Las cuatro partes se mantienen en papel: un registro que no edita, una lista de no contactar, una verificación que hace antes de responder. Una hoja solo hace más rápida la verificación.</li><li><strong>Maneja información sensible.</strong> La salud, los niños y las finanzas tienen reglas adicionales que esta guía no enseña. No las pida en este formulario.</li><li><strong>Fuera de Estados Unidos.</strong> El patrón se mantiene; cada regla legal nombrada aquí es una regla de Estados Unidos.</li></ul>
+<h2 id="check-your-work">Compruebe su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Su prueba mostró los números de la plantilla para las filas que escribió, incluido HOLD para una persona que marcó Email y dio solo un teléfono, y CHECK BY HAND para dos direcciones en una respuesta y para un número con extensión.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Su prueba mostró STOP en ambas filas de una persona de su lista, y ningún STOP en la fila que usó otra clave.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Una línea de detención escrita con guiones y un espacio al final aún mostró STOP, y el Line check le pidió volver a escribirla.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Después de una eliminación de prueba, cada fila de abajo siguió mostrando su propia respuesta.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Los archivos de prueba están borrados, y no hay filas de prueba en la hoja real.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Su prueba estuvo cerrada para todos los demás: personas que responden restringidas y una comprobación sin sesión iniciada rechazada, o una hoja de prueba escrita a mano sin ningún formulario publicado.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nadie escribe en, ordena ni borra filas de "Form Responses 1".</span></label></li><li class="tick"><label><input type="checkbox"> <span>Antes de cada respuesta hizo la verificación diaria del paso 11, incluido que la columna Line check esté en blanco.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nadie insertó, borró ni ordenó filas en Working.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Hay una sola pestaña Do not contact, o las líneas de las dos pestañas se contaron y coincidieron antes de las respuestas del día.</span></label></li><li class="tick"><label><input type="checkbox"> <span>La casilla de novedades es opcional, empieza sin marcar y está separada de la pregunta de contacto, y las palabras anteriores del formulario están en el registro.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Solo las personas que responden consultas están entre los editores del formulario y en la lista de uso compartido de la hoja.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Ha apagado y encendido el formulario una vez, y sabe dónde se desvincula la hoja.</span></label></li></ul>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>SHARED RULES (las mismas palabras en la lista de contactos, la hoja del formulario de consulta y el correo mensual)
+KEY     Un dato de contacto, escrito de una sola manera: un teléfono como diez dígitos (5555550100), un correo en minúsculas
+        (dana@example.com). Una clave es texto: dé formato de texto sin formato a las celdas de clave antes de escribir o pegar una. Una clave
+        nombra un dato, no una persona: un hogar puede compartir un teléfono, y una persona puede tener dos datos. Un dato
+        que no es sencillo (una extensión, dos direcciones en una casilla, un número de otro país, una letra manuscrita
+        que no puede leer) no tiene clave. Es "check by hand". Las hojas encuentran una línea Do not contact sin importar cómo se escribió
+        (espacios, guiones, mayúsculas, +1), y el Line check de esa pestaña señala una línea que no está en forma de clave, para que
+        pueda volver a escribirla. Pegue una clave como valor (Paste special, values only), para que no llegue con ella ninguna fórmula ni formato.
+HOLD    Cuando falte algo, no esté claro o haya un conflicto, no inicia ningún contacto. Eso cubre ninguna respuesta, "unknown",
+        un sí sin dirección utilizable, dos registros que no coinciden, y cualquier coincidencia con una línea Do not contact para el
+        canal que está a punto de usar. Un dato sin
+        clave retiene el canal al que pertenece: un correo sin clave retiene el correo, un teléfono sin clave retiene las llamadas y
+        los mensajes de texto a ese número, y ninguno retiene al otro. Una retención no es una conclusión sobre la ley, y no borra
+        nada.
+STOP    Do not contact tiene una línea por cada clave: clave, canal (text, email, call o all), fecha, las palabras exactas de la persona,
+        nombre. Una coincidencia de clave saca la fila del envío, o la retiene. Una coincidencia de nombre retiene la fila hasta que
+        haya comprobado a mano si es la misma persona; nunca quita una fila por sí sola. Nada
+        borra una línea, y una línea retiene la clave que nombra, para el canal que nombra. Una línea para otro canal
+        distinto del que está a punto de usar no quita la fila por sí sola, y nunca se omite: léala. Si
+        sus palabras van más allá de su canal, o no puede saberlo, retenga. Si una persona que detuvo un canal
+        puede ser contactada todavía por otro es una pregunta para un abogado o abogada. Solo la persona puede pedir
+        ser contactada de nuevo, con sus propias palabras: escriba las palabras y la fecha en Asked again. Luego usted decide
+        a mano qué se reanuda, y lo escribe en Resumed for, con la fecha en Decided on: reply (responder a lo que
+        enviaron, por el canal que eligieron, y nada más), marketing email (también el correo mensual) o all
+        (todo lo que la línea detenía). Un reply no levanta nada más. Un cuarto valor, follow-ups, levanta los seguimientos de las cotizaciones
+        abiertas y nada más. La línea se queda, y una nueva detención de la misma
+        persona es una línea nueva. Un nuevo sí de una persona de la lista es esa
+        persona pidiendo de nuevo: regístrelo en su línea y decida; nunca añada una línea de detención por eso. Consejo de IBR,
+        más estricto que la regla federal de correo electrónico tal como la lee IBR: una consulta nueva, un trabajo nuevo, una casilla marcada o el paso
+        del tiempo no revierte una línea por sí solos, y si no está seguro de si puede responder a alguien de la lista
+        que lo contacta primero, no lo hace, hasta que un abogado o abogada lo haya dicho.
+YES     Un sí es un registro, no una suposición. El correo de marketing es sí solo cuando la persona dijo sí a ese propósito, por
+        ese canal, y dio la dirección. La fila contiene la fecha, cómo lo dijo y la dirección. Un número de teléfono,
+        un trabajo anterior y el silencio no son un sí.
+BLANK   Una celda en blanco no prueba nada: su fórmula puede faltar, o la lista puede no haberse buscado. Mire
+        antes de fiarse de una.
+BEFORE ANY SEND OR REPLY (antes de cualquier envío o respuesta)
+        1 El dato que usará tiene una clave.  2 La clave no está en una línea Do not contact para el canal que está a punto
+        de usar, y usted ha leído cualquier línea en que esté para otro canal.  3 El nombre no está en Do not
+        contact, o comprobó a mano que es otra persona.  4 La fila registra el sí para lo que está a punto de
+        enviar: marketing email para un correo de marketing, el canal que eligieron para una respuesta a su consulta.
+        Cualquier no, y cualquier "no estoy seguro", es una retención.
+
+TABS (pestañas)
+Form Responses 1   la escribe el formulario; nunca escriba en ella, la ordene ni borre una fila. Su fila 1 contiene los encabezados de abajo.
+Do not contact     Key | Channel (text / email / call / all) | Date | Exact words | Name | Asked again | Resumed for | Decided on |
+                   Line check   (Key se queda en la columna A; las columnas son las de la lista de contactos, descritas allí. Si las respuestas del formulario
+                   están en la hoja de cálculo de la lista de contactos, esta es la pestaña de esa hoja de cálculo: no haga una segunda. Si no, la pestaña
+                   de la lista de contactos es la maestra: pegue cada línea nueva en esta el mismo día, y cuente las líneas de ambas antes de las respuestas de cada día.)
+Working            las columnas A a K son fórmulas; L (Status) y M (Notes) las escribe usted; O1 contiene la verificación de columnas.
+                   No inserte, borre ni ordene filas en Working: cada fila lee la fila del formulario con el mismo número, así que una
+                   fila movida muestra la respuesta de otra persona junto a sus Notes. Para ver las filas en otro orden, use una vista de filtro.
+
+Do not contact I2  =IF(A2&amp;""="","",IF(OR(IFERROR(AND(OR(LEN(A2&amp;"")=10,AND(LEN(A2&amp;"")=11,LEFT(A2&amp;"",1)="1")),TEXT(VALUE(A2&amp;""),"0000000000")=A2&amp;""),FALSE),AND(A2&amp;""&lt;&gt;"",LEN(A2)&lt;=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(A2)&amp;REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,EXACT(A2&amp;"",LOWER(A2&amp;"")),LEN(A2)-LEN(SUBSTITUTE(A2,"@",""))=1,LEFT(A2,1)&lt;&gt;"@",ISNUMBER(SEARCH(".",MID(A2,SEARCH("@",A2)+2,200))),RIGHT(A2,1)&lt;&gt;".")),IF(AND(LOWER(TRIM(B2&amp;""))&lt;&gt;"text",LOWER(TRIM(B2&amp;""))&lt;&gt;"email",LOWER(TRIM(B2&amp;""))&lt;&gt;"call",LOWER(TRIM(B2&amp;""))&lt;&gt;"all"),"CHANNEL: TEXT, EMAIL, CALL OR ALL",IF(AND(TRIM(G2&amp;"")&lt;&gt;"",OR(TRIM(SUBSTITUTE(F2&amp;"",UNICHAR(160),""))="",LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(H2&amp;"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))=LEN(H2&amp;""))),"RESUME NEEDS THEIR WORDS AND A DATE",IF(AND(TRIM(G2&amp;"")&lt;&gt;"",LOWER(TRIM(G2&amp;""))&lt;&gt;"reply",LOWER(TRIM(G2&amp;""))&lt;&gt;"marketing email",LOWER(TRIM(G2&amp;""))&lt;&gt;"follow-ups",LOWER(TRIM(G2&amp;""))&lt;&gt;"all"),"RESUMED FOR: REPLY, MARKETING EMAIL, FOLLOW-UPS OR ALL",""))),"NOT A KEY - retype"))
+(El Line check es la misma fórmula que en la lista de contactos. Póngala en la fila 2 de la columna I de la pestaña Do not contact y cópiela hacia abajo hasta la fila 2000.)
+
+FORM QUESTIONS (el encabezado de cada columna de respuestas en Form Responses 1 es el título de la pregunta; deben coincidir con la celda O1; mantenga los títulos en inglés tal como están, porque las fórmulas los leen)
+A  Timestamp                       escrita por el formulario
+B  Name                            respuesta corta, obligatoria
+C  Phone                           respuesta corta, opcional; la descripción dice "Give at least one of phone or email"
+D  Email                           respuesta corta, opcional
+E  Town                            respuesta corta
+F  What do you need done?          párrafo
+G  How may we contact you about this inquiry?   casillas, opcional, nada marcado al inicio:
+                                   Text message / Phone call / Email / No contact, please
+H  News and offers                 casillas, opcional, nada marcado al inicio: una casilla,
+                                   "You may also email me occasional news and offers."
+
+FORM DESCRIPTION (el aviso; haga que un abogado o abogada lo revise)
+[Negocio] recoge estos datos para responder a esta consulta, y para enviar novedades solo si usted marca la última casilla. Para pedir que
+se corrijan o se eliminen, [responda a nuestro mensaje / llame al ______]. No los compartimos.
+
+FORM WORDING LOG (cuando cambie las palabras del formulario, copie aquí las palabras anteriores con la fecha; un sí registrado significa las palabras vigentes entonces)
+Date | What the form said then (paste it) | What changed
+
+WORKING TAB, ROW 2 (copie la fila 2 hasta la fila 500 antes de que llegue ninguna respuesta; la fila 1 contiene los encabezados)
+A2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",TRIM(SUBSTITUTE(INDEX('Form Responses 1'!C:C,ROW())&amp;"",UNICHAR(160)," ")))
+B2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",TRIM(SUBSTITUTE(INDEX('Form Responses 1'!D:D,ROW())&amp;"",UNICHAR(160)," ")))
+C2  =IF(A2="","",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2," ",""),"-",""),"(",""),")",""),".",""),"+",""))
+D2  =IF(A2="","",IF(AND(LEN(C2)=10,IFERROR(TEXT(VALUE(C2),"0000000000")=C2,FALSE)),C2,IF(AND(LEN(C2)=11,LEFT(C2,1)="1",IFERROR(TEXT(VALUE(C2),"00000000000")=C2,FALSE)),RIGHT(C2,10),"CHECK BY HAND")))
+E2  =IF(B2="","",IF(AND(LEN(B2)&lt;=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(B2)&amp;REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,LEN(B2)-LEN(SUBSTITUTE(B2,"@",""))=1,LEFT(B2,1)&lt;&gt;"@",ISNUMBER(SEARCH(".",MID(B2,SEARCH("@",B2)+2,200))),RIGHT(B2,1)&lt;&gt;"."),LOWER(B2),"CHECK BY HAND"))
+F2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",IF(OR(D2="",D2="CHECK BY HAND"),0,SUMPRODUCT(--(D$1:D1=D2)))+IF(OR(E2="",E2="CHECK BY HAND"),0,SUMPRODUCT(--(E$1:E1=E2))))
+G2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",IF(COUNTA('Do not contact'!$A$2001:$H$20000)&gt;0,"LIST PAST ROW 2000 - not read",IF(SUMPRODUCT(ISNUMBER(FIND("|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|","|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&lt;&gt;"")*((TRIM('Do not contact'!$F$2:$F$2000&amp;"")="")*1000+(TRIM('Do not contact'!$F$2:$F$2000&amp;"")&lt;&gt;"")))&gt;=1000,"STOP - check list"&amp;IF(OR(D2="CHECK BY HAND",E2="CHECK BY HAND"),"; also CHECK BY HAND",""),IF(SUMPRODUCT(ISNUMBER(FIND("|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|","|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&lt;&gt;"")*((TRIM('Do not contact'!$F$2:$F$2000&amp;"")="")*1000+(TRIM('Do not contact'!$F$2:$F$2000&amp;"")&lt;&gt;"")))&gt;0,"ASKED AGAIN - read the line"&amp;IF(OR(D2="CHECK BY HAND",E2="CHECK BY HAND"),"; also CHECK BY HAND",""),IF(OR(D2="CHECK BY HAND",E2="CHECK BY HAND"),"CHECK BY HAND",IF(AND(D2="",E2=""),"NO CONTACT GIVEN",""))))))
+H2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",INDEX('Form Responses 1'!G:G,ROW())&amp;"")
+I2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",IF(OR(G2&lt;&gt;"",ISNUMBER(SEARCH("No contact",H2))),"HOLD",IF(MID(IF(AND(D2&lt;&gt;"",ISNUMBER(SEARCH("Text message",H2))),", Text","")&amp;IF(AND(D2&lt;&gt;"",ISNUMBER(SEARCH("Phone call",H2))),", Call","")&amp;IF(AND(E2&lt;&gt;"",ISNUMBER(SEARCH("Email",H2))),", Email",""),3,40)="","HOLD",MID(IF(AND(D2&lt;&gt;"",ISNUMBER(SEARCH("Text message",H2))),", Text","")&amp;IF(AND(D2&lt;&gt;"",ISNUMBER(SEARCH("Phone call",H2))),", Call","")&amp;IF(AND(E2&lt;&gt;"",ISNUMBER(SEARCH("Email",H2))),", Email",""),3,40))))
+J2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",IF(AND(G2="",E2&lt;&gt;"",E2&lt;&gt;"CHECK BY HAND",ISERROR(SEARCH("No contact",H2)),LEN(INDEX('Form Responses 1'!H:H,ROW())&amp;"")&gt;0),"NEWS YES",""))
+K2  =IF(INDEX('Form Responses 1'!A:A,ROW())="","",TRIM(INDEX('Form Responses 1'!B:B,ROW())&amp;""))
+Headings in row 1: Phone as entered | Email as entered | Phone digits | Phone key | Email key | Earlier inquiries | Do not contact |
+Channels ticked | May reply by | News | Name | Status (new, contacted, booked, not a fit) | Notes
+Añada sus propias columnas después de Notes. Cuando las respuestas pasen de la fila 450, copie la fila 2 otras 500 filas hacia abajo.
+
+COLUMN CHECK (celda O1 de Working; en blanco significa que las columnas del formulario están donde las fórmulas las esperan)
+O1  =IF(AND('Form Responses 1'!A1="Timestamp",'Form Responses 1'!B1="Name",'Form Responses 1'!C1="Phone",'Form Responses 1'!D1="Email",'Form Responses 1'!G1="How may we contact you about this inquiry?",'Form Responses 1'!H1="News and offers"),"","STOP - form columns have moved; fix the formulas")
+
+HOW TO READ THE COLUMNS (cada una es un aviso para usted, nunca un veredicto)
+Phone key / Email key   el dato como clave, o CHECK BY HAND cuando no es sencillo
+Earlier inquiries       más de 0: la misma clave llegó antes. Lea ambas filas; no fusione ni borre ninguna
+Do not contact          STOP cuando cualquiera de las claves está en la lista; ASKED AGAIN cuando la línea contiene las propias palabras posteriores de la persona (esta hoja
+                        nunca levanta una línea: léala y decida a mano); CHECK BY HAND cuando cualquiera de las claves no está clara (en esta hoja eso
+                        retiene toda la fila, aunque la regla retiene solo el canal de ese dato; puede responder por el otro dato a
+                        mano, si es sencillo y no está en la lista, y anotar por qué en Notes); NO CONTACT GIVEN cuando ambas están en blanco; LIST PAST ROW 2000
+                        cuando alguna celda de las columnas A a H de la pestaña Do not contact está en las filas 2001 a 20000 (esas líneas no se leen, así que la fila retiene)
+May reply by            Text, Call o Email solo para un canal que la persona marcó y para el que dio el dato; HOLD en cualquier otro caso
+News                    NEWS YES solo cuando la casilla está marcada, el correo es sencillo, Do not contact está en blanco y "No contact, please" no está marcado.
+                        El sí se queda en esta hoja hasta que la persona sea un cliente que usted ha atendido; entonces pasa a la lista de contactos.
+                        May reply by aún puede decir HOLD (por ejemplo cuando no se marcó ningún canal): las novedades son una pregunta aparte. Un blanco no es un no en el que se pueda confiar, y no es un sí
+
+TEST ROWS (respuestas inventadas; escríbalas en este orden en una copia de prueba; "Timestamp" puede ser cualquier fecha)
+Cada línea: número | Name | Phone | Email | Ticked in G | News box | Expect: las columnas de Working que debería mostrar
+1 | Test One | (555) 555-0100 | - | Text message | - | Expect: Phone key=5555550100; Earlier=0; DNC=(blank); Reply=Text; News=(blank)
+2 | Test Two | - | test2@example.com | Email | ticked | Expect: Email key=test2@example.com; Earlier=0; DNC=(blank); Reply=Email; News=NEWS YES
+3 | Test One | 555.555.0100 | - | Text message | - | Expect: Phone key=5555550100; Earlier=1; DNC=(blank); Reply=Text; News=(blank)
+4 | Test Three | (555) 555-0101 | - | Text message | - | Expect: Phone key=5555550101; Earlier=0; DNC=(blank); Reply=Text; News=(blank)
+Ahora añada una línea a Do not contact: clave 5555550101, canal text, nombre Test Three. Luego:
+5 | Test Three | 555 555 0101 | - | Text message | - | Expect: Phone key=5555550101; Earlier=1; DNC=STOP - check list; Reply=HOLD; News=(blank)
+6 | Test Four | 555-0100 ext 2 | - | Text message | - | Expect: Phone key=CHECK BY HAND; DNC=CHECK BY HAND; Reply=HOLD; News=(blank)
+7 | Test Five | (555) 555-0102 | - | Email | - | Expect: Phone key=5555550102; DNC=(blank); Reply=HOLD; News=(blank)
+8 | Test Six | - | test6@example.com, test6b@example.com | Email | - | Expect: Email key=CHECK BY HAND; DNC=CHECK BY HAND; Reply=HOLD; News=(blank)
+9 | Test Three | - | test3@example.com | Email | - | Expect: Email key=test3@example.com; DNC=(blank); Reply=Email; News=(blank)
+10 | Test Seven | (555) 555-0103 | test7@example.com | Phone call | ticked | Expect: Phone key=5555550103; Email key=test7@example.com; Reply=Call; News=NEWS YES
+11 | Test Eight | - | test8@example.com | - | ticked | Expect: Email key=test8@example.com; DNC=(blank); Reply=HOLD; News=NEWS YES
+Dos brechas que ninguna fórmula cubre: la fila 9 no muestra STOP para una persona que está en la lista por teléfono, porque el correo es una clave distinta; buscar "Test Three" en la columna Name de la pestaña Do not contact la encuentra. Y si borra la fórmula de Do not contact de la fila 5, su STOP desaparece aunque la persona esté en la lista: por eso un blanco no prueba nada.
+Luego borre la fila del formulario de la primera respuesta de Test One como dicen los pasos de eliminación, y compruebe que cada fila de abajo siga mostrando su propia respuesta.
+
+DAILY CHECK (la verificación compartida, una vez al día; use una vista de filtro para ver las filas nuevas)
+Antes de responder a cualquier fila:
+  1  O1 está en blanco.                                    2  Las columnas A a K de la fila contienen todas sus fórmulas (haga clic en cada una y lea la barra de fórmulas).
+  3  Do not contact está en blanco y May reply by muestra un canal, no HOLD. Use solo un canal que enumere. Tres excepciones, cada una
+     decidida a mano y anotada en Notes con el motivo: CHECK BY HAND solo, cuando responde por el otro dato porque es
+     sencillo y no está en la lista; un STOP cuya línea nombra una clave y un canal distintos de los que usa; y un
+     ASKED AGAIN cuyas líneas para la clave que usa digan todas reply, marketing email o all en Resumed for, con una fecha en Decided
+     on, cuando responde solo lo que enviaron, por un canal que muestre Channels ticked.
+  4  Buscó el nombre de la persona en la columna Name de la pestaña Do not contact y leyó las filas anteriores con el mismo nombre.
+    5  La columna Line check de la pestaña Do not contact está en blanco en cada línea (una línea que señala puede no encontrarse). Si la lista de no contactar
+     está en dos hojas de cálculo, los conteos de líneas coinciden (=COUNTA(A2:A2000) en cada una).
+  Cualquier "no" o "no estoy seguro" es una retención.
+Log: Date | New rows | O1 blank? | Formulas in every new row? | Do not contact blank? | May reply by not HOLD? | Name searched? | Line check blank? | Line counts match (if two copies)? | Replied | Repeat inquiries read | STOP rows seen | New Do not contact lines | Anything odd?
+
+OFF SWITCH (interruptor de apagado; los ajustes están en la herramienta de formularios; los nombres cambian, así que anote los suyos)
+Stop new answers (detener respuestas nuevas):             ________________________________    Last tested on: ____________
+Stop the sheet filling (detener el llenado de la hoja):       ________________________________    Last tested on: ____________
+
+DELETION OR CORRECTION REQUESTS (solicitudes de eliminación o corrección)
+Date | Working row | Request | Deleted in the form tool? | Row cleared in the sheet (not deleted)? | Notes cleared? | Other copies removed? | Do not contact line kept? | Status updated?
+
+RETENTION (conservación; decida con un abogado o abogada)
+Las consultas que no se convirtieron en trabajos se conservan durante: ______     Las líneas Do not contact se conservan durante: ______
+
+ACCESS (acceso; revise ambas listas; una persona añadida al formulario no se añade a la hoja, y una quitada de una no se quita de la otra)
+Form editors (editores del formulario): ____________     Sheet shared with (hoja compartida con): ____________     Last checked (última revisión): ______
+
+QUESTIONS FOR AN ATTORNEY OR PRIVACY PROFESSIONAL (preguntas para un abogado o abogada, o un profesional de la privacidad)
+1  ¿Basta el aviso del formulario, y basta la redacción de la casilla de novedades como registro de un sí?
+2  ¿Puedo responder a una persona de Do not contact que llena el formulario? Pregunte por separado: (a) por correo, para responder la consulta que enviaron;
+   (b) por teléfono o mensaje de texto, cuando su línea dice all; (c) ¿cuenta su formulario como un sí posterior, y a qué?
+3  ¿Por cuánto tiempo puedo conservar una consulta que no se convirtió en un trabajo, y qué debo borrar a solicitud?
+4  ¿Alcanzan las leyes de aviso de brechas y de privacidad de mi estado a una lista de este tamaño?</code></pre>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Cada página se abrió el 9 de diciembre de 2026 (la página sobre cómo elegir dónde guardar las respuestas, de nuevo el 10 de diciembre de 2026) mediante una herramienta de lectura web, que devuelve una copia almacenada y puede resumirla. La hora de la copia se da donde la herramienta dio una. Las páginas de Google no muestran fecha propia.</p>
+<ul><li><a href="https://support.google.com/docs/answer/2917686" rel="noopener" class="out">Google Docs Editors Help: choose where to save form responses</a> (una página de ayuda de un proveedor, un ejemplo de un tipo de herramienta; copia del 19 de noviembre de 2026, 17:38 UTC, y leída de nuevo el 10 de diciembre de 2026 (copia almacenada de ese día, 00:56 UTC; la página no muestra fecha): seleccionar el destino de las respuestas, con "Create a new spreadsheet" o "Select existing spreadsheet"; la página no nombra la pestaña de las respuestas en una hoja de cálculo existente; desvincular conserva los datos existentes; una hoja de respuestas nueva se comparte con los colaboradores del formulario y los permisos de ambos se cambian por separado; el formulario y su hoja pueden borrarse cada uno sin el otro)</li><li><a href="https://support.google.com/docs/answer/139706" rel="noopener" class="out">Google Docs Editors Help: view and manage form responses</a> (una página de ayuda de un proveedor; copia del 4 de diciembre de 2026, 10:38 UTC: desactivar Accepting responses y editar el mensaje de cierre; los colaboradores se quitan del formulario y de la hoja por separado; la página no da pasos para borrar respuestas y no dice si la eliminación puede deshacerse)</li><li><a href="https://support.google.com/docs/answer/2839588" rel="noopener" class="out">Google Docs Editors Help: publish and share your form with responders</a> (una página de ayuda de un proveedor; copia del 8 de diciembre de 2026, 01:49 UTC: Publish y Manage; añadir personas como Responder; una casilla Notify; quienes responden inician sesión en su cuenta de Google para llenar un formulario restringido)</li><li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="noopener" class="out">FTC: CAN-SPAM Act, a compliance guide for business</a> (Estados Unidos, federal; copia del 9 de diciembre de 2026, 16:45 UTC: usada para la baja en 10 días hábiles y la regla de que una dirección no se vende ni se transfiere después de una baja)</li><li><a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="noopener" class="out">FTC: Protecting personal information, a guide for business (guía para negocios)</a> (Estados Unidos, federal; copia del 9 de diciembre de 2026, 11:09 UTC; última modificación el 2 de abril de 2024: conserve solo lo que necesite)</li></ul>
+<p>Las fórmulas y sus filas de prueba están en el archivo de la Biblioteca. IBR las recalculó en LibreOffice con filas inventadas; usan solo funciones que también tienen Google Sheets y Excel 2013 o posterior, pero no se han ejecutado en ninguno de los dos. El diseño compartido (clave, retención, lista de no contactar, la verificación) es propio de IBR y no está probado. La ley estatal y federal detrás del consentimiento, el aviso y la conservación está expuesta en la guía de <a href="../../academy/guides/customer-contact-list.html">la lista de contactos</a>, donde cada regla se leyó en la propia página de la agencia.</p>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Un abogado o abogada, o un profesional de la privacidad, puede leer el aviso, la redacción del consentimiento y las líneas de conservación, y decir si las reglas de su estado alcanzan a su formulario. Alguien que construya hojas de cálculo puede comprobar las fórmulas en su propia herramienta antes de que usted se fíe de ellas. Nada de esta guía depende de ningún servicio en particular.</p>
+
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 83 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Aproximadamente 1 hora para configurarlo en una copia de prueba, y luego unos 5 minutos al día</dd><dt>Costo</dt><dd>Gratis con las herramientas que usa el ejemplo (una cuenta de Google), según se leen sus páginas de ayuda el 9 de diciembre de 2026. IBR no verificó ningún plan ni precio</dd><dt>Nivel</dt><dd>Crecer</dd><dt>Objetivos</dt><dd>Decida qué automatizar, Hágase encontrar y gane clientes</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>10 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El patrón (un registro intacto, una vista de trabajo, claves, una regla de retención, una verificación diaria, un interruptor de apagado) se aplica en cualquier lugar. Las reglas son reglas de Estados Unidos en tres niveles. Federal: la orientación de la FTC sobre la protección de información personal, sus reglas sobre correo comercial (CAN-SPAM) y las reglas federales sobre mensajes de texto, que resume la guía sobre recordatorios de citas. Estatal: cada estado tiene una ley de aviso de brechas de seguridad, y algunos estados tienen leyes de privacidad más amplias con umbrales; Carolina del Norte, California y Texas aparecen solo como ejemplos en la guía de la lista de contactos, que esta guía no repite. Local: IBR no conoce ninguna regla de ciudad o condado sobre formularios de consulta, pero no pudo revisar todas las localidades. Otros países tienen reglas distintas.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a></li><li><a href="#worked-example">Ejemplo resuelto</a><ol><li><a href="#rosa-the-first-week-of-the-form">Rosa: la primera semana del formulario</a></li><li><a href="#kofi-a-cake-inquiry-form">Kofi: un formulario de consulta de pasteles</a></li></ol></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a><ol><li><a href="#when-the-method-does-not-fit">Cuando el método no encaja</a></li></ol></li><li><a href="#check-your-work">Compruebe su trabajo</a></li><li><a href="#template">Plantilla</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li><li><a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de todos sus clientes</a></li><li><a href="../../academy/guides/email-past-customers.html">Envíe un correo a clientes anteriores una vez al mes</a></li><li><a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a></li><li><a href="../../academy/guides/check-what-an-automation-is-doing.html">Revise qué está haciendo una automatización</a></li><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#inquiry-form-sheet">Hoja del formulario de consultas: fórmulas, filas de prueba y revisión diaria</a> <small>v1.2</small></li></ul></section>
+<section class="panel" aria-labelledby="bp-h"><h2 id="bp-h">Parte de un Plano</h2><p><small>Un Plano une varias guías en un sistema de trabajo.</small></p><ul><li><a href="../../blueprints/customer-management.html">Un sistema de administración de clientes para un negocio pequeño</a> <small>BP01</small></li></ul></section>
+
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Redactada. Revisión r6, escrita el 10 de diciembre de 2026 por un agente de IA tras una nueva comprobación por IA de r5. r6 cambia solo lo que comparte con la guía de la lista de contactos: sus reglas compartidas y el nombre de la columna Channel nombran call como un cuarto canal (una detención solo de llamadas), y el Line check que lleva lo acepta, con las mismas palabras que r6 de la guía de la lista de contactos; la vista de trabajo ya mostraba STOP para una línea de cualquier canal, y lo sigue haciendo. r5, escrita el mismo día tras una nueva comprobación por IA de r4, cambió solo lo que comparte con la guía de la lista de contactos: sus reglas compartidas ahora dicen que una coincidencia con una línea Do not contact para el canal que está a punto de usar retiene el envío y que una línea para otro canal se lee, nunca se omite, como dice r5 de la guía de la lista de contactos; Resumed for también puede ser follow-ups, que nunca levanta una respuesta; y el Line check que lleva acepta ese valor. r4, escrita el mismo día tras una nueva comprobación por IA de r3, dijo cómo se mantiene la pestaña Do not contact como una sola lista cuando las respuestas del formulario y la lista de contactos son dos hojas de cálculo (y que el menú de respuestas de Google también ofrece una hoja de cálculo existente, leído el 10 de diciembre de 2026); dijo adónde va un sí a las novedades antes de que la persona haya sido atendida; añadió el caso de una decisión fechada de reply a las excepciones manuales de la verificación diaria; dijo que una decisión posterior se escribe en cada una de las líneas de una persona; y llevó el Line check que ahora lee un Decided on como fecha solo si contiene un dígito. r3 se escribió el mismo día tras una nueva comprobación por IA de r2, y r2 se escribió el mismo día a partir de r1 del 9 de diciembre de 2026, que a su vez fue una reescritura para IBR de la guía original de la Academia "Connect a form to your contact list"; r2 respondió a una revisión por IA de r1. Las fórmulas fueron recalculadas por IBR en LibreOffice con filas inventadas; no se han ejecutado en Google Sheets ni en Excel. Los pasos del formulario y de la hoja provienen de las páginas de ayuda de Google, leídas el 9 y el 10 de diciembre de 2026 mediante una herramienta de lectura web que devuelve copias almacenadas, y no se recorrieron en una cuenta: el agente no tiene ninguna. Ninguna persona ha revisado esta guía, r6 incluida: ningún abogado, profesional de la privacidad, usuario de hojas de cálculo, dueño de negocio, docente ni persona lectora la ha leído ni seguido, y las propias comprobaciones de un agente de IA y una revisión por IA no son una revisión por una persona. Necesita la lectura de un abogado o abogada sobre el aviso, la redacción del consentimiento y las líneas de conservación, y un recorrido de los pasos en una herramienta de formularios y una hoja de cálculo reales, antes de que pueda proponerse para su publicación. La revisión r7, escrita el 10 de diciembre de 2026 por un agente de IA tras una nueva comprobación por IA de r6 (no una revisión por una persona), cambia la fórmula G2 de Do not contact de la hoja Working (versión 1.2 de la Biblioteca de la hoja del formulario de consulta): cuando una celda de las columnas A a H de la pestaña Do not contact está en las filas 2001 a 20000, donde ninguna fórmula lee, cada fila ahora muestra LIST PAST ROW 2000 y retiene, y la guía dice que las fórmulas leen las filas 2 a 2000 (1,999 líneas). Las reglas compartidas son las mismas. La fórmula modificada fue recalculada por IBR solo en LibreOffice, no en Google Sheets ni en Excel. Ninguna persona ha revisado esta guía, r7 incluida, y ningún abogado o abogada la ha leído. Revisión r8, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había cambiado después de r7 sin una nueva revisión: el 11 de diciembre de 2026 se añadió una segunda versión del ejemplo resuelto con un supuesto cambiado. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r8 incluida. Revisión r9, 12 de diciembre de 2026, por un agente de IA tras una revisión por IA del texto añadido el 11 de diciembre de 2026 (una revisión por IA, no por una persona): la variación con el supuesto cambiado ahora escribe un número de diez dígitos, como exige la clave de teléfono de la plantilla; los conteos (cinco filas con un canal, tres retenidas) se comprobaron ejecutando las fórmulas de la plantilla en LibreOffice. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r9 incluida. Pendiente de una persona: un recorrido en Google Sheets y Excel, que no se ha hecho.</dd><dt>Revisión de IBR</dt><dd>r9, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>AI5</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r9, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

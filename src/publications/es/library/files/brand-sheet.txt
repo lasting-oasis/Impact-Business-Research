@@ -1,0 +1,16 @@
+BRAND SHEET
+Business name, exactly:
+One-sentence promise:
+Main color (code):
+Text color on the background (code):
+Background color (code):
+Text color on the main color (code, often white):
+Contrast, text on background:
+Contrast, text on main color:
+Heading typeface:
+Everyday typeface:
+Three words for how we sound:
+A sentence we would say:
+A sentence we would never say:
+Photo rule:
+Logo files, if you have any, are saved at:

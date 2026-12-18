@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Configure el correo del negocio en su propio dominio · Impact Business Research</title>
+<meta name="description" content="Decida si una dirección en su propio dominio vale el cuidado que exige; luego demuestre que el dominio es suyo, dirija su correo, añada las verificaciones del remitente, pruebe en ambos sentidos y solo entonces cambie la dirección en cualquier lugar. Los pasos de un proveedor son un ejemplo con fecha.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/business-email-on-your-domain.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-systems">Sistemas e infraestructura del negocio</a> <span aria-hidden="true">›</span> <span aria-current="page">Configure el correo del negocio en su propio dominio</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Tutorial</span><span class="tag">Sistemas e infraestructura del negocio</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Configure el correo del negocio en su propio dominio</h1>
+    <p class="phead-sum">Decida si una dirección en su propio dominio vale el cuidado que exige; luego demuestre que el dominio es suyo, dirija su correo, añada las verificaciones del remitente, pruebe en ambos sentidos y solo entonces cambie la dirección en cualquier lugar. Los pasos de un proveedor son un ejemplo con fecha.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Decidir si el correo del negocio en su propio dominio vale el cuidado que exige para su negocio y, si es así, configurarlo en un orden que no pierda correo: demostrar que el dominio es suyo, copiar lo que hay ahora, dirigir su correo al proveedor, añadir las verificaciones del remitente, probar en ambos sentidos y solo entonces cambiar la dirección en su tarjeta, facturas y listados. Terminará con un registro de configuración lleno y una fecha para volver a mirar.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Una dirección en un dominio que usted posee, como hello@yourbusiness.example, le dice al cliente que el mensaje llega al negocio, y sigue siendo suya si cambia de proveedor. Una dirección en una cuenta personal gratuita no hace ninguna de las dos cosas: depende de la cuenta que esa empresa le da, y si se bloquea o se cierra, la dirección se va con ella.</p>
+<p>La lección <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a> pregunta de toda herramienta: ¿qué trabajo hace y cuánto cuesta mantenerla, en esfuerzo además de precio? Un dominio tiene su propio costo de mantenimiento, una fecha de renovación y una cuenta en un registrador. La lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> nombra el riesgo: un punto único de falla es una pieza que detendría todo el sistema si fallara. Un dominio cuya renovación vence, o cuyo inicio de sesión del registrador se pierde, se lleva todas las direcciones que tiene a la vez. Ser dueño del dominio mueve el punto único de falla; no lo elimina.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Tres tareas, en orden: demostrar, dirigir, probar.</strong> Para demostrar que es dueño de un dominio, su proveedor le pide que añada un registro, una línea de texto en la configuración del dominio, que solo el dueño podría añadir. Para dirigir el correo, usted cambia otro registro, el registro de intercambio de correo (MX), que le dice al mundo adónde va el correo del dominio. Para probar, envía correo de entrada y de salida. Todos los proveedores siguen este patrón, sea cual sea el nombre que den a los pasos.</li><li><strong>El correo se mueve por registros, y los registros son donde usted puede romper cosas.</strong> Si el dominio ya ejecuta un sitio web u otro servicio de correo, un cambio descuidado puede dejar fuera de línea cualquiera de los dos. Lectura de IBR, que ninguna página leída enuncia para todos los casos: cambie solo los registros que el proveedor le dice que cambie, copie primero los existentes para poder restituirlos y deje en paz los registros del sitio web.</li><li><strong>Los cambios tardan, y las pruebas le dicen cuándo.</strong> La página del único proveedor leída dice que los registros de correo nuevos pueden tardar hasta 72 horas en reconocerse. Hasta que llegue un mensaje de prueba, usted no sabe que el cambio funcionó, así que no cambie su tarjeta.</li><li><strong>Las verificaciones del remitente son tres registros más.</strong> SPF, DKIM y DMARC les dicen a los servidores de correo receptores quién puede enviar como usted y qué hacer con el correo que no pasa la verificación. La página de ayuda del proveedor leída dice que SPF ayuda a evitar que otros se hagan pasar por usted, que DKIM evita que el contenido de los mensajes se altere en tránsito, y que DMARC le permite elegir qué ocurre con los mensajes que no pasan SPF o DKIM. Ayudan a que sus mensajes reales lleguen y hacen más difícil que alguien envíe como usted. La página de DMARC del proveedor advierte que los mensajes enviados desde un dominio sin SPF o DKIM "will probably have delivery issues" (probablemente tendrán problemas de entrega). Lectura de IBR, que ninguna página leída enuncia para todos los receptores: añada SPF y DKIM antes de probar, y mire en la carpeta de correo no deseado antes de decir que una prueba falló. <strong>Un dominio tiene un solo registro SPF.</strong> La página de solución de problemas del proveedor dice que cada dominio puede tener solo un registro SPF que especifique todos los hosts o servicios de correo, y que con más de uno el correo puede terminar en la carpeta de correo no deseado del destinatario. Si el dominio ya tiene uno, usted lo cambia; no añade un segundo. La página de la FTC para pequeños negocios nombra la autenticación del correo y los "business email imposters" (impostores de correo de negocios) entre sus temas.</li><li><strong>Los clientes ven una dirección que usted puede llevarse.</strong> Una dirección en su propio dominio es portátil: si cambia de proveedor, la dirección no cambia. Eso es una ventaja solo si mantiene a salvo la renovación del dominio y el inicio de sesión del registrador, que es el trabajo de <a href="../../academy/guides/secure-your-accounts.html">Proteja sus cuentas: un administrador de contraseñas y el inicio de sesión en dos pasos</a> y de la fecha de renovación en su página de herramientas (<a href="../../academy/guides/choose-your-core-tools.html">Elija sus herramientas básicas en una sola página</a>).</li><li><strong>No confíe en un mensaje que pide un cambio de datos bancarios.</strong> La FTC describe a un estafador que falsifica la dirección de correo de una empresa para obtener credenciales, números de cuentas bancarias o dinero, y aconseja exigir una llamada para confirmar las solicitudes de transferencias bancarias que llegan por correo. Su propio dominio, con verificaciones del remitente, lo hace más difícil, no imposible.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Un dominio que usted posee, o la decisión de comprar uno. Anote dónde lo compró (el registrador), porque iniciará sesión allí. Su inicio de sesión tiene activado el inicio de sesión en dos pasos (<a href="../../academy/guides/secure-your-accounts.html">Proteja sus cuentas: un administrador de contraseñas y el inicio de sesión en dos pasos</a>).</li><li>La dirección que quiere y cuántas personas necesitan una. Una dirección de función, como hello@ o quotes@, puede ser compartida por quien la lea sin darle a nadie su inicio de sesión personal.</li><li>Si el dominio ya recibe correo o ejecuta un sitio web. Mire lo que hay antes de cambiar nada.</li><li>Una computadora, no un teléfono, y unas dos horas en las que nadie esté esperando una respuesta.</li></ul>
+<h2 id="steps">Pasos</h2>
+<p><strong>Primero decida.</strong></p>
+<p><em>¿Quién me escribe, y le importa la dirección?</em> Si los clientes lo encuentran en un mercado o por teléfono y pocos escriben, una dirección gratuita aparte usada solo para el negocio puede servir por ahora. Esa decisión cuesta menos y se puede revertir.</p>
+<p><em>¿Puedo cuidar un dominio?</em> Un dominio tiene una fecha de renovación, una cuenta de registrador y registros. Si no puede nombrar a quién los cuida, espere hasta que pueda.</p>
+<p><strong>Después, la configuración.</strong></p>
+<ol><li><strong>Elija el plan y el dominio.</strong> Elija el plan más pequeño que cubra a las personas que necesitan una dirección; puede añadir personas después. Anote la fecha de renovación del plan y la del dominio en su página de herramientas.</li><li><strong>Copie lo que hay ahora.</strong> Abra la configuración del dominio en su registrador, encuentre la sección llamada registros DNS, administración del dominio o servidores de nombres, y copie todos los registros en un archivo, o tome una captura de pantalla. Si un sitio web u otro servicio de correo usa el dominio, anote qué registro pertenece a cuál. Luego haga una lista de todos los servicios que envían correo como su dominio: su nuevo proveedor y cualquier otra cosa que envíe desde una dirección del dominio, como el formulario de contacto de un sitio web, una herramienta de citas o de facturación, un servicio de boletines, un teléfono o una impresora que envía correo. Pregunte si no está seguro. El paso 6 necesita esta lista antes de quitar nada.</li><li><strong>Demuestre que el dominio es suyo.</strong> El proveedor le da un código para añadir como registro en esa configuración. Añádalo exactamente. Un proveedor puede fijar un plazo: vea abajo el ejemplo del plazo de una empresa.</li><li><strong>Dirija el correo.</strong> Añada el registro de correo que le da su proveedor. Si todavía llega correo a un buzón antiguo que quiere conservar, mueva primero ese correo (lea, reenvíe o copie fuera del buzón antiguo lo que todavía necesite, porque una vez que los registros antiguos desaparezcan el correo nuevo irá solo al lugar nuevo). Luego quite todos los registros MX antiguos: el correo debe apuntar a un solo lugar, y la página del proveedor leída dice que los registros MX antiguos o incorrectos pueden impedir que el correo funcione correctamente. Los copió en el paso 2, así que puede restituirlos. Deje en paz todo registro que no sea MX a menos que su proveedor lo nombre; el que nombra y que usted encontrará es el registro SPF, en el paso 6. Nunca borre un registro que no pueda nombrar.</li><li><strong>Active el correo en la pantalla de administración del proveedor,</strong> donde el proveedor lo pida.</li><li><strong>Añada las verificaciones del remitente en la misma sesión.</strong> Primero busque, en los registros que copió en el paso 2, un registro TXT que comience con <code>v=spf1</code> (las páginas de Google también señalan herramientas gratuitas de consulta en internet para comprobar esto). Un dominio tiene un solo registro SPF, así que si hay uno, no añada un segundo: consérvelo y cámbielo para que incluya a su nuevo proveedor, usando lo que la página de su proveedor dice que añada. Quite una parte solo si nombra un servicio que ya no envía correo como su dominio, y compare primero cada parte con su lista de remitentes del paso 2: un servicio que todavía está en la lista se queda. Si no puede saber para qué sirve una parte, déjela y pregunte. La página de Google dice que el registro debe "include the domains (or IP addresses) of all servers that send email for your organization (domain)" (incluir los dominios o las direcciones IP de todos los servidores que envían correo para su organización (dominio)) y mantenerse al día "by removing any domains or IP addresses that you no longer use for sending email" (quitando los dominios o las direcciones IP que ya no use para enviar correo). Si no hay ninguno, añada uno. Luego añada, donde el proveedor se lo permita ahora, el registro DKIM que sugiere su herramienta de configuración. Si el proveedor ofrece DKIM solo después de activar el correo, añádalo en cuanto lo ofrezca. Haga esto antes de las pruebas, porque el correo enviado desde un dominio sin ellos puede terminar en el correo no deseado.</li><li><strong>Espere y luego pruebe en ambos sentidos.</strong> Envíe un mensaje a la nueva dirección desde una cuenta en un proveedor distinto y compruebe que llega. Responda desde la nueva dirección y compruebe que la respuesta llega. Envíe uno más desde la nueva dirección a su antigua dirección personal. Tres pruebas: de entrada, de salida y de salida a un segundo lugar. Si una prueba no llega, mire en la carpeta de correo no deseado antes de decir que falló, y no deshaga el registro de correo por eso. Un mensaje en el correo no deseado puede significar que las verificaciones del remitente todavía no están puestas o todavía no se reconocen, y entonces el remedio es volver a mirar después de la espera. Si las pruebas siguen cayendo en el correo no deseado después de la espera, busque un segundo registro SPF: esperar no lo elimina. Busque los registros TXT que comienzan con <code>v=spf1</code> y, si hay dos, combínelos en uno. Pruebe también, o pida a alguien que pruebe, un mensaje de cada uno de los otros servicios de su lista de remitentes: si alguno cae en el correo no deseado, compruebe que su nombre está en el único registro.</li><li><strong>Después añada DMARC.</strong> Espere después de configurar SPF o DKIM antes de añadir DMARC, y comience con la configuración que solo informa y no rechaza. Primero busque, en los registros que copió en el paso 2, un registro TXT llamado <code>_dmarc</code> (la página de Google también señala herramientas gratuitas de consulta). Si hay uno, no añada un segundo: actualícelo, y si ya está configurado, lea primero sus informes, como dice la página. La página no dice que un dominio solo pueda tener un registro DMARC, así que esto es consejo de IBR. Mire lo que informa antes de hacerlo más estricto.</li><li><strong>Solo entonces cambie su dirección,</strong> en su hoja de marca, tarjeta y facturas, sus listados (<a href="../../academy/guides/fix-your-listings.html">Corrija sus listados para que coincidan</a>), su sitio web y la firma de su correo. Siga leyendo la dirección antigua hasta que ya no llegue nada nuevo.</li><li><strong>Cuente y póngale fecha.</strong> Durante cuatro semanas, anote cuántos mensajes siguen llegando a la dirección antigua. Si el número no baja, averigüe quién sigue escribiendo a ella. Luego ciérrela, o déjela reenviando.</li></ol>
+<p><strong>Los pasos de un proveedor, como ejemplo.</strong> El patrón de arriba es lo que importa; así es como una empresa, Google Workspace, lo describe en sus propias páginas de ayuda (leídas el 9 de diciembre de 2026; tomado de las páginas, no recorrido en un dominio real; las oraciones sobre el registro de correo, la verificación y las verificaciones del remitente se leyeron de nuevo el 10 de diciembre de 2026). Se describe que añadir el registro de verificación toma unos 10 minutos, y confirmarlo hasta una hora. La página dice que usted debe verificar el dominio dentro de los primeros 9 días de una prueba gratuita o cuando comienza un contrato de pago, y que una cuenta cuyo dominio no está verificado se elimina dentro de los 21 días posteriores al registro, a menos que la facturación esté configurada y haya una suscripción activa. Para el registro de correo, la página dice que añada el registro <code>smtp.google.com</code> con prioridad 1, que quite cualquier otro registro MX porque el correo puede no funcionar correctamente si conserva registros antiguos o incorrectos, y que puede tardar hasta 72 horas en reconocerse los registros nuevos. Para SPF, la página sobre cómo configurarlo dice que añada o actualice el registro TXT, que cada dominio debe tener su propio registro SPF y que puede tardar hasta 48 horas en empezar a funcionar; si usted usa solo Google Workspace para enviar correo, su ejemplo es un solo registro, <code>v=spf1 include:_spf.google.com ~all</code>. La página sobre problemas de SPF dice que cada dominio puede tener solo un registro SPF que especifique todos los hosts o servicios de correo, que con varios su correo puede terminar en la carpeta de correo no deseado del destinatario, y que los consolide en un solo registro. Sobre las demás verificaciones del remitente, las páginas dicen que debe activar SPF o DKIM antes de DMARC, que deje pasar 48 horas después de configurarlos, que comience DMARC con la política en none, y que los mensajes enviados desde un dominio sin SPF o DKIM probablemente tendrán problemas de entrega. Las páginas de configuración y de DMARC dicen "Last updated 2026-12-03 UTC" y la página de problemas de SPF "Last updated 2026-11-10 UTC". Otros proveedores usan otros valores de registro y otros plazos, así que use la página de su propio proveedor, no esta.</p>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning y el puesto de panadería de Kofi son inventados, y también lo son el dominio y los conteos. El dominio usa el nombre reservado "example". Nada de esto es típico.</p></div>
+<p><strong>Rosa</strong> es dueña de rosascleaning.example. Antes de cambiar nada copia los registros en un archivo y ve que uno de ellos pertenece a su sitio web de una página, así que lo marca "sitio web, no tocar". Añade el registro de verificación un martes por la noche, y el proveedor muestra el dominio como verificado a la mañana siguiente. Añade el registro de correo y quita el único registro MX antiguo, que pertenecía a su antiguo servicio de reenvío. El servicio no tiene buzón, así que antes de quitarlo comprueba que no llegue nada que ella quiera solo por él, y anota la fecha. Deja en paz el registro del sitio web. Su copia muestra también un registro TXT que comienza con <code>v=spf1</code> y que nombra ese servicio y uno más: la herramienta que envía sus facturas por correo como su dominio, en la que no había pensado hasta que escribió su lista de remitentes. Un dominio tiene un solo registro SPF, así que ella no añade otro y tampoco lo reemplaza: añade a su nuevo proveedor, quita solo el antiguo servicio de reenvío, que está retirando, conserva la herramienta de facturación y comprueba que queda un solo registro <code>v=spf1</code>. También ve que no hay un registro <code>_dmarc</code> en su copia, así que no tiene un registro DMARC que actualizar después. En la misma sesión añade el registro DKIM que sugiere la herramienta de configuración.</p>
+<p>Dos días después hace tres mensajes de prueba: de la cuenta de una amiga en otro proveedor a su nueva dirección, una respuesta desde su nueva dirección a la amiga, y un mensaje desde su nueva dirección a su antigua dirección personal. Los tres llegan. Los dos días han cubierto también la espera que el proveedor pide después de las verificaciones del remitente, así que ahora añade DMARC configurado solo para informar. Espera tres días antes de poner la nueva dirección en su tarjeta y facturas, y sigue leyendo la antigua durante cuatro semanas. Cuenta los mensajes que todavía llegan allí cada semana: 4, 2, 1, 0.</p>
+<p><strong>Kofi</strong> se hace la primera pregunta y decide de otra manera. Vende en un puesto, los clientes lo encuentran en persona y por mensaje, y pocos escriben. Un dominio le costaría una renovación y una cuenta de registrador que cuidar. Decide: una dirección gratuita aparte, usada solo para el negocio, con su propia contraseña en su administrador y el inicio de sesión en dos pasos activado. Anota una fecha para volver a mirar: cuando un café le pida encargar pan por correo. La decisión es el punto de la página, ya que la página trata de lo que el negocio necesita y no de ser dueño de un dominio.</p>
+<p><strong>El mismo ejemplo, con un supuesto cambiado.</strong> Supongamos que Rosa no hubiera hecho su lista de remitentes y por eso no hubiera encontrado la herramienta que envía sus facturas por correo como su dominio. Reemplaza su registro SPF por el que muestra la página de configuración de su nuevo proveedor, que nombra al proveedor y nada más, y el antiguo servicio de reenvío y la herramienta de facturación desaparecen ambos del registro. Reemplazar el registro y dejar fuera a un remitente que sigue en uso es el error que esta guía enumera. Dos días después Dana dice que su factura nunca llegó. La factura salió como el dominio, pero desde un remitente que el registro del dominio ya no nombra, así que el sistema de correo receptor puede tratarla como sospechosa y archivarla como correo no deseado. Rosa encuentra el remitente en la configuración de la herramienta, lo vuelve a añadir al mismo registro, que sigue siendo el único, y le pide a Dana que mire en su carpeta de correo no deseado. La diferencia: los tres mensajes de prueba de su plan pasaron todos, porque ninguno vino de la herramienta de facturación. La lista de remitentes, no la prueba, lo habría detectado.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Llene el registro de configuración de la plantilla con un dominio que posea o en el que esté pensando, solo hasta el paso 2. Copie los registros existentes y anote junto a cada uno para qué sirve, con sus propias palabras. Si no puede decir para qué sirve un registro, escriba "preguntar" junto a él y no cambie nada todavía. Luego escriba su respuesta a la primera pregunta de "Primero decida": quién le escribe y si la dirección le importa. Un registro de lo que hay es el paso que evita que un cambio rompa algo, y toma menos tiempo que deshacer uno.</p>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Quitar registros que no son MX y que usted no puede nombrar,</strong> lo que puede dejar fuera de línea un sitio web u otro servicio de correo.</li><li><strong>Dejar un registro MX antiguo en su lugar,</strong> de modo que parte del correo siga yendo al lugar antiguo y su correo pueda no funcionar correctamente.</li><li><strong>Quitar los registros MX antiguos antes de haber movido lo que todavía llega allí.</strong></li><li><strong>Probar en un solo sentido.</strong> Un mensaje que llega no demuestra que sus respuestas salen.</li><li><strong>Probar antes de que las verificaciones del remitente estén puestas y luego deshacer un registro de correo que funcionaba</strong> porque una prueba cayó en el correo no deseado.</li><li><strong>Cambiar la dirección en su tarjeta y su camioneta antes de que una prueba haya pasado.</strong></li><li><strong>Dejar que el dominio venza,</strong> porque su fecha de renovación no está en su calendario, o porque el correo del registrador va a una dirección que usted ya no lee.</li><li><strong>Añadir un segundo registro SPF</strong> porque ya hay uno. Un dominio tiene uno, y un segundo puede mandar correo real al correo no deseado por mucho que espere.</li><li><strong>Reemplazar el registro SPF y dejar fuera a un remitente que sigue en uso.</strong> Un registro puede nombrar el correo de formulario de su sitio web o una herramienta de facturación además del proveedor antiguo. Haga primero la lista de todos los remitentes y quite solo un servicio que ya no envía.</li><li><strong>Añadir un segundo registro DMARC</strong> cuando el dominio ya tiene uno. Actualice el que hay.</li><li><strong>Omitir las verificaciones del remitente,</strong> o configurar DMARC en rechazar el primer día y perder correo real.</li><li><strong>Cuando el método no encaja.</strong> Un negocio cuyos clientes no escriben, como un puesto de mercado, puede estar mejor atendido con una dirección gratuita aparte. Un negocio que envía correo a muchos clientes a la vez necesita más de lo que esta guía cubre, y las reglas sobre correo comercial están en <a href="../../academy/guides/email-past-customers.html">Escriba una vez al mes a clientes anteriores</a>. Un dominio que ejecuta a la vez un sitio web, una tienda y el correo necesita a una persona que entienda cada registro; consiga esa ayuda antes de cambiar nada.</li><li>Esta guía da los pasos de un proveedor como ejemplo con fecha y no recorre ninguno. Los registros, los valores y los plazos cambian, y el ejemplo puede estar desactualizado. No es una auditoría de seguridad, y ningún profesional de correo o de seguridad la ha leído.</li></ul>
+<h2 id="check-your-work">Revise su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Copió los registros existentes del dominio antes de cambiar uno.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El proveedor muestra el dominio como verificado.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Llegó un mensaje desde fuera, llegó de vuelta su respuesta, y un tercer mensaje desde la nueva dirección llegó a su dirección antigua.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Puede decir para qué sirve cada registro que conservó, y no quitó ningún registro que no pudiera nombrar, salvo los registros MX antiguos.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No queda ningún registro MX antiguo, y las verificaciones del remitente (SPF y DKIM) se añadieron antes de las pruebas.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El dominio tiene un solo registro SPF (un registro TXT que comienza con <code>v=spf1</code>), cambiado si había uno antes, y cada servicio de su lista de remitentes que todavía envía como el dominio está nombrado en él.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Si el dominio ya tenía un registro <code>_dmarc</code>, lo actualizó y no añadió un segundo.</span></label></li><li class="tick"><label><input type="checkbox"> <span>DMARC comenzó como una configuración solo de informes (o se actualizó el que ya estaba).</span></label></li><li class="tick"><label><input type="checkbox"> <span>Las fechas de renovación del dominio y del plan están en su calendario, y el inicio de sesión del registrador tiene activado el inicio de sesión en dos pasos.</span></label></li></ul>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>CONFIGURACIÓN DEL CORREO DEL NEGOCIO               Fecha: __________
+
+Dominio: ______________________   Registrador (donde lo compré): ______________
+El inicio de sesión del registrador tiene dos pasos activado:  [ ]    El dominio se renueva: __________
+Proveedor: _____________________   Plan: ___________   Se renueva: __________
+Quién necesita una dirección: ____________________   Dirección(es): ____________________
+
+Decida primero
+Quién me escribe, y si la dirección le importa: ________________________
+Quién cuida la renovación y los registros del dominio: ____________________________
+
+Registros que había antes de cambiar nada (cópielos también a un archivo)
+Tipo | Nombre | Valor | Para qué sirve (o "preguntar")
+     |      |       |
+     |        |       |
+Un sitio web u otro servicio de correo usa el dominio:  sí / no   Qué registros: ______
+Todo servicio que envía correo como mi dominio (proveedor, correo de formularios, facturación, boletín, dispositivos): ________________________
+
+
+Pasos                                                       Hecho el
+[ ] Registro de verificación añadido; el dominio aparece verificado   ______
+[ ] Correo antiguo que aún llega allí, movido primero       ______
+[ ] Registro de correo añadido; todo registro MX antiguo quitado   ______
+[ ] Otros registros sin tocar salvo que mi proveedor los nombre   ______
+[ ] Correo activado en la pantalla de administración del proveedor   ______
+Registro SPF ya existente (v=spf1):  sí / no
+[ ] Ahora hay un solo registro SPF (cambiado, no añadido dos veces), que nombra a todo remitente aún en uso, el          ______
+[ ] DKIM añadido (antes de las pruebas)                     ______
+[ ] Prueba 1: la de entrada desde otro proveedor llegó      ______
+[ ] Prueba 2: mi respuesta llegó                            ______
+[ ] Prueba 3: de la nueva dirección a mi dirección antigua llegó   ______
+    (una prueba que no está: carpeta de correo no deseado revisada primero)
+Registro DMARC (_dmarc) ya existente:  sí / no
+[ ] DMARC añadido o actualizado, solo informes; informes revisados el        ______
+[ ] Dirección cambiada en: tarjeta / facturas / listados / sitio web / firma
+
+Mensajes que aún llegan a la dirección antigua, por semana:  ____  ____  ____  ____
+Volver a mirar el: __________</code></pre>
+<h2 id="outside-figures-this-guide-uses">Cifras externas que usa esta guía</h2>
+<div class="table" tabindex="0" role="region" aria-label="Cifras externas que usa esta guía, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Elemento</th><th scope="col">Cifra o regla</th><th scope="col">Leído</th><th scope="col">Fuente</th></tr></thead><tbody><tr><th scope="row">Verificación del dominio, Google Workspace</th><td>Verificar dentro de los primeros 9 días de una prueba gratuita o cuando comienza un contrato de pago; una cuenta sin verificar se elimina dentro de los 21 días posteriores al registro a menos que la facturación esté configurada y haya una suscripción activa; añadir el registro toma unos 10 minutos, la confirmación hasta una hora</td><td>9 de diciembre de 2026, leída de nuevo el 10 de diciembre de 2026 (copia almacenada el 9 de diciembre de 2026, 03:30 UTC; la página dice "Last updated 2026-12-03 UTC")</td><td><a href="https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace" rel="noopener" class="out">Google Workspace: verify your domain</a></td></tr><tr><th scope="row">Registros de correo, Google Workspace</th><td>Añadir smtp.google.com con prioridad 1; quitar cualquier otro registro MX (el correo puede no funcionar correctamente con registros antiguos o incorrectos); hasta 72 horas para que se reconozcan</td><td>9 de diciembre de 2026, leída de nuevo el 10 de diciembre de 2026 (copia almacenada el 9 de diciembre de 2026, 04:23 UTC; la página dice "Last updated 2026-12-03 UTC")</td><td><a href="https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace" rel="noopener" class="out">Google Workspace: set up MX records</a></td></tr><tr><th scope="row">SPF, Google Workspace</th><td>Cada dominio puede tener solo un registro SPF que especifique todos los hosts o servicios de correo; con varios, el correo puede terminar en el correo no deseado; consolidar en uno; añadir o actualizar el registro TXT; el registro debe incluir todos los servidores que envían correo del dominio; quitar los dominios o direcciones que ya no se usan para enviar; hasta 48 horas para empezar a funcionar</td><td>10 de diciembre de 2026, leída de nuevo el 10 de diciembre de 2026 para el cuarto cambio (copias almacenadas el 9 de diciembre de 2026, 10:40 UTC y el 1 de diciembre de 2026, 09:18 UTC; las páginas dicen "Last updated 2026-12-03 UTC" y "2026-11-10 UTC")</td><td><a href="https://knowledge.workspace.google.com/admin/security/set-up-spf" rel="noopener" class="out">Google Workspace: set up SPF</a> y <a href="https://knowledge.workspace.google.com/admin/security/troubleshoot-spf-issues" rel="noopener" class="out">troubleshoot SPF issues</a></td></tr><tr><th scope="row">DMARC, Google Workspace</th><td>Activar primero SPF o DKIM; dejar pasar 48 horas; comenzar con la política en none; sin SPF o DKIM, los mensajes del dominio probablemente tendrán problemas de entrega; añadir o actualizar el registro TXT llamado _dmarc; si DMARC ya está configurado, revisar sus informes</td><td>9 de diciembre de 2026, leída de nuevo el 10 de diciembre de 2026 (copia almacenada el 8 de diciembre de 2026, 17:49 UTC; la página dice "Last updated 2026-12-03 UTC")</td><td><a href="https://knowledge.workspace.google.com/admin/security/set-up-dmarc" rel="noopener" class="out">Google Workspace: set up DMARC</a></td></tr></tbody></table></div>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Todas se abrieron mediante una herramienta de consulta el 9 de diciembre de 2026, que devuelve una copia almacenada con anterioridad; la hora de la copia se indica cuando la herramienta la dio. Las primeras páginas de Google de abajo y la página de DMARC se abrieron de nuevo el 10 de diciembre de 2026, y las dos páginas de SPF se abrieron ese día para las oraciones que añadió la tercera revisión. Los pasos del producto provienen de las páginas de ayuda del proveedor y no se recorrieron.</p>
+<ul><li><a href="https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace" rel="noopener" class="out">Google Workspace: verify your domain</a> (los plazos de nueve y 21 días y la condición de facturación; leída de nuevo el 10 de diciembre de 2026; copia almacenada el 9 de diciembre de 2026, 03:30 UTC)</li><li><a href="https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace" rel="noopener" class="out">Google Workspace: set up MX records</a> (el registro, quitar otros registros MX y por qué, hasta 72 horas; la dirección de ayuda anterior de la empresa para esta página ahora redirige aquí; leída de nuevo el 10 de diciembre de 2026; copia almacenada el 9 de diciembre de 2026, 04:23 UTC)</li><li><a href="https://knowledge.workspace.google.com/admin/security/about-authentication-methods" rel="noopener" class="out">Google Workspace: about authentication methods</a> (qué hace cada uno de SPF, DKIM y DMARC; copia almacenada el 5 de diciembre de 2026, 07:07 UTC)</li><li><a href="https://knowledge.workspace.google.com/admin/security/set-up-spf" rel="noopener" class="out">Google Workspace: set up SPF</a> (añadir o actualizar el registro TXT; cada dominio debe tener su propio registro SPF; el registro debe incluir todos los servidores que envían correo del dominio; quitar los dominios o direcciones que ya no se usan para enviar; hasta 48 horas; abierta el 10 de diciembre de 2026, y de nuevo el 10 de diciembre de 2026 para el cuarto cambio, con la misma copia almacenada; la página dice "Last updated 2026-12-03 UTC"; copia almacenada el 9 de diciembre de 2026, 10:40 UTC)</li><li><a href="https://knowledge.workspace.google.com/admin/security/troubleshoot-spf-issues" rel="noopener" class="out">Google Workspace: troubleshoot SPF issues</a> (un solo registro SPF por dominio; varios pueden enviar el correo al correo no deseado; consolidar en uno; abierta el 10 de diciembre de 2026, y de nuevo el 10 de diciembre de 2026 para el cuarto cambio, con la misma copia almacenada; la página dice "Last updated 2026-11-10 UTC"; copia almacenada el 1 de diciembre de 2026, 09:18 UTC)</li><li><a href="https://knowledge.workspace.google.com/admin/security/set-up-dmarc" rel="noopener" class="out">Google Workspace: set up DMARC</a> (SPF o DKIM primero, 48 horas, comenzar con p=none, problemas de entrega sin SPF o DKIM; añadir o actualizar el registro TXT llamado _dmarc; si DMARC ya está configurado, revisar sus informes; la página no dice que un dominio pueda tener solo un registro DMARC; leída de nuevo el 10 de diciembre de 2026, y una vez más para el cuarto cambio con la misma copia almacenada; copia almacenada el 8 de diciembre de 2026, 17:49 UTC)</li><li><a href="https://www.ftc.gov/business-guidance/small-businesses/cybersecurity" rel="noopener" class="out">FTC: cybersecurity for small business (ciberseguridad para pequeñas empresas)</a> (la autenticación del correo y los impostores de correo de negocios entre sus temas; la estafa del impostor y el consejo de confirmar por llamada las solicitudes de transferencias bancarias; página modificada por última vez el 5 de diciembre de 2025; copia almacenada el 9 de diciembre de 2026, 04:25 UTC)</li><li>Las lecciones <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> y <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li></ul>
+<p>IBR no abrió una página de ningún registrador de dominios, de Microsoft ni de ningún otro proveedor de correo, así que la guía no da pasos para ellos. La propia página de la FTC sobre autenticación del correo no se pudo obtener el 9 de diciembre de 2026, así que nada de lo que aquí se dice se apoya en ella.</p>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Si quiere que alguien configure el correo de su dominio por usted, es un trabajo que ofrece, entre otros, Impact Business Solutions. Nada en esta guía depende de ello, y los registros de su página son suyos y se quedan con usted.</p>
+<nav class="pager" aria-labelledby="pp-set-up-your-tools"><p class="pathpos" id="pp-set-up-your-tools">Paso 3 de 5 en <a href="../../academy/paths/set-up-your-tools.html">Configure sus herramientas</a></p><a rel="prev" href="../../academy/guides/secure-your-accounts.html">← Proteja sus cuentas: un administrador de contraseñas y el inicio de sesión en dos pasos</a><a rel="next" href="../../academy/guides/booking-page.html">Configure un calendario desde el que los clientes puedan reservar →</a></nav>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 43 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Unas 2 horas de trabajo, después hasta tres días para que el cambio surta efecto</dd><dt>Costo</dt><dd>Un nombre de dominio y un plan de correo de pago, cada uno con su propia página de precios; IBR no comprobó ningún precio</dd><dt>Nivel</dt><dd>Inicio</dd><dt>Objetivos</dt><dd>Configure las herramientas de forma segura</dd><dt>Dónde se aplica</dt><dd>En cualquier lugar</dd><dt>Cifras externas verificadas por última vez</dt><dd>10 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método se aplica en cualquier lugar. Nada en la guía depende de la ley de un país. Describe las páginas de ayuda publicadas de una empresa, que son reglas de empresa y cambian. Enviar correo de marketing a clientes tiene sus propias reglas legales, que la guía [Escriba una vez al mes a clientes anteriores](guide:GR4) cubre y esta no.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a></li><li><a href="#worked-example">Ejemplo resuelto</a></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a></li><li><a href="#check-your-work">Revise su trabajo</a></li><li><a href="#template">Plantilla</a></li><li><a href="#outside-figures-this-guide-uses">Cifras externas que usa esta guía</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li><li><a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/choose-your-core-tools.html">Elija sus herramientas básicas en una sola página</a></li><li><a href="../../academy/guides/secure-your-accounts.html">Proteja sus cuentas: un administrador de contraseñas y el inicio de sesión en dos pasos</a></li><li><a href="../../academy/guides/booking-page.html">Configure un calendario desde el que los clientes puedan reservar</a></li><li><a href="../../academy/guides/back-up-your-files.html">Haga copias de seguridad de los archivos de su negocio y pruebe la copia</a></li><li><a href="../../academy/guides/fix-your-listings.html">Corrija sus fichas para que coincidan</a></li><li><a href="../../academy/guides/one-page-brand-sheet.html">Haga una hoja de marca de una página</a></li><li><a href="../../academy/guides/email-past-customers.html">Envíe un correo a clientes anteriores una vez al mes</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#business-email-setup">Registro de configuración del correo del negocio</a> <small>v1.0</small></li></ul></section>
+
+
+<section class="panel"><h2>En estas rutas</h2><ul><li><a href="../../academy/paths/set-up-your-tools.html">Configure sus herramientas</a> (paso 3 de 5)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Revisada el 9 de diciembre de 2026 por un agente de IA a partir de la guía original de la Academia (redactada el 5 de diciembre de 2026), modificada de nuevo el 10 de diciembre de 2026 por un agente de IA tras una segunda revisión con IA de la primera versión, modificada una tercera vez el 10 de diciembre de 2026 por un agente de IA tras una nueva revisión con IA de ese cambio, y modificada una cuarta vez el 10 de diciembre de 2026 por un agente de IA tras una nueva revisión con IA del tercer cambio. El tercer cambio decía que un dominio tiene un solo registro SPF, de modo que un registro que ya existe se modifica y no se copia, y nombraba un segundo registro SPF como causa de correo no deseado que esperar no corregirá. El cuarto dice que se conserve un remitente que todavía envía como el dominio: la persona lectora hace una lista de todos los servicios que envían como el dominio antes de quitar cualquier parte de un registro SPF existente, y quita solo un servicio que ya no envía; también dice que se busque un registro DMARC que ya exista y se actualice en lugar de añadir un segundo. Cada página externa que se nombra abajo se abrió mediante una herramienta de consulta el 9 de diciembre de 2026; las páginas de Google cuyas oraciones cambiaron se abrieron de nuevo el 10 de diciembre de 2026, y las tres páginas sobre SPF y DMARC se abrieron de nuevo el 10 de diciembre de 2026 para el cuarto cambio; la herramienta devuelve una copia almacenada con anterioridad, y la hora de cada copia se indica cuando la herramienta la dio. El único ejemplo de producto, Google Workspace, se toma de las propias páginas de ayuda de esa empresa, lleva fecha y no se recorrió en un dominio real: el agente no tiene ningún dominio ni ninguna cuenta. Ninguna persona ha revisado esta guía ni el cambio, ni el tercer cambio, ni el cuarto cambio, nadie la ha seguido en un dominio real y ningún profesional de seguridad ni especialista en correo la ha leído. El orden de los pasos y el manejo de un registro SPF o DMARC existente son la lectura de IBR y ningún especialista en correo o en DNS los ha revisado. Los ejemplos son inventados. Revisión r5, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había modificado después de la r4 sin una nueva revisión: el 11 de diciembre de 2026 se añadió una segunda versión del ejemplo resuelto con un supuesto cambiado. En esta revisión no se cambió nada más. Ninguna persona ha revisado esta guía, ni siquiera la r5. Revisión r6, 12 de diciembre de 2026, por un agente de IA tras una revisión con IA del texto añadido el 11 de diciembre de 2026 (una revisión con IA, no una revisión de una persona): la variación con el supuesto cambiado dice que Rosa reemplaza el registro SPF, que es como se pierde la herramienta de facturación. En esta revisión no se cambió nada más. Ninguna persona ha revisado esta guía, ni siquiera la r6.</dd><dt>Revisión de IBR</dt><dd>r6, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>SW3</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r6, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

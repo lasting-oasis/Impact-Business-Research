@@ -47,7 +47,7 @@ def build(out):
     payload = {name: rendered[name].encode('utf-8') for name in routes}
     payload.update({name:read_local(SRC,name) for name in assets})
     # A later edition can replace a division index and include its entire reviewed dependency set.
-    allowed_folders = {row[0] for row in data.DIVISIONS} | {'assets', 'media', 'vendor'}
+    allowed_folders = {row[0] for row in data.DIVISIONS} | {'assets', 'media', 'vendor', 'es'}
     allowed_types = {'.html', '.css', '.js', '.json', '.csv', '.xlsx', '.txt', '.pdf', '.woff2',
                      '.svg', '.png', '.jpg', '.webp', '.vtt', '.mp4', '.webm'}
     for name,digest in transfers.items():

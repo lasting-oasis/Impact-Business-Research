@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Un calendario de cumplimiento: qué vence y cuándo · Impact Business Research</title>
+<meta name="description" content="Una lista de cada trámite, renovación y pago de impuestos que debe su negocio, cada uno rastreado hasta la oficina que fija su fecha, con un recordatorio antes y una revisión mensual hacia adelante, para que nada venza en silencio. También contiene las fechas federales de los impuestos estimados y las dos condiciones que deciden si usted debe pagarlos. Información general para Estados Unidos, no asesoría legal ni tributaria.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/compliance-calendar.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-formation">Constitución, ley y cumplimiento</a> <span aria-hidden="true">›</span> <span aria-current="page">Un calendario de cumplimiento: qué vence y cuándo</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Plantilla</span><span class="tag">Constitución, ley y cumplimiento</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Un calendario de cumplimiento: qué vence y cuándo</h1>
+    <p class="phead-sum">Una lista de cada trámite, renovación y pago de impuestos que debe su negocio, cada uno rastreado hasta la oficina que fija su fecha, con un recordatorio antes y una revisión mensual hacia adelante, para que nada venza en silencio. También contiene las fechas federales de los impuestos estimados y las dos condiciones que deciden si usted debe pagarlos. Información general para Estados Unidos, no asesoría legal ni tributaria.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Qué podrá hacer</h2>
+<p>Hacer una lista de todo lo que su negocio debe presentar, renovar o pagar según un calendario. Cada línea nombra la oficina que fija la fecha, el nivel de gobierno al que pertenece, la fecha misma, dónde la leyó y en qué día, y un recordatorio puesto antes. Sabrá qué líneas añaden su estructura y su trabajo, cómo escribir una fecha que todavía no conoce y cómo revisar la lista una vez al mes para que nada venza sin aviso.</p>
+<p>El calendario también contiene en su totalidad un tema federal: si usted debe pagar impuesto estimado durante el año, y cuándo. Otras guías remiten aquí para esas fechas. La guía <a href="../../academy/guides/tax-season.html">Prepárese para la temporada de impuestos</a> las usa al final del año.</p>
+<p>Esta es información general para Estados Unidos, no asesoría legal ni tributaria. Ningún contador ni abogado la ha leído.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Cuando una actividad se convierte en un negocio, adquiere obligaciones en varios niveles a la vez, como muestra la lección <a href="../../academy/lessons/informal-and-formal.html">Informal y formal</a>: una identidad tributaria federal, un registro estatal, una licencia de la ciudad, una póliza de seguro. Cada una viene de una oficina distinta, y cada oficina responde solo por su propia regla. Ninguna le recordará la fecha de otra. Una renovación o un informe omitidos pueden traer un recargo por mora y, en Carolina del Norte, por ejemplo, la Secretaría de Estado dice que no presentar el informe anual de una compañía "puede ser motivo de disolución administrativa".</p>
+<p>La mayoría de estas fechas son fáciles de cumplir una vez escritas. Se pierden porque llegan una vez al año, o una vez por trimestre, de oficinas con las que usted no trata en ningún otro momento.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Cada fecha pertenece a una oficina.</strong> Una fecha de vencimiento es un dato que publica la oficina que la fija. Escríbala a partir de la propia página o carta de esa oficina, con el día en que la leyó, nunca de memoria, de un amigo o de un asistente de IA. La lección BB7 las llama las capas de un negocio formal; este calendario son las capas con fechas.</li><li><strong>Su estructura y su trabajo deciden qué líneas existen.</strong> Un propietario único no forma una compañía, así que no hay informe anual de compañía que presentar. Una compañía formada ante el estado generalmente tiene uno. Contratar añade fechas de nómina; vender algo que su estado grava añade declaraciones del impuesto sobre las ventas. Antes de buscar cualquier fecha, haga una lista de lo que tiene y de lo que hace.</li><li><strong>Las fechas se mueven.</strong> Una fecha de vencimiento que cae en fin de semana o en un día festivo legal generalmente pasa al siguiente día hábil, de modo que un recordatorio que se repite cada año puede estar equivocado en un año determinado. Las reglas también cambian: el informe federal de beneficiarios finales descrito más adelante en esta guía se exigía a la mayoría de las compañías pequeñas, y luego dejó de exigirse. Cada línea lleva el día en que la revisó, para que sepa qué tan vieja es.</li><li><strong>Una incógnita escrita como incógnita es más segura que una fecha equivocada.</strong> Si no puede encontrar una fecha, escriba "por comprobar" y un día en que preguntará. Una fecha adivinada se ve igual que una real.</li><li><strong>Un calendario es un proceso con una verificación.</strong> La lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> separa un hábito de un proceso: un proceso tiene un paso que muestra si funcionó. Aquí la verificación es la revisión mensual hacia adelante, y el registro es el número de confirmación que escribe cuando una línea está hecha.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Sus respuestas de <a href="../../academy/guides/decide-before-you-register.html">Decida seis cosas antes de registrar nada</a>: dónde opera, su estructura y las licencias y permisos sobre los que preguntó.</li><li>Los papeles que ya tiene: un registro estatal, un registro de nombre comercial (DBA), la carta del IRS con su EIN (número de identificación del empleador) (<a href="../../academy/guides/get-an-ein.html">Obtenga un número de identificación tributaria federal para su negocio</a>), certificados de licencia, una póliza de seguro. Cada uno suele mostrar una fecha de renovación o de vencimiento.</li><li>Su <a href="../../academy/guides/first-month-checklist.html">lista de verificación del primer mes</a>, si la usó: su línea de "fechas de renovación en el calendario" es donde empieza esta guía.</li><li>Un calendario que pueda recordárselo: en su teléfono, en su computadora o en papel que mire cada semana.</li></ul>
+<h2 id="steps">Pasos</h2>
+<p><strong>Decida primero.</strong></p>
+<p><em>¿Qué capas me alcanzan?</em> Para cada una de federal, estatal, y de ciudad o condado, escriba lo que tiene o hace que le importe a una oficina de ahí. Una capa sin nada igual recibe una línea que lo dice, y quién se lo dijo.</p>
+<p><em>¿Qué pasa si omito esta línea?</em> Un recargo por mora, una licencia vencida o un registro perdido. Cuanto peor la respuesta, más temprano el recordatorio.</p>
+<p><strong>Luego el calendario.</strong></p>
+<ol><li><strong>Haga una lista de cada registro, licencia y póliza que tiene,</strong> una línea cada uno: registro estatal, cualquier registro de nombre comercial, licencia de la ciudad o del condado, licencia estatal de oficio, registro del impuesto sobre las ventas, póliza de seguro. Escriba el nivel junto a cada uno: federal, estatal, local u otro (no una oficina de gobierno, como una aseguradora).</li><li><strong>Encuentre cada fecha en la oficina que la fijó.</strong> Lea la regla de renovación o de informe en el propio sitio web de esa oficina (la dirección suele terminar en .gov), o llame y pregunte. Escriba la fecha, de dónde vino y el día en que la revisó.</li><li><strong>Añada el informe de la compañía, si formó una compañía.</strong> La mayoría de los estados piden a una compañía que presente un informe anual o bienal; la SBA dice que lo que usted debe presentar depende de su estructura y de su estado. En Carolina del Norte, por ejemplo, el informe anual de una sociedad de responsabilidad limitada vence el 15 de abril de cada año después del año en que se creó; la página de la Secretaría de Estado daba la tarifa como $200 en papel y $203 en línea, y dice que los $203 "incluyen una tarifa de presentación electrónica de $3.00 por tarjetas de crédito" y que la tarifa electrónica para transacciones ACH es de $2.00 (leído el 10 de diciembre de 2026). Un informe no es una verificación de licencias: qué licencias necesita sale del paso 1.</li><li><strong>Decida si se aplica el impuesto federal estimado y luego añada sus fechas.</strong> La regla y las fechas están en la siguiente sección. Si usted debe pagar, y cuánto, se desprende de las reglas del IRS y de sus propias cifras; su contador puede calcularlo con usted. Esta guía no hace ninguna de las dos cosas.</li><li><strong>Añada los impuestos de su estado.</strong> Si su estado tiene un impuesto sobre los ingresos, también puede esperar pagos estimados. El Department of Revenue de Carolina del Norte, por ejemplo, dice que una persona debe pagar impuesto estimado sobre los ingresos si el impuesto adeudado, después del impuesto estatal retenido y los créditos permitidos, es de $1,000 o más, con pagos para la mayoría de quienes declaran por año calendario el 15 de abril, el 15 de junio y el 15 de septiembre, y el 15 de enero del año siguiente (leído el 10 de diciembre de 2026). Si se registró para el impuesto sobre las ventas, el estado le dice con qué frecuencia presentar: en Carolina del Norte el Secretary of Revenue asigna a cada contribuyente una frecuencia, mensual o trimestral, según el impuesto adeudado. Añada la fecha de cada declaración.</li><li><strong>Añada las líneas locales.</strong> Renovaciones de licencias de la ciudad o del condado, un registro de nombre comercial que vence y, en algunos estados, un listado anual de los bienes del negocio ante el condado. En Carolina del Norte el periodo regular de listado es enero, y el Condado de Durham, por ejemplo, dice que los bienes personales del negocio deben listarse al 1 de enero, entre el 1 y el 31 de enero, y que un listado tardío trae una multa (leído el 10 de diciembre de 2026).</li><li><strong>Añada lo que trae contratar, si paga a alguien por trabajo.</strong> Los formularios de nómina y de contratistas tienen sus propias fechas; vea <a href="../../academy/guides/hire-your-first-helper.html">Contrate a su primer ayudante</a> para un empleado, y <a href="../../academy/guides/tax-season.html">Prepárese para la temporada de impuestos</a> para una persona que no lo es. Pida a su contador la lista antes del primer día de pago.</li><li><strong>Ponga cada fecha en su calendario con un recordatorio antes.</strong> Dos semanas es un buen comienzo; dé más a una línea que tarde más en prepararse. Nombre cada entrada de modo que diga qué hacer y dónde: "Presentar informe anual de la LLC, Secretaría de Estado". Si hace que una entrada se repita cada año, vuelva a buscar la fecha real cada año, porque una entrada que se repite no se mueve por fines de semana ni días festivos.</li><li><strong>Pague y presente solo ante la propia oficina.</strong> Las cartas y los correos que parecen oficiales a veces ofrecen presentar un informe a cambio de una tarifa. La Secretaría de Estado de Carolina del Norte emitió una alerta en 2026 sobre envíos de una empresa privada que ofrecía presentar informes anuales, y nombraba "tarifas de $154", y aconsejó: "Lea siempre la letra pequeña y comuníquese con la Oficina de la Secretaría de Estado." Presente directamente a menos que haya elegido a una persona que conozca para que lo haga por usted.</li><li><strong>Una vez al mes, mire 60 días hacia adelante.</strong> Marque lo que está hecho y escriba el número de confirmación al lado. Suba en la lista lo que siga por comprobar, y pregunte por ello antes de que llegue su recordatorio.</li></ol>
+<h3 id="federal-estimated-tax-who-pays-and-when">Impuesto federal estimado: quién paga y cuándo</h3>
+<p>El IRS espera que el impuesto se pague a medida que se ganan los ingresos. El impuesto de un empleado se retiene del salario; un propietario único, un socio o el dueño de una LLC de una sola persona gravada como tal generalmente no tiene nada retenido de los ingresos del negocio, así que el IRS espera en cambio pagos estimados durante el año. La lección BB7 explica el trabajo por cuenta propia.</p>
+<p><strong>Quién debe pagar.</strong> La página de preguntas sobre el impuesto estimado del IRS (revisada por última vez el 16 de octubre de 2026) dice que una persona generalmente debe hacer pagos estimados si se cumplen <strong>ambas</strong> de estas condiciones:</p>
+<ul><li>espera deber al menos $1,000 de impuesto por el año después de restar su retención y sus créditos reembolsables; y</li><li>espera que su retención y sus créditos reembolsables sean menores que el menor de estos montos: el 90% del impuesto de la declaración de este año, o el 100% del impuesto de la declaración del año pasado, o el 110% de este si el ingreso bruto ajustado del año pasado fue de más de $150,000 ($75,000 si es casado y presenta por separado).</li></ul>
+<p>La segunda condición es la razón por la que dos dueños que esperan deber el mismo monto pueden recibir respuestas distintas: también importa lo que mostró la declaración del año pasado. La página de impuestos estimados del IRS (revisada por última vez el 23 de noviembre de 2026) añade que no tiene que pagar impuesto estimado por el año si no tuvo obligación tributaria en el año anterior, fue ciudadano de EE. UU. o extranjero residente durante todo el año, y su año tributario anterior abarcó doce meses. Una corporación tiene su propio umbral, $500. Si alguna de las dos condiciones le corresponde es una pregunta para su contador, quien también puede decir cuánto pagar; esta guía no da montos.</p>
+<p><strong>Cuándo.</strong> El año tiene cuatro periodos de pago, y no son trimestres iguales:</p>
+<div class="table" tabindex="0" role="region" aria-label="Impuesto federal estimado: quién paga y cuándo, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Ingresos ganados</th><th scope="col">Pago vence</th></tr></thead><tbody><tr><th scope="row">Del 1 de enero al 31 de marzo</th><td>15 de abril</td></tr><tr><th scope="row">Del 1 de abril al 31 de mayo</th><td>15 de junio</td></tr><tr><th scope="row">Del 1 de junio al 31 de agosto</th><td>15 de septiembre</td></tr><tr><th scope="row">Del 1 de septiembre al 31 de diciembre</th><td>15 de enero del año siguiente</td></tr></tbody></table></div>
+<p>Si una fecha de vencimiento cae en sábado, domingo o día festivo legal, un pago hecho al siguiente día que no sea ninguno de esos es puntual. Para el año tributario 2026, el Form 1040-ES del IRS da el 15 de abril de 2026; el 15 de junio de 2026; el 15 de septiembre de 2026; y el 15 de enero de 2027. El mismo formulario dice que no tiene que hacer el pago del 15 de enero de 2027 si presenta su declaración de 2026 antes del 1 de febrero de 2027 y paga con ella todo el saldo. Para el año tributario 2027, IBR calculó los días de la semana: el 15 de abril de 2027 es jueves, el 15 de junio martes y el 15 de septiembre miércoles, y ninguno de los tres es día festivo legal en la Publication 509 del IRS para 2027 (revisada por última vez el 7 de diciembre de 2026; leída el 10 de diciembre de 2026), así que esas fechas se mantienen; el 15 de enero de 2028 es sábado, así que el último pago pasa a un día hábil posterior. El 10 de diciembre de 2026 la página del IRS para el Form 1040-ES todavía ofrecía el formulario de 2026; tome las fechas de 2027 del formulario de 2027 cuando aparezca, y escriba la de enero como por comprobar hasta entonces.</p>
+<p>Estas cifras y fechas se leyeron el 10 de diciembre de 2026. Los umbrales, las fechas y la manera en que el IRS las redacta pueden cambiar; vuelva a comprobarlas para cada año tributario nuevo, en las propias páginas del IRS.</p>
+<h3 id="beneficial-ownership-reports-not-on-the-list-for-a-company-formed-in-the-united-states">Informes de beneficiarios finales: no están en la lista de una compañía formada en Estados Unidos</h3>
+<p>Hasta 2025, FinCEN, una dependencia del Departamento del Tesoro, exigía a muchas compañías creadas en Estados Unidos, incluidas las pequeñas, informar quién las posee o controla (sus beneficiarios finales). Eso cambió en dos pasos. El 21 de marzo de 2025 FinCEN anunció una regla final provisional, publicada el 26 de marzo de 2025, que eximía a toda entidad creada en Estados Unidos y a sus beneficiarios finales. El 11 de agosto de 2026 FinCEN la finalizó: su comunicado de prensa de ese día dice que la regla final "elimina permanentemente el requisito para las compañías de EE. UU. y las personas de EE. UU.", y su página de información sobre beneficiarios finales, actualizada ese día, dice que la regla final entró en vigor el 14 de agosto de 2026, que "las compañías de EE. UU. están exentas" y que "las personas de EE. UU. no necesitan proporcionar BOI". Solo las compañías creadas en otro país y registradas para hacer negocios en un estado de EE. UU. o en una jurisdicción tribal todavía deben informar, y no informan sobre personas de EE. UU.</p>
+<p>Así que una compañía formada en un estado de EE. UU. no tiene una línea para esto. Parte de la orientación más abajo en la página de FinCEN no se había actualizado cuando IBR la leyó el 10 de diciembre de 2026, y la propia página dice que se ignoren las afirmaciones de que las compañías de EE. UU. deben informar. Si una carta o un correo le dice que presente tal informe, compruebe la propia página de FinCEN antes de hacer nada, y vuelva a comprobarla si lee esta guía mucho después.</p>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning, el puesto de Kofi, sus estados, condados, ciudades y la respuesta de cada oficina son inventados, salvo donde una fecha es del IRS y lo dice. Los dos calendarios se escribieron en diciembre de 2026 y no forman parte de la línea de tiempo de ninguna de las dos historias. Nada de esto dice lo que exige ninguna oficina real.</p></div>
+<h3 id="rosa-a-sole-proprietor-with-a-trade-name">Rosa: una propietaria única con un nombre comercial</h3>
+<p>Rosa es una propietaria única que limpia en las casas de sus clientes. Su condado exigió un registro de nombre comercial para "Rosa’s Cleaning", su ciudad una licencia comercial general, y su estado ninguna licencia para la limpieza residencial. No formó ninguna compañía, así que no tiene informe anual ni línea de beneficiarios finales. Su contador le dijo que cumple ambas condiciones del IRS, así que paga impuesto estimado; los montos le corresponde calcularlos al contador y no están en este ejemplo. Escribe 11 líneas:</p>
+<div class="table" tabindex="0" role="region" aria-label="Rosa: una propietaria única con un nombre comercial, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Elemento</th><th scope="col">Nivel y oficina</th><th scope="col">Vence</th><th scope="col">Recordatorio</th><th scope="col">De dónde vino la fecha</th></tr></thead><tbody><tr><th scope="row">Impuesto federal estimado, último pago de 2026</th><td>Federal: IRS</td><td>15 de enero de 2027 (viernes)</td><td>1 de enero de 2027</td><td>IRS 2026 Form 1040-ES, leído el 10 de diciembre de 2026</td></tr><tr><th scope="row">Impuesto federal estimado, 2027, pago 1</th><td>Federal: IRS</td><td>15 de abril de 2027 (jueves)</td><td>1 de abril</td><td>Página del IRS sobre el impuesto estimado; volver a comprobar en el formulario de 2027</td></tr><tr><th scope="row">Impuesto federal estimado, 2027, pago 2</th><td>Federal: IRS</td><td>15 de junio de 2027 (martes)</td><td>1 de junio</td><td>Igual</td></tr><tr><th scope="row">Impuesto federal estimado, 2027, pago 3</th><td>Federal: IRS</td><td>15 de septiembre de 2027 (miércoles)</td><td>1 de septiembre</td><td>Igual</td></tr><tr><th scope="row">Impuesto federal estimado, 2027, pago 4</th><td>Federal: IRS</td><td>Por comprobar: el 15 de enero de 2028 es sábado</td><td>1 de enero de 2028</td><td>Tomarla del Form 1040-ES de 2027</td></tr><tr><th scope="row">Impuesto estatal estimado sobre los ingresos, cuatro pagos</th><td>Estatal: departamento de ingresos</td><td>Por comprobar: la propia página de su estado, todavía no leída</td><td>Leer la página antes del 18 de diciembre de 2026, porque un pago de 2026 puede caer el 15 de enero de 2027</td><td>El departamento de ingresos de su estado</td></tr><tr><th scope="row">Impuesto sobre las ventas</th><td>Estatal: agencia tributaria</td><td>No se necesita: su estado no grava la limpieza residencial</td><td>Ninguno</td><td>La agencia, por teléfono, el día 5 de su primer mes</td></tr><tr><th scope="row">Licencia comercial de la ciudad</th><td>Local: ciudad</td><td>30 de junio de cada año</td><td>16 de junio</td><td>El certificado de la licencia</td></tr><tr><th scope="row">Registro de nombre comercial</th><td>Local: condado</td><td>La fecha de renovación en su recibo de registro, anotada en su calendario en su primer mes</td><td>Dos semanas antes</td><td>Su recibo de registro</td></tr><tr><th scope="row">Listado de bienes del negocio ante el condado</th><td>Local: condado</td><td>Por comprobar: si su aspiradora y sus suministros deben listarse</td><td>Preguntar al condado antes del 4 de enero (un periodo de listado en enero termina el 31 de enero)</td><td>Todavía nada</td></tr><tr><th scope="row">Renovación del seguro de responsabilidad civil</th><td>Su aseguradora (no es una oficina de gobierno)</td><td>La fecha de su póliza</td><td>Dos semanas antes</td><td>Su póliza</td></tr></tbody></table></div>
+<p>Marca 3 líneas como "Por comprobar" en vez de adivinar: el pago de enero de 2028, porque el fin de semana lo mueve; las fechas del impuesto estimado de su estado, porque todavía no ha leído la página de su estado; y el listado del condado, porque nunca ha preguntado. Un estado puede poner un pago del año el 15 de enero del siguiente, como lo hace el ejemplo del paso 5, así que lee la página de su estado antes del 18 de diciembre de 2026, 28 días antes del 15 de enero de 2027. El caso no dice si su estado pidió pagos anteriores para 2026, como las fechas de abril, junio y septiembre del ejemplo del paso 5, ni si ella hizo alguno. Eso lo lee en la misma página. Una fecha en la página es un pago que ella debía solo si las condiciones de la página se le aplican, como la prueba de $1,000 del paso 5, y una página puede traer excepciones a una fecha; si, según las condiciones de la página, había un pago de 2026 que debía y no hizo, o si no puede saberlo, pregunta a su contador qué sigue. Fija la pregunta al condado para la primera semana de enero, no para la última, porque un periodo de listado de un mes deja poco margen para una respuesta lenta. El 1 de marzo de 2027 mirará hacia adelante hasta el 30 de abril, verá el pago del 15 de abril y el recordatorio ya puesto, y no escribirá nada nuevo. El 15 de enero de 2027 escribirá el número de confirmación del último pago de 2026 junto a su línea; esa línea es también lo que entregará a su contador al final del año (<a href="../../academy/guides/tax-season.html">Prepárese para la temporada de impuestos</a>).</p>
+<p><strong>Un qué pasaría si, que no forma parte de la historia de Rosa en este punto.</strong> Las notas de Rosa dicen que considerará formar una LLC antes de contratar a nadie. Si lo hiciera, y su estado fuera Carolina del Norte, aparecería una línea nueva: el informe anual, que vence el 15 de abril de cada año después del año en que se creó la LLC, $200 en papel o $203 en línea, que según la página incluye una tarifa de presentación electrónica de $3.00 por tarjetas de crédito, cuando IBR leyó la página. No aparecería ninguna línea de beneficiarios finales, porque la LLC se crearía en Estados Unidos.</p>
+<h3 id="kofi-a-stall-that-sells-goods">Kofi: un puesto que vende productos</h3>
+<p>Kofi tiene un puesto de panadería en un mercado semanal. Su contador le dijo que él también cumple ambas condiciones del IRS, así que su calendario tiene las mismas líneas federales que el de Rosa, y más en el lado estatal y local, porque vende productos y maneja alimentos:</p>
+<div class="table" tabindex="0" role="region" aria-label="Kofi: un puesto que vende productos, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Elemento</th><th scope="col">Nivel y oficina</th><th scope="col">Vence</th><th scope="col">Recordatorio</th><th scope="col">De dónde vino la fecha</th></tr></thead><tbody><tr><th scope="row">Impuesto federal estimado</th><td>Federal: IRS</td><td>Las cinco líneas federales de Rosa: cuatro fechas y una por comprobar (enero de 2028)</td><td>Dos semanas antes de cada una</td><td>El IRS, como arriba</td></tr><tr><th scope="row">Declaración del impuesto sobre las ventas</th><td>Estatal: agencia tributaria</td><td>Trimestral, al final del mes siguiente a cada trimestre, la frecuencia que su estado le asignó</td><td>El primero del mes en que vence la declaración</td><td>La carta de la agencia</td></tr><tr><th scope="row">Renovación del permiso de alimentos</th><td>Local: oficina de salud del condado</td><td>Por comprobar: el permiso muestra un año, no una fecha</td><td>Preguntar a la oficina antes de fin de mes</td><td>El permiso</td></tr><tr><th scope="row">Acuerdo del puesto en el mercado</th><td>El mercado (un contrato, no una ley)</td><td>La fecha de renovación en el acuerdo</td><td>Dos semanas antes</td><td>El acuerdo</td></tr></tbody></table></div>
+<p>Dos cosas difieren del caso de Rosa. El impuesto sobre las ventas que cobra en el puesto no es su dinero: queda en su cuenta hasta la declaración, como advierte la lección <a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a>, así que la fecha de la declaración es también la fecha en que ese dinero sale. Y una línea, el acuerdo del mercado, no viene de ninguna oficina de gobierno. De todos modos pertenece al calendario, porque perder el puesto detiene el negocio tanto como lo haría un permiso vencido.</p>
+<p><strong>El mismo ejemplo, con una suposición cambiada.</strong> Suponga que el estado de Rosa grava la limpieza residencial, así que la línea del impuesto sobre las ventas, "No se necesita", está equivocada. Rosa pregunta por teléfono a la agencia tributaria estatal el día 5 si debe registrarse para cobrarlo antes de su primer trabajo, escribe la respuesta y quién la dio, y la línea se reemplaza: "Declaración del impuesto sobre las ventas, Estatal: agencia tributaria, vence: por comprobar, porque la agencia asigna con qué frecuencia presenta y se lo dice por carta, recordatorio: preguntar a la agencia antes del día 30". Su calendario sigue siendo de 11 líneas, pero 4 son ahora "Por comprobar", no 3. De ahí se siguen otras dos cosas. El impuesto que cobra por una limpieza no es su dinero, así que queda en su cuenta hasta la declaración, como advierte la lección <a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a>, y sus cotizaciones ahora lo muestran en su propia línea, como aconseja <a href="../../academy/guides/quote-template.html">la guía de cotizaciones</a>; lo que su estado exige de una cotización es una pregunta para la agencia o para un contador. Y la fecha de la declaración se convierte en una fecha en que sale dinero. La diferencia: una línea, una incógnita más y una cotización cambiada.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Use su propio negocio, o uno que conozca bien; nada de lo que escriba aquí se guarda.</p>
+<ol><li>Escriba las tres capas, federal, estatal y local, y debajo de cada una lo que tiene o hace que le importe a una oficina de ahí. Escriba "nada" donde nada se aplique, con quién se lo dijo.</li><li>Para cada línea, encuentre la fecha en la propia página de la oficina y escriba el día en que la leyó. Marque como "por comprobar" cada fecha que no pudo encontrar, con un día en que preguntará.</li><li>Lea las dos condiciones del impuesto federal estimado. Escriba qué datos necesitaría para responder cada una, y quién los tiene (la declaración del año pasado, su contador). No calcule ningún monto.</li><li>Encuentre una línea cuya fecha caiga en fin de semana el año próximo. ¿Qué hará al respecto?</li><li>¿Qué línea dolería más si la omitiera? ¿Su recordatorio es lo bastante temprano?</li></ol>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Tomar una fecha de un resultado de búsqueda o de un asistente.</strong> Solo la oficina que fija la fecha puede dársela.</li><li><strong>Darle al impuesto estimado una sola condición.</strong> La prueba de $1,000 es solo la mitad de la regla; la segunda condición, sobre lo que se retuvo y lo que mostró la declaración del año pasado, también decide.</li><li><strong>Tratar los cuatro pagos como trimestres iguales.</strong> Los periodos son de tres meses, dos, tres y cuatro.</li><li><strong>Un recordatorio que se repite y nunca se revisa.</strong> No se mueve por fines de semana, días festivos ni una regla cambiada.</li><li><strong>Conservar una línea que las reglas eliminaron, o perder una que añadieron.</strong> El informe de beneficiarios finales es el ejemplo reciente; vuelva a comprobar la fuente de una línea siempre que su fecha de "verificado" tenga más de un año.</li><li><strong>Pagar a una empresa que le escribió.</strong> Presente ante la propia oficina.</li><li><strong>Sin registro de que una línea se hizo.</strong> Escriba el número de confirmación; es la prueba, y su contador lo pedirá para los pagos de impuestos.</li><li><strong>Los límites de esta guía.</strong> Nombra reglas federales y ejemplos de un estado y un condado; las reglas de su estado, su condado y su ciudad le corresponde encontrarlas a usted. No cubre las fechas de nómina, que vienen con contratar, ni la fecha de vencimiento propia de ninguna declaración. No dice nada sobre cuánto impuesto pagar. Nada de esto lo ha leído un contador ni un abogado.</li></ul>
+<p><strong>Cuando el método no encaja.</strong></p>
+<ul><li><strong>Todavía no ha registrado nada.</strong> Empiece con <a href="../../academy/guides/decide-before-you-register.html">Decida seis cosas antes de registrar nada</a>; un calendario enumera obligaciones que usted tiene, y antes de registrarse tiene pocas.</li><li><strong>Un gran número de licencias o de lugares.</strong> Un negocio en varios estados o con varios oficios regulados necesita la lista de un profesional y probablemente un software hecho para eso; el método sigue valiendo, pero una página no bastará.</li><li><strong>Fuera de Estados Unidos.</strong> La idea de rastrear cada fecha hasta su oficina se mantiene; toda regla nombrada aquí es ley de Estados Unidos y no se aplica.</li></ul>
+<h2 id="check-your-work">Verifique su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Cada registro, licencia, permiso y póliza que tiene es una línea de la lista, con su nivel de gobierno.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada línea nombra la oficina que fijó la fecha y el día en que la revisó.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada fecha conocida está en su calendario con un recordatorio antes.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Las fechas desconocidas están escritas como "por comprobar", cada una con un día para preguntar.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Sabe si ambas condiciones del impuesto estimado se le aplican, y quién se lo dijo.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Ninguna línea del año próximo es una entrada repetida que no haya comprobado con la fecha de ese año.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada línea hecha tiene un número de confirmación al lado.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Sabe qué cartas apartar: usted presenta directamente ante la oficina.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Instrucciones para un asistente de IA</h2>
+<p>Opcional. Un asistente puede ayudarle a pensar en tipos de trámites que haya omitido. No puede darle una fecha, una tarifa ni una regla de su lugar, y todo lo que diga sobre ellas hay que comprobarlo con la oficina.</p>
+<p><strong>Regla de la casa de IBR, más estricta que la ley:</strong> nada que identifique a un cliente entra en un asistente. Un calendario de trámites no necesita el nombre de ningún cliente.</p>
+<pre tabindex="0"><code>Dirijo un negocio de [tipo de trabajo] en [estado], constituido como [estructura], con
+[sin empleados / número de empleados]. Enumera los tipos de trámites, renovaciones y
+pagos de impuestos que suele tener un negocio como el mío, agrupados como federales, estatales y
+de ciudad o condado. Para cada uno, nombra el tipo de oficina a la que debo preguntar. No me des
+fechas ni tarifas. Recuérdame que los requisitos difieren según el lugar.</code></pre>
+<p>Use la respuesta como una lista de preguntas. Tome cada fecha de la propia oficina.</p>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>CALENDARIO DE CUMPLIMIENTO
+Nombre del negocio, exactamente como está registrado:
+Estructura:                 Estado:            Ciudad o condado:
+Última revisión completa de esta lista (fecha):        Revisada con (contador, oficina):
+
+CAPAS (escriba "nada", y quién lo dijo, donde nada se aplique)
+Federal:
+Estatal:
+Ciudad o condado:
+No es una oficina de gobierno (aseguradora, arrendador, mercado, prestamista):
+
+Copie este bloque una vez por cada elemento:
+Elemento:                       Nivel: federal / estatal / local / otro
+Oficina:                        Con qué frecuencia:
+Próximo vencimiento:            Día de la semana comprobado: sí / no
+Recordatorio fijado para:       Tarifa:
+De dónde vino la fecha, y fecha de la comprobación:
+Hecho el:                       Número de confirmación:
+
+IMPUESTO FEDERAL ESTIMADO (de las páginas del IRS; compruebe cada año tributario nuevo)
+Condición 1, al menos $1,000 adeudados después de la retención y los créditos reembolsables:
+Condición 2, retención y créditos reembolsables por debajo del menor de el 90% del
+  impuesto de este año o el 100% del impuesto del año pasado (110% por encima de la línea de ingresos del IRS):
+¿Se aplican ambas? sí / no / preguntar        Respondido por:            Fecha:
+Pago 1:            Pago 2:            Pago 3:            Pago 4:
+Tomado del Form 1040-ES del IRS del año:
+
+REVISIÓN MENSUAL HACIA ADELANTE (60 días)
+Fecha de la revisión:        Vence en los próximos 60 días:
+Todavía por comprobar, y el día en que preguntaré:</code></pre>
+<h2 id="outside-figures-this-guide-uses">Cifras externas que usa esta guía</h2>
+<p>Los umbrales y las fechas de impuestos cambian; vuelva a comprobarlos para cada año tributario nuevo.</p>
+<div class="table" tabindex="0" role="region" aria-label="Cifras externas que usa esta guía, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Cifra</th><th scope="col">Valor</th><th scope="col">Leída</th><th scope="col">Fuente</th></tr></thead><tbody><tr><th scope="row">Impuesto federal estimado, primera condición</th><td>Al menos $1,000 adeudados después de la retención y los créditos reembolsables</td><td>10 de diciembre de 2026</td><td>Preguntas del IRS sobre el impuesto estimado</td></tr><tr><th scope="row">Impuesto federal estimado, segunda condición</th><td>Retención y créditos reembolsables por debajo del menor de el 90% del impuesto de este año o el 100% del del año pasado; 110% si el ingreso bruto ajustado del año pasado fue de más de $150,000 ($75,000 si es casado y presenta por separado)</td><td>10 de diciembre de 2026</td><td>Preguntas del IRS sobre el impuesto estimado; 2026 Form 1040-ES</td></tr><tr><th scope="row">Impuesto federal estimado, corporaciones</th><td>$500</td><td>10 de diciembre de 2026</td><td>Impuesto estimado del IRS</td></tr><tr><th scope="row">Fechas de vencimiento del impuesto federal estimado, año tributario 2026</th><td>15 de abril de 2026; 15 de junio de 2026; 15 de septiembre de 2026; 15 de enero de 2027</td><td>10 de diciembre de 2026</td><td>IRS 2026 Form 1040-ES</td></tr><tr><th scope="row">Informes de beneficiarios finales</th><td>No se exigen a las compañías creadas en Estados Unidos; regla final en vigor el 14 de agosto de 2026</td><td>10 de diciembre de 2026</td><td>FinCEN</td></tr><tr><th scope="row">Informe anual de una LLC de Carolina del Norte</th><td>Vence el 15 de abril de cada año después del año de creación; $200 en papel, $203 en línea (la página dice que los $203 incluyen una tarifa de presentación electrónica de $3.00 por tarjetas de crédito, y da $2.00 como tarifa para transacciones ACH)</td><td>10 de diciembre de 2026</td><td>NC Secretary of State</td></tr><tr><th scope="row">Impuesto estimado sobre los ingresos de Carolina del Norte</th><td>$1,000 o más después de la retención y los créditos estatales; las mismas cuatro fechas para la mayoría de quienes declaran por año calendario</td><td>10 de diciembre de 2026</td><td>NC Department of Revenue</td></tr></tbody></table></div>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Todas se abrieron el 10 de diciembre de 2026 mediante una herramienta de obtención de páginas, que devuelve una copia guardada antes y responde preguntas sobre ella; la fecha de la copia se da donde la herramienta la dio, y una página puede cambiar después de que se hizo su copia.</p>
+<ul><li><a href="https://www.irs.gov/faqs/estimated-tax" rel="noopener" class="out">IRS: Estimated tax (frequently asked questions)</a> (Estados Unidos, federal; revisada por última vez el 16 de octubre de 2026; copia guardada el 9 de diciembre de 2026: ambas condiciones, los cuatro periodos y fechas de vencimiento, la regla de fines de semana y días festivos)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener" class="out">IRS: Estimated taxes</a> (Estados Unidos, federal; revisada por última vez el 23 de noviembre de 2026; copia guardada el 9 de diciembre de 2026: quién debe pagar, la línea de $500 para corporaciones, ningún impuesto estimado después de un año sin obligación, la multa, formas de pago)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="noopener" class="out">IRS: About Form 1040-ES</a> (Estados Unidos, federal; revisada por última vez el 17 de septiembre de 2026; copia guardada el 9 de diciembre de 2026: la revisión vigente es el formulario de 2026) y <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" rel="noopener" class="out">el propio 2026 Form 1040-ES</a> (copia guardada el 9 de diciembre de 2026: las cuatro fechas de 2026, la regla del 110%, la excepción del 15 de enero de 2027)</li><li><a href="https://www.fincen.gov/boi" rel="noopener" class="out">FinCEN: Beneficial ownership information</a> (Estados Unidos, federal; alerta actualizada el 11 de agosto de 2026; copia guardada el 9 de diciembre de 2026: la regla final en vigor el 14 de agosto de 2026; compañías y personas de EE. UU. exentas; entidades extranjeras registradas en un estado o jurisdicción tribal; orientación más antigua en la página todavía no actualizada)</li><li><a href="https://www.fincen.gov/news/news-releases/fincen-removes-beneficial-ownership-reporting-requirements-us-companies-and-us" rel="noopener" class="out">FinCEN: news release of March 21, 2025</a> (Estados Unidos, federal; copia guardada el 9 de diciembre de 2026: la regla final provisional; FinCEN "se propone finalizar la regla este año")</li><li><a href="https://www.fincen.gov/news/news-releases/fincen-permanently-ends-beneficial-ownership-reporting-requirements-millions" rel="noopener" class="out">FinCEN: news release of August 11, 2026, "FinCEN Permanently Ends Beneficial Ownership Reporting Requirements for Millions of Small Business Owners"</a> (Estados Unidos, federal; 11 de agosto de 2026; copia guardada el 9 de diciembre de 2026: la regla final "elimina permanentemente el requisito para las compañías de EE. UU. y las personas de EE. UU."; las entidades extranjeras que son compañías informantes todavía informan; "La regla final entra en vigor con su publicación en el Federal Register")</li><li><a href="https://www.irs.gov/publications/p509" rel="noopener" class="out">IRS: Publication 509 (2027), Tax Calendars</a> (Estados Unidos, federal; revisada por última vez el 7 de diciembre de 2026; copia guardada el 9 de diciembre de 2026: los días festivos legales de 2027, 13 fechas; ninguna es el 15 de abril, el 15 de junio ni el 15 de septiembre; nada sobre enero de 2028)</li><li><a href="https://www.sba.gov/business-guide/manage-your-business/stay-legally-compliant" rel="noopener" class="out">SBA: Stay legally compliant (cumpla legalmente con la ley)</a> (Estados Unidos, federal; modificada el 27 de octubre de 2026: los informes anuales dependen de la estructura y del estado; las renovaciones varían)</li><li><a href="https://www.sosnc.gov/divisions/business_registration/annual_report_due_dates" rel="noopener" class="out">NC Secretary of State: Annual report due dates</a> (Estados Unidos, ejemplo estatal; sin fecha visible; copia guardada el 9 de diciembre de 2026: 15 de abril; $200 en papel; $203.00 en línea con "una tarifa de presentación electrónica de $3.00 por tarjetas de crédito"; $2.00 para transacciones ACH)</li><li><a href="https://sosnc.gov/Guides/launching_a_business/maintaining_registration" rel="noopener" class="out">NC Secretary of State: Maintaining registration</a> (Estados Unidos, ejemplo estatal; sin fecha visible; no se dio la fecha de la copia: el informe vence haya o no actividad de la compañía; no presentarlo "puede ser motivo de disolución administrativa")</li><li><a href="https://b2b.sosnc.gov/divisions/business_registration/alert_misleading_mailing_2026" rel="noopener" class="out">NC Secretary of State: alert about misleading mailings, 2026</a> (Estados Unidos, ejemplo estatal; sin día visible; no se dio la fecha de la copia)</li><li><a href="https://www.ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax" rel="noopener" class="out">NC Department of Revenue: Estimated income tax</a> (Estados Unidos, ejemplo estatal; sin fecha visible; no se dio la fecha de la copia: $1,000; las cuatro fechas)</li><li><a href="https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-filing-requirements-payment-options/filing-frequency-and-due-dates" rel="noopener" class="out">NC Department of Revenue: Sales and use tax filing frequency and due dates</a> (Estados Unidos, ejemplo estatal; sin fecha visible; no se dio la fecha de la copia: el Secretary of Revenue asigna una frecuencia)</li><li><a href="https://ncdor.gov/taxes-forms/property-tax/listing-requirements" rel="noopener" class="out">NC Department of Revenue: Property tax listing requirements</a> (Estados Unidos, ejemplo estatal; sin fecha visible; copia guardada el 7 de diciembre de 2026: el periodo de listado es enero) y <a href="https://dconc.gov/county-departments/departments-f-z/tax-administration/business/business-personal-property-taxation" rel="noopener" class="out">Durham County: Business personal property</a> (Estados Unidos, ejemplo local; sin fecha visible; no se dio la fecha de la copia: se lista al 1 de enero, entre el 1 y el 31 de enero; multa por listado tardío)</li><li>Las lecciones <a href="../../academy/lessons/informal-and-formal.html">Informal y formal</a>, <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> y <a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a></li></ul>
+<p>IBR no abrió las reglas de ningún estado distinto de Carolina del Norte, las reglas de licencias de ninguna ciudad ni ninguna regla de nombres comerciales. Las preguntas frecuentes del IRS y el Form 1040-ES se leyeron como respuestas de la herramienta de obtención de páginas a preguntas sobre ellos, no completos. El método del calendario, el recordatorio de dos semanas y la revisión de 60 días hacia adelante son sugerencias propias de IBR y no se han probado.</p>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Un contador puede confirmar qué líneas de impuestos se aplican a usted y si debe pagar impuesto estimado, sobre todo cuando contrate o se registre para el impuesto sobre las ventas. Un Small Business Development Center puede ayudarle a encontrar las oficinas correctas. Llevar un calendario de cumplimiento por usted es un trabajo que ofrece, entre otros, Impact Business Solutions. Nada en esta guía depende de eso, y la lista de la plantilla basta para empezar.</p>
+
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 51 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Alrededor de 1 hora para prepararlo, y luego alrededor de 10 minutos al mes</dd><dt>Costo</dt><dd>Gratis para configurar. Cada trámite, licencia y renovación tiene su propia tarifa, fijada por la oficina que la cobra</dd><dt>Nivel</dt><dd>Inicio</dd><dt>Objetivos</dt><dd>Empezar bien, Organizar el trabajo</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>10 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método de construir y mantener un calendario se aplica en cualquier lugar. Las reglas son reglas de Estados Unidos en tres niveles. Federal: el IRS sobre el impuesto estimado y sus fechas de vencimiento, y FinCEN sobre los informes de beneficiarios finales. Estatal: los informes anuales de las compañías, el impuesto estatal sobre los ingresos y sus pagos estimados, y el impuesto sobre las ventas, cada uno fijado por su estado; Carolina del Norte aparece solo como ejemplo. Local: las licencias comerciales de la ciudad o el condado, los registros de nombre comercial (DBA) en muchos lugares y, en algunos estados, un listado del condado de los bienes del negocio; un condado de Carolina del Norte aparece solo como ejemplo. Otros países tienen reglas diferentes.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Qué podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a><ol><li><a href="#federal-estimated-tax-who-pays-and-when">Impuesto federal estimado: quién paga y cuándo</a></li><li><a href="#beneficial-ownership-reports-not-on-the-list-for-a-company-formed-in-the-united-states">Informes de beneficiarios finales: no están en la lista de una compañía formada en Estados Unidos</a></li></ol></li><li><a href="#worked-example">Ejemplo resuelto</a><ol><li><a href="#rosa-a-sole-proprietor-with-a-trade-name">Rosa: una propietaria única con un nombre comercial</a></li><li><a href="#kofi-a-stall-that-sells-goods">Kofi: un puesto que vende productos</a></li></ol></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a></li><li><a href="#check-your-work">Verifique su trabajo</a></li><li><a href="#prompts-for-an-ai-assistant">Instrucciones para un asistente de IA</a></li><li><a href="#template">Plantilla</a></li><li><a href="#outside-figures-this-guide-uses">Cifras externas que usa esta guía</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/informal-and-formal.html">Informal y formal: cuándo una actividad se convierte en un negocio</a></li><li><a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/decide-before-you-register.html">Decida seis cosas antes de registrar cualquier cosa</a></li><li><a href="../../academy/guides/get-an-ein.html">Obtenga gratis un número de identificación fiscal federal (EIN) para su negocio</a></li><li><a href="../../academy/guides/first-month-checklist.html">Su lista de verificación del primer mes</a></li><li><a href="../../academy/guides/tax-season.html">Prepárese para la temporada de impuestos</a></li><li><a href="../../academy/guides/weekly-books.html">Lleve la contabilidad básica en una hora a la semana</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#compliance-calendar">Calendario de cumplimiento</a> <small>v1.0</small></li></ul></section>
+
+
+<section class="panel same" aria-label="La misma idea en otros lugares"><h2>La misma idea en otros lugares</h2><p><small>Otros lugares que enseñan, aplican o investigan una idea con la que también trabaja esta página. Cada entrada nombra las ideas que comparte con esta página.</small></p><h3>Biblioteca de recursos</h3><ul><li><a href="../../library/index.html#before-i-register">Antes de registrarme: seis decisiones</a> <small>Shares: Licencias y permisos</small></li></ul></section>
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Revisada el 10 de diciembre de 2026 por un agente de IA a partir de la guía original de la Academia (redactada el 4 de diciembre de 2026), y revisada de nuevo el mismo día (revisión r2) por un agente de IA tras una revisión de IA de la primera revisión. La primera revisión añadió las ideas antes de los pasos, las dos condiciones del IRS para el impuesto estimado, las capas federal, estatal y local mantenidas por separado, los calendarios de Rosa y de Kofi, un ejercicio y una plantilla. La segunda revisión cambió la fuente sobre beneficiarios finales, la redacción de la tarifa de Carolina del Norte, los días festivos legales detrás de las fechas de 2027, los calendarios de Rosa y de Kofi, y dos redacciones en los pasos. Cada página externa se abrió el 10 de diciembre de 2026 mediante una herramienta de obtención de páginas, que devuelve una copia guardada antes y responde preguntas sobre ella; la lista de fuentes da la fecha de cada copia donde la herramienta la dio, y la fecha que cada página muestra de sí misma. La línea sobre beneficiarios finales sigue la propia página de FinCEN y su propio comunicado de prensa del 11 de agosto de 2026: FinCEN finalizó en agosto de 2026 la regla que sacó a las empresas de Estados Unidos de la obligación de informar. Los días de la semana los calculó IBR, no se tomaron de un calendario publicado por el IRS; los días festivos legales de 2027 son los del IRS, de su Publication 509 para 2027. Ninguna persona ha revisado esta guía: ningún contador, abogado, lector primerizo ni dueño de negocio la ha leído, y las propias comprobaciones de un agente de IA no son una revisión. Como indica fechas de impuestos y reglas estatales de trámites, necesita la lectura de un contador o de un abogado antes de poder proponerse para publicación, y un contador debe aprobar la redacción del paso 4, que dice que si usted debe pagar impuesto estimado se desprende de las reglas del IRS y de sus propias cifras. La tercera revisión (revisión r3, también del 10 de diciembre de 2026) la hizo un agente de IA tras una nueva comprobación de IA de la segunda: cambió dos líneas del ejemplo resuelto, la línea del impuesto estatal estimado de Rosa y la línea federal de Kofi, y un contador debe aprobar la redacción tributaria de esas dos líneas, así como la del paso 4, antes de que cualquier estudiante la vea. La cuarta revisión (revisión r4, también del 10 de diciembre de 2026) la hizo un agente de IA tras una nueva comprobación de la tercera: añadió al caso de Rosa lo que el caso sabe y no sabe sobre los pagos anteriores de su estado para 2026, y un contador debe aprobar esa oración junto con las dos líneas. La quinta revisión (revisión r5, también del 10 de diciembre de 2026) la hizo un agente de IA tras una nueva comprobación de la cuarta: cambió esa oración del caso de Rosa para que siga las condiciones de la página de su estado, tal como se citan las condiciones de la página de Carolina del Norte en el paso 5 (el agente volvió a abrir esa página ese día mediante una herramienta de obtención de páginas, que devuelve una copia guardada antes), y un contador debe aprobar la oración reescrita junto con la demás redacción tributaria mencionada arriba antes de que cualquier estudiante la vea. Ninguna persona ha revisado tampoco esta revisión. Los ejemplos son inventados. Esto es información general, no asesoría legal ni tributaria. Revisión r6, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que había cambiado después de r5 sin una nueva revisión: el 11 de diciembre de 2026 se añadió una segunda versión del ejemplo resuelto con una suposición cambiada. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r6 incluida. Revisión r7, 12 de diciembre de 2026, por un agente de IA tras una revisión de IA del texto añadido el 11 de diciembre de 2026 (una revisión de IA, no una revisión de una persona): la variación con la suposición cambiada ya no dice que una cotización deba mostrar un impuesto en su propia línea y ahora pregunta a la agencia sobre el registro. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r7 incluida. Pendiente de una persona: la lectura de un contador de la variación sobre el impuesto sobre las ventas.</dd><dt>Revisión de IBR</dt><dd>r7, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>ST3</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r7, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

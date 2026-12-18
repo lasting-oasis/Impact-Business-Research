@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Escriba un plan de una página que pueda verificar · Impact Business Research</title>
+<meta name="description" content="Ponga en una página sus objetivos, lo que no hará, la creencia en la que se apoya su plan, su piso de efectivo y hasta tres decisiones, cada una escrita de modo que una fecha, un conteo o una solicitud rechazada pueda mostrar si se cumplió. Un negocio de servicios y un negocio de productos la llenan de manera distinta, porque su evidencia llega a distinta velocidad.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/one-page-plan.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-strategy">Estrategia y planificación</a> <span aria-hidden="true">›</span> <span aria-current="page">Escriba un plan de una página que pueda verificar</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Plantilla</span><span class="tag">Estrategia y planificación</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Escriba un plan de una página que pueda verificar</h1>
+    <p class="phead-sum">Ponga en una página sus objetivos, lo que no hará, la creencia en la que se apoya su plan, su piso de efectivo y hasta tres decisiones, cada una escrita de modo que una fecha, un conteo o una solicitud rechazada pueda mostrar si se cumplió. Un negocio de servicios y un negocio de productos la llenan de manera distinta, porque su evidencia llega a distinta velocidad.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Escribir una página que diga qué intenta alcanzar su negocio y en qué fecha, qué no hará, en qué creencia se apoya el plan y qué registro la mostraría equivocada, el saldo más bajo que puede alcanzar su cuenta y hasta tres decisiones que toma el plan, cada una con el resultado que espera y la línea que le haría revertirla. También podrá volver a leer la página en una fecha que usted elija y decir, a partir de sus propios registros, qué partes se cumplieron. La página no pronostica sus resultados y no promete ninguno.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>La mayoría de los negocios pequeños deciden todo el tiempo y escriben casi nada. Llega una solicitud, la persona dueña dice sí o no, y meses después nadie puede decir si la respuesta fue correcta, porque nadie escribió cómo se habría visto lo "correcto". Una página que se puede verificar convierte una sensación ("el negocio estuvo lento esta primavera") en una pregunta con respuesta ("el plan decía dieciséis limpiezas al mes y tuve catorce; esto es lo que rechacé").</p>
+<p>La lección <a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a> enseña las tres ideas que contiene esta página: un objetivo, una estrategia con su mitad de "no haré" y una decisión registrada antes de su resultado. Esta guía las reúne en una sola hoja. La lección <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a> enseña la segunda mitad del hábito: elegir pocas medidas ligadas a una decisión, cambiar una sola cosa a la vez y volver a mirar. La página la usa para decidir qué contar.</p>
+<p>La Administración de Pequeños Negocios de EE. UU. (U.S. Small Business Administration) describe el tipo de plan breve en los mismos términos: un plan "lean startup", que es el formato de la SBA para iniciar un negocio, "focus[es] on summarizing only the most important points of the key elements of your plan", y esos planes "can take as little as one hour to make and are typically only one page" (la página dice que los planes tradicionales "can be dozens of pages long"). Su plan lean startup tiene sus propias secciones. La página de IBR está construida de otra manera, en torno a una fecha de revisión, y nada de lo que aquí se dice sustituye un plan que le pida un prestamista o un arrendador.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Un objetivo se puede verificar en una fecha.</strong> "Crecer" no se puede. "Al menos dieciséis limpiezas pagadas en cada uno de tres meses, revisadas el 1 de febrero" sí. Dos o tres a la vez es suficiente (<a href="../../academy/lessons/objectives-strategies-decisions.html">BB9</a>). Mantener el tamaño que tiene también es un objetivo, si dice qué tamaño y hasta cuándo.</li><li><strong>Una estrategia tiene dos mitades.</strong> Lo que hace y lo que no hará por eso. La segunda mitad es la que hace fácil responder una solicitud. Un rechazo cuyo conteo usted lleva se convierte en evidencia.</li><li><strong>Un rechazo que se acumula es una pregunta sobre la creencia.</strong> Toda estrategia se apoya en una creencia sobre los clientes o el dinero. Si el mismo rechazo se repite, la creencia puede estar equivocada. El contraejemplo de BB9, un enmarcador de cuadros que rechazó correctamente nueve solicitudes de oficinas una por una, es el caso: cuestione la creencia como una decisión propia, no la siguiente solicitud.</li><li><strong>Un piso de efectivo es una decisión sobre el riesgo.</strong> Es el nombre que da IBR, tomado de BB9, al saldo más bajo que usted ha decidido que la cuenta no debe alcanzar. Es un colchón con un precio, porque el dinero reservado es dinero que no se usa. Si lleva una hoja de doce semanas (<a href="../../academy/guides/twelve-week-cash-flow.html">una hoja de flujo de efectivo para las próximas doce semanas</a>), el piso es la línea de esa hoja.</li><li><strong>Una decisión renuncia a algo además de comprometer algo.</strong> El tiempo o el dinero gastados en una opción no pueden ir también a otra. Nombre la mejor opción que no toma y lo que habría traído.</li><li><strong>Escriba lo que espera antes de saber.</strong> Después, la memoria ajusta lo que esperaba para que encaje con lo que pasó. La línea de reversión se escribe para el día en que se cruce; revertir ese día es la página cumpliendo su función, no una admisión de que se equivocó al empezar.</li><li><strong>Cuente lo que pueda y pregunte por lo que no.</strong> Una página pide algo que contar. Un cambio que afecta sobre todo a una persona aparece en un número solo cuando el daño ya está hecho, así que escriba qué le preguntará y qué respuesta le haría cambiar de opinión.</li><li><strong>Juzgue la decisión por la página, no por el resultado.</strong> Una decisión sólida puede salir mal por mala suerte y una descuidada puede salir bien.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Dos o tres meses de sus propios registros: cuántos trabajos o ventas, qué rechazó y el saldo más bajo de su cuenta en una semana. Los conteos aproximados son mejores que ninguno; diga que son aproximados.</li><li>Una lista de las solicitudes que rechazó en ese tiempo y por qué. Si no las anotó, escriba lo que recuerde y márquelo como memoria. A partir de ahora lleve el conteo.</li><li>Si tiene una hoja de efectivo de doce semanas, su piso. Si no, elija un piso en el paso 5.</li><li>Un tiempo de unas tres horas sin interrupciones y un calendario que volverá a abrir.</li><li>Si un contrato de arrendamiento, un préstamo, una licencia o un acuerdo de franquicia limita lo que puede elegir, téngalo a mano.</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Escriba como máximo tres objetivos.</strong> Cada uno es un conteo o una cantidad, con una fecha para mirar. Pruebe cada uno: ¿podría alguien que no sabe nada de su negocio decir, en esa fecha, si se alcanzó? Fije cada uno donde alcanzarlo o no alcanzarlo le enseñaría algo; una meta que nadie espera alcanzar no enseña nada. Si quiere mantener el tamaño que tiene, escriba el tamaño.</li><li><strong>Escriba lo que hace.</strong> A quién atiende, qué hace por esas personas, dónde y cuándo, en dos oraciones. Nombre a las personas con la precisión suficiente para poder contarlas (<a href="../../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a>).</li><li><strong>Escriba lo que no hará y cuente lo que rechazó.</strong> A partir de su lista de rechazos, escriba los tipos de solicitud que su estrategia descarta, con un número para cada tipo. Escriba junto al conteo el número en el que dejaría de hacerlo y cuestionaría la estrategia, y una fecha para leerlo.</li><li><strong>Nombre la creencia y el registro que la mostraría equivocada.</strong> Termine esta oración: "Este plan funciona solo si ...". Luego escriba el registro que ya lleva, o que empezará a llevar, que la mostraría falsa: cotizaciones rechazadas y por qué, un mes por debajo del piso, trabajos que se pasaron del tiempo, panes sin vender. Si ningún registro pudiera mostrarla falsa, es una esperanza; dígalo y decida si empieza un registro.</li><li><strong>Fije el piso de efectivo y el único número que leerá cada semana o cada día de mercado.</strong> El piso es el saldo más bajo que usted ha decidido que la cuenta no debe alcanzar. Escriba para qué sirve (qué debe poder pagar y cuándo). Elija el único número que le avisaría primero; que sea uno solo.</li><li><strong>Escriba hasta tres decisiones que toma el plan.</strong> Elija decisiones que cuesten deshacer o que se repitan. Para cada una, llene las líneas de la plantilla: la decisión; el objetivo al que sirve; las opciones, incluida no hacer nada; la evidencia; lo que espera; cuándo volverá a mirar; qué le haría revertirla; y a quién afecta. Añada la mejor opción que no toma y lo que habría traído. Una elección que puede deshacer mañana sin costo necesita una prueba y una mirada, no una página.</li><li><strong>Diga a quién afecta el plan y qué les preguntará.</strong> Clientes, un ayudante, un proveedor, un vecino, la persona en casa cuyas mañanas o tardes cambian. Para cada uno, escriba quién se lo dice, cuándo, y una pregunta cuya respuesta cambiaría una decisión.</li><li><strong>Léala como un extraño.</strong> Tape todo salvo los objetivos y pregunte de cada línea: ¿se puede verificar esto en una fecha con un registro? Recorte o reescriba cualquier línea que no se pueda. Si la página excede una hoja, recorte las decisiones que podría deshacer mañana.</li><li><strong>Ponga las fechas de revisión en su calendario.</strong> Una para toda la página y una para cada decisión si difiere. En la revisión, no cambie nada hasta haber leído cada línea frente a sus registros y escrito lo que encontró.</li></ol>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning y el puesto de panadería de Kofi, sus planes y todos los números son inventados. Sus metas son suyas, no una promesa de lo que el método encontrará para usted. Estos planes están escritos para una temporada posterior a la de los ejemplos de la lección y no comparten ninguna de sus cifras.</p></div>
+<h3 id="a-service-business-rosa-s-page">Un negocio de servicios: la página de Rosa</h3>
+<p>Rosa escribe su página en octubre para los próximos tres meses. Tiene dos meses de notas de cotizaciones para contar.</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio de servicios: la página de Rosa, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Línea</th><th scope="col">La página de Rosa</th></tr></thead><tbody><tr><th scope="row">Objetivos</th><td>(1) Al menos 16 limpiezas de mudanza pagadas en cada uno de noviembre, diciembre y enero; mirar el 1 de febrero. (2) El banco nunca por debajo de su piso de $750 en ninguna semana hasta enero</td></tr><tr><th scope="row">Lo que hace</th><td>Limpiezas de mudanza de unas 3 horas, en tres vecindarios, a precios fijos, para inquilinos y para administradores de propiedades</td></tr><tr><th scope="row">Lo que no hará</th><td>Limpiezas semanales y solicitudes para el mismo día. Conteo de los últimos dos meses: 4 solicitudes de limpiezas semanales, 2 de limpiezas para el mismo día, 6 en total</td></tr><tr><th scope="row">La creencia</th><td>"Este plan funciona solo si siguen llegando suficientes mudanzas de los mismos tres vecindarios para llenar 16 turnos al mes".</td></tr><tr><th scope="row">El registro que la mostraría equivocada</th><td>Las cotizaciones que le piden cada semana y cuántas rechaza porque la fecha está llena, y por qué. Cuestionar la creencia si se rechazan más de 9 solicitudes de limpiezas semanales entre el 1 de noviembre y el 1 de febrero</td></tr><tr><th scope="row">Piso de efectivo</th><td>$750, la línea de su hoja de doce semanas. Lo eligió por debajo del piso que sugiere la hoja porque en una semana apretada preferiría pagarse a sí misma unos días tarde que mantener más efectivo inactivo</td></tr><tr><th scope="row">Número que lee cada semana</th><td>El saldo del banco el viernes, frente al piso</td></tr></tbody></table></div>
+<p>Su primera decisión, en las ocho líneas del registro y una más:</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio de servicios: la página de Rosa, tabla 2, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Registro</th><th scope="col">Entrada de Rosa</th></tr></thead><tbody><tr><th scope="row">La decisión</th><td>Pedir a los dos administradores de propiedades que más solicitudes envían un aviso de al menos 7 días de la fecha de mudanza, para noviembre y diciembre</td></tr><tr><th scope="row">El objetivo al que sirve</th><td>Al menos 16 limpiezas pagadas al mes; una fecha llena es la razón por la que rechaza trabajo</td></tr><tr><th scope="row">Las opciones consideradas</th><td>Pedir a ambos administradores 7 días de aviso; pedirlo solo al más grande; seguir rechazando fechas llenas y no cambiar nada</td></tr><tr><th scope="row">La evidencia</th><td>El mes pasado rechazó 8 cotizaciones porque la fecha estaba llena; la mayoría vino de los dos administradores, para una fecha dentro de una semana</td></tr><tr><th scope="row">Lo que espera</th><td>Como máximo 4 cotizaciones al mes rechazadas porque la fecha está llena, en noviembre y en diciembre</td></tr><tr><th scope="row">Cuándo volverá a mirar</th><td>El 1 de enero</td></tr><tr><th scope="row">Qué la haría revertirla</th><td>8 o más rechazadas por fecha llena en noviembre, tantas como el mes pasado</td></tr><tr><th scope="row">Lo que habría traído la mejor opción no tomada</th><td>No cambiar nada: los administradores siguen enviando una solicitud el día en que la tienen, lo que no les cuesta esfuerzo y ella no puede contar; pedir aviso puede cambiarlo</td></tr><tr><th scope="row">A quién afecta</th><td>Los dos administradores de propiedades, a quienes llamará el 25 de octubre para preguntar cuántas de sus mudanzas conocen con una semana de anticipación; los clientes que piden una fecha dentro de una semana, que seguirán oyendo "llena"</td></tr></tbody></table></div>
+<p>También escribe una segunda decisión en una línea: "El 1 de febrero, leer el conteo de limpiezas semanales frente al 9. Si lo supera, decidir si probar una limpieza semanal por separado, con el método de <a href="../../academy/guides/test-before-launch.html">Pruebe un servicio o producto nuevo antes de lanzarlo</a>".</p>
+<p>El 1 de enero mira. Rechazó 5 cotizaciones por fecha llena en noviembre y 5 en diciembre. Escribe lo que encontró junto a las líneas, no sobre ellas: la expectativa de como máximo 4 se superó por una en cada mes, y la línea de reversión de 8 no se cruzó. Las líneas se escribieron primero, así que no las mueve. Los dos meses no bastan para decir si pedir aviso funciona, así que escribe la siguiente decisión como una propia, con las mismas ocho líneas: seguir pidiendo aviso hasta enero; esperar como máximo 4 rechazadas por fecha llena; revertir si son 8 o más; mirar el 1 de febrero.</p>
+<h3 id="a-product-business-kofi-s-page">Un negocio de productos: la página de Kofi</h3>
+<p>La evidencia de Kofi llega como un conteo al final de cada día de mercado, así que su página espera a tener suficientes.</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio de productos: la página de Kofi, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Línea</th><th scope="col">La página de Kofi</th></tr></thead><tbody><tr><th scope="row">Objetivos</th><td>(1) En al menos 6 de los próximos 8 días de mercado, no más de 12 de los 120 panes que hornea quedan sin vender a las 2 p. m. (2) El banco nunca por debajo de su piso de $250 después de pagar la factura de ingredientes del jueves. Mirar después del octavo día de mercado</td></tr><tr><th scope="row">Lo que hace</th><td>Pan horneado según un conteo pedido el martes, vendido en el mercado del sábado</td></tr><tr><th scope="row">Lo que no hará</th><td>Hornear de más por corazonada; tomar un segundo día de mercado. Conteo de los últimos dos meses: 4 clientes habituales le pidieron que fuera a un mercado de los miércoles. Cuestiona la creencia si más de 7 lo piden antes del octavo día de mercado, y lee el conteo entonces</td></tr><tr><th scope="row">La creencia</th><td>"Este plan funciona solo si un día de mercado a la semana es lo que el horno y mis mañanas pueden sostener".</td></tr><tr><th scope="row">El registro que la mostraría equivocada</th><td>Panes horneados, vendidos y sin vender cada día de mercado, la hora en que se agotó y los clientes habituales que piden un segundo día</td></tr><tr><th scope="row">Piso de efectivo</th><td>$250: la factura del jueves para la próxima horneada, con un poco más</td></tr><tr><th scope="row">Número que lee cada día de mercado</th><td>Panes sin vender a las 2 p. m.</td></tr></tbody></table></div>
+<p>Su decisión sirve al objetivo 1, que sus últimos cuatro días de mercado no han cumplido:</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio de productos: la página de Kofi, tabla 2, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Registro</th><th scope="col">La entrada de Kofi</th></tr></thead><tbody><tr><th scope="row">La decisión</th><td>Desde el próximo día de mercado, rebajar a mitad de precio los panes que sigan sin vender a la 1 p. m.</td></tr><tr><th scope="row">El objetivo al que sirve</th><td>Objetivo 1: no más de 12 panes sin vender a las 2 p. m.</td></tr><tr><th scope="row">Las opciones consideradas</th><td>Mitad de precio desde la 1 p. m.; una bolsa de tres panes a un precio fijo desde la 1 p. m.; no cambiar nada</td></tr><tr><th scope="row">La evidencia</th><td>Panes sin vender a las 2 p. m. en los últimos 4 días de mercado: 15, 13, 16 y 14</td></tr><tr><th scope="row">Lo que espera</th><td>12 o menos sin vender a las 2 p. m. en al menos 3 de los primeros 4 días de mercado</td></tr><tr><th scope="row">Cuándo volverá a mirar</th><td>Después del cuarto día de mercado</td></tr><tr><th scope="row">Qué lo haría revertirla</th><td>Más de 12 sin vender a las 2 p. m. en al menos 3 de los primeros 4 días de mercado</td></tr><tr><th scope="row">Lo que habría traído la mejor opción no tomada</th><td>Precio completo en los panes que se habrían vendido de todos modos entre la 1 y las 2 p. m., que no puede distinguir de los que movió la rebaja</td></tr><tr><th scope="row">A quién afecta</th><td>Los clientes habituales que pagan el precio completo antes de la 1 p. m., a quienes preguntará el primer día de mercado si ahora esperarían hasta la 1 p. m.; el puesto vecino, avisado esa mañana</td></tr></tbody></table></div>
+<p>También escribe una segunda decisión en una línea: "En el octavo día de mercado, leer el conteo de solicitudes de un mercado de los miércoles frente al 7. Si lo supera, decidir si probar un segundo día de mercado, con el método de <a href="../../academy/guides/test-before-launch.html">Pruebe un servicio o producto nuevo antes de lanzarlo</a>". Si 2 de los primeros 4 días de mercado quedan por debajo del límite y 2 por encima, ninguna de las líneas de la decisión se cruza: vuelve a mirar y decide, por escrito.</p>
+<p>La diferencia entre las dos páginas es la velocidad de la evidencia. Las cotizaciones de Rosa llegan a razón de unas pocas por semana, así que un mal mes se nota pronto. El resultado de Kofi es un conteo por día, y un solo día de mercado es una muestra pequeña, así que su fecha de revisión se fija en el octavo día de mercado, no en el segundo. Su piso también tiene que ver con las existencias: paga los ingredientes antes de saber cuántos panes venderá.</p>
+<p><strong>El mismo ejemplo, con un supuesto cambiado.</strong> Supongamos que Rosa escribe su página en su primer mes, sin notas de cotizaciones para contar. No puede escribir "los últimos dos meses: 4 solicitudes de limpiezas semanales, 2 de limpiezas para el mismo día", y no las inventa. Su línea de "lo que no hará" dice: "Limpiezas semanales y solicitudes para el mismo día. El conteo empieza hoy; cuestionar la creencia si llegan más de 3 solicitudes de limpiezas semanales en las primeras cuatro semanas; leer el 1 de diciembre". Su objetivo es más pequeño y trata de aprender: un registro de cotizaciones con cada solicitud para el 1 de diciembre. La decisión de pedir aviso a los administradores de propiedades queda sin escribir, porque no tiene una línea de evidencia para ella, y su única decisión es "empezar hoy el registro de cotizaciones". La diferencia: una página más corta que es verdadera, con la revisión fijada a cuatro semanas, no a tres meses.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Escriba su propia página con la plantilla. Use conteos reales de sus últimos dos o tres meses. Luego tome una línea de su página y escriba lo que vería en su fecha de revisión si se hubiera cumplido y lo que vería si no. Si no puede escribir lo segundo, la línea todavía no se puede verificar.</p>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Objetivos que no pueden fallar.</strong> "Seguir creciendo" se cumple pase lo que pase. Escriba un conteo y una fecha.</li><li><strong>Una mitad de "no haré" vacía.</strong> Si no rechazó nada, su estrategia aún no ha enfrentado una solicitud, o no está contando. Lea sus mensajes de los últimos dos meses.</li><li><strong>Contar los rechazos una vez y no leerlos nunca.</strong> El conteo es para la fecha de revisión. Si supera su línea, trátelo como una decisión, no como ruido.</li><li><strong>Fijar el piso a partir de una suposición sobre el peor caso.</strong> Fíjelo a partir de lo que debe pagar y cuándo; el piso es un colchón con un precio, así que un piso más alto no es más seguro por definición. Si lleva una hoja de doce semanas, <a href="../../academy/guides/twelve-week-cash-flow.html">su guía</a> sugiere una semana de costos habituales más el siguiente pago a la persona dueña, y dice que puede elegir menos si escribe por qué, como hace Rosa.</li><li><strong>Cambiar la línea de reversión después del resultado.</strong> Si quiere mover la línea al leer el resultado, escriba que lo hizo y por qué, junto a la original.</li><li><strong>Tratar la página como un pronóstico.</strong> Los conteos esperados son lo que escribió antes de saber. No son predicciones de los resultados de nadie y no prometen nada.</li><li><strong>Una página para cada elección.</strong> Una elección que puede deshacer mañana sin costo necesita una prueba y una mirada. La página es para decisiones que cuestan algo deshacer o que se repiten.</li><li><strong>Dejar fuera a las personas.</strong> El conteo muestra lo que un negocio puede contar. Cómo recibe un cambio un cliente habitual, o qué le hace a la semana de un ayudante, se averigua preguntando. La página tiene una línea para la pregunta.</li><li><strong>Una emergencia única.</strong> Actúe primero y escríbalo después, marcado como escrito entonces.</li><li><strong>Reglas de otras personas.</strong> Un contrato de arrendamiento, un acuerdo de préstamo o un acuerdo de franquicia pueden fijar un objetivo antes de que usted lo establezca. Léalos primero y pregunte a la oficina o al profesional que los guarda.</li><li><strong>Cuando el método no encaja.</strong> La página supone un negocio que puede contar. Un negocio sin historial no tiene conteo de rechazos ni notas de cotizaciones, así que sus líneas de "evidencia" y "creencia" son suposiciones, y una página de suposiciones escrita como si fueran registros es falsa precisión. El método tampoco encaja cuando la evidencia llega demasiado despacio para verificarla en la fecha que escribió (un trabajo grande al mes no puede mostrar nada en ocho semanas) ni cuando los documentos de otros fijan el plan, como un contrato de arrendamiento. Para un negocio nuevo, escriba los objetivos como cosas por aprender, empiece los registros que nombra la página y fije una fecha de revisión temprana. Escriba la fecha de la mirada según cuántos conteos necesita, no solo según el calendario. Donde un arrendamiento o un préstamo fije el objetivo, léalo primero.</li><li><strong>Método sin probar.</strong> El límite de tres, el conteo leído frente a una creencia y el diseño son propios de IBR y no han sido probados. No se han probado en un negocio real.</li></ul>
+<h2 id="check-your-work">Verifique su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Cada objetivo es un conteo o una cantidad con una fecha, y alguien que no conoce su negocio podría decir en esa fecha si se alcanzó.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No hay más de tres objetivos ni más de tres decisiones en la página, y la página cabe en una hoja.</span></label></li><li class="tick"><label><input type="checkbox"> <span>La mitad de "no haré" nombra tipos de solicitud, cada uno con un número de sus propios registros, y un número en el que cuestionaría el plan.</span></label></li><li class="tick"><label><input type="checkbox"> <span>"Este plan funciona solo si ..." está terminada, y un registro que usted lleva, o empezará a llevar, podría mostrarla falsa.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El piso de efectivo dice para qué sirve, y el número que usted lee es un solo número.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada decisión nombra las opciones (con no hacer nada entre ellas), lo que espera escrito antes del resultado, la fecha en que volverá a mirar, qué la haría revertirla, lo que habría traído la mejor opción no tomada y a quién afecta.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Todas las fechas de revisión están en su calendario.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Tape todo salvo la línea de lo esperado de una decisión y su línea de reversión, y pregunte: ¿son números distintos, de modo que pueda decir de qué lado de cada una cae un resultado?</span></label></li></ul>
+<h2 id="template">Plantilla</h2>
+<p>La página también está en la Biblioteca de recursos, donde se puede descargar como archivo.</p>
+<pre tabindex="0"><code>PLAN DE UNA PÁGINA
+Negocio:                      Escrito el:                 Mirar toda la página el:
+
+OBJETIVOS (como máximo tres; cada uno un conteo o una cantidad, con una fecha para mirar)
+1.
+2.
+3.
+
+LO QUE HAGO (a quién atiendo, qué hago por esas personas, dónde y cuándo)
+
+LO QUE NO HARÉ
+Tipo de solicitud rechazada | Número rechazado, de ___ a ___ | Número en el que cuestiono el plan | Fecha en que lo leo
+
+LA CREENCIA
+Este plan funciona solo si:
+El registro que la mostraría falsa (y quién lo lleva, y con qué frecuencia lo leo):
+
+DINERO
+Piso de efectivo: $____     Para qué sirve (qué debo pagar y cuándo):
+El único número que leo cada semana o día de mercado:
+
+DECISIONES QUE TOMA ESTE PLAN (como máximo tres; un bloque para cada una)
+Decisión:
+Objetivo al que sirve:
+Opciones consideradas (incluya "no hacer nada"):
+Evidencia:
+Lo que espero que ocurra (escrito ahora, antes del resultado):
+Cuándo volveré a mirar:
+Qué me haría revertirla:
+Lo que habría traído la mejor opción que no tomo:
+A quién afecta, quién se lo dice y cuándo:
+
+A QUIÉN AFECTA EL PLAN Y QUÉ LE PREGUNTARÉ
+Persona | Quién se lo dice y cuándo | Una pregunta cuya respuesta cambiaría una decisión
+
+EN LA REVISIÓN (escriba junto a cada línea, no sobre ella)
+Lo que muestran los registros:
+Qué líneas se cumplieron, cuáles no y cuáles no puedo saber:
+Lo que cambio, como una decisión propia:</code></pre>
+<h2 id="outside-figures-this-guide-uses">Cifras externas que usa esta guía</h2>
+<div class="table" tabindex="0" role="region" aria-label="Cifras externas que usa esta guía, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Elemento</th><th scope="col">Cifra</th><th scope="col">Verificado</th><th scope="col">Fuente</th></tr></thead><tbody><tr><th scope="row">Extensión de un plan de negocio lean</th><td>"typically only one page"; "as little as one hour to make"</td><td>2026-12-10</td><td><a href="https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan" rel="noopener" class="out">U.S. Small Business Administration: write your business plan</a></td></tr></tbody></table></div>
+<p>La herramienta de consulta usada el 10 de diciembre de 2026, dos veces, devolvió el texto de la página; la página no muestra fecha en su cuerpo, y sus metadatos dieron una fecha de modificación del 1 de diciembre de 2026. Las dos oraciones se citan de la respuesta de la herramienta, que puede resumir.</p>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<ul><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a>: el objetivo, la estrategia con su mitad de "no haré", el registro de decisión, a qué renuncia una elección, el piso de efectivo y el contraejemplo de un rechazo que se acumula.</li><li><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a>: elegir pocas medidas ligadas a una decisión y cambiar una sola cosa a la vez.</li><li><a href="../../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a>: nombrar a los clientes con la precisión suficiente para contarlos.</li><li><a href="https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan" rel="noopener" class="out">U.S. Small Business Administration: write your business plan</a> (la página de una agencia federal, abierta el 10 de diciembre de 2026 mediante una herramienta de consulta, que devuelve una copia almacenada y puede resumir, y abierta de nuevo el mismo día para la revisión r2; usada solo para la extensión de un plan lean startup y para el nombre de su formato)</li><li>El diseño de la página, los límites de tres, el conteo leído frente a una creencia, el número único y la línea de reversión escrita antes del resultado son enseñanza propia de IBR. No son un estándar y no se han probado en un negocio real.</li></ul>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Una persona que conozca su negocio puede leer su página y preguntar qué línea no pudo verificar con un registro: un docente de negocios pequeños, un contador para el piso de efectivo y los números detrás de él, o alguien que haya dirigido un negocio como el suyo. Nada de esta guía depende de ninguna persona ni servicio en particular; la página es suya para escribirla y leerla sin ayuda.</p>
+
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 36 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Unas tres horas para la primera página, en una sola tarde; luego 20 minutos en cada fecha de revisión</dd><dt>Costo</dt><dd>Gratis. Papel o una aplicación de notas, y los últimos dos o tres meses de sus propios registros</dd><dt>Nivel</dt><dd>En curso</dd><dt>Objetivos</dt><dd>Organizar el trabajo, Conocer sus números</dd><dt>Dónde se aplica</dt><dd>En cualquier lugar</dd><dt>Cifras externas verificadas por última vez</dt><dd>10 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método se aplica en cualquier lugar. Si un contrato de arrendamiento, un acuerdo de préstamo, una licencia o la ley fijan un objetivo o descartan una opción antes de que usted la sopese, lea primero ese documento y pregunte a la oficina o al profesional que lo guarda; esta guía no enseña las reglas de ningún país.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a></li><li><a href="#worked-example">Ejemplo resuelto</a><ol><li><a href="#a-service-business-rosa-s-page">Un negocio de servicios: la página de Rosa</a></li><li><a href="#a-product-business-kofi-s-page">Un negocio de productos: la página de Kofi</a></li></ol></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a></li><li><a href="#check-your-work">Verifique su trabajo</a></li><li><a href="#template">Plantilla</a></li><li><a href="#outside-figures-this-guide-uses">Cifras externas que usa esta guía</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a></li><li><a href="../../academy/guides/read-your-numbers.html">Lea sus números: una página al mes</a></li><li><a href="../../academy/guides/twelve-week-cash-flow.html">Una hoja de flujo de efectivo para las próximas doce semanas</a></li><li><a href="../../academy/guides/price-a-job.html">Fije el precio de un trabajo para que le pague a usted</a></li><li><a href="../../academy/guides/test-before-launch.html">Pruebe un servicio o producto nuevo antes de lanzarlo</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#one-page-plan">Plan de una página</a> <small>v1.0</small></li></ul></section>
+
+
+<section class="panel same" aria-label="La misma idea en otros lugares"><h2>La misma idea en otros lugares</h2><p><small>Otros lugares que enseñan, aplican o investigan una idea con la que también trabaja esta página. Cada entrada nombra las ideas que comparte con esta página.</small></p><h3>Planos</h3><ul><li><a href="../../blueprints/appointments-and-communication.html">Un sistema de citas y comunicación para un negocio pequeño</a> <small>Shares: Registro de decisión</small></li></ul><h3>Biblioteca de recursos</h3><ul><li><a href="../../library/index.html#automation-scoring-sheet">Hoja de puntuación de automatización y registro de decisión</a> <small>Shares: Registro de decisión</small></li></ul></section>
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Revisión r2, 10 de diciembre de 2026, por un agente de IA tras una revisión de IA (que no es una revisión de una persona). La revisión r1 la escribió el mismo día un agente de IA a partir de la lección Objetivos, estrategias y decisiones (BB9), para dar a la disciplina Estrategia y planificación, que no tenía ninguna guía aplicada, sus primeras. La revisión r2 cambió el ejemplo resuelto, porque la revisión encontró que las primeras decisiones de Rosa y de Kofi reconstruían una pregunta de práctica de esa lección: ahora cada personaje tiene una decisión distinta, con nuevos conteos inventados que la práctica de la lección no usa. Dio a la página de Kofi la línea de pregunta y la fecha que pide el paso 3, escribió la decisión de enero de Rosa con sus propias líneas, dio al piso de efectivo de Rosa la razón que da su hoja de doce semanas, corrigió el nombre del formato de plan de la SBA y quitó un día de la semana equivocado. El diseño de la página, el límite de tres objetivos y tres decisiones, el conteo de rechazos leído frente a una creencia y la regla de que la línea de reversión de una decisión se escribe antes de su resultado son enseñanza propia de IBR y no han sido probados. La única cifra externa (cuánto suele durar un plan de negocio esbelto) se leyó el 10 de diciembre de 2026 mediante una herramienta de consulta que devuelve una copia almacenada y puede resumir; la página se abrió de nuevo para r2. Nadie ha llenado esta página para un negocio real. Ninguna persona ha revisado esta guía y ningún educador de negocios la ha leído. Revisión r3, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había cambiado después de r2 sin una nueva revisión: el 11 de diciembre de 2026 se añadieron un punto titulado Cuando el método no encaja y una segunda versión del ejemplo resuelto con un supuesto cambiado. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r3 incluida. Revisión r4, 12 de diciembre de 2026, por un agente de IA tras una revisión de IA del texto añadido el 11 de diciembre de 2026 (una revisión de IA, no de una persona): el objetivo de la variación con el supuesto cambiado es un objetivo de aprendizaje. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r4 incluida.</dd><dt>Revisión de IBR</dt><dd>r4, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>SP1</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r4, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

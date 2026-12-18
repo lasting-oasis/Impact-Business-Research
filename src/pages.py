@@ -26,6 +26,7 @@ def shell(path,title,description,body):
         for key,name,*_ in rows:
             current=' aria-current="page"' if path==f'{key}/index.html' else ''
             out.append(f'<a href="{prefix}{key}/index.html"{current}>{escape(name if key!="library" else "Library")}</a>')
+        out.append(f'<a href="{prefix}es/index.html" hreflang="es" lang="es">Español</a>')
         return ''.join(out)
     return TEMPLATE.substitute(title=escape(title),description=escape(description,quote=True),prefix=prefix,
             nav=links(data.DIVISIONS[:5]),mobile_nav=links(data.DIVISIONS),email=data.CONTACT['email'],body=body)

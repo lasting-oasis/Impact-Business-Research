@@ -1,0 +1,26 @@
+WEEKLY TASK BOARD (draw four columns on paper or a whiteboard)
+
+THIS WEEK | DOING NOW (limit 3) | WAITING ON SOMEONE | DONE
+
+One card per task, written as a finished thing:
+Card:
+Owner (one person):
+Day:
+Repeats? (weekly / monthly / quarterly / no):
+If waiting: on whom, since when, chase on:
+Minutes it took (written when done):
+
+REPEATS (beside the board; add a tick and the minutes each Monday)
+Card | How often | Owner | Usual day | Weeks it came round | Minutes a week
+
+MONDAY LOOK (15 minutes)
+1. Add a tick and the minutes to each repeating card that is in Done, then clear Done.
+2. Put this week's repeating cards in This week.
+3. Read every card in Waiting on someone. Chase anything older than a week.
+4. Choose the three that matter most this week and move them to Doing now.
+5. Check: does every card have one owner and a day?
+
+MONTHLY LOOK (10 minutes)
+1. Which cards sat in This week for more than two Mondays? Do, hand over, split or throw away.
+2. Which three repeating cards took the most minutes a week?
+3. Take those three to the scoring sheet in "Decide what to automate first".

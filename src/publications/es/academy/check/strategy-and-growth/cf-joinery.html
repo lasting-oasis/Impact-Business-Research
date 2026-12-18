@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Un taller de carpintería en un pueblo en crecimiento (inventado) · Impact Business Research</title>
+<meta name="description" content="6 questions on Estrategia, inteligencia y crecimiento sostenible and a written answer, on one made-up business. An early edition, still under review.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+.chk-table caption{text-align:left;font-weight:700;padding:.5rem .7rem;background:#F2F3F7;border-bottom:2px solid var(--ink)}
+.chk-table td.num,.chk-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chk-answer,.chk-version{margin:.75rem 0}
+.chk-answer>summary,.chk-version>summary,.chk-criteria>summary{cursor:pointer;font-weight:700}
+.chk-question{border-left:4px solid var(--ink);padding:.1rem 0 .1rem 1rem;margin:1.5rem 0}
+.chk-options{list-style-type:upper-alpha;padding-left:2rem}
+.chk-line{margin:.4rem 0;font-weight:600}
+.chk-line[data-pline]:not([hidden]),.chk-line[data-bline]:not([hidden]){display:block}
+.chk-live{margin:.75rem 0}
+#chk-suggestion,#results{scroll-margin-top:calc(var(--stick) + 1rem)}
+.chk-pair,.chk-finish,.chk-results,.chk-suggest{margin:1.25rem 0}
+.chk-result-list{display:grid;gap:.4rem;margin:0;padding:0}
+.chk-result-list .chk-line{display:block;margin:0;font-weight:400}
+
+</style>
+<style>html:not(.learn-ready) .p-live,html:not(.learn-ready) .js-only{display:none}</style>
+<link rel="stylesheet" href="../../../assets/practice.css?v=4cccce9f">
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../../research/index.html">Investigación</a>
+      <a href="../../../blueprints/index.html">Planos</a>
+      <a href="../../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../../academy/check/strategy-and-growth/cf-joinery.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../../academy/courses/strategy-and-growth.html">Estrategia, inteligencia y crecimiento sostenible</a> <span aria-hidden="true">›</span> <a href="../../../academy/check/strategy-and-growth/index.html">Estrategia, inteligencia y crecimiento sostenible en tres negocios nuevos</a> <span aria-hidden="true">›</span> <span aria-current="page">Un taller de carpintería en un pueblo en crecimiento (inventado)</span></nav>
+    <p class="phead-tags"><span class="tag">Conceptual y aplicado</span><span class="tag">Verificación del curso</span><span class="tag state">Edición preliminar, todavía en revisión</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Un taller de carpintería en un pueblo en crecimiento (inventado)</h1>
+    <p class="phead-sum">6 questions on Estrategia, inteligencia y crecimiento sostenible and a written answer, on one made-up business. An early edition, still under review.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="how">Cómo usar esta página</h2>
+<p><strong>Esto es práctica en su navegador. No es la evaluación que describe la página de Certificación: IBR no ofrece ninguna evaluación ni certificación.</strong></p><p>This is a made-up business, with 6 questions on Estrategia, inteligencia y crecimiento sostenible and one written answer. Take the businesses of the check in any order, on different days if you like.</p><p>Lea la ficha, responda cada pregunta y luego abra su respuesta y su razonamiento. Cada pregunta tiene una segunda versión en una sección cerrada aparte: plantea la misma idea en otra situación, y puede usarla para intentarlo de nuevo después de leer el razonamiento. Si puede aplicar la idea en un negocio nuevo es algo que usted debe juzgar según cómo le fue.</p><p>Esta página es la edición preliminar, todavía en revisión. Ninguna persona la ha revisado: un agente de IA la escribió y la verificó, y una verificación de IA no es la revisión de una persona.</p>
+<p class="p-static">Llevar un registro de sus respuestas y retener cada respuesta hasta que termine un negocio requieren scripts. Esta página no tiene ninguno, así que no registra nada y no envía nada, y no puede saber si usted miró una respuesta antes de dar la suya. Por esa razón nunca dice que usted acertó en un negocio nuevo.</p><p class="p-static">Esta página no registra nada y no envía nada. No necesita ningún script: cada respuesta está en una sección cerrada que usted abre cuando quiera.</p>
+<p class="p-live">Elija una respuesta para cada pregunta. No se muestra nada y no se guarda nada hasta que presione "Terminar este negocio" al final de la página. Entonces la página guarda, solo en este navegador, qué preguntas respondió correctamente antes de ver cualquier respuesta, y muestra cada respuesta y su razonamiento. No se envía nada a ninguna parte. Lo que escriba en la respuesta escrita nunca se guarda.</p>
+<p>Los otros negocios están en <a href="../../../academy/check/strategy-and-growth/index.html">el índice de la verificación</a>.</p>
+<h2 id="card">El negocio</h2>
+<p>Amadou tiene un taller de carpintería en un pueblo en crecimiento. Construye libreros empotrados para un desarrollador inmobiliario, entregados en fechas fijadas con semanas de anticipación, y muebles hechos a pedido para propietarios de viviendas, que esperan que los visite, dibuje y cambie un diseño antes de construir. Ambos tipos de trabajo pasan por su sierra de paneles y su cabina de pintura, y él mismo hace los dibujos y la instalación.</p><p>Organizada para el desarrollador, su semana produce 3 libreros, y cada uno le deja $420 después de la madera, los herrajes y el acabado. Organizada para propietarios, produce 2 piezas, y cada una le deja $700. Organizada para ambos, las visitas rompen los días fijos del desarrollador, y una semana produce 1 de los libreros y 1 de las piezas.</p><p>El desarrollador ahora ofrece un contrato estable por 3 libreros más por semana durante el próximo año, además de lo que él construye ahora. La madera, los herrajes y el acabado de cada uno cuestan $300. Su proveedor de madera le da 2 semanas para pagar; un librero se instala aproximadamente 1 semana después de comprar su madera, y el desarrollador paga 5 semanas después de la instalación. Puede desprenderse de unos $2,500 sin poner en riesgo el taller.</p><p>Todas las cifras de la ficha son inventadas. Se enumeran aquí para que pueda encontrarlas mientras trabaja.</p><div class="table" tabindex="0" role="region" aria-label="Las cifras de la ficha, tabla, se desplaza hacia los lados si es ancha"><table class="chk-table"><caption>Las cifras de la ficha</caption><thead><tr><th scope="col">Cifra</th><th scope="col" class="num">Valor</th></tr></thead><tbody><tr><th scope="row">Libreros por semana, organizada para el desarrollador</th><td class="num">3</td></tr><tr><th scope="row">Lo que deja un librero después de sus materiales</th><td class="num">$420</td></tr><tr><th scope="row">Piezas por semana, organizada para propietarios</th><td class="num">2</td></tr><tr><th scope="row">Lo que deja una pieza para un propietario después de sus materiales</th><td class="num">$700</td></tr><tr><th scope="row">Libreros por semana, organizada para ambos</th><td class="num">1</td></tr><tr><th scope="row">Piezas por semana, organizada para ambos</th><td class="num">1</td></tr><tr><th scope="row">Libreros más por semana que ofrece el contrato</th><td class="num">3</td></tr><tr><th scope="row">Madera, herrajes y acabado de un librero</th><td class="num">$300</td></tr><tr><th scope="row">Semanas que le da el proveedor de madera para pagar</th><td class="num">2</td></tr><tr><th scope="row">Semanas desde que compra la madera hasta la instalación</th><td class="num">1</td></tr><tr><th scope="row">Semanas que tarda el desarrollador en pagar después de la instalación</th><td class="num">5</td></tr><tr><th scope="row">Efectivo del que puede desprenderse sin riesgo</th><td class="num">$2,500</td></tr></tbody></table></div><div class="table" tabindex="0" role="region" aria-label="Lo que dice la ficha sobre cómo funciona el negocio, tabla, se desplaza hacia los lados si es ancha"><table class="chk-table"><caption>Lo que dice la ficha sobre cómo funciona el negocio</caption><thead><tr><th scope="col">Pregunta</th><th scope="col">Lo que dice la ficha</th></tr></thead><tbody><tr><th scope="row">Cuándo se fabrica o se compra lo que se vende</th><td>Cada pieza se construye sobre un pedido, para el desarrollador en fechas fijas o para un propietario una vez acordado el diseño, y se instala o entrega cuando está lista.</td></tr><tr><th scope="row">Qué limita cuánto puede hacer</th><td>El tiempo que toma organizar su semana y su taller para cada tipo de trabajo; la sierra de paneles y la cabina de pintura son compartidas por ambos.</td></tr><tr><th scope="row">Cuándo se mueve el dinero</th><td>El desarrollador paga semanas después de la instalación; el proveedor de madera le da semanas para pagar.</td></tr><tr><th scope="row">Lo que hace el cliente</th><td>Los propietarios participan en el diseño; el desarrollador pide según sus propios planos.</td></tr><tr><th scope="row">Qué reglas pueden aplicarse</th><td>Estados Unidos. Las reglas federales, estatales y locales, como las reglas federales de seguridad en el lugar de trabajo, la licencia de contratista de un estado y el código de construcción de un pueblo para el trabajo empotrado, pueden aplicarse a un taller como el suyo; cuáles y de qué manera son preguntas para un abogado o abogada y las oficinas correspondientes, y ninguna pregunta de aquí depende de ellas.</td></tr><tr><th scope="row">Quién hace el trabajo</th><td>Amadou, que trabaja solo en el taller por ahora.</td></tr></tbody></table></div>
+<h2 id="questions">Las preguntas</h2>
+<div class="chk-question" id="cf-joinery-p1" data-part="cf-joinery-p1"><h3>Question 1 of 6: Hacer ambas</h3><p><small>Desde <a href="../../../academy/lessons/strategy-as-choice.html">Objetivos y estrategia como elección</a>, objective 1: Calcular qué le deja a un negocio cada una de dos maneras de atender a los clientes, y qué le dejaría hacer ambas una vez contado el costo de hacer ambas, en lugar de la mitad de cada una.</small></p><div data-static><p>Organizada para el desarrollador, la semana de Amadou produce 3 libreros que le dejan $420 cada uno. Organizada para propietarios, produce 2 piezas que le dejan $700 cada una. Organizada para ambos, las visitas rompen los días fijos y una semana produce 1 librero y 1 pieza. ¿Cuánto deja una semana organizada para ambos?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="cf-joinery-p1" data-version="base"><div class="p-numeric"><label for="cf-joinery-p1-base-in" class="p-prompt">Organizada para el desarrollador, la semana de Amadou produce 3 libreros que le dejan $420 cada uno. Organizada para propietarios, produce 2 piezas que le dejan $700 cada una. Organizada para ambos, las visitas rompen los días fijos y una semana produce 1 librero y 1 pieza. ¿Cuánto deja una semana organizada para ambos?</label><p class="p-hint" id="cf-joinery-p1-base-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="cf-joinery-p1-base-in" class="p-in" aria-describedby="cf-joinery-p1-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 1</summary><p><strong>Respuesta:</strong> $1,120</p><p>Correcto. $420 + $700 = $1,120, menos que cualquiera de los dos caminos solo: $1,260 o $1,400.</p><p>Una semana organizada para ambos produce 1 librero ($420) y 1 pieza ($700): $1,120. El camino del desarrollador deja 3 × $420 = $1,260 y el de los propietarios 2 × $700 = $1,400, así que hacer ambos deja menos que cualquiera. Los dos caminos tiran en sentidos opuestos: cada uno necesita la semana organizada a su manera.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$1,330: Esa es la mitad de cada camino. Una semana organizada para ambos produce 1 de cada uno, lo que deja menos.</li><li>$2,660: Eso suma ambos caminos completos; la misma semana no puede organizarse para ambos y producir todo de cada uno.</li></ul><p>No exactamente. Cuente lo que produce una semana organizada para ambos, 1 librero y 1 pieza, a lo que deja cada uno.</p></details><details class="chk-version" id="cf-joinery-p1-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 1</summary><div class="p-static"><p>Cifras inventadas: suponga en cambio que el camino del desarrollador produce 4 libreros que dejan $350 cada uno, el de los propietarios 3 piezas que dejan $500 cada una, y una semana organizada para ambos produce 2 libreros y 1 pieza. ¿Cuánto deja una semana organizada para ambos?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="cf-joinery-p1" data-version="v1"><div class="p-numeric"><label for="cf-joinery-p1-v1-in" class="p-prompt">Cifras inventadas: suponga en cambio que el camino del desarrollador produce 4 libreros que dejan $350 cada uno, el de los propietarios 3 piezas que dejan $500 cada una, y una semana organizada para ambos produce 2 libreros y 1 pieza. ¿Cuánto deja una semana organizada para ambos?</label><p class="p-hint" id="cf-joinery-p1-v1-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="cf-joinery-p1-v1-in" class="p-in" aria-describedby="cf-joinery-p1-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 1</summary><p><strong>Respuesta:</strong> $1,200</p><p>Correcto. 2 libreros y 1 pieza dejan $1,200, menos que cualquiera de los dos caminos solo.</p><p>2 × $350 + 1 × $500 = $1,200, menos que $1,400 o $1,500 de cualquiera de los dos caminos solo.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$1,450: Esa es la mitad de cada camino; una semana organizada para ambos produce 2 libreros y 1 pieza.</li><li>$2,900: Eso suma ambos caminos completos, lo que ninguna semana puede producir.</li></ul><p>No exactamente. Cuente 2 libreros a $350 y 1 pieza a $500.</p></details></details></div>
+<div class="chk-question" id="cf-joinery-p2" data-part="cf-joinery-p2"><h3>Question 2 of 6: Una cabina de pintura llena</h3><p><small>Desde <a href="../../../academy/lessons/strategy-as-choice.html">Objetivos y estrategia como elección</a>, objective 2: Saber si dos tipos de trabajo se estorban entre sí, y cuando lo único que comparten es un recurso lleno, calcular si un bloque de más de ese recurso permitiría al negocio hacer ambos.</small></p><div data-static><p>Suponga que un instalador de locales le pide a Amadou el acabado con pistola de 4 mostradores de exhibición por semana, y cada uno le deja $150. El trabajo no necesita visitas ni días fijos; comparte solo la cabina de pintura, que llenan los 3 libreros del desarrollador, a $420 cada uno. Un operario de acabados por las tardes, a $250 por semana, le daría a la cabina espacio para ambos. ¿Qué dejaría una semana de ambos, una vez pagado el operario?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="cf-joinery-p2" data-version="base"><div class="p-numeric"><label for="cf-joinery-p2-base-in" class="p-prompt">Suponga que un instalador de locales le pide a Amadou el acabado con pistola de 4 mostradores de exhibición por semana, y cada uno le deja $150. El trabajo no necesita visitas ni días fijos; comparte solo la cabina de pintura, que llenan los 3 libreros del desarrollador, a $420 cada uno. Un operario de acabados por las tardes, a $250 por semana, le daría a la cabina espacio para ambos. ¿Qué dejaría una semana de ambos, una vez pagado el operario?</label><p class="p-hint" id="cf-joinery-p2-base-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="cf-joinery-p2-base-in" class="p-in" aria-describedby="cf-joinery-p2-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 2</summary><p><strong>Respuesta:</strong> $1,610</p><p>Correcto. $1,260 + $600 − $250 = $1,610, más que los libreros solos.</p><p>Los mostradores no tiran en contra de nada salvo de una cabina llena. Un bloque de ayuda la alivia: 3 × $420 = $1,260 más 4 × $150 = $600, menos $250 del operario, deja $1,610 por semana, $350 más que los libreros solos. Rechazar los mostradores porque la cabina está llena sacrificaría eso.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$1,860: Eso omite los $250 del operario, que es lo que permite que entren los mostradores.</li><li>$1,260: Eso son solo los libreros. Una cabina llena, aliviada por un bloque de ayuda, no obliga a elegir.</li></ul><p>No exactamente. Sume lo que dejan ambos tipos de trabajo y luego reste el costo del operario.</p></details><details class="chk-version" id="cf-joinery-p2-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 2</summary><div class="p-static"><p>Cifras inventadas: suponga en cambio que un instalador de locales pide 5 estantes por semana, y cada uno deja $120, compartiendo solo la sierra de paneles llena con 2 libreros por semana a $450 cada uno, y un operador de sierra durante dos tardes cuesta $280 por semana. ¿Qué dejaría una semana de ambos, una vez pagado el operador?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="cf-joinery-p2" data-version="v1"><div class="p-numeric"><label for="cf-joinery-p2-v1-in" class="p-prompt">Cifras inventadas: suponga en cambio que un instalador de locales pide 5 estantes por semana, y cada uno deja $120, compartiendo solo la sierra de paneles llena con 2 libreros por semana a $450 cada uno, y un operador de sierra durante dos tardes cuesta $280 por semana. ¿Qué dejaría una semana de ambos, una vez pagado el operador?</label><p class="p-hint" id="cf-joinery-p2-v1-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="cf-joinery-p2-v1-in" class="p-in" aria-describedby="cf-joinery-p2-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 2</summary><p><strong>Respuesta:</strong> $1,220</p><p>Correcto. $900 + $600 − $280 = $1,220.</p><p>2 × $450 + 5 × $120 − $280 = $1,220, más que los $900 de los libreros solos.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$1,500: Eso omite los $280 del operador.</li><li>$900: Eso son solo los libreros; el operador deja entrar a ambos.</li></ul><p>No exactamente. Sume los $900 de los libreros y los $600 de los estantes, y luego reste $280.</p></details></details></div>
+<div class="chk-question" id="cf-joinery-p3" data-part="cf-joinery-p3"><h3>Question 3 of 6: El objetivo elige el lado</h3><p><small>Desde <a href="../../../academy/lessons/strategy-as-choice.html">Objetivos y estrategia como elección</a>, objective 3: Juzgar qué camino debe tomar un negocio y qué debe rechazar entonces, comparando lo que deja cada camino con lo que su objetivo necesita y con lo que la elección deja de lado.</small></p><div data-static><p>El camino del desarrollador le deja a Amadou $1,260 por semana; el de los propietarios $1,400; una semana organizada para ambos $1,120. Su objetivo de este año: que cada semana esté reservada con al menos cuatro semanas de anticipación, para poder contratar a un aprendiz en primavera. El desarrollador reserva sus fechas con meses de anticipación; los propietarios reservan con una o dos semanas. ¿Qué camino debería tomar?</p><ol class="chk-options"><li>Los propietarios, porque ese camino deja más dinero cada semana</li><li>Ambos, porque un poco de cada uno mantiene abiertas todas las opciones para la primavera</li><li>El desarrollador, porque le hace dejar de ganar $2,660 de lo que podría tener</li><li>El desarrollador, porque solo él reserva sus semanas con suficiente anticipación</li></ol></div><div class="p-live practice chk-live" data-form="cf-joinery-p3" data-version="base"><fieldset><legend>El camino del desarrollador le deja a Amadou $1,260 por semana; el de los propietarios $1,400; una semana organizada para ambos $1,120. Su objetivo de este año: que cada semana esté reservada con al menos cuatro semanas de anticipación, para poder contratar a un aprendiz en primavera. El desarrollador reserva sus fechas con meses de anticipación; los propietarios reservan con una o dos semanas. ¿Qué camino debería tomar?</legend><div class="p-opt"><label><input type="radio" name="cf-joinery-p3-base" value="a"> <span>Los propietarios, porque ese camino deja más dinero cada semana</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p3-base" value="b"> <span>Ambos, porque un poco de cada uno mantiene abiertas todas las opciones para la primavera</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p3-base" value="c"> <span>El desarrollador, porque le hace dejar de ganar $2,660 de lo que podría tener</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p3-base" value="d"> <span>El desarrollador, porque solo él reserva sus semanas con suficiente anticipación</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 3</summary><p><strong>Respuesta:</strong> D, El desarrollador, porque solo él reserva sus semanas con suficiente anticipación</p><p>El objetivo decide qué camino lo sirve. Cada semana reservada con cuatro semanas de anticipación es lo que da el camino del desarrollador y lo que el de los propietarios no puede dar. Su precio es el mejor camino no tomado: $1,400 − $1,260 = $140 por semana. Entonces la estrategia tiene su "no haré": el trabajo para propietarios que rompería los días fijos.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Los propietarios, porque ese camino deja más dinero cada semana: Su objetivo este año son las semanas reservadas, no el máximo de dinero; los propietarios reservan demasiado tarde para eso.</li><li>B, Ambos, porque un poco de cada uno mantiene abiertas todas las opciones para la primavera: Una semana organizada para ambos deja $1,120, menos que cualquiera, y no cumple ninguna de las dos promesas.</li><li>C, El desarrollador, porque le hace dejar de ganar $2,660 de lo que podría tener: Lo que sacrifica la elección es el mejor camino no tomado, $140 por semana, no ambos caminos juntos.</li></ul><p><strong>Por qué esta respuesta es defendible:</strong> La regla de la lección: el objetivo elige el lado, y lo que sacrifica la elección es el mejor camino no tomado. Las cifras de la tarjeta dan $1,260, $1,400 y $1,120, y solo el desarrollador reserva con meses de anticipación.</p><p><strong>Lo que usted debe juzgar:</strong> Si conservar unos pocos trabajos de propietarios en las semanas tranquilas que el desarrollador deja vacías es una pregunta que sus propias semanas responderán; la lección se lo deja a él.</p></details><details class="chk-version" id="cf-joinery-p3-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 3</summary><div class="p-static"><p>Suponga en cambio que el objetivo de Amadou este año es el máximo de dinero de sus semanas, para pagar pronto la sierra de paneles, y que los propietarios lo mantienen ocupado todo el año. El camino del desarrollador deja $1,260 por semana, el de los propietarios $1,400 y el de ambos $1,120. ¿Qué camino debería tomar?</p><ol class="chk-options"><li>Los propietarios, porque el objetivo de este año es el máximo de dinero</li><li>Ambos, porque un poco de cada uno mantiene abiertas todas las opciones para después</li><li>El desarrollador, porque sus fechas se reservan con meses de anticipación</li><li>Los propietarios, sacrificando $2,380 que dejarían los otros dos caminos</li></ol></div><div class="p-live practice chk-live" data-form="cf-joinery-p3" data-version="d1"><fieldset><legend>Suponga en cambio que el objetivo de Amadou este año es el máximo de dinero de sus semanas, para pagar pronto la sierra de paneles, y que los propietarios lo mantienen ocupado todo el año. El camino del desarrollador deja $1,260 por semana, el de los propietarios $1,400 y el de ambos $1,120. ¿Qué camino debería tomar?</legend><div class="p-opt"><label><input type="radio" name="cf-joinery-p3-d1" value="a"> <span>Los propietarios, porque el objetivo de este año es el máximo de dinero</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p3-d1" value="b"> <span>Ambos, porque un poco de cada uno mantiene abiertas todas las opciones para después</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p3-d1" value="c"> <span>El desarrollador, porque sus fechas se reservan con meses de anticipación</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p3-d1" value="d"> <span>Los propietarios, sacrificando $2,380 que dejarían los otros dos caminos</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 3</summary><p><strong>Respuesta:</strong> A, Los propietarios, porque el objetivo de este año es el máximo de dinero</p><p>Con el máximo de dinero como objetivo, el camino de los propietarios lo sirve: $1,400 por semana. Lo que sacrifica es el mejor camino no tomado, los $1,260 del desarrollador.</p><p><strong>Las otras opciones:</strong></p><ul><li>B, Ambos, porque un poco de cada uno mantiene abiertas todas las opciones para después: Ambos deja $1,120, lo menos de los tres.</li><li>C, El desarrollador, porque sus fechas se reservan con meses de anticipación: Las fechas reservadas sirven a otro objetivo; el de este año es el máximo de dinero.</li><li>D, Los propietarios, sacrificando $2,380 que dejarían los otros dos caminos: Lo que sacrifica es el mejor camino no tomado, no los otros sumados.</li></ul></details></details></div>
+<div class="chk-question" id="cf-joinery-p4" data-part="cf-joinery-p4"><h3>Question 4 of 6: Lo que retiene el contrato</h3><p><small>Desde <a href="../../../academy/lessons/growth-and-its-side-effects.html">El crecimiento y sus efectos secundarios</a>, objective 1: Calcular cuánto efectivo retendría un flujo constante de trabajo nuevo mientras dure, a partir de lo que cuesta a la semana y de las semanas entre pagarlo y que se lo paguen a usted.</small></p><div data-static><p>El contrato del desarrollador sumaría 3 libreros por semana, y cada uno cuesta $300 en madera, herrajes y acabado. Un librero se instala aproximadamente 1 semana después de comprar su madera, el desarrollador paga 5 semanas después de la instalación, y el proveedor de madera le da a Amadou 2 semanas para pagar. ¿Cuánto efectivo retendría el contrato mientras dure?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="cf-joinery-p4" data-version="base"><div class="p-numeric"><label for="cf-joinery-p4-base-in" class="p-prompt">El contrato del desarrollador sumaría 3 libreros por semana, y cada uno cuesta $300 en madera, herrajes y acabado. Un librero se instala aproximadamente 1 semana después de comprar su madera, el desarrollador paga 5 semanas después de la instalación, y el proveedor de madera le da a Amadou 2 semanas para pagar. ¿Cuánto efectivo retendría el contrato mientras dure?</label><p class="p-hint" id="cf-joinery-p4-base-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="cf-joinery-p4-base-in" class="p-in" aria-describedby="cf-joinery-p4-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 4</summary><p><strong>Respuesta:</strong> $3,600</p><p>Correcto. 1 + 5 − 2 = 4 semanas, por $900 a la semana: $3,600.</p><p>Una semana del contrato cuesta 3 × $300 = $900. El ciclo de efectivo es 1 semana retenida antes de la instalación, más 5 semanas hasta que el desarrollador paga, menos 2 semanas que espera el proveedor: 4 semanas. Mientras dure el contrato, 4 × $900 = $3,600 están pagados y aún no recuperados.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$7,200: Eso suma las 2 semanas del proveedor. Se restan del ciclo de efectivo, porque él paga más tarde.</li><li>$5,400: Eso omite las 2 semanas del proveedor, que acortan lo que retiene el contrato.</li><li>$900: Ese es el costo de una semana. Cada semana del ciclo de efectivo se paga antes de recuperarse.</li></ul><p>No exactamente. Calcule las semanas del ciclo de efectivo, retenidas más de espera menos las del proveedor, y multiplique por el costo de una semana.</p></details><details class="chk-version" id="cf-joinery-p4-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 4</summary><div class="p-static"><p>Cifras inventadas: suponga en cambio que el contrato suma 2 libreros por semana a $350 cada uno, un librero se instala 2 semanas después de comprar su madera, el desarrollador paga 4 semanas después de la instalación, y el proveedor da 3 semanas. ¿Cuánto efectivo retendría mientras dure?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="cf-joinery-p4" data-version="v1"><div class="p-numeric"><label for="cf-joinery-p4-v1-in" class="p-prompt">Cifras inventadas: suponga en cambio que el contrato suma 2 libreros por semana a $350 cada uno, un librero se instala 2 semanas después de comprar su madera, el desarrollador paga 4 semanas después de la instalación, y el proveedor da 3 semanas. ¿Cuánto efectivo retendría mientras dure?</label><p class="p-hint" id="cf-joinery-p4-v1-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="cf-joinery-p4-v1-in" class="p-in" aria-describedby="cf-joinery-p4-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 4</summary><p><strong>Respuesta:</strong> $2,100</p><p>Correcto. 3 semanas de $700: $2,100.</p><p>Una semana cuesta 2 × $350 = $700; el ciclo es 2 + 4 − 3 = 3 semanas; retiene $2,100.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$6,300: Eso suma las 3 semanas del proveedor en lugar de restarlas.</li><li>$4,200: Eso omite las 3 semanas del proveedor.</li><li>$700: Ese es el costo de una semana, no de cada semana del ciclo.</li></ul><p>No exactamente. Sume 2 y 4, reste 3 y multiplique por los $700 que cuesta una semana.</p></details></details></div>
+<div class="chk-question" id="cf-joinery-p5" data-part="cf-joinery-p5"><h3>Question 5 of 6: Dónde se queda corto primero</h3><p><small>Desde <a href="../../../academy/lessons/growth-and-its-side-effects.html">El crecimiento y sus efectos secundarios</a>, objective 2: Encontrar dónde se quedaría corto primero un negocio si aceptara trabajo nuevo (el efectivo, su máquina más ocupada o las horas de las personas que lo llevarían), comparando lo que el trabajo necesita de cada uno con lo que está libre.</small></p><div data-static><p>El contrato retendría $3,600 de efectivo; Amadou puede desprenderse de $2,500. Necesitaría 3 horas más por semana en la cabina de pintura, que es su máquina más ocupada y tiene 4 horas libres. Necesitaría 6 horas más por semana de su instalación, y tiene 10 libres. ¿Dónde se quedaría corto primero el taller?</p><ol class="chk-options"><li>En la cabina de pintura, porque es la máquina más ocupada que tiene</li><li>En ninguna parte, porque cada librero deja más de lo que cuesta</li><li>En sus propias horas, porque él instala cada librero</li><li>En efectivo, porque necesita $3,600 y puede prescindir de $2,500</li></ol></div><div class="p-live practice chk-live" data-form="cf-joinery-p5" data-version="base"><fieldset><legend>El contrato retendría $3,600 de efectivo; Amadou puede desprenderse de $2,500. Necesitaría 3 horas más por semana en la cabina de pintura, que es su máquina más ocupada y tiene 4 horas libres. Necesitaría 6 horas más por semana de su instalación, y tiene 10 libres. ¿Dónde se quedaría corto primero el taller?</legend><div class="p-opt"><label><input type="radio" name="cf-joinery-p5-base" value="a"> <span>En la cabina de pintura, porque es la máquina más ocupada que tiene</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p5-base" value="b"> <span>En ninguna parte, porque cada librero deja más de lo que cuesta</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p5-base" value="c"> <span>En sus propias horas, porque él instala cada librero</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p5-base" value="d"> <span>En efectivo, porque necesita $3,600 y puede prescindir de $2,500</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 5</summary><p><strong>Respuesta:</strong> D, En efectivo, porque necesita $3,600 y puede prescindir de $2,500</p><p>Compare lo que el contrato necesita de cada parte con lo que está libre. Efectivo: $3,600 necesarios, $2,500 libres, faltan $1,100. Cabina de pintura: 3 horas necesarias, 4 libres. Su instalación: 6 horas necesarias, 10 libres. El efectivo se queda corto primero, y determina cuánto del contrato puede asumir ahora.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, En la cabina de pintura, porque es la máquina más ocupada que tiene: Es la más ocupada, pero tiene 4 horas libres para las 3 necesarias.</li><li>B, En ninguna parte, porque cada librero deja más de lo que cuesta: Sus costos llegan semanas antes que sus pagos; hasta entonces el efectivo sale de él.</li><li>C, En sus propias horas, porque él instala cada librero: Tiene 10 horas libres para las 6 necesarias.</li></ul></details><details class="chk-version" id="cf-joinery-p5-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 5</summary><div class="p-static"><p>Suponga en cambio que Amadou puede desprenderse de $5,000, el contrato necesita 5 horas más de cabina con 4 libres, y 6 horas más de su instalación con 10 libres, mientras retiene $3,600. ¿Dónde se quedaría corto primero el taller?</p><ol class="chk-options"><li>En efectivo, porque el contrato retiene $3,600 antes de pagar</li><li>En la cabina, porque las 5 horas necesarias superan las 4 libres</li><li>En sus propias horas, porque él instala cada librero</li><li>En ninguna parte, porque cada librero deja más de lo que cuesta</li></ol></div><div class="p-live practice chk-live" data-form="cf-joinery-p5" data-version="d1"><fieldset><legend>Suponga en cambio que Amadou puede desprenderse de $5,000, el contrato necesita 5 horas más de cabina con 4 libres, y 6 horas más de su instalación con 10 libres, mientras retiene $3,600. ¿Dónde se quedaría corto primero el taller?</legend><div class="p-opt"><label><input type="radio" name="cf-joinery-p5-d1" value="a"> <span>En efectivo, porque el contrato retiene $3,600 antes de pagar</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p5-d1" value="b"> <span>En la cabina, porque las 5 horas necesarias superan las 4 libres</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p5-d1" value="c"> <span>En sus propias horas, porque él instala cada librero</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p5-d1" value="d"> <span>En ninguna parte, porque cada librero deja más de lo que cuesta</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 5</summary><p><strong>Respuesta:</strong> B, En la cabina, porque las 5 horas necesarias superan las 4 libres</p><p>Efectivo: $3,600 frente a $5,000, hay margen. Cabina: 5 horas frente a 4, falta. Instalación: 6 frente a 10, hay margen. La cabina se queda corta primero.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, En efectivo, porque el contrato retiene $3,600 antes de pagar: Puede desprenderse de $5,000, más de lo que retiene.</li><li>C, En sus propias horas, porque él instala cada librero: Tiene 10 horas libres para las 6 necesarias.</li><li>D, En ninguna parte, porque cada librero deja más de lo que cuesta: La cabina no puede hacer 5 horas con 4 libres, sin importar lo que deje cada librero.</li></ul></details></details></div>
+<div class="chk-question" id="cf-joinery-p6" data-part="cf-joinery-p6"><h3>Question 6 of 6: Cuánto asumir ahora</h3><p><small>Desde <a href="../../../academy/lessons/growth-and-its-side-effects.html">El crecimiento y sus efectos secundarios</a>, objective 3: Juzgar cuánto trabajo nuevo aceptar ahora, ateniéndose a lo que el negocio puede sostener donde se queda corto primero y, entre lo que puede sostener, eligiendo lo que más le deje.</small></p><div data-static><p>El contrato completo, 3 libreros por semana, retendría $3,600 frente a los $2,500 de los que Amadou puede desprenderse; su cabina y sus horas tienen espacio para los 3. Cada librero del contrato deja $420. Tomar 2 por semana retendría $2,400. Una vez que empiecen los pagos, cada semana de 2 libreros deja $840 más. ¿Qué debería hacer?</p><ol class="chk-options"><li>Tomar los 3 ahora, porque es la opción que más deja cada semana</li><li>Rechazarlo, porque un crecimiento que tensa su efectivo no vale la pena</li><li>Tomar 2 ahora, porque 2 caben en su efectivo y el tercero puede seguir</li><li>Tomar 1 ahora por seguridad, porque la cabina es su máquina más ocupada</li></ol></div><div class="p-live practice chk-live" data-form="cf-joinery-p6" data-version="base"><fieldset><legend>El contrato completo, 3 libreros por semana, retendría $3,600 frente a los $2,500 de los que Amadou puede desprenderse; su cabina y sus horas tienen espacio para los 3. Cada librero del contrato deja $420. Tomar 2 por semana retendría $2,400. Una vez que empiecen los pagos, cada semana de 2 libreros deja $840 más. ¿Qué debería hacer?</legend><div class="p-opt"><label><input type="radio" name="cf-joinery-p6-base" value="a"> <span>Tomar los 3 ahora, porque es la opción que más deja cada semana</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p6-base" value="b"> <span>Rechazarlo, porque un crecimiento que tensa su efectivo no vale la pena</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p6-base" value="c"> <span>Tomar 2 ahora, porque 2 caben en su efectivo y el tercero puede seguir</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p6-base" value="d"> <span>Tomar 1 ahora por seguridad, porque la cabina es su máquina más ocupada</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 6</summary><p><strong>Respuesta:</strong> C, Tomar 2 ahora, porque 2 caben en su efectivo y el tercero puede seguir</p><p>El efectivo se queda corto primero: los 3 libreros retienen $3,600, más de $2,500. Entre lo que puede sostener, 2 por semana son los que más dejan: retienen $2,400 y dejan $840 por semana una vez que empiezan los pagos. El tercero retendría otros $1,200, que cubren dos semanas de esos pagos, así que puede seguir.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Tomar los 3 ahora, porque es la opción que más deja cada semana: No puede sostenerlo: retiene $1,100 más de lo que puede soltar.</li><li>B, Rechazarlo, porque un crecimiento que tensa su efectivo no vale la pena: Una parte cabe ahora y paga el resto.</li><li>D, Tomar 1 ahora por seguridad, porque la cabina es su máquina más ocupada: La cabina tiene espacio; 1 sacrifica $420 por semana que 2 dejarían dentro de su efectivo.</li></ul><p><strong>Por qué esta respuesta es defendible:</strong> La regla de la lección: ceñirse a lo que el negocio puede sostener donde se queda corto primero, y entre lo que puede sostener elegir lo que más le deja. Las cifras de la tarjeta dan $3,600 y $2,400 retenidos frente a $2,500 libres.</p><p><strong>Lo que usted debe juzgar:</strong> Si el desarrollador aceptará 2 por semana al principio, y cuánto efectivo de reserva quiere Amadou para un mal mes, son asuntos que le corresponde resolver con el desarrollador y consigo mismo.</p></details><details class="chk-version" id="cf-joinery-p6-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 6</summary><div class="p-static"><p>Suponga en cambio que Amadou puede desprenderse de $5,000, pero cada librero del contrato necesita 3 horas de su propia instalación y él tiene 6 horas libres por semana. Un instalador al que podría capacitar tardaría unas 8 semanas en instalar solo. El contrato ofrece 3 libreros por semana. ¿Qué debería hacer?</p><ol class="chk-options"><li>Tomar 2 por semana, porque sus horas libres alcanzan para 2 hasta que un instalador pueda instalar</li><li>Tomar los 3 ahora, porque su efectivo puede sostener todo el contrato</li><li>Rechazarlo, porque un crecimiento que tensa sus horas no vale la pena</li><li>Tomar 1 ahora por seguridad, porque el efectivo es donde el crecimiento sale mal</li></ol></div><div class="p-live practice chk-live" data-form="cf-joinery-p6" data-version="d1"><fieldset><legend>Suponga en cambio que Amadou puede desprenderse de $5,000, pero cada librero del contrato necesita 3 horas de su propia instalación y él tiene 6 horas libres por semana. Un instalador al que podría capacitar tardaría unas 8 semanas en instalar solo. El contrato ofrece 3 libreros por semana. ¿Qué debería hacer?</legend><div class="p-opt"><label><input type="radio" name="cf-joinery-p6-d1" value="a"> <span>Tomar 2 por semana, porque sus horas libres alcanzan para 2 hasta que un instalador pueda instalar</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p6-d1" value="b"> <span>Tomar los 3 ahora, porque su efectivo puede sostener todo el contrato</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p6-d1" value="c"> <span>Rechazarlo, porque un crecimiento que tensa sus horas no vale la pena</span></label></div><div class="p-opt"><label><input type="radio" name="cf-joinery-p6-d1" value="d"> <span>Tomar 1 ahora por seguridad, porque el efectivo es donde el crecimiento sale mal</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 6</summary><p><strong>Respuesta:</strong> A, Tomar 2 por semana, porque sus horas libres alcanzan para 2 hasta que un instalador pueda instalar</p><p>Aquí el efectivo tiene margen y sus propias horas se quedan cortas primero: 3 libreros necesitan 9 horas y él tiene 6. Dos caben ahora; el tercero sigue cuando un instalador que él capacite pueda instalar solo.</p><p><strong>Las otras opciones:</strong></p><ul><li>B, Tomar los 3 ahora, porque su efectivo puede sostener todo el contrato: El efectivo tiene margen, pero sus propias horas se quedan cortas primero: 9 necesarias, 6 libres.</li><li>C, Rechazarlo, porque un crecimiento que tensa sus horas no vale la pena: Una parte cabe en sus horas ahora.</li><li>D, Tomar 1 ahora por seguridad, porque el efectivo es donde el crecimiento sale mal: Aquí el efectivo tiene margen; 1 sacrifica un librero que sus horas pueden cubrir.</li></ul></details></details></div>
+<h2 id="written">Your written answer: el año de Amadou</h2>
+<p>Escriba para Amadou un plan de una página para el año: el objetivo en palabras que pueda verificar en una fecha, qué camino toma y qué rechazará entonces, cuánto del contrato del desarrollador asume ahora y cuándo suma más, y la única cifra que vigilaría cada mes.</p><p class="p-static">Escriba su respuesta en papel o en su propio archivo. Esta página nunca la ve y ninguna persona la lee. Cuando la haya escrito, abra la sección de abajo y compárela usted mismo con los criterios y la respuesta modelo. Esa comparación es su propio informe.</p><p class="p-live">Escriba su respuesta en el cuadro de abajo o en papel. Ninguna persona la lee. Después de terminar el negocio, se abren los criterios y una respuesta modelo: compare usted mismo su respuesta con ellos. Esa comparación es su propio informe.</p><div class="p-live practice chk-written"><form class="p-response" autocomplete="off"><label for="written-text">Su respuesta escrita</label><p class="p-hint" id="written-hint">Escríbala aquí o en su propio archivo. Lo que escriba aquí no se guarda ni se envía: desaparece cuando sale de la página. Después de terminar el negocio, se abren los criterios y una respuesta modelo, y "Registrar que comparé" se activa una vez que haya escrito algo.</p><textarea id="written-text" rows="6" autocomplete="off" aria-describedby="written-hint"></textarea></form><p class="p-actions"><button type="button" class="btn" data-record disabled>Registrar que comparé</button></p><p class="chk-line" data-written-line role="status"></p></div><details class="chk-criteria" data-after data-criteria><summary>Mostrar los criterios y la respuesta modelo</summary><h3>Los criterios</h3><ol><li>Enuncia un objetivo que puede verificarse en una fecha, y dice qué camino lo sirve.</li><li>Nombra lo que sacrifica el camino elegido como el mejor camino no tomado, y qué rechazará por ello.</li><li>Dimensiona lo que asume ahora a partir de dónde se queda corto primero el taller, contando el efectivo que retendría el contrato.</li><li>Dice cuándo y a partir de qué sumaría más, por ejemplo cuando los pagos aporten lo suficiente.</li><li>Nombra una cifra para vigilar, como las semanas reservadas con anticipación o el efectivo del que puede desprenderse.</li></ol><h3>Una respuesta modelo</h3><p>Una respuesta defendible, entre otras: Objetivo: al 1 de marzo, cada semana reservada con al menos cuatro semanas de anticipación, para que un aprendiz pueda empezar en primavera. El camino del desarrollador lo da; sacrifica los $140 extra por semana de los propietarios, y rechaza el trabajo de propietarios que rompería los días fijos. Toma 2 de los 3 libreros del contrato ahora, que retienen $2,400 de sus $2,500; una vez que empiezan los pagos suma el tercero, unas dos semanas después. Cada mes revisa las semanas reservadas con anticipación y el efectivo del que podría desprenderse.</p><p><strong>También aceptable:</strong> Un objetivo verificable distinto, como el máximo de dinero en una fecha, eligiendo el otro camino; conservar unos pocos trabajos de propietarios en las semanas que el desarrollador deja vacías, si se dice por qué.</p><p><strong>Lo que se queda corto:</strong> "Crecer" o "irle bien" como objetivo; hacer un poco de ambos como término medio seguro; tomar todo el contrato sin contar el efectivo que retiene.</p></details>
+<section class="p-live practice chk-finish" aria-labelledby="finish-h"><h2 id="finish-h">Terminar este negocio</h2><p>Usted tiene 6 preguntas. Elegir una respuesta no guarda nada: sus elecciones permanecen en esta página hasta que presione "Finish this business", y se pierden si cierra la página antes. Cuando termine, la página guarda, solo en este navegador, el día y, por cada pregunta que usted respondió, si la respuesta era correcta antes de ver cualquier respuesta. Entonces se abren todas las respuestas con su razonamiento. Las respuestas que dé después son práctica: se guardan y nunca se muestran como usadas en un negocio nuevo.</p><p class="p-status-line"><span class="p-status" data-count role="status">Aún no se ha respondido nada</span></p><p class="p-actions" data-finish-row><button type="button" class="btn" data-finish>Terminar este negocio</button></p><div class="p-confirm" data-confirm hidden><p id="finish-confirm-text" data-confirm-text></p><p class="p-actions"><button type="button" class="btn" data-finish-yes aria-describedby="finish-confirm-text">Terminar este negocio ahora</button><button type="button" class="btn" data-finish-no aria-describedby="finish-confirm-text">Volver</button></p></div><p class="p-storage" role="status" hidden>Este navegador no está guardando su progreso. Todo en la página sigue funcionando; nada se recordará.</p><p class="p-newer" role="status" hidden></p><p class="p-dropped" role="status" data-held hidden></p><p class="p-note" role="status" tabindex="-1" data-note></p></section><section class="p-live practice chk-results" id="results" aria-labelledby="results-h" data-results hidden><h2 id="results-h" tabindex="-1">Sus respuestas en este negocio</h2><p data-results-intro></p><ul class="chk-result-list" data-results-list></ul></section>
+<script type="application/json" id="chk-data">{"h":"746de8314944","id":"cf-joinery","key":"check:strategy-and-growth","label":"Un taller de carpintería en un pueblo en crecimiento (inventado)","parts":[{"h":"40820a88c7c6","id":"cf-joinery-p1","k":{"base":{"a":1120,"t":0},"v1":{"a":1200,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"6308a9c75164","id":"cf-joinery-p2","k":{"base":{"a":1610,"t":0},"v1":{"a":1220,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"befbb746517e","id":"cf-joinery-p3","k":{"base":"d","d1":"a"},"type":"choice","versions":["base","d1"]},{"h":"6263a69140df","id":"cf-joinery-p4","k":{"base":{"a":3600,"t":0},"v1":{"a":2100,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"c12f6bf4e23f","id":"cf-joinery-p5","k":{"base":"d","d1":"b"},"type":"choice","versions":["base","d1"]},{"h":"52e53f8adb54","id":"cf-joinery-p6","k":{"base":"c","d1":"a"},"type":"choice","versions":["base","d1"]}],"wh":"33f9a20243f8"}</script>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Qué es</dt><dd>Un negocio inventado, 6 preguntas y una respuesta escrita</dd><dt>Scripts</dt><dd>No se necesita para leer; se necesita para llevar un registro</dd><dt>Registros</dt><dd>Nada sin scripts. Con scripts, solo en este navegador: lo que respondió antes de terminar y el día</dd><dt>Marcas</dt><dd>Ninguno: usted compara su propia respuesta</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#how">Cómo usar esta página</a></li><li><a href="#card">El negocio</a></li><li><a href="#questions">Las preguntas</a></li><li><a href="#written">Your written answer: el año de Amadou</a></li></ol></nav>
+<section class="panel"><h2>La verificación</h2><p><a href="../../../academy/check/strategy-and-growth/index.html">Los 3 negocios</a>, y dónde se pregunta cada resultado.</p></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Versión 1. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+
+<script src="../../../assets/core.js?v=18242e3c"></script>
+<script src="../../../assets/page-business.js?v=1c43c1d0"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lleve la contabilidad básica en una hora a la semana · Impact Business Research</title>
+<meta name="description" content="Seis trabajos cortos, una vez por semana, que convierten un estado de cuenta bancario y un montón de recibos en libros que coinciden con el banco y que usted puede entregar a un contador.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/weekly-books.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-finance">Contabilidad y finanzas</a> <span aria-hidden="true">›</span> <span aria-current="page">Lleve la contabilidad básica en una hora a la semana</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Tutorial</span><span class="tag">Contabilidad y finanzas</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Lleve la contabilidad básica en una hora a la semana</h1>
+    <p class="phead-sum">Seis trabajos cortos, una vez por semana, que convierten un estado de cuenta bancario y un montón de recibos en libros que coinciden con el banco y que usted puede entregar a un contador.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Llevar una hora fija a la semana con seis trabajos: ponerle nombre a los recibos, darle una categoría a cada línea del banco, relacionar el dinero que entra con las facturas, anotar lo que falta, comprobar que sus registros son iguales a los del banco y apartar dinero para impuestos. Al final del año, los libros ya están hechos.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Los libros que se llevan una vez al año se reconstruyen de memoria, y la memoria se equivoca en las cantidades pequeñas y en el motivo por el que se movió el dinero. Los libros que se llevan cada semana se escriben mientras los hechos están frescos, y un error se encuentra cuando es una sola línea. La comprobación semanal del saldo es el minuto más importante: si sus registros son iguales a los del banco, no falta nada.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Una categoría es una decisión que se toma una vez.</strong> El mismo tipo de pago va siempre en la misma categoría, para que los totales signifiquen algo.</li><li><strong>Las transferencias no son ingresos ni costos.</strong> El pago a la persona dueña, el ahorro para impuestos, el dinero que usted pone y los préstamos recibidos mueven efectivo sin ser ingreso ni gasto. Tienen sus propias categorías (lección <a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a>).</li><li><strong>Conciliación:</strong> su saldo corriente debe ser igual al saldo del banco el mismo día, después de tener en cuenta el dinero en camino. Una diferencia siempre es una línea que falta, repetida o equivocada.</li><li><strong>Un proceso con una comprobación</strong> (lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a>): la comprobación del saldo es lo que hace de esto un proceso y no un hábito.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>El dinero del negocio pasa por una sola cuenta del negocio (<a href="../../academy/guides/separate-business-and-personal-money.html">Separe el dinero del negocio del personal</a>).</li><li>Los recibos tienen un solo lugar, como una carpeta en su teléfono.</li><li>Usted envía facturas numeradas y lleva una lista de quién le debe (<a href="../../academy/guides/invoices-that-get-paid.html">Facturas que se pagan</a>).</li><li>Descargue la hoja de cálculo de contabilidad semanal de la Biblioteca de recursos, o arme las columnas de la plantilla.</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Fije la hora.</strong> Un día y una hora, como el viernes a las 4, como una cita recurrente. Una semana tranquila toma diez minutos; mantenga la cita de todos modos.</li><li><strong>Recibos, 10 minutos.</strong> Fotografíe los recibos en papel. Póngale a cada uno la fecha, el proveedor y el monto, por ejemplo <code>2027-01-08 hardware store 42.17</code>.</li><li><strong>Rotule el estado de cuenta, 20 minutos.</strong> Para cada línea del banco y de la tarjeta: fecha, monto, con quién fue y una categoría de la lista. El dinero que entra y que no es una venta (dinero suyo, un préstamo) tiene su propia categoría.</li><li><strong>Relacione el dinero que entra con las facturas, 10 minutos.</strong> Para cada depósito, encuentre la factura que paga y anote el monto en ella. Marque una factura como pagada solo cuando haya llegado el monto completo. Un depósito de tarjeta puede cubrir varios pagos con las comisiones descontadas: relaciónelo con el reporte del procesador, luego anote cada precio completo como ingreso y las comisiones como un costo (<a href="../../academy/guides/card-payments.html">Cobre con tarjeta</a>). Los reembolsos y las disputas tienen sus propias líneas.</li><li><strong>Encuentre lo que falta, 10 minutos.</strong> Los costos de más de $75 sin recibo, y los depósitos que no puede explicar, van a una lista para perseguir esta semana. Los $75 solo deciden qué perseguir primero; guarde un recibo de cada costo del negocio.</li><li><strong>Compruebe el saldo, 5 minutos.</strong> Su saldo corriente debe ser igual al del banco el mismo día, una vez que anote en una lista el dinero en camino (un cheque aún no cobrado, un pago de tarjeta que aún no llegó, efectivo aún no depositado). Si todavía hay una diferencia, encuentre la línea ahora.</li><li><strong>Aparte dinero para impuestos, 5 minutos.</strong> Sume las ventas de esta semana y los costos del negocio de esta semana a partir de las líneas que acaba de rotular, sin contar las transferencias, y pase una parte fija de la diferencia a una cuenta de ahorros aparte. Pregunte a un contador qué parte le conviene; mientras tanto, anote la parte que eligió y por qué.</li><li><strong>Copie el archivo a otro lugar,</strong> como una carpeta en la nube o una unidad guardada en casa.</li></ol>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>El negocio y los números son inventados. Este es un ejemplo distinto del de la guía de flujo de efectivo; los saldos no tienen que coincidir, y los números de factura no continúan los de la guía de facturas.</p></div>
+<p>La hora del viernes de Rosa el 8 de enero de 2027. Su hoja de cálculo empieza la semana en $1,670.00, igual que el banco.</p>
+<div class="table" tabindex="0" role="region" aria-label="Ejemplo resuelto, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Fecha</th><th scope="col">Quién</th><th scope="col">Categoría</th><th scope="col">Entra</th><th scope="col">Sale</th></tr></thead><tbody><tr><td>4 ene</td><td>Dana, factura 0011 (tarjeta)</td><td>Ventas</td><td>$162.00</td><td></td></tr><tr><td>4 ene</td><td>Procesador de tarjetas</td><td>Comisiones de tarjeta</td><td></td><td>$4.36</td></tr><tr><td>5 ene</td><td>Ferretería</td><td>Suministros</td><td></td><td>$42.17</td></tr><tr><td>6 ene</td><td>Gasolinera</td><td>Combustible del vehículo</td><td></td><td>$78.40</td></tr><tr><td>7 ene</td><td>Lee, factura 0012, pago parcial (cheque)</td><td>Ventas</td><td>$240.00</td><td></td></tr><tr><td>8 ene</td><td>Rosa, pago a la persona dueña</td><td>Pago a la persona dueña (transferencia)</td><td></td><td>$900.00</td></tr></tbody></table></div>
+<p>$1,670.00 + $162.00 + $240.00 − $4.36 − $42.17 − $78.40 − $900.00 = $1,047.07. El banco muestra el pago con tarjeta como un solo depósito de $157.64 y un saldo de $1,047.07, así que la semana coincide.</p>
+<p>Falta el recibo de combustible de $78.40, que es de más de $75, así que va a la lista para perseguir. La factura 0012 era por $300, así que los $240 de Lee dejan $60 pendientes; la factura sigue abierta. El pago a la persona dueña es una transferencia, no un costo. Así se paga a sí misma una propietaria única; las sociedades y las corporaciones difieren.</p>
+<p><strong>El mismo ejemplo, con una suposición cambiada.</strong> Suponga que el pago de tarjeta por los $162 de Dana no ha llegado al banco el viernes 8 de enero y llega el 11. El banco ahora muestra $1,047.07 menos los $157.64 que están en camino, es decir, $889.43. La hoja de cálculo de Rosa sigue diciendo $1,047.07, porque la venta y la comisión fueron reales el 4 de enero. El paso 6 le pide anotar el dinero en camino antes de buscar una diferencia. Ella anota el pago de $157.64, y $889.43 más $157.64 son $1,047.07, así que la semana sigue coincidiendo. La diferencia está en lo que escribe: el pago va a la lista de la próxima semana para relacionarlo, en lugar de buscarlo como un error. Sin el paso, habría pasado una hora buscando un error de $157.64 que no existía.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Tome una semana real o inventada con al menos ocho líneas del banco, que incluya un depósito de tarjeta que cubra dos pagos, un pago parcial y una transferencia de pago a la persona dueña. Haga los seis trabajos. ¿Su saldo corriente es igual al del banco? Si no, encuentre la línea antes de parar.</p>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Anotar los depósitos de tarjeta como ingreso</strong> en lugar del precio completo y la comisión.</li><li><strong>Marcar una factura como pagada con un pago parcial.</strong></li><li><strong>Contar el pago a la persona dueña o el ahorro para impuestos como costos,</strong> lo que subestima la ganancia.</li><li><strong>Contar un préstamo o su propio dinero como ventas,</strong> lo que sobrestima los ingresos.</li><li><strong>Saltarse la comprobación del saldo</strong> en una semana ocupada; la diferencia se vuelve más difícil de encontrar.</li><li><strong>Cuando el método no encaja.</strong> La rutina anota el dinero cuando entra o sale de sus cuentas (y anota en una lista el dinero en camino, como dice el paso 6), así que muestra lo que se pagó y se recibió esta semana, no lo que se debe. Una semana en que Rosa termina tres trabajos grandes y no le pagan ninguno se ve pobre en los libros, y una semana en que le pagan trabajos viejos se ve rica. Léala junto con la lista de "quién me debe" de <a href="../../academy/guides/invoices-that-get-paid.html">Facturas que se pagan</a>, nunca en lugar de ella. También engaña en un negocio que compra existencias, como la harina y la mantequilla de Kofi: el dinero pagado por las existencias es efectivo que sale, pero todavía no es un costo de lo que ha vendido (<a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a>). Si usted tiene existencias, tiene empleados o hay más de una persona dueña, deje que un contador configure las categorías antes de confiar en el total semanal.</li><li>Esta rutina sirve para una sola persona dueña y ventas sencillas. La nómina, el inventario, el impuesto sobre las ventas y las sociedades necesitan la configuración de un contador. No es asesoría fiscal.</li></ul>
+<h2 id="check-your-work">Verifique su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Su saldo corriente es igual al saldo del banco el día de su última hora semanal.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada línea de las últimas cuatro semanas tiene una categoría, y ninguna está como "Desconocido" por más de una semana.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada costo de más de $75 tiene un recibo que puede abrir en menos de un minuto.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El pago a la persona dueña y el ahorro para impuestos se anotan como transferencias, no como costos.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Ninguna factura está marcada como pagada mientras aún se debe una parte.</span></label></li></ul>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>CONTABILIDAD SEMANAL: día y hora ____________
+
+[ ] 1. Recibos fotografiados y con nombre (fecha proveedor monto)
+[ ] 2. Cada línea del banco y de la tarjeta tiene una categoría
+[ ] 3. Depósitos relacionados con facturas; comisiones de tarjeta anotadas aparte
+[ ] 4. Recibos que faltan y depósitos desconocidos en lista
+[ ] 5. Saldo corriente = saldo del banco el ____: $________
+[ ] 6. Ahorro para impuestos transferido: $______ (parte que uso: ____ de las ventas menos los costos de esta semana, elegida porque ____)
+[ ] 7. Archivo y recibos copiados a: ____________
+
+CATEGORÍAS (pida a su contador que las confirme para su declaración)
+Ventas           Comisiones de tarjeta   Suministros       Combustible del vehículo
+Reparaciones del vehículo   Seguro   Teléfono e internet   Software
+Publicidad       Equipo                  Cargos bancarios
+Sueldos (por nómina)             Contratistas (W-9 en archivo)
+Pago a la persona dueña (transferencia, no es un costo)  Ahorro para impuestos (transferencia, no es un costo)
+Dinero de la persona dueña que entra (transferencia, no es ingreso)
+Préstamo recibido (no es ingreso)  Pago de préstamo (pregunte a su contador cómo dividirlo)
+Reembolsos a clientes            Disputas de tarjeta (contracargos)
+Desconocido: preguntar esta semana
+
+DINERO EN CAMINO (el día de la comprobación del saldo)
+Cheques depositados, no cobrados: $____   Pagos de tarjeta que no llegaron: $____   Efectivo no depositado: $____
+
+AÚN POR PERSEGUIR
+Fecha | Monto | Qué falta | A quién se preguntó | Resuelto el</code></pre>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<ul><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep" rel="noopener" class="out">IRS: What kind of records should I keep</a> (documentos de respaldo; la cuenta del negocio como fuente principal)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records" rel="noopener" class="out">IRS: How long should I keep records</a> (tres años en general, más en algunos casos)</li></ul>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Un contador que confirme sus categorías y la parte que aparta para impuestos. Si lleva más de un mes de atraso, poner al día la contabilidad básica es trabajo profesional, que ofrece, entre otros, Impact Business Solutions. La rutina semanal está completa sin eso.</p>
+<nav class="pager" aria-labelledby="pp-get-paid-on-time"><p class="pathpos" id="pp-get-paid-on-time">Paso 5 de 5 en <a href="../../academy/paths/get-paid-on-time.html">Cobrar a tiempo</a></p><a rel="prev" href="../../academy/guides/card-payments.html">← Acepte pagos con tarjeta</a><a rel="next" href="../../academy/paths/get-paid-on-time.html#after">Después de esta ruta →</a></nav>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 15 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Una hora a la semana, a la misma hora cada semana</dd><dt>Costo</dt><dd>Gratis con un programa de hojas de cálculo que ya tenga</dd><dt>Nivel</dt><dd>En curso</dd><dt>Objetivos</dt><dd>Conozca sus números</dd><dt>Dónde se aplica</dt><dd>En cualquier lugar; el ejemplo usa las reglas de Estados Unidos</dd><dt>Cifras externas verificadas por última vez</dt><dd>6 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>La rutina semanal se aplica en cualquier lugar. La lista de categorías, las líneas de contratistas y nómina, y los periodos de conservación de registros se describen para Estados Unidos según las reglas fiscales federales; su contador debe confirmar las categorías para su declaración, y las reglas estatales pueden añadir requisitos.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a></li><li><a href="#worked-example">Ejemplo resuelto</a></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a></li><li><a href="#check-your-work">Verifique su trabajo</a></li><li><a href="#template">Plantilla</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a></li><li><a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a></li><li><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/separate-business-and-personal-money.html">Separe el dinero del negocio del dinero personal</a></li><li><a href="../../academy/guides/invoices-that-get-paid.html">Facturas que se pagan y recordatorios que se detienen a tiempo</a></li><li><a href="../../academy/guides/card-payments.html">Acepte pagos con tarjeta</a></li><li><a href="../../academy/guides/twelve-week-cash-flow.html">Una hoja de flujo de efectivo para las próximas doce semanas</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#weekly-books">Contabilidad semanal</a> <small>v1.1</small></li></ul></section>
+<section class="panel" aria-labelledby="bp-h"><h2 id="bp-h">Parte de un Plano</h2><p><small>Un Plano une varias guías en un sistema de trabajo.</small></p><ul><li><a href="../../blueprints/financial-system.html">Un sistema financiero para un negocio pequeño</a> <small>BP03</small></li></ul></section>
+
+<section class="panel same" aria-label="La misma idea en otros lugares"><h2>La misma idea en otros lugares</h2><p><small>Otros lugares que enseñan, aplican o investigan una idea con la que también trabaja esta página. Cada entrada nombra las ideas que comparte con esta página.</small></p><h3>Guías</h3><ul><li><a href="../../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de todos sus clientes</a> <small>Shares: Registro</small></li></ul><h3>Planos</h3><ul><li><a href="../../blueprints/appointments-and-communication.html">Un sistema de citas y comunicación para un negocio pequeño</a> <small>Shares: Registro</small></li><li><a href="../../blueprints/customer-management.html">Un sistema de administración de clientes para un negocio pequeño</a> <small>Shares: Registro</small></li></ul><h3>Biblioteca de recursos</h3><ul><li><a href="../../library/index.html#contact-list">Lista de contactos de clientes y lista Do not contact</a> <small>Shares: Registro</small></li></ul></section>
+<section class="panel"><h2>En estas rutas</h2><ul><li><a href="../../academy/paths/get-paid-on-time.html">Cobrar a tiempo</a> (paso 5 de 5, paso final)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Borrador. Revisión previa profesional simulada por IA el 4 de diciembre de 2026, que no es una revisión profesional ni humana. Aritmética del ejemplo verificada de nuevo con un script el 6 de diciembre de 2026. Aún no la ha seguido una persona; un contador no ha confirmado la lista de categorías. Revisión r3, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había cambiado después de r2 sin una nueva revisión: el 11 de diciembre de 2026 se añadieron un punto titulado "Cuando el método no encaja" y una segunda versión del ejemplo con una suposición cambiada. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r3 incluida. Revisión r4, 12 de diciembre de 2026, por un agente de IA tras una revisión de IA del texto añadido el 11 de diciembre de 2026 (una revisión de IA, no de una persona): el punto titulado "Cuando el método no encaja" dice que el dinero en camino se anota en una lista, y lo vincula con el paso 6. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r4 incluida.</dd><dt>Revisión de IBR</dt><dd>r4, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>MM4</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r4, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+SHARED RULES (the same words in the contact list, the inquiry form sheet and the monthly email)
+KEY     One contact detail, written one way: a phone as ten digits (5555550100), an email in lower case
+        (dana@example.com). A key is text: format the key cells as plain text before you type or paste one. A key
+        names a detail, not a person: a household can share a phone, and one person can have two details. A detail
+        that is not plain (an extension, two addresses in one box, a number from another country, handwriting you
+        cannot read) has no key. It is "check by hand". The sheets find a Do not contact line however it was typed
+        (spaces, dashes, capitals, +1), and the line check on that tab flags a line that is not in key form, so you
+        can retype it. Paste a key as a value (Paste special, values only), so that no formula or formatting comes
+        with it.
+HOLD    When anything is missing, unclear or in conflict, you start no contact. That covers no answer, "unknown",
+        a yes with no usable address, two records that disagree, and any match on a Do not contact line for the
+        channel you are about to use. A detail with no
+        key holds the channel it belongs to: an email with no key holds email, a phone with no key holds calls and
+        texts to that number, and neither holds the other. A hold is not a finding about the law, and it deletes
+        nothing.
+STOP    Do not contact has one line for each key: key, channel (text, email, call or all), date, the person's exact
+        words, name. A key match takes the row out of the send, or holds it. A name match holds the row until
+        you have checked by hand whether it is the same person; it never removes a row on its own. Nothing
+        deletes a line, and a line holds the key it names, for the channel it names. A line for another channel
+        than the one you are about to use does not remove the row by itself, and is never skipped: read it. If its
+        words go further than its channel, or you cannot tell, hold. Whether a person who stopped one channel may
+        still be reached on another is a question for an attorney. Only the person can ask to
+        be contacted again, in their own words: write the words and the date in Asked again. Then you decide
+        by hand what resumes, and write it in Resumed for, with the date in Decided on: reply (answer what they
+        sent, on the channel they chose, and nothing more), marketing email (the monthly email too) or all
+        (everything the line stopped). A reply lifts nothing else. A fourth value, follow-ups, lifts follow-ups on open
+        quotes and nothing else. The line stays, and a new stop from the same
+        person is a new line. A new yes from a person on the list is that
+        person asking again: record it on their line and decide; never add a stop line for it. IBR's advice,
+        stricter than the federal email rule as IBR reads it: a new inquiry, a new job, a ticked box or the passing
+        of time does not reverse a line by itself, and if you are unsure whether you may answer someone on the list
+        who contacts you first, you do not, until an attorney has said.
+YES     A yes is a record, not a guess. Marketing email is yes only when the person said yes to that purpose, on
+        that channel, and gave the address. The row holds the date, how they said it and the address. A phone
+        number, an old job and silence are not a yes.
+BLANK   A blank cell proves nothing: its formula may be missing, or the list may not have been searched. Look
+        before you rely on one.
+BEFORE ANY SEND OR REPLY
+        1 The detail you will use has a key.  2 The key is not on a Do not contact line for the channel you are
+        about to use, and you have read any line it is on for another channel.  3 The name is not on Do not
+        contact, or you checked by hand that it is another person.  4 The row records the yes for what you are
+        about to send: marketing email for a marketing email, the channel they chose for a reply to their inquiry.
+        Any no, and any "not sure", is a hold.
+
+CUSTOMERS TAB (one row for each customer, not for each job; columns left to right)
+A  First name
+B  Last initial (the full last name only if you need it)
+C  Phone (only if they gave it)
+D  Email (only if they gave it)
+E  Phone key (text, ten digits; blank if there is no phone or it has no key)
+F  Email key (text, lower case; blank if there is no email)
+G  Area (town or neighborhood; the full address only if you need it for the work)
+H  Last job
+I  Date of last job
+J  Service messages by (drop-down: text / email / call / none)
+K  Marketing email (drop-down: yes / no / unknown; unknown counts as no)
+L  Consent noted (date, how they said it, which address)
+M  On Do not contact? (formula for the email send; see below)
+N  Notes (only what helps you serve them)
+
+M2  =IF(COUNTA('Do not contact'!$A$2001:$H$20000)>0,"LIST PAST ROW 2000 - not read",IF(SUMPRODUCT(ISNUMBER(FIND("|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|","|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|1"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(F2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|1"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(F2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))<>"")*((TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&"",UNICHAR(160),""))="")*1000+(TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&"",UNICHAR(160),""))<>"")*(1-((LOWER(TRIM('Do not contact'!$G$2:$G$2000&""))="marketing email")+(LOWER(TRIM('Do not contact'!$G$2:$G$2000&""))="all"))*(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$H$2:$H$2000&"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))<LEN('Do not contact'!$H$2:$H$2000&""))))*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&""))<>"text")*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&""))<>"call"))>=1000,"STOP - check line",IF(SUMPRODUCT(ISNUMBER(FIND("|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|","|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|1"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(F2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|1"&LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(F2&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))<>"")*((TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&"",UNICHAR(160),""))="")*1000+(TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&"",UNICHAR(160),""))<>"")*(1-((LOWER(TRIM('Do not contact'!$G$2:$G$2000&""))="marketing email")+(LOWER(TRIM('Do not contact'!$G$2:$G$2000&""))="all"))*(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$H$2:$H$2000&"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))<LEN('Do not contact'!$H$2:$H$2000&""))))*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&""))<>"text")*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&""))<>"call"))>0,"ASKED AGAIN - decide",IF(AND(D2<>"",NOT(AND(F2&""<>"",LEN(F2)<=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(F2)&REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,EXACT(F2&"",LOWER(F2&"")),LEN(F2)-LEN(SUBSTITUTE(F2,"@",""))=1,LEFT(F2,1)<>"@",ISNUMBER(SEARCH(".",MID(F2,SEARCH("@",F2)+2,200))),RIGHT(F2,1)<>"."))),"KEY MISSING",IF(AND(C2<>"",NOT(IFERROR(AND(LEN(E2&"")=10,TEXT(VALUE(E2&""),"0000000000")=E2&""),FALSE))),"PHONE KEY MISSING","")))))
+Copy M2 down the column. It reads the two keys against column A of the Do not contact tab however each line was typed,
+and shows one of: STOP - check line (a line for email or all holds that key); ASKED AGAIN - decide (the person asked to
+be contacted again, and no dated decision yet resumes marketing email or all for them: a decision to reply does not, and neither does one for follow-ups);
+KEY MISSING (the email has no plain key); PHONE KEY MISSING (the phone has no ten-digit key: that holds calls and texts
+to that number, not the email); or nothing. This is the email send, so a line whose Channel is text or call is not read here: a
+person who stopped texts or calls only stays on the send if they said yes to it. A line whose Channel is blank or misspelled is
+read as holding the email, and its Line check says so. A key that is on the list wins over a key that is missing. If a cell in columns A to H of the Do not contact tab sits in rows 2001 to 20000, where no formula reads, every row instead shows LIST PAST ROW 2000 and holds until you move or end lines. It shows nothing for a name match, and nothing for a person whose key you never typed and who has no detail: the send list
+below covers both. A Decided on counts as a date only if it holds a digit, such as Jan 5 or 1/5; initials alone, or a word such as pending, are not a date and lift nothing, and the Line check says so. A note with a digit in it counts as a date, so write only the date and your initials.
+No-break space: a copy from a web page or a message can bring one, and the formulas read it as UNICHAR(160). A cell in Asked again
+that holds only one is read as empty: it is not the person's words. UNICHAR is in
+Google Sheets and in Excel 2013 or later (older Excel shows #NAME? in every cell, which holds every row). These formulas
+were run only in LibreOffice, not in Google Sheets or Excel.
+Do not insert a row above row 1 of a tab that holds these formulas. They read a key one character at a time with
+ROW($1:$100), written for rows 1 to 100, so a row inserted above row 1 moves that range. IBR did not test what then
+happens; type headings in row 1 and leave it there.
+
+DO NOT CONTACT TAB (never delete a line; Key stays in column A, where the formula reads it)
+A  Key (text: a phone as ten digits, or an email in lower case)
+B  Channel (text / email / call / all; a line for text or call does not hold the monthly email, a line for email or all does)
+C  Date
+D  Exact words
+E  Name
+F  Asked again (their own words and the date they said them; blank unless they asked)
+G  Resumed for (reply / marketing email / all / follow-ups; blank unless you decided by hand what resumes)
+H  Decided on (the date you decided, and your initials, never a note; a decision with no date lifts nothing)
+I  Line check (formula, row 2 below; copy it down to row 2000; blank means the line is in order)
+
+Do not contact I2  =IF(A2&""="","",IF(OR(IFERROR(AND(OR(LEN(A2&"")=10,AND(LEN(A2&"")=11,LEFT(A2&"",1)="1")),TEXT(VALUE(A2&""),"0000000000")=A2&""),FALSE),AND(A2&""<>"",LEN(A2)<=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(A2)&REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,EXACT(A2&"",LOWER(A2&"")),LEN(A2)-LEN(SUBSTITUTE(A2,"@",""))=1,LEFT(A2,1)<>"@",ISNUMBER(SEARCH(".",MID(A2,SEARCH("@",A2)+2,200))),RIGHT(A2,1)<>".")),IF(AND(LOWER(TRIM(B2&""))<>"text",LOWER(TRIM(B2&""))<>"email",LOWER(TRIM(B2&""))<>"call",LOWER(TRIM(B2&""))<>"all"),"CHANNEL: TEXT, EMAIL, CALL OR ALL",IF(AND(TRIM(G2&"")<>"",OR(TRIM(SUBSTITUTE(F2&"",UNICHAR(160),""))="",LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(H2&"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))=LEN(H2&""))),"RESUME NEEDS THEIR WORDS AND A DATE",IF(AND(TRIM(G2&"")<>"",LOWER(TRIM(G2&""))<>"reply",LOWER(TRIM(G2&""))<>"marketing email",LOWER(TRIM(G2&""))<>"follow-ups",LOWER(TRIM(G2&""))<>"all"),"RESUMED FOR: REPLY, MARKETING EMAIL, FOLLOW-UPS OR ALL",""))),"NOT A KEY - retype"))
+
+SEND LIST (build it again each time, in this order)
+1  Check that the Line check column on Do not contact is blank for every line; retype any line it flags. Then filter
+   Marketing email to yes.                             2  Drop rows with no email, or an email key that is not plain.
+3  Drop every row whose On Do not contact? is not blank, except PHONE KEY MISSING (it holds that phone, not the email).
+4  Read every line on Do not contact whose Channel is text or call (the formula does not show them) against the rows left, by key and
+   by name, and search its Name column for each name left. A match holds the row, on a key or on a name: check by hand whether it is the same
+   person. If it is not, write why in Notes and keep the row. If it is, read each line of theirs. If every line of theirs is
+   for text or call, those lines do not hold the monthly email: keep the row if its Marketing email says yes, and write in Notes that you
+   read the line (if their words go further than texts or calls, add a line for their email key with channel email, and drop the row). If
+   the row's yes is theirs, in their own words and dated after the line, write those words and the date in Asked again on each of
+   their lines for email or all, decide, and keep the row only for the address they gave. If it is none of these, add a line for
+   any detail of theirs that is not listed, and drop the row.
+5  Drop repeats of the same email key.                 6  Count what is left. Write the count in your send record.
+A count that matches is a check, not proof. If anything does not match, stop and look before sending.
+
+RECORDING A STOP (the same day, on both tabs)
+"Stop the emails": Marketing email becomes no; add a line with channel email for the email key.
+"Stop contacting me": add a line with channel all for every key you have for them (a phone and an email are two lines).
+"Stop texting me": a line with channel text for their phone key. "Stop calling me": a line with channel call for it.
+Write their exact words. Never delete a line. A person who asks to hear from you again: their words and the date go in
+Asked again on each of their lines for email or all; you decide by hand what resumes: write reply, marketing email, follow-ups or all in Resumed for and the date in Decided on, on each of those lines.
+Only marketing email or all, with a date, lets the monthly email go again; follow-ups does not.
+
+LIST RULES
+- Only the owner opens it. Two-step sign-in on. Not a shared family computer, not a helper's personal account.
+- Keep only what you use. No birthdays, family details or payment card numbers.
+- Do not attach it to an email, share it or sell it.
+- IBR house rule, stricter than the law: nothing that identifies a customer goes into an AI assistant.
+- Combine two rows only when the key and the person both match. Never on a name alone.
+- Tidy every three months (Next tidy: ________). Remove details you no longer need. Keep every Do not contact line.
+
+IF THE LIST LEAKS
+Change the password and turn on two-step sign-in. Write down what happened and when. Ask an attorney whom you must tell:
+state breach-notice rules differ.
+
+ONE STOP LIST (if the inquiry form's answers are in another spreadsheet)
+This tab is the master. Paste each new line into the other Do not contact tab the same day, as a value. Before every send and every
+day's replies, count the lines on each (=COUNTA(A2:A2000)): if the numbers differ, stop until you find the line.   Counted on: ______
+
+QUESTIONS FOR AN ATTORNEY OR PRIVACY PROFESSIONAL
+1  Which of my state's privacy and breach-notice laws apply to a list this size?
+2  Is my wording for asking permission enough, and how long must I keep the record of it?
+3  May I answer a person on Do not contact who writes to me first? Ask apart: (a) by email, to answer what they sent;
+   (b) by phone or text, when their line says all; (c) does their new yes, or their form, count as a later yes, and to what?
+4  How long may I keep a customer's details after the last job?
+5  A person stopped texts only and said yes to my monthly email: may they still get it, and may I still call them? A person stopped
+   calls only: may I still text or email them? And may my answer to an inquiry
+   from a person who stopped email also be the monthly email's yes? (This list says no, as IBR's advice.)

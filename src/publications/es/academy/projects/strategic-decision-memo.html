@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Applied project 13: Escriba la decisión antes de saber cómo termina · Impact Business Research</title>
+<meta name="description" content="Strategic decision memo. Suggested after BB9 and project 12. Nothing is locked.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+.rubric{display:grid;gap:1rem}.rubric-criterion{margin:0;padding:.75rem 1rem;border:2px solid var(--ink);border-radius:.5rem}.rubric-criterion legend{padding:0 .35rem;font-weight:800}.rubric-levels{display:grid;gap:.6rem;padding:0!important;list-style:none!important}.rubric-levels li{display:grid;grid-template-columns:1.5rem 1fr;gap:.15rem .5rem;margin:0!important}.rubric-levels input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}.rubric-levels label{cursor:pointer}.rubric-feedback{grid-column:2;color:var(--ink-soft);font-size:.92rem}.rubric-self{font-size:.9rem;color:var(--ink-soft)}.worksheet input{width:100%;min-width:8rem;min-height:2.5rem;padding:.3rem .5rem;border:2px solid var(--ink);border-radius:.4rem;font:inherit}@media print{.worksheet input{border-width:0 0 1px;border-radius:0}}
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/projects/strategic-decision-memo.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/projects.html">Proyectos</a> <span aria-hidden="true">›</span> <span aria-current="page">Proyecto aplicado 13</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Proyecto</span><span class="tag state">Un borrador, no revisado por ninguna persona</span><span class="tag state">Edición preliminar, todavía en revisión</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Escriba la decisión antes de saber cómo termina</h1>
+    <p class="phead-sum">Memorando de decisión estratégica. Se sugiere después de BB9 y del proyecto 12. Nada está bloqueado.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<p>Un proyecto aplica lo que enseñan las lecciones a un negocio: el suyo, uno en el que usted trabaja, uno que planea o el negocio inventado que describe cada proyecto. Usted trabaja en papel o en su propio archivo. Esta página no guarda nada de lo que usted escriba, y su trabajo nunca se cuenta como evidencia de comprensión: usted mismo lo lee con la rúbrica.</p>
+<h2 id="objectives">Objetivos</h2>
+<p>Use la lección sobre decisiones para escribir un memorando que otra persona pueda cuestionar y del que usted pueda aprender después.</p>
+<ul><li>Separar el resultado que quiere, la línea que mantendrá y la decisión que toca ahora, y decir a qué renuncia la decisión.</li><li>Explicar qué desplazaría una excepción y qué cambiaría en su oferta.</li><li>Registrar la evidencia, la incertidumbre, el mensaje y la prueba de reversión en una decisión con fecha.</li><li>Juzgar por separado el razonamiento original y lo que ocurrió después.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<p>Unas 2 horas en dos sesiones. Vuelva al memorando en su fecha de revisión.</p>
+<p>Lea <a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a>. Elija una solicitud que realmente podría rechazar. Traiga un calendario, un registro de costos o de capacidad y un trabajo anterior si tiene relación con la decisión. Mantenga visible el primer borrador cuando lo revise.</p>
+<h2 id="the-business-you-work-on">El negocio en el que trabaja</h2>
+<p>Use su negocio o uno en el que trabaje con permiso. Deje fuera los detalles que identifiquen a alguien. Para un negocio planeado, marque cada línea propuesta como plan. Si no tiene un negocio que usar, use este.</p>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>El negocio, su dueña y todo lo que se dice de él son inventados.</p>
+<p>Wren hace guirnaldas, ramos y centros de mesa de globos para cumpleaños, baby showers y pequeños eventos de oficina.</p>
+<p>Cada pieza se hace la mañana del día en que se recoge o se entrega, porque un globo inflado con helio se arruga en uno o dos días.</p>
+<p>Los sábados suele tener más pedidos de los que ella y Ansel pueden hacer, y rechaza algunos; entre semana suele no tener ninguno.</p>
+<p>En un ejemplo inventado, cotizó $85 por cada una de las últimas tres guirnaldas de ese tipo.</p>
+<p>El mes pasado dos clientes quedaron descontentos: una guirnalda tenía mal escrito el nombre de un niño y una entrega llegó cuando la fiesta ya había empezado.</p>
+<p>Wren quiere hacer a tiempo cada entrega prometida de los sábados durante las próximas cuatro semanas y llenar al menos dos espacios de recogida entre semana que hoy están sin usar.</p>
+<p>Una tienda de artículos para fiestas le pide que reserve una guirnalda cada sábado por la mañana para recogerla, durante cuatro semanas, a su precio habitual, sin pago por un espacio que no se use.</p>
+<p>En cada una de esas mañanas ella tiene tiempo para una sola guirnalda más después de sus compromisos existentes.</p>
+<p>Su libreta muestra un espacio de recogida libre en cada uno de los próximos cuatro miércoles.</p>
+<p>La tienda no ha dicho si aceptaría un miércoles ni cuántas guirnaldas recogería en realidad.</p></div>
+<p>Para el negocio inventado, compare reservar la guirnalda del sábado, rechazar y una contraoferta limitada, como los espacios de los miércoles. El recuadro no da el costo de perder a un cliente, ni un conteo de pedidos futuros, ni dice si un espacio que la tienda deje sin usar es una guirnalda hecha y desperdiciada o una mañana que queda libre. Cuando una fila de la rúbrica pida un dato así, nombre la pregunta y a quién se la haría, o el registro que lo daría; eso cumple esa parte de la fila. Muestre la capacidad del sábado que está en juego sin inventar una pérdida, y marque como estimada toda cifra que estime usted mismo o misma. Para la revisión del paso 5, imagine una mala semana y márquela claramente como un ensayo.</p>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Ponga la decisión arriba.</strong> Ponga fecha al memorando, nombre a la persona que decide y fije un plazo para la respuesta. Dé un resultado con una medida y una fecha, y luego una estrategia que descarte algo. Nombre la decisión vigente en una oración.</li></ol>
+<ol><li><strong>Muestre el mejor argumento en su contra.</strong> Incluya aceptar, rechazar y una alternativa limitada. Para cada una, nombre una ganancia y lo que usaría o desplazaría. Identifique la mejor alternativa a la que renuncia. Explique en qué convertiría la oferta hacer una excepción repetidamente.</li></ol>
+<ol><li><strong>Divida la evidencia.</strong> Etiquete cada registro como Hallado y dé su fuente. Etiquete los supuestos como Supuesto. Nombre el dato faltante con más probabilidad de cambiar la decisión, cómo conseguirlo y qué sigue sin poder decirle el registro.</li></ol>
+<ol><li><strong>Escriba la línea de la decisión.</strong> Indique la decisión y la razón, quién oiría qué y cuándo, y la expectativa que verificará. Fije la fecha de revisión y una razón observable para revertir antes de leer el resultado. Trabaje en papel; nada en este proyecto le pide enviar el mensaje.</li></ol>
+<ol><li><strong>Agregue una revisión con fecha debajo del original.</strong> Use registros posteriores si los tiene. Si no, escriba una decepción claramente imaginada. Rastree qué la causó, ponga a prueba la regla de reversión y pregunte si la mejor opción rechazada la habría evitado. Conserve, cambie o reabra la decisión con una razón. Conserve lo que sabía en ese momento.</li></ol>
+<h2 id="what-you-produce">Lo que usted produce</h2>
+<ul><li>Una página con una recomendación con fecha, una comparación de tres opciones, evidencia y una línea de acción.</li><li>Una nota de revisión aparte que deje intacta la página original.</li></ul>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<p>Esta es una manera de poner en una sola página la decisión de Rosa de la lección sobre decisiones, escrita como ella la podría escribir, con la revisión escrita más tarde debajo del original.</p>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>El negocio, su dueña y todas las cifras son inventados.</p>
+<p><strong>Memorando de decisión, abril. Decide: Rosa. Respuesta debida a la administradora de la propiedad: hoy.</strong></p>
+<ul><li><strong>Objetivo.</strong> Cubrir todos los costos y pagarme $900 cada dos semanas hasta junio.</li><li><strong>Estrategia.</strong> Limpiezas de mudanza a precio fijo en tres vecindarios; sin limpieza semanal.</li><li><strong>La decisión que toca ahora.</strong> Si aceptar o no la oferta de una administradora de propiedades de limpiezas semanales, tres por semana a $90 cada una.</li><li><strong>Opciones.</strong> Aceptar: dinero regular cada semana si las tres se concretan, con poco que quede después de los costos, y llena parte de cada semana antes de que lleguen otras solicitudes. Rechazar: conserva esas horas para mudanzas y renuncia a una clienta regular. Una prueba de tres meses: limita el compromiso, pero igual llena parte de cada semana durante tres meses. Aceptar la excepción una y otra vez haría de la limpieza semanal parte de lo que ofrezco.</li><li><strong>La mejor opción a la que renuncio.</strong> La prueba.</li><li><strong>Hallado.</strong> Mi cálculo de precio: $90 apenas cubre los costos y gastos generales de una limpieza semanal. La oferta misma: tres limpiezas cada semana, reservadas antes de saber qué más traerá esa semana.</li><li><strong>Supuesto.</strong> Las personas que llaman para mudanzas seguirán llegando, así que rechazar no me cuesta nada de lo que tengo ahora.</li><li><strong>El dato faltante.</strong> Con qué frecuencia una semana que ya tuviera tres limpiezas semanales no habría tenido espacio para una mudanza. Desde hoy anotaré cada semana cuántas horas me quedaron sin reservar. Mi calendario muestra las horas que tomarían las limpiezas, pero no puede decirme a cuáles futuros clientes habría tenido que rechazar.</li><li><strong>Decisión.</strong> Rechazar, para mantener mis semanas abiertas para mudanzas.</li><li><strong>Quién oye qué, y cuándo.</strong> La administradora de la propiedad, de mí, hoy: la limpieza semanal queda fuera de lo que ofrezco.</li><li><strong>Lo que espero.</strong> No perder ningún trabajo que tengo ahora.</li><li><strong>Cuándo vuelvo a mirar.</strong> A fines de mayo; hasta entonces leo mi registro de efectivo cada semana.</li><li><strong>Qué me haría revertirla.</strong> Semanas por debajo de mi piso de efectivo porque el trabajo escaseó.</li></ul>
+<p><strong>Revisión, fines de mayo, escrita debajo de la página de abril, que se queda como estaba.</strong></p>
+<ul><li><strong>Hallado.</strong> Mis registros de abril y mayo: mi efectivo bajó del piso en algunas semanas. La causa fue una cuenta que yo sabía que vendría y el momento de pagos atrasados. No se canceló ninguna limpieza y el trabajo no escaseó.</li><li><strong>La línea de reversión.</strong> No se cruzó: las semanas bajas no vinieron de que el trabajo escaseara.</li><li><strong>Otra explicación, puesta a prueba.</strong> ¿La prueba habría evitado las semanas bajas? Su dinero regular podría haberlas suavizado, pero no habría cambiado cuándo vencía la cuenta ni cuándo pagaban los clientes atrasados.</li><li><strong>Próxima decisión.</strong> Mantener la decisión. Todavía necesito verificar, con mis notas de horas sin reservar, si las limpiezas semanales habrían desplazado mudanzas que valían más de lo que ganó el trabajo regular.</li></ul></div>
+<p>Lo que hace razonable esta respuesta, y dónde llega a "Demostrado" en cada uno de los cuatro criterios de la rúbrica: el objetivo tiene una medida y una fecha, la estrategia dice qué descarta, la decisión que toca ahora está aparte de ambos, y el memorando dice en qué convertiría la oferta aceptar la excepción una y otra vez (criterio 1); tres opciones muestran cada una una ganancia y lo que usan o a lo que renuncian, la prueba se nombra como la mejor opción a la que se renuncia, y las horas de cada semana son el uso que compite (criterio 2); el memorando tiene fecha, separa lo hallado, con su fuente, de lo supuesto, nombra el dato faltante y cómo conseguirlo, y da quién decide, quién oye qué y cuándo, el plazo, la expectativa y la línea de reversión (criterio 3); la revisión tiene fecha, está escrita debajo del original sin cambiarlo, pone a prueba la línea de reversión y la prueba como otra explicación frente al resultado, y termina en una próxima decisión razonada (criterio 4). Amplía el propio ejemplo de la lección BB9, que tiene dos opciones, aceptar o rechazar; la prueba como tercera opción y la mejor a la que se renuncia, la nota de horas sin reservar y la revisión de fines de mayo son nuevas.</p>
+<h2 id="how-this-is-checked">Cómo se verifica esto</h2>
+<p>Compare su trabajo con las filas de abajo. Se pueden defender varias respuestas. Su juicio es autoinformado y nunca se cuenta como prueba de comprensión.</p>
+<h2 id="rubric" tabindex="-1">Rúbrica</h2><div class="rubric" id="rubric-strategic-decision-memo"><p class="rubric-reading">Lea cada criterio por separado y busque la fila que corresponda a su trabajo. Si su trabajo hace más de lo que describe la fila "En parte" pero no todo lo que nombra la fila "Demostrado", está en "En parte" para ese criterio. Si su trabajo no encaja en ninguna fila, o encaja en partes de dos, tome la más baja. Nada se suma.</p><fieldset class="rubric-criterion"><legend>1. Dirección</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-strategic-decision-memo-1-1-direcci-n" id="rubric-strategic-decision-memo-1-1-direcci-n-not-yet" value="Not yet"><label for="rubric-strategic-decision-memo-1-1-direcci-n-not-yet"><b>Todavía no.</b> El memorando nombra una solicitud sin un propósito del negocio.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para Todavía no: </span>Escriba un resultado que tenga una medida y una fecha.</p></li><li><input type="radio" name="rubric-strategic-decision-memo-1-1-direcci-n" id="rubric-strategic-decision-memo-1-1-direcci-n-in-part" value="In part"><label for="rubric-strategic-decision-memo-1-1-direcci-n-in-part"><b>En parte.</b> Aparecen un propósito y una respuesta sin un límite.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para En parte: </span>Nombre una solicitud recurrente que la estrategia rechazaría.</p></li><li><input type="radio" name="rubric-strategic-decision-memo-1-1-direcci-n" id="rubric-strategic-decision-memo-1-1-direcci-n-shown" value="Shown"><label for="rubric-strategic-decision-memo-1-1-direcci-n-shown"><b>Demostrado.</b> Un objetivo con fecha, un límite y una decisión vigente son distintos, incluido lo que cambia una excepción repetida.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para Demostrado: </span>Compruebe si una segunda oferta cruza el mismo límite.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>2. Alternativas</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-strategic-decision-memo-2-2-alternativas" id="rubric-strategic-decision-memo-2-2-alternativas-not-yet" value="Not yet"><label for="rubric-strategic-decision-memo-2-2-alternativas-not-yet"><b>Todavía no.</b> En la página de decisión solo aparece la respuesta propuesta.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para Todavía no: </span>Escriba la razón más fuerte para tomar el otro lado.</p></li><li><input type="radio" name="rubric-strategic-decision-memo-2-2-alternativas" id="rubric-strategic-decision-memo-2-2-alternativas-in-part" value="In part"><label for="rubric-strategic-decision-memo-2-2-alternativas-in-part"><b>En parte.</b> Las opciones están enumeradas pero faltan sus usos que compiten.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para En parte: </span>Encuentre las horas, el efectivo o la atención que consume cada opción.</p></li><li><input type="radio" name="rubric-strategic-decision-memo-2-2-alternativas" id="rubric-strategic-decision-memo-2-2-alternativas-shown" value="Shown"><label for="rubric-strategic-decision-memo-2-2-alternativas-shown"><b>Demostrado.</b> Tres opciones muestran ganancias y sacrificios, con una mejor alternativa rechazada y un uso competidor específico.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para Demostrado: </span>Compruebe qué parte de un sacrificio se podría recuperar.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>3. Registro de la decisión</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n" id="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n-not-yet" value="Not yet"><label for="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n-not-yet"><b>Todavía no.</b> La decisión no tiene ninguna fuente que otra persona lectora pueda inspeccionar.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para Todavía no: </span>Agregue un registro con fecha y explique qué muestra.</p></li><li><input type="radio" name="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n" id="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n-in-part" value="In part"><label for="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n-in-part"><b>En parte.</b> La evidencia respalda la decisión pero falta una incertidumbre o una condición de reversión.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para En parte: </span>Identifique la nueva observación que le haría reconsiderar.</p></li><li><input type="radio" name="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n" id="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n-shown" value="Shown"><label for="rubric-strategic-decision-memo-3-3-registro-de-la-decisi-n-shown"><b>Demostrado.</b> La decisión con fecha separa fuentes y creencias, identifica un dato faltante y cómo indagarlo, y da una persona responsable, un mensaje, un plazo, una expectativa y una prueba de reversión.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para Demostrado: </span>Pida a alguien que defienda la opción que usted rechazó.</p></li></ul></fieldset><fieldset class="rubric-criterion"><legend>4. Revisión</legend><ul class="rubric-levels"><li><input type="radio" name="rubric-strategic-decision-memo-4-4-revisi-n" id="rubric-strategic-decision-memo-4-4-revisi-n-not-yet" value="Not yet"><label for="rubric-strategic-decision-memo-4-4-revisi-n-not-yet"><b>Todavía no.</b> El resultado se trata como prueba del razonamiento original.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para Todavía no: </span>Tape el resultado y vuelva a leer lo que se podía saber entonces.</p></li><li><input type="radio" name="rubric-strategic-decision-memo-4-4-revisi-n" id="rubric-strategic-decision-memo-4-4-revisi-n-in-part" value="In part"><label for="rubric-strategic-decision-memo-4-4-revisi-n-in-part"><b>En parte.</b> Se explica el resultado pero la opción rechazada no se examina.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para En parte: </span>Pregunte si esa opción habría podido evitar lo ocurrido.</p></li><li><input type="radio" name="rubric-strategic-decision-memo-4-4-revisi-n" id="rubric-strategic-decision-memo-4-4-revisi-n-shown" value="Shown"><label for="rubric-strategic-decision-memo-4-4-revisi-n-shown"><b>Demostrado.</b> Una revisión aparte, con fecha o ensayada, pone a prueba el desencadenante y una explicación alternativa frente al resultado, y luego da una próxima decisión razonada.</label><p class="rubric-feedback"><span class="vh">Retroalimentación para Demostrado: </span>Conserve ambas versiones para compararlas en la próxima revisión.</p></li></ul></fieldset><p class="rubric-self">Elegir un nivel es solo para usted: esta página no lo guarda, no lo envía ni lo cuenta, y desaparece cuando usted sale de la página.</p></div>
+<h2 id="resources">Recursos</h2>
+<ul><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a> separa una decisión de su resultado final.</li><li><a href="../../academy/lessons/selling-and-delivering.html">Vender y entregar</a> ayuda a verificar lo que prometería la excepción propuesta.</li><li><a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas: qué pide, qué recompensa y qué verifica</a> es adonde la lección sobre decisiones lo envía para saber a quién toca una decisión y quién se lo dice.</li><li><a href="../../academy/guides/read-your-numbers.html">Lea sus números: una página al mes</a> y su <a href="../../library/index.html#monthly-page">Una página al mes</a> dan el registro mensual que lee una fecha de revisión.</li><li><a href="../../academy/guides/twelve-week-cash-flow.html">Una hoja de flujo de efectivo para las próximas doce semanas</a> y su <a href="../../library/index.html#twelve-week-cash-flow">Hoja de flujo de efectivo de doce semanas</a> ponen a prueba el efecto de una decisión en el efectivo, y un piso, antes de tomarla.</li></ul>
+<h2 id="what-this-site-keeps">Lo que guarda este sitio</h2>
+<p>Este sitio no guarda nada de lo que usted escriba para este proyecto y no envía nada a ninguna parte. No hay formulario para guardar. Trabaje en papel o en su propio archivo. No necesita subir nada. Si una versión posterior ofrece una marca de terminado, quedará solo en este navegador y no dirá nada sobre su negocio.</p>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Qué es</dt><dd>Proyecto aplicado, sobre un negocio</dd><dt>Tiempo</dt><dd>Unas 2 horas en dos sesiones. Vuelva al memorando en su fecha de revisión.</dd><dt>Dónde se aplica</dt><dd>Universal</dd><dt>Registros</dt><dd>Nada: esta página no guarda nada de lo que usted escriba</dd><dt>Estado</dt><dd>Un borrador; ninguna persona lo ha revisado</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#objectives">Objetivos</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#the-business-you-work-on">El negocio en el que trabaja</a></li><li><a href="#steps">Pasos</a></li><li><a href="#what-you-produce">Lo que usted produce</a></li><li><a href="#worked-example">Ejemplo resuelto</a></li><li><a href="#how-this-is-checked">Cómo se verifica esto</a></li><li><a href="#rubric">Rúbrica</a></li><li><a href="#resources">Recursos</a></li><li><a href="#what-this-site-keeps">Lo que guarda este sitio</a></li></ol></nav>
+<section class="panel"><h2>Lecciones en las que se apoya</h2><ul><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a></li></ul></section>
+<section class="panel"><h2>Una lección a la que también puede seguir</h2><ul><li><a href="../../academy/lessons/strategy-as-choice.html">Objetivos y estrategia como elección</a></li></ul></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión del proyecto r1. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+
+</body>
+</html>
