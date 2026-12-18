@@ -1,0 +1,35 @@
+ONE-WEEK LOG (one line each time you repeat a task; no customer names)
+Date | Task | Minutes | What started it
+
+TASKS, GROUPED
+Task | Times a week | Minutes a week | What starts it
+
+SCORING SHEET (one per task: 0 = no, 1 = partly, 2 = yes)
+Task:
+1. Frequent: does it take enough of my week to matter?               __
+2. Well defined: same steps each time, written down, works by hand?  __
+3. Easy to check: would I notice a mistake within a day, from a record?  __
+4. Low harm: if it went wrong once, could I fix it in minutes?       __
+Any 0 means not now. Which one, and what would fix it:
+Choosing rule hit? (money or card details; a decision about a person's health, safety,
+home access or credit; new words to customers that nobody reads first; contacting
+people who have not agreed or who asked to stop):  none / list
+Minutes a week now:
+Minutes a week of supervision (checking, fixing, keeping in step):
+Minutes a week saved (now minus supervision):
+Minutes to set up:
+Weeks to pay back (set-up minutes divided by minutes saved a week):
+Price of the tool, and any gain besides minutes:
+
+DECISION RECORD
+Decision:
+Objective it serves:
+Options considered (include "automate nothing" and "keep doing it by hand"):
+Evidence (the log, the scores, the numbers above):
+What I expect to happen:
+Date I will look again:
+What would make me reverse it:
+Who checks it, and how often:
+How I turn it off in one step (tested on: ______):
+What happens if it fails (it stops and tells me: ______):
+What it may read, and nothing more:

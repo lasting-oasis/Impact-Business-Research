@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Contrate a su primer ayudante · Impact Business Research</title>
+<meta name="description" content="Cuando ya decidió que la respuesta es contar con ayuda y cómo la probará, calcule cuánto cuesta realmente la prueba a la tarifa que elija, si el trabajo que trae cubre ese costo, qué debe estar listo antes del primer día y qué hechos deciden si la persona es empleada o contratista. Información general para Estados Unidos, no asesoría legal, tributaria ni de nómina.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/hire-your-first-helper.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-people">Personas y administración</a> <span aria-hidden="true">›</span> <span aria-current="page">Contrate a su primer ayudante</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Guía</span><span class="tag">Personas y administración</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Contrate a su primer ayudante</h1>
+    <p class="phead-sum">Cuando ya decidió que la respuesta es contar con ayuda y cómo la probará, calcule cuánto cuesta realmente la prueba a la tarifa que elija, si el trabajo que trae cubre ese costo, qué debe estar listo antes del primer día y qué hechos deciden si la persona es empleada o contratista. Información general para Estados Unidos, no asesoría legal, tributaria ni de nómina.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Tomar una decisión de probar a un ayudante, tomada como la toma la lección BB12, y convertirla en un plan que pueda verificar: el costo total de la prueba a la tarifa que elija, línea por línea; el número de trabajos que necesita para cubrir ese costo; si su razón para detener la prueba sigue teniendo sentido con ese costo; el efectivo que necesita antes del primer día de pago; los hechos que deciden si la persona es empleada o contratista, escritos para un profesional; y lo que debe estar listo antes del primer día y en los días posteriores.</p>
+<p>Esta guía no decide si debería contar con ayuda. Esa es la pregunta de la lección <a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas</a>. Tampoco enseña las horas trabajadas y las horas extra; eso lo hace <a href="../../academy/guides/schedule-staff.html">Programe al personal</a>. Es información general para Estados Unidos, no asesoría legal, tributaria ni de nómina, y ningún abogado ni profesional de nómina la ha leído todavía.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Un primer ayudante es el paso en que un negocio pequeño asume un costo que paga venga o no venga el trabajo. La lección <a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas</a> muestra por qué: la ayuda llega en turnos completos, el trabajo extra llega en pedazos, así que parte de un costo variable se vuelve fijo. La lección decide si probarlo, para qué trabajo y por cuánto tiempo, y a propósito no nombra ninguna tarifa de pago ni da una respuesta sobre empleado o contratista. Esas son las siguientes preguntas, y es donde están la mayor parte del dinero y de la ley.</p>
+<p>Hay dos errores comunes en este paso. Uno es comparar el salario con el trabajo, cuando un empleado cuesta más que el salario y el turno cuesta más que los trabajos que contiene. El otro es tratar "empleado o contratista" como una elección. Lo deciden los hechos de cómo se hace el trabajo, mediante más de una prueba, y equivocarse es caro de corregir.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Parta de una decisión, no de un anuncio.</strong> El registro de decisión de la lección BB12 dice para qué es la ayuda, cuántos turnos tiene la prueba y qué le haría revertirla. La lección <a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a> es de donde viene ese registro. Esta guía le añade dinero una vez elegida una tarifa.</li><li><strong>El costo es por turno; el valor es por trabajo.</strong> Usted paga cada hora de cada turno, incluidas las horas en que no llega ningún trabajo. Lo que trae el trabajo extra es su contribución: el precio de cada trabajo menos los costos que suben con cada trabajo, como los materiales (lección <a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a>). Compare el costo total de los turnos con la contribución de los trabajos que espera, y averigüe cuántos trabajos cubren el costo.</li><li><strong>Un empleado cuesta más que el salario.</strong> Además del salario, un empleador de EE. UU. paga su propia parte del Seguro Social y de Medicare, impuestos de desempleo y, donde se exige o se elige, un seguro de compensación laboral. Las tasas federales son las mismas en todas partes, aunque en unos pocos estados el crédito contra el impuesto federal de desempleo es menor; las tasas estatales difieren.</li><li><strong>Verifique la razón para detenerse frente al costo.</strong> Una línea de reversión escrita antes de elegir una tarifa ("menos de 5 trabajos en la prueba") puede mantener una prueba que pierde dinero con una tarifa y no con otra. Vuelva a mirarla una vez que conozca el costo.</li><li><strong>Empleado o contratista lo deciden los hechos, con varias pruebas.</strong> Para impuestos federales, el IRS examina tres clases de evidencia: control del comportamiento, control financiero y la relación entre las partes. Para el salario mínimo y las horas extra, el Departamento de Trabajo hace una pregunta distinta: si la persona trabajadora depende económicamente del negocio o tiene su propio negocio, y su regla cambia el 22 de enero de 2027 (vea la sección posterior a los pasos). Los estados pueden usar una tercera prueba. La misma persona puede ser tratada de manera distinta bajo cada una.</li><li><strong>Los sueldos salen antes de que entre el dinero.</strong> La nómina sale el día de pago; los clientes pagan cuando pagan. El efectivo para una prueba tiene que estar antes de que empiece.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Usted ha tomado por escrito la decisión que describe la lección BB12: qué limita al negocio, qué trabajo tomará el ayudante, los turnos, la duración de la prueba y qué le haría revertirla. Si no tiene un conteo del trabajo que rechaza, cuéntelo primero; la lección sugiere ocho semanas.</li><li>El trabajo está escrito de modo que otra persona pueda seguirlo, con cómo se ve lo terminado, cuándo detenerse y preguntar, y cómo se verificará (<a href="../../academy/guides/write-down-your-three-main-jobs.html">Anote cómo hace sus tres trabajos principales</a>).</li><li>Usted conoce el precio del trabajo y los materiales que usa cada uno (<a href="../../academy/guides/price-a-job.html">Fije el precio de un trabajo para que le pague a usted</a>).</li><li>Usted conoce su estado, y su ciudad o condado, porque muchas de las reglas de abajo difieren allí.</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Copie la decisión en el plan.</strong> Escriba el trabajo, los turnos (días, horas de cada uno, cuántos), las horas de trabajo que espera en ellos, las horas que se pagarán sin trabajo, cualquier hora de trabajo fuera de los turnos (un ensayo obligatorio, capacitación o una reunión) y la línea de reversión, exactamente como los tiene su registro de decisión. Todo lo que sigue a este paso parte de estos números.</li><li><strong>Elija una tarifa y verifíquela frente a todo salario mínimo que se aplique.</strong> El salario mínimo federal es de $7.25 por hora, en vigor desde el 24 de julio de 2009. El Departamento de Trabajo dice que un empleador debe pagar el salario mínimo aplicable más alto, sea federal, estatal o local, y algunas ciudades y condados fijan el suyo. Una tarifa es también una decisión sobre quién se postulará; escriba por qué la eligió.</li><li><strong>Escriba el costo de la prueba línea por línea.</strong> Mantenga cada línea separada para que ninguna se olvide: sueldos por cada hora de cada turno, incluidas las horas sin trabajo; sueldos por las horas trabajadas fuera de los turnos, como una capacitación obligatoria, un ensayo o una reunión, a la misma tarifa; la parte del empleador del Seguro Social, 6.2% de los sueldos, y de Medicare, 1.45%; el impuesto federal de desempleo; el impuesto estatal de desempleo, a la tasa que su estado le dé; el seguro de compensación laboral, si su estado lo exige o usted lo elige; y el equipo, el uniforme o el kilometraje que usted pague. El impuesto federal de desempleo es el 6.0% de los primeros $7,000 pagados a cada empleado en un año, que se reduce a 0.6% si recibe el crédito completo de 5.4% por pagar el impuesto estatal de desempleo; los empleadores de algunos estados reciben un crédito menor. El IRS da dos pruebas, cualquiera de las cuales hace que un empleador lo deba: sueldos de $1,500 o más en cualquier trimestre calendario, o uno o más empleados durante al menos parte de un día en 20 o más semanas distintas, en el año o en el año anterior. Por sí sola, una prueba de ocho semanas con un sueldo modesto no cumple ninguna, si no tiene otro empleado. Pero las pruebas cuentan todo el año calendario: un ayudante a quien conserve 20 semanas del año cumple la segunda, y el impuesto se debe entonces sobre los sueldos de ese año hasta $7,000 por empleado, lo que, según lee IBR la página del IRS, incluye los de la prueba. Así que mantenga la línea hasta que su profesional de nómina diga otra cosa. Pida a un contador o a un profesional de nómina que confirme cada tasa para su negocio y su estado.</li><li><strong>Compare el costo con lo que trae el trabajo.</strong> Calcule la contribución de un trabajo: su precio menos los costos que suben con cada trabajo. Multiplíquela por los trabajos que espera en la prueba y reste el costo total. Luego divida el costo total entre la contribución de un trabajo: ese es el número de trabajos que la prueba necesita para pagarse a sí misma. Compare ese número con su línea de reversión. Si la línea es más baja, súbala o escriba por qué acepta una pérdida como el precio de averiguarlo.</li><li><strong>Verifique el efectivo.</strong> Anote cuándo salen de su cuenta los sueldos y los impuestos y cuándo pagan los clientes del trabajo extra. Si los sueldos salen primero, mantenga en la cuenta el costo total de la prueba antes del primer día.</li><li><strong>Escriba los hechos que deciden si es empleado o contratista, y llévelos a un profesional.</strong> Bajo cada una de las tres categorías del IRS, escriba qué es cierto de este trabajo. Control del comportamiento: quién decide cuándo, dónde y cómo se hace el trabajo, y quién capacita. Control financiero: quién suministra las herramientas y los materiales, quién fija el precio, si la persona puede ganar o perder dinero en un trabajo y cómo se le paga. La relación: cualquier acuerdo escrito, cualquier beneficio, cuánto se espera que dure el trabajo y si es su servicio principal. El IRS dice que ningún hecho por sí solo decide, y que un negocio o un trabajador pueden pedirle que decida presentando el Formulario SS-8. Para el salario mínimo y las horas extra, el Departamento de Trabajo aplica su propia prueba, que cambia el 22 de enero de 2027 (abajo). Su estado puede usar otra prueba distinta para su impuesto de desempleo, su compensación laboral o sus leyes salariales. Escriba la respuesta que le den, quién la dio y la fecha.</li><li><strong>Para un empleado, tenga esto listo antes del primer día.</strong> Un número de identificación del empleador (EIN), si no tiene uno (<a href="../../academy/guides/get-an-ein.html">Obtenga un número de identificación fiscal para su negocio</a>). Los registros de empleador de su estado: impuesto de desempleo y retención del impuesto sobre la renta si su estado tiene un impuesto sobre la renta; las agencias estatales de ingresos y de trabajo enumeran qué más se aplica. Un seguro de compensación laboral en vigor, no solo cotizado, si su estado lo exige: en Carolina del Norte, por ejemplo, la Comisión Industrial dice que en general queda cubierto un negocio que emplea regularmente a tres o más empleados, con excepciones, y otros estados trazan la línea en otro lugar. Un método de nómina (un servicio de nómina, un contador o usted con su ayuda) y quién lo ejecuta. Los carteles de lugar de trabajo que exigen la ley federal y la estatal. Un Formulario W-4 en blanco para la retención federal, y el formulario de su estado si tiene uno. Un calendario de nómina, confirmado por escrito por quien lleve la nómina: cuándo se depositan los impuestos; el Formulario 941 cada trimestre (el impuesto federal sobre la renta, el Seguro Social y Medicare retenidos, y su parte), o en su lugar el Formulario 944 una vez al año, que el IRS diseñó para los empleadores más pequeños (un total anual de Seguro Social, Medicare e impuesto federal sobre la renta retenido de $1,000 o menos), según le diga su profesional de nómina; el Formulario 940 cada año (impuesto federal de desempleo); y el Formulario W-2 al empleado y a la Administración del Seguro Social después de terminado el año. Las instrucciones del IRS para los formularios de 2026 dan el 1 de febrero de 2027 para ambos; la fecha cambia cada año, así que verifíquela en cada nuevo año fiscal.</li><li><strong>Luego cumpla los plazos que corren desde la fecha de inicio.</strong> Ponga cada uno en su calendario el día que haga la oferta. Formulario I-9: el empleado completa la Sección 1 a más tardar el primer día de trabajo, y usted completa la Sección 2 dentro de tres días hábiles desde el día en que empieza el trabajo, o el primer día si el trabajo dura menos de tres días hábiles (USCIS). Reporte de nuevos empleados al directorio de nuevos empleados de su estado, en el plazo de su estado; el de Carolina del Norte es de 20 días después de la contratación. La primera nómina, con los impuestos retenidos y depositados según el calendario que le dé su profesional de nómina.</li><li><strong>Si los hechos hacen que la persona sea contratista, lleve los registros que necesita un contratista.</strong> Pida el Formulario W-9, que le da su número de identificación de contribuyente, antes del primer pago, y manténgalo privado. Registre cada pago con su fecha y monto. Después de terminado el año puede que deba presentar el Formulario 1099-NEC: el IRS da $600 para los pagos hechos antes de 2026, $2,000 para los pagos hechos en 2026 y una cantidad ajustada por inflación después, así que verifique la cifra en cada año nuevo. Luego trabaje como dijeron los hechos: si empieza a fijar sus horarios o a decirle cómo hacer el trabajo, vuelva a preguntar.</li><li><strong>Cuente cada hora trabajada y págala.</strong> El viaje entre trabajos, la capacitación obligatoria y los descansos cortos pueden ser horas trabajadas, y las horas extra se rigen por una semana laboral fija. Cualquiera de esas horas fuera de los turnos pertenece al costo del paso 3. <a href="../../academy/guides/schedule-staff.html">Programe al personal</a> lo configura; úselo desde el primer turno.</li><li><strong>Anuncie y elija con justicia.</strong> Escriba los criterios sobre el trabajo antes de leer cualquier solicitud, y haga a todos las mismas preguntas en el mismo orden (lección BB12). Describa el trabajo, no el tipo de persona. La EEOC dice que sus leyes federales cubren a los solicitantes además de a los empleados; cuáles se aplican depende del tamaño del negocio (su ley de igualdad salarial desde un empleado, la mayoría de las demás desde 15, su ley sobre la edad desde 20), y también pueden aplicarse leyes estatales o locales. Si alguna herramienta fuera a analizar a los solicitantes, verifique primero las reglas de su estado: Illinois, por ejemplo, exige aviso, una explicación y consentimiento antes de que la IA analice una entrevista grabada en video (su Artificial Intelligence Video Interview Act; la Ley Pública 102-47, en vigor desde el 1 de enero de 2022, añadió un informe anual al estado sobre la raza y el origen étnico de los solicitantes, para un empleador que se apoye solo en ese análisis para decidir quién recibe una entrevista en persona), y desde el 1 de enero de 2026 su Human Rights Act prohíbe que un empleador use IA que tenga el efecto de discriminar, o que no avise que usa IA, en decisiones de empleo. La lección <a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA</a> explica por qué IBR no sugiere dejar que una herramienta clasifique a los solicitantes.</li><li><strong>Haga la oferta por escrito.</strong> El pago, las horas, la duración de la prueba y qué sucede al terminar, la fecha de inicio y la condición que dieron los hechos y su profesional. Incluya las tres líneas del traspaso: cómo se ve lo terminado, cuándo detenerse y preguntar, cómo se verificará el trabajo. Pida a un profesional que lea cualquier acuerdo antes de que cualquiera de ustedes lo firme.</li><li><strong>Dé acceso a lo que el trabajo necesita, y no más.</strong> Decida qué datos de clientes ve el ayudante en cada trabajo, y cómo. Retire el acceso el día en que termine el trabajo.</li></ol>
+<h3 id="the-department-of-labor-s-test-before-and-after-22-january-2027">La prueba del Department of Labor, antes y después del 22 de enero de 2027</h3>
+<p>Para el salario mínimo y las horas extra bajo la Ley de Normas Justas de Trabajo, el Departamento de Trabajo pregunta si una persona trabajadora depende económicamente del negocio o tiene su propio negocio. Qué regla dice cómo responder depende de la fecha. Esta sección se escribió el 9 de diciembre de 2026. Verifíquela de nuevo el 22 de enero de 2027 o después, cuando el primer punto de abajo deja de aplicarse.</p>
+<ul><li><strong>Hasta el 21 de enero de 2027.</strong> La regla de 2024 del Departamento (29 CFR part 795, en vigor desde el 11 de marzo de 2024) es el reglamento, con seis factores que se sopesan en conjunto. Desde el 1 de mayo de 2025, los propios investigadores del Departamento no la han aplicado: su Field Assistance Bulletin 2025-1 dice que siguen su Fact Sheet 13 de julio de 2008 y una carta de opinión de 2019, y que la regla de 2024 "remains in effect for purposes of private litigation".</li><li><strong>Desde el 22 de enero de 2027.</strong> Una regla final publicada el 23 de noviembre de 2026 revoca la regla de 2024 y la reemplaza con un análisis como el de la regla de 2021 del Departamento, con algunos cambios. Nombra dos factores centrales: cuánto control hay sobre el trabajo y de qué clase, y la oportunidad de la persona trabajadora de obtener ganancia o pérdida por iniciativa o inversión. Otros tres factores son la destreza que el trabajo requiere, qué tan permanente es la relación y si el trabajo es parte de una unidad integrada de producción. La propia página del Departamento sobre la clasificación errónea, que describe la nueva regla, dice que los dos factores centrales "typically carry more weight in the analysis", y que cuando ambos apuntan a la misma clasificación hay "a substantial likelihood" de que es la correcta para la persona trabajadora. La regla de 2021 decía lo mismo de sus dos factores centrales. La nueva regla también aplica el mismo análisis bajo la Ley de Licencia Familiar y Médica.</li></ul>
+<p>IBR no pudo abrir el texto regulatorio de la regla, el 29 CFR part 795 enmendado: toda copia de la regla que pudo abrir se detenía en el preámbulo. Las palabras citadas arriba son la descripción que da el Departamento de la regla, no la regla misma. IBR tampoco encontró cómo trata el trabajo hecho antes del 22 de enero de 2027; pregunte a un abogado laboral. Ninguna de las dos versiones es la prueba del IRS.</p>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning, sus precios, su ayudante y todos los números de aquí son inventados. La tarifa, la tasa estatal de desempleo y la prima del seguro son inventadas para el ejemplo; no son sueldos sugeridos ni tasas típicas.</p></div>
+<h3 id="rosa-what-the-trial-costs-once-a-rate-is-chosen">Rosa: cuánto cuesta la prueba una vez elegida una tarifa</h3>
+<p>Esto retoma donde la lección BB12 deja a Rosa. Ha decidido contar con un ayudante para las mudanzas de los sábados, como una prueba de ocho sábados en turnos de cuatro horas: 32 horas de turno para unas 21 horas de mudanzas, es decir, unas 11 horas pagadas sin trabajo. Su registro de decisión dice qué la haría revertirla: "Menos de 5 mudanzas de sábado hechas por el ayudante en las ocho, o una queja que su verificación no haya detectado primero." La primera mitad trata de dinero, y es la mitad que esta guía verifica contra el costo; la segunda queda como está. Su limpieza de mudanza cuesta $175 desde la decisión de precios de abril, y usa unos $18 de materiales, como en su ejemplo de fijación de precios. Elige una tarifa de $20 por hora, por encima del mínimo federal y, en su estado inventado, por encima del estatal.</p>
+<div class="table" tabindex="0" role="region" aria-label="Rosa: lo que cuesta la prueba una vez elegida una tasa, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Línea</th><th scope="col">Cálculo</th><th scope="col">Para la prueba</th></tr></thead><tbody><tr><th scope="row">Sueldos</th><td>32 horas × $20</td><td>$640.00</td></tr><tr><th scope="row">Horas trabajadas fuera de los turnos</th><td>Ninguna: capacita al ayudante durante el turno pagado del primer sábado, a su lado</td><td>$0.00</td></tr><tr><th scope="row">Seguro Social del empleador</th><td>6.2% × $640.00</td><td>$39.68</td></tr><tr><th scope="row">Medicare del empleador</th><td>1.45% × $640.00</td><td>$9.28</td></tr><tr><th scope="row">Impuesto federal de desempleo</th><td>0.6% × $640.00; la prueba por sí sola no cumple ninguna de las dos pruebas del IRS, pero un ayudante conservado 20 semanas sí</td><td>$3.84</td></tr><tr><th scope="row">Impuesto estatal de desempleo</th><td>Una tasa inventada de 2.0% × $640.00</td><td>$12.80</td></tr><tr><th scope="row">Compensación laboral</th><td>Una prima inventada de $6.25 por cada $100 de sueldos</td><td>$40.00</td></tr><tr><th scope="row"><strong>Costo total de la prueba</strong></th><td></td><td><strong>$745.60</strong></td></tr></tbody></table></div>
+<p>De los $640.00 de sueldos, $220 pagan las 11 horas sin trabajo. Ese es el costo fijo del que advertía la lección BB12, ahora con un precio. Si hubiera pedido al ayudante que viniera una hora antes del primer sábado a leer su página escrita, esa hora también sería hora trabajada: $20 de sueldos y $3.30 de impuestos y seguro sobre ella, $23.30 en total, como una línea aparte.</p>
+<p><strong>Lo que trae el trabajo.</strong> Su ejemplo de fijación de precios supone que cada cliente paga con tarjeta, con una comisión de 2.6% más 15¢ por pago, que en una mudanza es $175 × 2.6% + $0.15 = $4.70. Así que cada mudanza deja $175 − $18 − $4.70 = $152.30. Si los sábados repiten las ocho semanas que contó, el ayudante hace 7 mudanzas: 7 × $152.30 = $1,066.10, y $1,066.10 − $745.60 = $320.50 queda después del costo total. En su línea de reversión el ayudante hace 5: 5 × $152.30 = $761.50, y $761.50 − $745.60 = $15.90 queda. La prueba se paga a sí misma con $745.60 ÷ $152.30 = 4.90 mudanzas. Su línea, escrita antes de tener una tarifa, resulta quedar justo por encima de ese número: una prueba que sigue adelante al menos se ha pagado, por unos pocos dólares. Sin la comisión de la tarjeta, 5 mudanzas parecerían dejar $39.40; la comisión se paga en cada trabajo, así que pertenece al cálculo.</p>
+<p><strong>Efectivo.</strong> Los sueldos y los impuestos salen el día de pago; sus clientes pagan dentro de 14 días. Mantiene los $745.60 de la prueba en la cuenta del negocio antes del primer sábado.</p>
+<p><strong>Empleado o contratista.</strong> Rosa escribe sus hechos bajo las tres categorías del IRS. Comportamiento: ella fija el turno del sábado y la hora de inicio, su página escrita dice cómo se hace una mudanza y cuándo detenerse y preguntar, y verifica cada trabajo el mismo día. Financiero: ella suministra todo, fija el precio y paga por hora, así que el ayudante no puede ganar ni perder dinero en un trabajo. Relación: una prueba de ocho sábados que puede continuar, haciendo su servicio principal. Lleva la lista a un contador antes del primer sábado, como dice la lección. El costo de arriba se calcula como para un empleado; sea cual sea la respuesta, es del contador, y la prueba del Departamento de Trabajo y la de su estado pueden necesitar una mirada aparte.</p>
+<p><strong>Antes del primer sábado.</strong> EIN (ya tiene uno); los registros de empleador de su estado; la póliza de compensación laboral en vigor; un servicio de nómina elegido con su contador, con su calendario por escrito; los carteles; formularios de retención federal y estatal en blanco. En su calendario desde la oferta: el Formulario I-9, el reporte estatal de nuevos empleados y el primer día de pago. El ayudante ve la dirección de cada trabajo y la lista de la cotización solo de ese día, en el teléfono de Rosa.</p>
+<h3 id="changing-one-assumption-a-higher-rate">Cambiar un supuesto: una tarifa más alta</h3>
+<p>Supongamos que los solicitantes que Rosa quiere no vendrán por $20, y ofrece $24. Toda línea que sigue a los sueldos sube con ellos:</p>
+<div class="table" tabindex="0" role="region" aria-label="Cambiar un supuesto: una tasa más alta, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Línea</th><th scope="col">Cálculo</th><th scope="col">Para la prueba</th></tr></thead><tbody><tr><th scope="row">Sueldos</th><td>32 horas × $24</td><td>$768.00</td></tr><tr><th scope="row">Seguro Social del empleador</th><td>6.2% × $768.00</td><td>$47.62</td></tr><tr><th scope="row">Medicare del empleador</th><td>1.45% × $768.00</td><td>$11.14</td></tr><tr><th scope="row">Impuesto federal de desempleo</th><td>0.6% × $768.00</td><td>$4.61</td></tr><tr><th scope="row">Impuesto estatal de desempleo</th><td>2.0% × $768.00</td><td>$15.36</td></tr><tr><th scope="row">Compensación laboral</th><td>$6.25 por cada $100 de sueldos</td><td>$48.00</td></tr><tr><th scope="row"><strong>Costo total de la prueba</strong></th><td></td><td><strong>$894.73</strong></td></tr></tbody></table></div>
+<p>Ahora la prueba necesita $894.73 ÷ $152.30 = 5.87 mudanzas para pagarse a sí misma. Su línea de reversión mantendría una prueba en la que el ayudante hiciera 5 mudanzas y quedara $133.23 corta. Ninguna de las dos elecciones es incorrecta. Puede subir la línea a "menos de 6", o mantenerla y anotar que pagará hasta esa cantidad para averiguar si los sábados pueden sostener a una segunda persona. Lo incorrecto sería mantener la línea vieja sin notar que su significado cambió.</p>
+<h3 id="kofi-a-product-business">Kofi: un negocio de productos</h3>
+<p>El caso de Kofi muestra dónde esta guía tiene menos que decir. En la lección BB12 su límite es el horno y sus madrugadas, no la venta, así que un ayudante pagado en el puesto añadiría un costo y ninguna producción: el paso 4 no encontraría ninguna contribución. Lo que tiene en cambio es una prima que ha seguido una vez su horneado escrito, de modo que el puesto pueda abrir un día en que él esté enfermo. Eso es un seguro, y su valor son los días de mercado que salva, no trabajos que añade.</p>
+<p>Si alguna vez le paga, dos cosas de esta guía siguen aplicándose. Los pasos 6 a 9 se aplican tal como están: ser pariente no resuelve si alguien es empleado, y las reglas especiales del IRS para empleados familiares cubren a un hijo, un padre o un cónyuge, no a una prima. Y el paso 4 cambia de forma: una ayuda que le permitiera hornear más de sus seis tandas planeadas, hasta las ocho que cabe en su horno, vale su costo solo si el pan extra se vende, lo cual es una pregunta de demanda (lección <a href="../../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a>), no de trabajo rechazado.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Use su propio negocio, o uno que conozca bien; nada de lo que escriba aquí se guarda.</p>
+<ol><li>Escriba la decisión que está calculando: el trabajo, los turnos, la duración de la prueba y la línea de reversión.</li><li>Llene las líneas de costo de la plantilla a una tarifa que usted ofrecería. Marque cada tarifa que haya confirmado y cada una que solo haya consultado.</li><li>Calcule la contribución de un trabajo y cuántos trabajos cubren el costo total. Compare ese número con su línea de reversión y luego hágalo de nuevo con una tarifa unos dólares más alta.</li><li>Escriba sus hechos bajo las tres categorías del IRS, sin decidir. Anote las preguntas que llevará a un profesional.</li><li>Lea lo que escribió en el paso 1. ¿Cambiaría ahora la prueba, la tarifa o la línea? ¿Por qué?</li></ol>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Comparar el salario con el trabajo.</strong> El costo total suma los impuestos y el seguro del empleador, y el turno suma las horas sin trabajo.</li><li><strong>Mantener una línea de reversión fijada antes de la tarifa.</strong> Con una tarifa más alta puede mantener una prueba que pierde dinero.</li><li><strong>Elegir "contratista" para ahorrar los impuestos.</strong> Deciden los hechos, bajo cada prueba por separado. El IRS dice que un negocio que trata a un empleado como contratista sin una base razonable puede ser considerado responsable de los impuestos de nómina.</li><li><strong>Describir la prueba del Departamento de Trabajo sin su fecha.</strong> La prueba anterior al 22 de enero de 2027 y la posterior son distintas, y los propios investigadores del Departamento han aplicado un tercer estándar desde mayo de 2025 (al 9 de diciembre de 2026; verifíquelo después del 22 de enero de 2027).</li><li><strong>Compensación laboral cotizada, no en vigor.</strong> Una cotización no es cobertura.</li><li><strong>Empezar antes del papeleo.</strong> El Formulario I-9 tiene un plazo del primer día, y los registros van antes de la primera nómina.</li><li><strong>Dejar fuera de la contribución un costo por trabajo.</strong> Las comisiones de tarjeta, como los materiales, suben con cada trabajo.</li><li><strong>Calcular solo los turnos.</strong> La capacitación obligatoria o un ensayo fuera de los turnos también es trabajo pagado.</li><li><strong>Repetir de memoria las reglas de horas.</strong> Uso <a href="../../academy/guides/schedule-staff.html">Programe al personal</a>; el viaje entre trabajos y la capacitación obligatoria son donde más a menudo se pasan por alto las horas.</li><li><strong>Los límites de esta guía.</strong> Usa reglas federales y dos estados de ejemplo; las reglas de su estado y de su ciudad le corresponde a usted verificarlas. El costo deja fuera el tiempo libre pagado y cualquier cosa que su estado o ciudad añadan. La contribución supone que cada trabajo usa los mismos materiales y se paga con tarjeta. Nada de esto ha sido leído por un abogado ni por un profesional de nómina.</li></ul>
+<h3 id="when-the-method-does-not-fit">Cuando el método no encaja</h3>
+<ul><li><strong>Todavía no ha decidido si la respuesta es contar con ayuda.</strong> Vuelva primero a la lección BB12; esta guía calcula el precio de una decisión, no la toma.</li><li><strong>La ayuda es otro negocio.</strong> Pasar un trabajo a otro negocio es comprar un servicio, no contratar; el costo es su precio, y la clasificación es asunto del otro negocio.</li><li><strong>El trabajo no tiene trabajos que contar.</strong> La contabilidad básica, el cuidado de un sitio web o una persona que cubre cuando usted está enfermo no traen ninguna contribución por trabajo. Compare el costo con el tiempo que libera o el riesgo que cubre, como hace la prima de Kofi, y dígalo en el registro de decisión.</li><li><strong>Fuera de Estados Unidos.</strong> La idea de calcular el costo de una prueba se mantiene; toda regla nombrada aquí es ley de Estados Unidos y no se aplica.</li></ul>
+<h2 id="check-your-work">Verifique su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>El plan parte de una decisión escrita: el trabajo, los turnos, la prueba y la línea de reversión.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Toda hora trabajada está en los sueldos, dentro o fuera de los turnos, incluidas las horas sin trabajo.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El costo tiene una línea para cada impuesto y seguro, y las líneas suman el total.</span></label></li><li class="tick"><label><input type="checkbox"> <span>La tarifa es al menos el salario mínimo más alto que se aplique: federal, estatal o local.</span></label></li><li class="tick"><label><input type="checkbox"> <span>La contribución de un trabajo resta todo costo que sube con cada trabajo, comisiones de tarjeta incluidas.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Usted sabe cuántos trabajos cubren el costo total, y su línea de reversión está en ese número o por encima, o escribió por qué no.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El costo de la prueba está en la cuenta antes del primer día.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Sus hechos están escritos bajo las tres categorías del IRS, y la respuesta de un profesional está escrita junto a ellos con una fecha.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Si describe la prueba del Departamento de Trabajo, dice qué regla se aplica en qué fecha.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Todo lo que va antes del primer día está hecho, o usted sabe por qué no se aplica a su caso.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El Formulario I-9, el reporte de nuevos empleados y el primer día de pago están en su calendario.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El anuncio describe el trabajo y nada sobre el tipo de persona.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El ayudante ve solo los datos de clientes que cada trabajo necesita.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Instrucciones para un asistente de IA</h2>
+<p>Opcional. Un asistente puede ayudarle a hacer una lista de preguntas y a redactar un anuncio sencillo. No puede decirle si una persona es empleada o contratista, qué exige su estado ni cuánto le costará una tarifa, y todo lo que diga sobre la ley debe verificarse con la agencia o con un profesional.</p>
+<p><strong>Regla interna de IBR, más estricta que la ley:</strong> nada que identifique a un cliente entra en un asistente. IBR también sugiere dejar fuera los nombres y datos de los solicitantes.</p>
+<pre tabindex="0"><code>Dirijo un pequeño negocio de [tipo de trabajo] en [estado]. Planeo una prueba de [número] turnos
+de [horas] horas en [días] para un ayudante que hará [tareas]. Usando las tres
+categorías del IRS (control del comportamiento, control financiero, relación entre las partes),
+haz una lista de los hechos que debo anotar sobre este trabajo y de las preguntas que debo llevar
+a un contador. No me digas si la persona es empleada o contratista.</code></pre>
+<pre tabindex="0"><code>Escribe un anuncio de trabajo breve para: [tareas, días y horas, duración de la prueba,
+pago, la zona general, lo que el trabajo requiere]. Describe el trabajo, no el tipo de
+persona. No menciones edad, sexo, situación familiar, religión, origen nacional,
+discapacidad ni salud. Menos de 120 palabras.</code></pre>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>PLAN DEL PRIMER AYUDANTE
+De mi registro de decisión:
+  Trabajo que hará el ayudante:
+  Turnos (días, horas de cada uno, cuántos):        Horas de turno en total:
+  Horas de trabajo esperadas:          Horas pagadas sin trabajo:
+  Revertir la prueba si:
+Tarifa por hora:          Por qué esta tarifa:
+Salario mínimo más alto que se aplica (federal, estatal, local):
+
+COSTO DE LA PRUEBA (tasas confirmadas por:                el:        )
+  Sueldos, cada hora de cada turno (también las horas sin trabajo):
+  Sueldos, horas trabajadas fuera de los turnos (capacitación, ensayo, reuniones):
+  Seguro Social del empleador (6.2%):
+  Medicare del empleador (1.45%):
+  Desempleo federal (6.0% de los primeros $7,000 al año; 0.6% después del
+    crédito completo; se debe una vez cumplidas las pruebas del IRS en el año o en el
+    año anterior; un ayudante conservado 20 semanas cumple una):
+  Desempleo estatal (la tasa de mi estado):
+  Compensación laboral (¿requerida? verificado con:        ):
+  Equipo, uniforme, kilometraje:
+  Costo total:
+
+LO QUE TRAE EL TRABAJO
+  Precio de un trabajo:          Costos que suben con cada trabajo (materiales, comisión de tarjeta):
+  Contribución de un trabajo:
+  Trabajos esperados:             Contribución esperada:
+  Lo que queda después del costo total:
+  Trabajos que cubren el costo total (costo total / contribución de un trabajo):
+  ¿La línea de reversión está en ese número o por encima? Si no, por qué lo acepto:
+
+EFECTIVO
+  Cuándo salen los sueldos y los impuestos:        Cuándo pagan los clientes:
+  Mantenido en la cuenta antes del primer día:
+
+EMPLEADO O CONTRATISTA (solo hechos; la respuesta es de un profesional)
+  Control del comportamiento (quién decide cuándo, dónde y cómo):
+  Control financiero (herramientas, precios, ganancia o pérdida, cómo se paga):
+  Relación (acuerdo, beneficios, por cuánto tiempo, ¿mi servicio principal?):
+  Respuesta:                  Dada por:                  Fecha:
+
+ANTES DEL PRIMER DÍA (empleado)
+  [ ] EIN   [ ] Registros estatales: desempleo, retención, otros:
+  [ ] Compensación laboral en vigor, si se exige o se elige
+  [ ] Método de nómina, y quién lo ejecuta   [ ] Carteles federales y estatales
+  [ ] Formulario W-4 y el formulario de retención de mi estado listos
+  [ ] Calendario de nómina por escrito (depósitos, 941 o 944, 940, W-2) de:
+
+DESDE LA FECHA DE INICIO (cada fecha en mi calendario)
+  [ ] Formulario I-9: Sección 1 el primer día; Sección 2 dentro de 3 días hábiles
+  [ ] Reporte de nuevo empleado a mi estado (plazo:        )
+  [ ] Primer día de pago:
+
+CONTRATISTA EN SU LUGAR (solo si los hechos lo indican)
+  [ ] Formulario W-9 antes del primer pago, guardado en privado
+  [ ] Cada pago registrado   [ ] Necesidad del Formulario 1099-NEC verificada después del año
+
+HORAS Y HORAS EXTRA: se configuran con "Programe al personal". Semana laboral:
+
+LAS TRES LÍNEAS DEL TRASPASO
+  Cómo se ve lo terminado:
+  Cuándo detenerse y preguntar:
+  Cómo se verificará:
+Datos de clientes que el ayudante puede ver, y cómo:</code></pre>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Cada página se abrió de nuevo el 9 de diciembre de 2026 mediante una herramienta de consulta, que devuelve una copia almacenada y puede resumir. Cada entrada da la fecha que la página muestra de sí misma (revisada, examinada o actualizada), o dice que no muestra ninguna, y la fecha de la copia almacenada donde la herramienta la dio; algunas copias se hicieron semanas antes, y una página puede cambiar después de su copia. Toda copia de la regla del Federal Register que IBR pudo abrir (la página web y el PDF de govinfo, el texto y el XML propios del Federal Register y la copia previa a la publicación del Departamento) se detenía en el preámbulo, antes del texto regulatorio; no se pudo abrir el Code of Federal Regulations electrónico tal como se leerá el 22 de enero de 2027.</p>
+<ul><li><a href="https://www.govinfo.gov/content/pkg/FR-2026-11-23/html/2026-23777.htm" rel="noopener" class="out">Federal Register: Employee or Independent Contractor Status Under the Fair Labor Standards Act, final rule, 23 November 2026 (91 FR 75646)</a> (Estados Unidos, federal; copia del 8 de diciembre de 2026, solo el preámbulo: "This final rule is effective on January 22, 2027"; revoca el análisis de 2024 y lo reemplaza con uno similar a la regla de 2021; los factores centrales de la regla de 2021 y su "substantial likelihood"; el análisis de la FMLA alineado)</li><li><a href="https://www.dol.gov/agencies/whd/flsa/misclassification/" rel="noopener" class="out">US Department of Labor: Misclassification of employees as independent contractors</a> (Estados Unidos, federal; sin fecha visible: la regla final del 23 de noviembre de 2026, su orientación en 29 CFR part 795 cuando entre en vigor el 22 de enero de 2027; los dos factores centrales "typically carry more weight in the analysis"; "a substantial likelihood" cuando ambos apuntan en la misma dirección; la regla de 2024 revocada)</li><li><a href="https://www.dol.gov/index.php/newsroom/releases/whd/whd20261119" rel="noopener" class="out">US Department of Labor: news release 26-1560-NAT, 19 November 2026</a> (Estados Unidos, federal: la regla entra en vigor 60 días después de su publicación; los dos factores centrales y otros tres factores; no cambia la condición según el Internal Revenue Code y no desplaza la ley estatal ni local)</li><li><a href="https://www.dol.gov/newsroom/releases/whd/whd20250501" rel="noopener" class="out">US Department of Labor: news release 25-722-NAT, 1 May 2025</a> (Estados Unidos, federal: se indicó a los investigadores que no aplicaran el análisis de la regla de 2024; en su lugar Fact Sheet 13 y Opinion Letter FLSA2019-6. El boletín que anuncia, Field Assistance Bulletin 2025-1 del 1 de mayo de 2025, se leyó como un PDF en el sitio del Departamento (copia del 8 de diciembre de 2026): Fact Sheet 13 de julio de 2008; "Until further action is taken, the 2024 Rule remains in effect", y "remains in effect for purposes of private litigation")</li><li><a href="https://www.irs.gov/taxtopics/tc762" rel="noopener" class="out">IRS: Topic 762, Independent contractor vs. employee</a> (Estados Unidos, federal; revisada el 13 de octubre de 2026: las tres categorías; Formulario SS-8)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee" rel="noopener" class="out">IRS: Independent contractor (self-employed) or employee?</a> (Estados Unidos, federal; actualizada el 19 de mayo de 2026, copia del 9 de diciembre de 2026: ningún número fijo de factores; responsabilidad sin una base razonable; el Formulario SS-8 puede presentarlo el negocio o la persona trabajadora)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/family-employees" rel="noopener" class="out">IRS: Family employees</a> (Estados Unidos, federal; actualizada el 18 de noviembre de 2026, copia del 9 de diciembre de 2026: reglas especiales solo para hijos, padres y cónyuges)</li><li><a href="https://www.irs.gov/taxtopics/tc751" rel="noopener" class="out">IRS: Topic 751, Social Security and Medicare withholding rates</a> (Estados Unidos, federal; revisada el 9 de noviembre de 2026, copia del 9 de diciembre de 2026: 6.2% y 1.45% para el empleador)</li><li><a href="https://www.irs.gov/taxtopics/tc759" rel="noopener" class="out">IRS: Topic 759, Form 940 and FUTA</a> (Estados Unidos, federal; revisada el 9 de noviembre de 2026, copia del 9 de diciembre de 2026: 6.0% sobre los primeros $7,000 pagados a cada empleado en el año; un crédito de hasta 5.4%; 0.6% después de él; las dos pruebas, que la página redacta para 2024 y 2025; estados con reducción del crédito)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-941" rel="noopener" class="out">IRS: About Form 941</a> (Estados Unidos, federal; revisada el 22 de julio de 2026: qué informa)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-944" rel="noopener" class="out">IRS: About Form 944</a> (Estados Unidos, federal; revisada el 17 de septiembre de 2026: para los empleadores más pequeños, cuyo Seguro Social, Medicare e impuesto federal sobre la renta retenido anuales son de $1,000 o menos; se presenta una vez al año)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-940" rel="noopener" class="out">IRS: About Form 940</a> (Estados Unidos, federal; revisada el 11 de septiembre de 2026, copia del 9 de diciembre de 2026)</li><li><a href="https://www.irs.gov/instructions/iw2w3" rel="noopener" class="out">IRS: General Instructions for Forms W-2 and W-3 (2026)</a> (Estados Unidos, federal; copia del 9 de diciembre de 2026: 1 de febrero de 2027 para los empleados y para la Administración del Seguro Social)</li><li><a href="https://www.irs.gov/forms-pubs/about-form-w-9" rel="noopener" class="out">IRS: About Form W-9</a> (Estados Unidos, federal; revisada el 27 de junio de 2026, copia del 9 de diciembre de 2026)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return" rel="noopener" class="out">IRS: Am I required to file a Form 1099 or other information return?</a> (Estados Unidos, federal; revisada el 10 de julio de 2026: umbrales del Formulario 1099-NEC)</li><li><a href="https://www.dol.gov/agencies/whd/flsa" rel="noopener" class="out">US Department of Labor: Wages and the Fair Labor Standards Act</a> (Estados Unidos, federal; sin fecha visible: $7.25 desde el 24 de julio de 2009)</li><li><a href="https://www.dol.gov/agencies/whd/mw-consolidated" rel="noopener" class="out">US Department of Labor: Consolidated minimum wage table</a> (Estados Unidos, federal y estatal; revisada el 5 de noviembre de 2026: la tasa aplicable más alta, federal, estatal o local)</li><li><a href="https://www.sba.gov/business-guide/manage-your-business/hire-manage-employees" rel="noopener" class="out">SBA: Hire and manage employees</a> (Estados Unidos, federal; modificada el 27 de octubre de 2026: los pasos para contratar y pagar a empleados; carteles)</li><li><a href="https://uscis.gov/node/41765" rel="noopener" class="out">USCIS: Completing Section 1</a> y <a href="https://uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/40-completing-section-2-employer-review-and-verification" rel="noopener" class="out">USCIS: Handbook for Employers, completing Section 2</a> (Estados Unidos, federal; sin fecha visible: los plazos del primer día y de tres días hábiles)</li><li><a href="https://www.eeoc.gov/employers/small-business/1-do-federal-employment-discrimination-laws-enforced-eeoc-apply-my" rel="noopener" class="out">EEOC: Do the federal employment discrimination laws enforced by EEOC apply to my business?</a> (Estados Unidos, federal; sin fecha visible, copia del 9 de diciembre de 2026: cobertura según el número de empleados; también pueden aplicarse leyes estatales y locales)</li><li><a href="https://ncnewhires.ncdhhs.gov/reporting_fundamentals" rel="noopener" class="out">NC New Hire Reporting: Reporting fundamentals</a> (Estados Unidos, ejemplo estatal; sin fecha visible: 20 días)</li><li><a href="https://www.ic.nc.gov/wcinsrqmt.html" rel="noopener" class="out">NC Industrial Commission: Employers’ obligation to carry workers’ compensation</a> (Estados Unidos, ejemplo estatal; sin fecha visible, copia del 9 de diciembre de 2026: en general tres o más empleados regulares; excepciones en N.C. Gen. Stat. 97-13)</li><li><a href="https://ilga.gov/legislation/ilcs/documents/082000420K5.htm" rel="noopener" class="out">Illinois General Assembly: Artificial Intelligence Video Interview Act, 820 ILCS 42/5</a> y <a href="https://www.ilga.gov/legislation/PublicActs/View/103-0804" rel="noopener" class="out">Public Act 103-0804, amending the Illinois Human Rights Act (effective 1 January 2026)</a> (Estados Unidos, ejemplos estatales; leídos como el resumen de la herramienta de consulta, no el texto completo). También la <a href="https://ilga.gov/legislation/ilcs/documents/082000420K20.htm" rel="noopener" class="out">sección 20 de la ley, 820 ILCS 42/20</a>, cuya nota de fuente dice Public Act 102-47, en vigor desde el 1 de enero de 2022 (Estados Unidos, estatal; copia del 11 de diciembre de 2026, leída como el resumen de la herramienta de consulta, no el texto completo: el informe anual de datos de raza y origen étnico va al Departamento de Comercio y Oportunidad Económica del estado; la página de la propia Ley Pública no se pudo abrir)</li><li><a href="https://squareup.com/help/us/en/article/5068-what-are-square-s-fees" rel="noopener" class="out">Square: What are Square’s fees (cuáles son las tarifas de Square)</a> (la tarifa en persona de un procesador de tarjetas en su plan gratuito, 2.6% + 15¢, usada solo como ejemplo de una comisión de tarjeta, como en la guía sobre fijar el precio de un trabajo; sin fecha visible, copia del 9 de diciembre de 2026; otros procesadores cobran distinto)</li></ul>
+<p>El método de calcular el costo de una prueba frente a la contribución de sus trabajos y de verificar la línea de reversión frente a ese costo es el resumen docente propio de IBR de las lecciones BB5, BB9 y BB12, y una recomendación sin probar.</p>
+<h2 id="outside-figures-this-guide-uses">Cifras externas que usa esta guía</h2>
+<p>Las cifras de impuestos y las fechas de los formularios cambian; verifíquelas de nuevo en cada nuevo año fiscal.</p>
+<div class="table" tabindex="0" role="region" aria-label="Cifras externas que usa esta guía, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Cifra</th><th scope="col">Valor</th><th scope="col">Verificada</th><th scope="col">Fuente</th></tr></thead><tbody><tr><th scope="row">Seguro Social del empleador</th><td>6.2% de los sueldos</td><td>9 de diciembre de 2026</td><td>IRS Topic 751</td></tr><tr><th scope="row">Medicare del empleador</th><td>1.45% de los sueldos</td><td>9 de diciembre de 2026</td><td>IRS Topic 751</td></tr><tr><th scope="row">Impuesto federal de desempleo</th><td>6.0% de los primeros $7,000 al año; 0.6% después de un crédito de hasta 5.4%</td><td>9 de diciembre de 2026</td><td>IRS Topic 759</td></tr><tr><th scope="row">Pruebas del impuesto federal de desempleo</th><td>$1,500 de sueldos en un trimestre calendario, o un empleado durante parte de un día en 20 o más semanas distintas, en el año o en el año anterior</td><td>9 de diciembre de 2026</td><td>IRS Topic 759</td></tr><tr><th scope="row">Formulario 944</th><td>Lo presentan una vez al año los empleadores cuyo Seguro Social, Medicare e impuesto sobre la renta retenido anuales son de $1,000 o menos</td><td>9 de diciembre de 2026</td><td>IRS</td></tr><tr><th scope="row">Salario mínimo federal</th><td>$7.25 por hora desde el 24 de julio de 2009</td><td>9 de diciembre de 2026</td><td>US Department of Labor</td></tr><tr><th scope="row">Regla del Departamento de Trabajo sobre contratistas</th><td>En vigor el 22 de enero de 2027; publicada el 23 de noviembre de 2026</td><td>9 de diciembre de 2026</td><td>Federal Register; US Department of Labor</td></tr><tr><th scope="row">Formulario 1099-NEC</th><td>$600 antes de 2026; $2,000 en 2026; ajustado después</td><td>9 de diciembre de 2026</td><td>IRS</td></tr><tr><th scope="row">Formulario W-2 para 2026</th><td>Vence el 1 de febrero de 2027</td><td>9 de diciembre de 2026</td><td>Instrucciones del IRS</td></tr><tr><th scope="row">Formulario I-9</th><td>Sección 1 el primer día; Sección 2 dentro de 3 días hábiles</td><td>9 de diciembre de 2026</td><td>USCIS</td></tr><tr><th scope="row">Cobertura de la EEOC</th><td>Igualdad salarial desde 1 empleado; la mayoría de las leyes desde 15; edad desde 20</td><td>9 de diciembre de 2026</td><td>EEOC</td></tr><tr><th scope="row">Reporte de nuevos empleados de Carolina del Norte</th><td>20 días</td><td>9 de diciembre de 2026</td><td>NC New Hire Reporting</td></tr><tr><th scope="row">Comisión de tarjeta (un procesador, solo ejemplo)</th><td>2.6% + 15¢ por pago, en persona</td><td>9 de diciembre de 2026</td><td>Square</td></tr></tbody></table></div>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Antes de contratar: un contador o un profesional de nómina para el costo, los registros y el calendario de nómina, y un abogado laboral para la clasificación y para cualquier cosa de la oferta de la que no esté seguro. Las agencias estatales de trabajo y de ingresos publican lo que exigen. Nada de esta guía depende de ningún servicio en particular.</p>
+<nav class="pager" aria-labelledby="pp-grow-past-yourself"><p class="pathpos" id="pp-grow-past-yourself">Paso 6 de 6 en <a href="../../academy/paths/grow-past-yourself.html">Crezca más allá de usted mismo</a></p><a rel="prev" href="../../academy/guides/read-your-numbers.html">← Lea sus números: una página al mes</a><a rel="next" href="../../academy/paths/grow-past-yourself.html#after">Después de esta ruta →</a></nav>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 60 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Unas 2 horas de preparación antes de anunciar el puesto, y luego una reunión con un contador o un profesional de nómina</dd><dt>Costo</dt><dd>Gratis de preparar. Los sueldos, los impuestos sobre la nómina y los seguros son costos reales; pida a un profesional que confirme cada tasa para su negocio y su estado</dd><dt>Nivel</dt><dd>Crecer</dd><dt>Objetivos</dt><dd>Trabaje con otras personas</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>9 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método de calcular el costo de una prueba y compararlo con el trabajo se aplica en cualquier lugar. Las reglas son reglas de Estados Unidos en tres niveles. Federal: el IRS sobre impuestos de nómina y clasificación de trabajadores para fines tributarios federales, el Departamento de Trabajo sobre salario mínimo y sobre clasificación bajo la Ley de Normas Justas de Trabajo (Fair Labor Standards Act), USCIS sobre el Formulario I-9 y la EEOC sobre discriminación contra solicitantes, cada una descrita a partir de las páginas de la propia agencia. Estatal: el impuesto de desempleo, la retención del impuesto sobre la renta, el reporte de nuevos empleados, la compensación laboral, el salario mínimo y las propias pruebas de clasificación del estado difieren según el estado; Carolina del Norte e Illinois aparecen solo como ejemplos. Local: algunas ciudades y condados fijan un salario mínimo más alto o sus propias reglas de contratación; verifique las suyas. Otros países tienen reglas distintas.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a><ol><li><a href="#the-department-of-labor-s-test-before-and-after-22-january-2027">La prueba del Department of Labor, antes y después del 22 de enero de 2027</a></li></ol></li><li><a href="#worked-example">Ejemplo resuelto</a><ol><li><a href="#rosa-what-the-trial-costs-once-a-rate-is-chosen">Rosa: cuánto cuesta la prueba una vez elegida una tarifa</a></li><li><a href="#changing-one-assumption-a-higher-rate">Cambiar un supuesto: una tarifa más alta</a></li><li><a href="#kofi-a-product-business">Kofi: un negocio de productos</a></li></ol></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a><ol><li><a href="#when-the-method-does-not-fit">Cuando el método no encaja</a></li></ol></li><li><a href="#check-your-work">Verifique su trabajo</a></li><li><a href="#prompts-for-an-ai-assistant">Instrucciones para un asistente de IA</a></li><li><a href="#template">Plantilla</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#outside-figures-this-guide-uses">Cifras externas que usa esta guía</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas: lo que usted pide, recompensa y verifica</a></li><li><a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a></li><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/schedule-staff.html">Programar al personal</a></li><li><a href="../../academy/guides/write-down-your-three-main-jobs.html">Escriba cómo hace sus tres trabajos principales</a></li><li><a href="../../academy/guides/read-your-numbers.html">Lea sus números: una página al mes</a></li><li><a href="../../academy/guides/price-a-job.html">Fije el precio de un trabajo para que le pague a usted</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#first-helper-plan">Plan para la primera ayudante</a> <small>v1.1</small></li></ul></section>
+
+
+<section class="panel"><h2>En estas rutas</h2><ul><li><a href="../../academy/paths/grow-past-yourself.html">Crezca más allá de usted mismo</a> (paso 6 de 6, paso final)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Redactada. Reescrita para IBR el 9 de diciembre de 2026 por un agente de IA a partir de la guía original de la Academia "Hire your first helper" (revisión r1). La reescritura parte de la lección de decisión que BB12 ya plantea para Rosa y calcula cuánto cuesta su prueba una vez elegida una tarifa; añade las ideas antes de los pasos, el costo comparado con lo que trae el trabajo, la línea de reversión verificada contra ese costo, una variación con una tarifa más alta, el caso de Kofi, el cambio de regla del Departamento de Trabajo el 22 de enero de 2027 y una plantilla. Las horas trabajadas y las horas extra se dejan a la guía sobre programar al personal. Cada página externa se abrió de nuevo el 9 de diciembre de 2026 mediante una herramienta de consulta que devuelve copias almacenadas, algunas hechas antes (la lista de fuentes da las fechas). Ninguna persona ha revisado esta guía: ningún abogado laboral, profesional de nómina, contador, dueño de negocio que haya contratado, docente ni lector la ha leído, y las propias verificaciones de un agente de IA no son una revisión. Como la mayor parte es ley laboral y tributaria, necesita la lectura de un abogado laboral y de un profesional de nómina antes de poder proponerse para su publicación. Esto es información general, no asesoría legal, tributaria ni de nómina. Revisión r2, 9 de diciembre de 2026, tras una revisión de IA independiente de r1 (una revisión de IA, no humana): un agente de IA abrió de nuevo cada página externa ese día y volvió a fechar cada fuente; atribuyó las palabras "a substantial likelihood" a la propia página del Departamento de Trabajo que describe la nueva regla sobre contratistas, porque no se pudo abrir ninguna copia del texto regulatorio de la regla; añadió las horas trabajadas fuera de los turnos como una línea de costo; contó la comisión de la tarjeta en lo que trae cada trabajo, lo que mueve las cifras de punto de equilibrio; enunció completas las pruebas del impuesto federal de desempleo; añadió el Formulario 944; citó completa la línea de reversión de la lección BB12; y marcó el texto que debe volver a verificarse el 22 de enero de 2027 o después y en cada nuevo año fiscal. Ninguna persona ha revisado r2: sigue pendiente la lectura de un abogado laboral y de un profesional de nómina antes de poder proponerse para su publicación. Anotado el 11 de diciembre de 2026 por un agente de IA: el paso 11 ahora nombra la Ley Pública 102-47 (en vigor desde el 1 de enero de 2022) junto a la ley de Illinois sobre entrevistas en video, a partir de la sección 20 de la ley según la resumió la copia almacenada del sitio oficial; la página de la propia Ley Pública no se pudo abrir. Ninguna persona ha revisado esta nota, y sigue pendiente la lectura de un abogado de las oraciones sobre Illinois. Revisión r3, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había cambiado después de r2 sin una nueva revisión: el 11 de diciembre de 2026, el paso 11 nombra la Ley Pública 102-47 junto a la ley de Illinois sobre entrevistas en video (ya anotado en este estado). No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r3 incluida.</dd><dt>Revisión de IBR</dt><dd>r3, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>GR6</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r3, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

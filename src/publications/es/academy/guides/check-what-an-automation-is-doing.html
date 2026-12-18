@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Revise qué está haciendo una automatización · Impact Business Research</title>
+<meta name="description" content="Decida qué significa &quot;funciona&quot; en conteos que pueda comparar con sus propios registros, compare lo que debió ocurrir con lo que la herramienta dice que hizo, lea una muestra, mire el resultado para el que existe la automatización y sepa cuándo apagarla y hacer el trabajo a mano.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/check-what-an-automation-is-doing.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-ai">IA y automatización</a> <span aria-hidden="true">›</span> <span aria-current="page">Revise qué está haciendo una automatización</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Guía</span><span class="tag">IA y automatización</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Revise qué está haciendo una automatización</h1>
+    <p class="phead-sum">Decida qué significa "funciona" en conteos que pueda comparar con sus propios registros, compare lo que debió ocurrir con lo que la herramienta dice que hizo, lea una muestra, mire el resultado para el que existe la automatización y sepa cuándo apagarla y hacer el trabajo a mano.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Decir, para cada cosa de su negocio que funciona sola, qué significa "está funcionando" en hechos que usted puede contar, y dónde encontrará esos hechos fuera de la herramienta. Comparar lo que debió ocurrir con lo que la herramienta dice que hizo, explicar cada diferencia, leer una muestra de lo que los clientes realmente recibieron y mirar el resultado para el que se construyó la automatización. Ajustar la rutina a lo que costaría un error, desde una mirada diaria la primera semana hasta una mensual. Cuando una revisión falla, apagar la automatización, hacer el trabajo a mano, corregir la causa y volver a revisar antes de que se vuelva a encender.</p>
+<p>La guía enseña una manera de mirar, no un producto. Supone que usted ya decidió automatizar algo, usando <a href="../../academy/guides/decide-what-to-automate-first.html">Decida primero qué automatizar</a>, y le dice qué hacer después.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Una herramienta que funciona sola puede fallar sin avisarle. Una persona que olvida enviar un recordatorio sabe, en algún momento, que se le olvidó. Una herramienta que se detiene, se repite o envía a la persona equivocada se ve, desde donde usted está, exactamente igual que una herramienta que funciona: no llega nada a su bandeja de entrada, y la pantalla sigue diciendo "activada". Un fallo que nadie ve continúa hasta que alguien mira.</p>
+<p><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a> cuenta la supervisión como parte del costo de una automatización y dice que un paso debe ser fácil de revisar. Esta guía es esa supervisión, escrita como rutina. El ciclo de la misma lección, medir, cambiar una sola cosa, volver a medir, es lo que mantiene honesta la revisión: una automatización puede hacer exactamente lo que usted la configuró para hacer y aun así no mover el resultado que usted quería. <a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA, y qué no son</a> añade la razón para tener cuidado con las herramientas que escriben: pueden ser fluidas y equivocarse, así que una persona lee lo que producen.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>"Funciona" es un conjunto de conteos, escritos antes de que la herramienta se ejecute.</strong> "Los recordatorios están saliendo" no puede estar equivocado. "Todo trabajo reservado cuyo cliente aceptó mensajes de texto recibe exactamente un recordatorio, el día anterior, y nadie que se haya dado de baja (opt-out) recibe ninguno" se puede contar. Escriba de dos a cuatro oraciones así para cada automatización: cuándo empieza, qué hace cada vez y qué nunca debe hacer.</li><li><strong>La herramienta no es testigo de su propio trabajo.</strong> Su pantalla dice lo que cree que hizo. Compárela con un registro que exista sin la herramienta: su calendario, el registro de llamadas de su teléfono, su lista de pedidos, su lista de facturas. La diferencia entre los dos es toda la revisión.</li><li><strong>Hay dos revisiones, y responden preguntas distintas.</strong> Una revisión de la automatización pregunta si hizo lo que usted la configuró para hacer. Una revisión del resultado pregunta si mejoró aquello para lo que existe: menos citas perdidas, más personas que llamaron atendidas. Una automatización puede pasar la primera y fallar la segunda, si lo que usted automatizó no era lo que frenaba el resultado. También es posible lo contrario: el resultado mejora por una razón que nada tiene que ver con la herramienta. Esta es la idea de medir y luego mejorar de la <a href="../../academy/lessons/measure-improve-automate.html">lección BB10</a>: usted midió antes, cambió una sola cosa, vuelve a medir.</li><li><strong>Los fallos silenciosos vienen en pocas clases,</strong> y cada una aparece en un conteo distinto.</li></ul>
+<div class="table" tabindex="0" role="region" aria-label="Las ideas de fondo, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Cómo falla</th><th scope="col">Cómo se ve</th><th scope="col">Dónde puede verlo</th></tr></thead><tbody><tr><th scope="row">No se dispara nada</th><td>Un trabajo o una llamada no tiene ningún recordatorio ni texto</td><td>Su registro tiene un elemento que el registro de la herramienta no tiene</td></tr><tr><th scope="row">Se dispara dos veces o se repite</th><td>Un cliente recibe el mismo mensaje dos o tres veces; un envío fallido se reintenta solo</td><td>El registro de la herramienta tiene más líneas que elementos tiene su registro</td></tr><tr><th scope="row">Persona equivocada, hora equivocada</th><td>Un mensaje va a un cliente que hizo opt-out, por una hora antigua, o de noche</td><td>Leer una muestra; comparar la hora con su registro</td></tr><tr><th scope="row">Se dispara y nadie lee el resultado</th><td>Los mensajes salen, las respuestas se acumulan sin leer, un formulario llena una hoja que nadie abre</td><td>Contar las respuestas y los elementos abiertos; preguntar quién mira la salida</td></tr><tr><th scope="row">Cambió la herramienta o un servicio conectado</th><td>Una actualización, un plan nuevo, un teléfono reconectado, una contraseña cambiada, un campo de formulario renombrado</td><td>Los conteos se rompen en un mes en que antes no se rompían</td></tr></tbody></table></div>
+<ul><li><strong>Los opt-outs se revisan aparte,</strong> porque un mensaje después de un opt-out llega a alguien que pidió no recibir ninguno, y la ley lo limita (abajo). Cada "stop" o "no me contacten" del mes se busca en su registro y luego en el registro de la herramienta: ¿se envió algo a esa persona después? Las reglas de <a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a> y de <a href="../../academy/guides/text-back-missed-calls.html">Responda con un texto a las llamadas perdidas</a> dicen qué significa un opt-out. Esta guía solo le pide que mire.</li><li><strong>Ajuste la rutina a lo que está en juego.</strong> Una automatización que archiva una nota que solo usted ve puede mirarse pocas veces. Una que un cliente ve necesita un conteo regular y una muestra. Una que mueve dinero, hace una promesa o usa datos más allá de lo que el mensaje necesita para llegar a la persona (salud, dinero, el código de entrada de una casa, datos de otro cliente) necesita la aprobación de una persona antes de cada ejecución, y la revisión se convierte en esa aprobación (vea la regla de decisión abajo). Mire a diario la primera semana y cada semana el primer mes, porque una automatización nueva todavía no ha enfrentado su primer caso inusual, y un mes tranquilo prueba poco. Después de un primer mes limpio, pase al ritmo que permita lo que está en juego. Vuelva a mirar después de cualquier cambio: suyo, de la herramienta o de un servicio conectado. Este ajuste es propio de IBR y no se ha probado.</li><li><strong>Cuando una revisión falla, el orden es: parar, recurrir al plan de respaldo, corregir, volver a revisar.</strong> Apague primero la automatización e investigue después. Haga el trabajo a mano, como dice <a href="../../academy/guides/write-down-your-three-main-jobs.html">su proceso escrito</a>. Encuentre la causa. Pruebe la corrección con un caso inventado, con un cliente inventado, antes de volver a encenderla. Una corrección que nunca probó es una suposición.</li></ul>
+<h3 id="what-the-law-adds-and-what-this-guide-leaves-out">Lo que añade la ley, y lo que esta guía deja fuera</h3>
+<p>Las revisiones de IBR son más estrictas que la ley en algunos puntos y no dicen nada sobre gran parte de ella. Nada de lo que sigue es asesoría legal.</p>
+<p><strong>Federal (Estados Unidos).</strong> La guía de cumplimiento de la FTC sobre correo comercial, abierta el 7 de diciembre de 2026, dice que una solicitud de opt-out debe respetarse dentro de 10 días hábiles, que el mecanismo de opt-out debe funcionar al menos 30 días después de enviado un mensaje, y que contratar a otra empresa para enviar no elimina su responsabilidad. También dice que un mensaje cuyo propósito principal es facilitar, completar o confirmar una transacción que el cliente ya aceptó está exento de la mayoría de las disposiciones de la ley, y que la ley ve estas categorías de manera estricta; no nombra las confirmaciones de reservas (<a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a> dice más). El texto federal sobre llamadas y mensajes de texto, 47 CFR 64.1200, abierto el mismo día a través de un sitio de información legal que puede ir por detrás de la copia oficial, dice que una revocación del consentimiento debe respetarse dentro de un plazo razonable que no exceda diez días hábiles, y permite un solo mensaje de texto que solo confirme el opt-out, sin marketing. Si una herramienta en particular, o un mensaje que usted mismo escribe, cuenta como automático según esas reglas es una pregunta para un abogado. <strong>Estatal (Estados Unidos).</strong> Algunos estados tienen sus propias reglas sobre mensajes de texto y telemercadeo. IBR no las ha revisado (<a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a> nombra lo que encontró), así que pregunte a un abogado por cada estado donde vivan sus clientes. <strong>Local (Estados Unidos).</strong> IBR no conoce ninguna regla de ciudad o condado sobre esto y no pudo revisar todas las localidades.</p>
+<p><strong>La revisión de IBR es más estricta que los diez días.</strong> Busca un mensaje después de un opt-out en absoluto, no solo después del plazo, porque la revisión de un mes puede encontrar uno que salió al día siguiente. Eso es práctica de IBR, no un requisito legal. Un mensaje encontrado después de un opt-out es un hallazgo para llevar a un abogado, no la conclusión de que se infringió una ley.</p>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Al menos una cosa funciona sola: recordatorios, un texto de respuesta, un formulario que llena una hoja, un correo después de una reserva. Haga la lista también de las que otra persona configuró por usted.</li><li>Cada una tiene un lugar donde usted puede ver lo que hizo: una carpeta de enviados, un registro en la herramienta, una lista de reservas, una hoja. Si alguna no tiene dónde mirar, ese es su primer hallazgo, y la regla de decisión de abajo dice qué hacer al respecto.</li><li>Tiene un registro propio de lo que debió ocurrir. Si no lo tiene, empiece uno antes de encender la automatización.</li><li>Puede apagar cada una, y sabe cómo hacer el trabajo a mano. Si no tiene una manera escrita de hacerlo a mano, escriba una primero (<a href="../../academy/guides/write-down-your-three-main-jobs.html">Escriba cómo hace sus tres trabajos principales</a>).</li><li>No pega nombres, números de teléfono ni direcciones de clientes en un asistente de IA para que le ayude a revisar: una regla de la casa de IBR, más estricta que la ley. Mantenga también los nombres fuera de la hoja, para que pueda usarse con un asistente bajo esa regla. Contiene conteos, fechas y horas.</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Haga la lista de cada automatización</strong> en una página: su nombre, qué la inicia, qué hace, qué puede leer o cambiar, dónde está su propio registro, cómo se apaga y qué hace usted a mano cuando está apagada. Incluya las que están dentro de herramientas que usted no configuró.</li><li><strong>Escriba qué significa "funciona"</strong> para cada una, en dos a cuatro oraciones con un número: cuándo empieza, qué hace cada vez, qué nunca debe hacer. Nombre el registro fuera de la herramienta con el que la comparará.</li><li><strong>Decida lo que está en juego y el ritmo.</strong> Marque cada automatización como baja, media o alta: baja si solo usted ve el resultado, media si lo ve un cliente, alta si hay dinero, una promesa o datos más allá de lo que el mensaje necesita. Escriba el ritmo: a diario la primera semana, cada semana el primer mes, luego cada mes o con la frecuencia que pida lo que está en juego. Si lo que está en juego es alto, decida quién aprueba cada ejecución (vea la regla de decisión).</li><li><strong>Cuente ambos lados el mismo día.</strong> Desde su propio registro, anote cuántas veces debió ocurrir. Desde el registro de la herramienta, anote cuántas veces dice que ocurrió. Luego divida lo que la herramienta hizo en correcto (persona correcta, hora correcta, una vez), ocurrió dos veces, equivocado y ocurrió cuando debía estar apagada. Desde su registro, anote lo que debió ocurrir y no se hizo correctamente: ningún mensaje, o solo uno equivocado. Las dos sumas deben cuadrar: correctos más no hechos correctamente es igual a lo que debió ocurrir, y correctos más dos veces más equivocados más fuera de hora es igual a lo que la herramienta dice que hizo. Si no cuadran, falta un registro o un conteo está mal, y debe encontrar cuál antes de seguir.</li><li><strong>Explique cada diferencia.</strong> Cada elemento que no sea "correcto" recibe una causa o las palabras "todavía no sé". Una diferencia con una causa conocida, como un ajuste que usted eligió, es un hallazgo cerrado. La que no tiene causa es la que hay que perseguir.</li><li><strong>Lea una muestra.</strong> Abra cinco elementos que envió o escribió (todos, si son menos de cinco). Lea lo que el cliente recibió, no la plantilla que usted escribió. ¿Persona correcta? ¿Hora sensata? ¿Redacción y datos correctos? ¿Hay algo que no debería estar?</li><li><strong>Revise los opt-outs.</strong> Cuente todos los opt-outs del mes en su propio registro y busque a cada persona en el registro de la herramienta después de ese momento.</li><li><strong>Revise el resultado para el que existe,</strong> en su <a href="../../academy/guides/read-your-numbers.html">página mensual</a> o donde lo cuente, junto a su rango habitual. Diga si los conteos de la automatización son correctos y el resultado no se movió, lo que significa que la automatización quizá no es la palanca.</li><li><strong>Pregunte qué cambió.</strong> ¿La herramienta o un servicio conectado (teléfono, calendario, formulario, correo, banco) envió un aviso, cambió un plan o se reconectó? ¿Cambió una contraseña o un método de pago? ¿Cambió usted la redacción, las reglas o la lista con la que trabaja? ¿Tiene acceso alguien que ya no lo necesita? Cualquier "sí" significa una revisión ahora.</li><li><strong>Aplique las reglas para apagar</strong> de abajo. Cualquier "sí": apáguela ahora y haga el trabajo a mano.</li><li><strong>Decida: conservar, corregir o apagar,</strong> anótelo en la hoja y anote la fecha de la próxima revisión. Pruebe el interruptor de apagado cuando configure la automatización, y de nuevo después de cualquier cambio en la herramienta.</li></ol>
+<p><strong>Las cinco reglas para apagar.</strong> No son la solicitud de un cliente de que se detengan los mensajes, que va en su registro de personas que le pidieron que se detuviera, y no son las reglas de <a href="../../academy/guides/decide-what-to-automate-first.html">Decida primero qué automatizar</a> para elegir una tarea. Un hallazgo significa que apaga esa automatización ahora, lo anota y busca la causa. Vuelva a encenderla solo después de que la corrección haya pasado una prueba con registros inventados. Están adaptadas de la guía original de la Academia, que las tomó de revisiones de aceptación escritas para automatizaciones de prototipo: un método, no un estándar oficial, y no probado por IBR.</p>
+<div class="table" tabindex="0" role="region" aria-label="Pasos, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Regla</th><th scope="col">Un hallazgo es</th></tr></thead><tbody><tr><th scope="row">Nada sin autorización</th><td>Algo enviado que usted no puede relacionar con una regla que escribió o con la aprobación de una persona, o enviado cuando debía estar apagada</td></tr><tr><th scope="row">Ninguna aprobación omitida</th><td>Algo que debía esperar por usted salió sin usted</td></tr><tr><th scope="row">Privacidad conservada</th><td>Cualquier cosa enviada después de que alguien hizo opt-out; datos de un cliente en el mensaje de otro; datos recopilados que la tarea no necesitaba, o visibles para una persona o aplicación que no debería verlos</td></tr><tr><th scope="row">Ningún dinero inventado</th><td>Un precio, un descuento, una promesa o un monto que usted no ha aprobado, en cualquier cosa que la automatización escribió</td></tr><tr><th scope="row">No mezclar negocios</th><td>El nombre, los clientes o los datos de otro negocio en el suyo, o los suyos en el de otro</td></tr></tbody></table></div>
+<p><strong>Después de un hallazgo.</strong> Apagarla va primero, y siempre está permitido. Contactar a las personas afectadas es una decisión aparte. Sugerencia de IBR, como en <a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a>: no envíe nada por un canal que alguien detuvo, ni siquiera una disculpa, y nada en absoluto a quien pidió no ser contactado. La regla federal permite un mensaje de texto que solo confirme un opt-out; una disculpa no es una confirmación. Si los datos de un cliente llegaron a otra persona, o alguien obtuvo acceso que no debía, eso puede ser un incidente de datos, que puede traer obligaciones y plazos legales que IBR no ha revisado. Si puede, pregunte a un abogado ese mismo día qué debe hacer y para cuándo, y no envíe ninguna disculpa ni explicación antes. De lo contrario, un mensaje corto que ponga las cosas en orden es razonable, por un canal que el cliente aceptó, con una redacción fija que usted haya leído. Un envío que falló una vez no es una crisis. Un envío que sigue reintentándose, o uno que nadie notó durante un mes, sí lo es: no oprima "enviar de nuevo" en toda la cola.</p>
+<h3 id="investigate-is-the-automation-why-the-outcome-moved">Investigue: ¿es la automatización la razón por la que el resultado se movió?</h3>
+<p>Cuando encienda una automatización, o cambie cómo funciona, escriba tres líneas antes de mirar el resultado, y vuelva a abrirlas en la fecha. Siguen el hábito de <a href="../../academy/guides/read-your-numbers.html">Lea sus números: una página al mes</a> y de <a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a>.</p>
+<ol><li><strong>Espero</strong> que un resultado con nombre cambie en una cantidad, para una fecha, por la única cosa que cambié.</li><li><strong>Compararé</strong> este periodo con una comparación con nombre: el mismo conteo del mes anterior, o su rango habitual.</li><li><strong>Otra cosa podría explicarlo:</strong> las otras cosas que podrían mover el mismo conteo, y cómo revisaré cada una.</li></ol>
+<p>En la fecha, escriba lo que ocurrió y si conserva, deshace o espera. Si los conteos de la automatización son correctos y el resultado no se movió, la automatización no era lo que frenaba el resultado.</p>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning, el puesto de panadería de Kofi y todos los números de aquí son inventados. El ejemplo supone que Rosa, unos meses después de los conteos de <a href="../../academy/guides/text-back-missed-calls.html">Responda con un texto a las llamadas perdidas</a> y de <a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a>, y Kofi, unos meses después de su registro en <a href="../../academy/guides/decide-what-to-automate-first.html">Decida primero qué automatizar</a> y de sus recordatorios a mano en Recordatorios de citas, hicieron cada uno lo que esas guías exigen antes de cualquier cosa automática, incluyendo, para los recordatorios, pedir el consentimiento de cada cliente y, para ambas automatizaciones, la confirmación de un abogado y del servicio de envío sobre qué se aplica, entre otras cosas qué puede decir una respuesta a una llamada perdida y a quién (una llamada perdida no es un permiso, como dice <a href="../../academy/guides/text-back-missed-calls.html">Responda con un texto a las llamadas perdidas</a>), y encendieron las automatizaciones. IBR no ha hecho nada de eso, y el ejemplo no es una sugerencia de hacerlo. Ninguno de los conteos es típico, y no se usa ninguna cifra de dinero.</p></div>
+<h3 id="a-business-that-sells-hours-rosa-s-month">Un negocio que vende horas: el mes de Rosa</h3>
+<p>Rosa escribió qué significa funcionar. Para los recordatorios: toda reserva cuyo cliente aceptó mensajes de texto recibe exactamente un recordatorio, el día anterior, y nadie que haya hecho opt-out recibe uno. Para el texto de respuesta: toda llamada perdida recibe un texto, salvo que ella lo configuró para enviar como máximo uno al día al mismo número, y no se envía nada a un número que haya hecho opt-out. Califica ambos como de importancia media (un cliente los ve). Revisó a diario la primera semana y cada semana el resto del primer mes, y ahora revisa cada mes, con su calendario y el registro de llamadas de su teléfono a su lado.</p>
+<p><strong>Los recordatorios.</strong> Su calendario es el registro fuera de la herramienta.</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio que vende horas: el mes de Rosa, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Cuente a partir de sus registros y del historial de la herramienta</th><th scope="col">Número</th></tr></thead><tbody><tr><th scope="row">Reservas en el mes</th><td>20</td></tr><tr><th scope="row">Excluidas: no aceptaron texto, o hicieron opt-out</th><td>3</td></tr><tr><th scope="row">Recordatorios pendientes</th><td>17</td></tr><tr><th scope="row">Recordatorios que envió la herramienta</th><td>18</td></tr><tr><th scope="row">Cliente correcto, día correcto, una vez</th><td>16</td></tr><tr><th scope="row">Un segundo mensaje para el mismo trabajo</th><td>1</td></tr><tr><th scope="row">Cliente, día o redacción equivocados</th><td>0</td></tr><tr><th scope="row">Enviados a alguien que había hecho opt-out</th><td>1</td></tr><tr><th scope="row">Pendientes y nunca enviados</th><td>1</td></tr><tr><th scope="row">Opt-outs en el mes, cada uno buscado en el registro de la herramienta</th><td>1</td></tr><tr><th scope="row">Trabajos en que el cliente no estaba listo</th><td>1</td></tr></tbody></table></div>
+<p>Ambas sumas cuadran: 16 correctos más 1 no hecho correctamente (nunca enviado) son los 17 pendientes, y 16 correctos más 1 segundo mensaje más 0 equivocados más 1 enviado después de un opt-out son los 18 que envió la herramienta. Para cada diferencia pide una causa.</p>
+<ul><li><strong>El segundo mensaje.</strong> Un cliente movió una reserva, y Rosa la volvió a crear en lugar de moverla, así que la herramienta tenía dos reservas. La corrección es mover una reserva, nunca volver a crearla.</li><li><strong>El recordatorio nunca enviado.</strong> Un trabajo se reservó la tarde anterior; la herramienta envía con un día de anticipación y no tuvo momento para enviar. Es un vacío en la regla, no un fallo, y ella lo cubre leyendo a mano las reservas nuevas de cada tarde.</li><li><strong>El mensaje después de un opt-out.</strong> Un cliente había respondido STOP después de que el trabajo ya estaba reservado. Rosa lo anotó en su registro de contactos pero no en la herramienta, que lleva su propia lista. Eso incumple una regla para apagar. Apaga los recordatorios para todos, hace a mano los recordatorios de esa semana a partir de su registro y no envía una disculpa por texto por un canal que el cliente detuvo. Antes de volver a encenderlos añade un paso, anotar el opt-out en los dos lugares el mismo día, y lo prueba con una reserva inventada y un opt-out inventado. También fija una mirada mensual a la lista de la herramienta frente a su registro.</li></ul>
+<p>Lee cinco, que son una muestra de los 18: los cinco tienen la redacción correcta y la hora correcta.</p>
+<p><strong>El texto de respuesta.</strong> El registro de llamadas del teléfono es el registro fuera de la herramienta.</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio que vende horas: el mes de Rosa, tabla 2, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Conteo desde su teléfono y el registro de la herramienta</th><th scope="col">Número</th></tr></thead><tbody><tr><th scope="row">Llamadas perdidas en su teléfono</th><td>62</td></tr><tr><th scope="row">Excluidas por su propio ajuste de uno al día</th><td>3</td></tr><tr><th scope="row">Textos pendientes</th><td>59</td></tr><tr><th scope="row">Textos que envió la herramienta</th><td>57</td></tr><tr><th scope="row">Número correcto, una vez</th><td>57</td></tr><tr><th scope="row">Pendientes y no enviados: reenvío de llamadas apagado</th><td>2</td></tr><tr><th scope="row">De los enviados, no entregados</th><td>3</td></tr><tr><th scope="row">Respuestas STOP en el mes, cada una buscada en el registro de la herramienta</th><td>1</td></tr><tr><th scope="row">Textos después de un STOP</th><td>0</td></tr><tr><th scope="row">Personas que llamaron y ella atendió el mismo día</th><td>54</td></tr></tbody></table></div>
+<p>57 correctos más 2 no hechos correctamente (nunca enviados) son los 59 pendientes, y 57 correctos, sin ninguno dos veces, equivocado ni después de un STOP, son los 57 enviados. Los tres excluidos por su propio ajuste son un hallazgo cerrado. Los dos no se enviaron porque el reenvío de llamadas a la herramienta estuvo apagado una tarde después de una actualización del teléfono, un servicio conectado que cambió; lo descubre solo porque su registro de llamadas mostraba dos pendientes más de los que la herramienta envió. Vuelve a encender el reenvío, hace una llamada de prueba desde un número de repuesto y escribe "revisar el reenvío después de cualquier actualización del teléfono" en su hoja. Los 3 no entregados fueron a números que no pueden recibir texto, así que los llama a mano.</p>
+<p><strong>El resultado.</strong> El objetivo de ambas automatizaciones es que los clientes lleguen listos a una visita y que las personas que llaman sean atendidas. Los trabajos en que el cliente no estaba listo bajaron a 1. En el mes anterior a encenderlas fueron 2. Para el texto de respuesta, el conteo de AI3 fue 31 en dos semanas, 26 atendidas el mismo día; este mes 54 de 62 fueron atendidas el mismo día, una proporción un poco mayor. Eso no demuestra que el texto de respuesta lo causara. Es un solo mes, y una sola llamada mueve la proporción en unos 1.6 puntos porcentuales.</p>
+<p><strong>Sus tres líneas de revisión.</strong> <em>Espero</em> que los trabajos en que el cliente no estaba listo se mantengan en 1 o menos el próximo mes, porque los recordatorios ahora llegan a todas las reservas, incluidas las hechas la tarde anterior. <em>Compararé</em> el próximo mes con este y con el mes anterior a encenderlos, y leeré los tres juntos porque los conteos son pequeños. <em>Otra cosa podría explicarlo:</em> la mezcla de trabajos (una casa ocupada tiene más probabilidad de estar lista que una mudanza vacía), la temporada y su redacción cambiada. Revisa cada una en sus registros.</p>
+<p>#### El mismo mes, con un supuesto cambiado</p>
+<p>Supongamos que Rosa revisa solo la pantalla de la herramienta y no tiene una búsqueda de su registro frente a su registro de contactos. La pantalla dice que se enviaron 18 recordatorios en un mes de 20 reservas. Nada en eso parece mal: ella no sabe que solo 17 estaban pendientes, así que no puede ver que 18 es uno de más, ni que uno de los 18 fue a alguien que había dejado de recibir textos. El conteo de la herramienta concuerda consigo mismo. Solo su propio registro, puesto al lado, muestra la diferencia, y solo una búsqueda en el registro de ese cliente muestra adónde fue el extra. La revisión está en la comparación con un registro que existe sin la herramienta, por eso se escriben las dos sumas.</p>
+<h3 id="a-business-that-makes-things-first-kofi-s-pre-orders">Un negocio que primero fabrica: los pedidos anticipados de Kofi</h3>
+<p>El registro de Kofi en <a href="../../academy/guides/decide-what-to-automate-first.html">Decida primero qué automatizar</a> terminó con "no automatizar nada todavía", y en Recordatorios de citas envía a mano el recordatorio de recogida de un pastel personalizado, una línea fija el día anterior. Meses después recibe pedidos anticipados para el mercado del sábado mediante un formulario que pregunta si el cliente acepta un recordatorio por texto. Con los pedidos anticipados, los recordatorios pasan las cuatro condiciones de esa guía como puertas: lo bastante frecuentes, bien definidos, verificables contra su lista de pedidos y de poco daño si uno sale mal, ya que un recordatorio omitido cuesta a lo sumo una recogida, y solo los clientes que marcaron la casilla de su formulario están en la lista. Su objetivo es que no se pierda ninguna recogida por falta de un recordatorio. Lleva la lista de pedidos en una hoja propia: nombre de pila, pedido, día de recogida y si aceptaron un texto. "Funciona" significa que todo pedido cuyo cliente aceptó recibe exactamente un recordatorio, para el día de recogida de su lista, y que no se envía nada a un cliente que no aceptó o que hizo opt-out. Pasan cuatro sábados de mercado.</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio que primero fabrica: los pedidos anticipados de Kofi, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Conteo desde su lista de pedidos y el registro de la herramienta</th><th scope="col">Número</th></tr></thead><tbody><tr><th scope="row">Pedidos anticipados en su lista, cada uno con un texto aceptado en el formulario</th><td>18</td></tr><tr><th scope="row">Recordatorios que envió la herramienta</th><td>16</td></tr><tr><th scope="row">Para el día de recogida correcto</th><td>15</td></tr><tr><th scope="row">Para un día de recogida que él había movido después</th><td>1</td></tr><tr><th scope="row">Pedidos sin recordatorio</th><td>2</td></tr><tr><th scope="row">Opt-outs en el mes</th><td>0</td></tr><tr><th scope="row">Pedidos recogidos</th><td>17</td></tr><tr><th scope="row">Pedidos no recogidos</th><td>1</td></tr></tbody></table></div>
+<p>15 correctos más 3 no hechos correctamente (2 sin recordatorio, 1 para el día movido) son los 18 pendientes, y 15 correctos más 1 equivocado (ninguno dos veces, ninguno fuera de hora) son los 16 enviados. Los dos sin recordatorio se hicieron después del cierre del viernes de la herramienta. El día movido es el costo de guardar un dato en dos lugares: cambió el día de recogida en su hoja y no en la herramienta. Con 18 pedidos al mes lee cada uno, no una muestra, porque un pedido es más del 5 por ciento del mes. La revisión del resultado es la que nombra su objetivo: el único pedido no recogido fue uno de los dos sin recordatorio. Un pedido no prueba nada, pero le dice qué conteo vigilar el próximo mes. Añade una mirada el viernes por la tarde a los pedidos hechos después del cierre, y mantiene su propia hoja como la maestra para los días de recogida: cambia un día allí primero y, cada viernes antes de que salgan los recordatorios, compara la lista de la herramienta con ella.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Elija una cosa de su propio negocio, o de uno inventado, que funcione sola, o que lo haría. Si no tiene nada así, use "un correo enviado cuando alguien llena su formulario de contacto".</p>
+<ol><li>Escriba de dos a cuatro oraciones que digan qué significa funcionar para ella, con un número en cada una.</li><li>Nombre el registro fuera de la herramienta con el que la compararía. Si no hay ninguno, diga qué tendría que empezar a llevar.</li><li>Escriba los conteos de un mes inventado: debió ocurrir, la herramienta dice que lo hizo, correcto, dos veces, equivocado, fuera de hora, no hecho correctamente. Haga que cuadren. Luego cambie un número para que no cuadren, y diga qué clase de fallo muestra eso.</li><li>Escriba las tres líneas de la revisión de investigación para un resultado para el que existe la automatización.</li><li>Elija lo que está en juego y el ritmo, y diga qué hace usted a mano cuando está apagada.</li></ol>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Mirar la pantalla de la herramienta y llamarlo una revisión.</strong> La pantalla dice lo que la herramienta cree que hizo.</li><li><strong>Revisar solo que se ejecutó.</strong> Cuente lo que hizo, a las personas correctas, una vez, a la hora correcta.</li><li><strong>Revisar la automatización y nunca el resultado.</strong> Un recordatorio que llega a tiempo no es un cliente que se presenta.</li><li><strong>Leer un mes como un veredicto.</strong> Con 20 trabajos al mes, un trabajo es el cinco por ciento. Lea tres meses juntos, o lea cada elemento en lugar de una proporción.</li><li><strong>Guardar el mismo dato en dos lugares.</strong> Un opt-out, un día de recogida o un precio guardado en su registro y en la herramienta pueden desajustarse. Elija uno que sea el maestro y compare el otro con él.</li><li><strong>No probar nunca el interruptor de apagado,</strong> o no tener manera de hacer el trabajo a mano cuando está apagada.</li><li><strong>Volver a encenderla antes de probar la corrección</strong> con un caso inventado.</li><li><strong>Poner el nombre, el número o la dirección de un cliente en un asistente de IA para que le ayude a revisar,</strong> contra la regla de la casa de IBR, que es más estricta que la ley y no un requisito legal.</li></ul>
+<h3 id="when-the-method-does-not-fit">Cuando el método no encaja</h3>
+<p>La rutina de contar y comparar necesita suficientes elementos, un registro que usted pueda ver y un error que pueda permitirse descubrir un mes después. Cuando falta una de esas cosas, use esta regla. Es propia de IBR y no se ha probado.</p>
+<div class="table" tabindex="0" role="region" aria-label="Cuando el método no encaja, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Caso</th><th scope="col">Qué se rompe</th><th scope="col">Qué hacer</th></tr></thead><tbody><tr><th scope="row"><strong>Volumen muy bajo</strong> (un puñado de ejecuciones al mes)</th><td>Una proporción no significa nada: una ejecución es un quinto o un décimo del mes</td><td>Lea cada ejecución, no una muestra, y deje los porcentajes. Lleve un conteo y una lista de causas. Pregunte si la automatización vale su tiempo de revisión: los minutos que gasta revisando pueden ser más que los minutos que ahorra</td></tr><tr><th scope="row"><strong>Ejecutada por completo por un proveedor al que usted no puede ver por dentro</strong></th><td>No tiene registro, o tiene uno que no puede exportar, así que no hay nada que contar del lado de la herramienta</td><td>Revise los bordes que son suyos: qué debió iniciarla (su registro) y qué recibió el cliente (una muestra, o una copia a usted mismo en una prueba). Pase un caso inventado por ella una vez al mes. Tenga listo el método a mano. Si no puede ni contarla ni tomar una muestra, no la use para nada que un cliente vea sin su aprobación</td></tr><tr><th scope="row"><strong>Un error tan costoso que una persona debe aprobar cada ejecución</strong> (dinero, una promesa, un mensaje con un precio, datos más allá de lo que el mensaje necesita)</th><td>Una revisión después del hecho encuentra el error después del daño</td><td>Haga que la herramienta redacte y espere. Una persona lee cada elemento y lo envía, así la revisión ocurre antes, no después. Este es el uso de redactar y luego aprobar de un asistente en <a href="../../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Configure un asistente de IA para redactar sus mensajes a clientes</a>. El conteo mensual sigue valiendo la pena</td></tr><tr><th scope="row"><strong>Una automatización que solo usted ve</strong> (una nota archivada, una fila añadida a una hoja)</th><td>Una rutina semanal cuesta más que el daño</td><td>Mírela con un recordatorio de calendario cada pocos meses y después de cualquier cambio. Mantenga probado el interruptor de apagado</td></tr></tbody></table></div>
+<h2 id="check-your-work">Revise su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Cada automatización está en la lista, incluidas las que configuró otra persona, y cada una tiene escrito qué significa "funciona", con números.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada una tiene un registro fuera de la herramienta con el que la compara, y usted puede apagarla y hacer el trabajo a mano.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Ambas sumas cuadraron: correctos más no hechos correctamente es igual a lo que debió ocurrir, y correctos más dos veces más equivocados más fuera de hora es igual a lo que la herramienta dice que hizo.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada diferencia tiene una causa o las palabras "todavía no sé".</span></label></li><li class="tick"><label><input type="checkbox"> <span>Leyó una muestra de lo que recibieron los clientes, y cada opt-out del mes se contó y se buscó en el registro de la herramienta.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Miró el resultado para el que existe la automatización, junto a su rango habitual, y escribió qué otra cosa podría explicar un cambio.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Preguntó qué cambió en la herramienta o en un servicio conectado desde la última vez.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Aplicó las cinco reglas para apagar, y cualquier "sí" significó apagar primero y preguntar después.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nada volvió a encenderse antes de una prueba con un caso inventado.</span></label></li><li class="tick"><label><input type="checkbox"> <span>No hay en la hoja el nombre, el número ni la dirección de ningún cliente.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Instrucciones para un asistente de IA</h2>
+<pre tabindex="0"><code>Aquí están los conteos de un mes para una automatización: [pegue solo los conteos: debió ocurrir, la herramienta dice que lo hizo,
+correcto, dos veces, equivocado, fuera de hora, no hecho correctamente. Sin nombres, direcciones ni números de teléfono]. Revisa que las dos sumas
+cuadren. Si no cuadran, dime qué número podría estar mal y qué registros debo mirar. Luego enumera cinco maneras en que una automatización como esta
+puede fallar sin mostrar un error, y para cada una, un conteo de mis registros que la revelaría. No decidas por mí
+si debo apagarla, y no des asesoría legal.</code></pre>
+<pre tabindex="0"><code>Este es mi significado escrito de "funciona" para una automatización: [péguelo, sin datos de clientes]. Dime qué falta:
+qué nunca debería hacer, con qué registro fuera de la herramienta podría compararla, y cuáles de estos no se verían como una
+diferencia en un conteo. Hazme preguntas si mi redacción no se puede contar.</code></pre>
+<p>Regla de la casa de IBR, más estricta que la ley: no ponga nada que identifique a un cliente en un asistente de IA. Estas instrucciones solo necesitan conteos y sus propias reglas escritas, así que ningún dato de clientes tiene razón de estar en ellas. El asistente solo ve lo que usted pega, y puede equivocarse con seguridad sobre cómo funciona un producto en particular. IBR no ha probado estas instrucciones en ningún asistente. La revisión y la decisión de apagar son suyas.</p>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>HOJA DE REVISIÓN DE UNA AUTOMATIZACIÓN: una automatización, un mes
+Automatización (nombre):          Mes revisado:          Revisado el:          Revisado por:
+Guardada en: [ ] una página propia   [ ] mi página mensual          Los nombres y datos de contacto NO van en esta hoja. Use una fecha y hora, o "reserva 3".
+
+1. QUÉ SIGNIFICA "FUNCIONA" (escríbalo una vez; cámbielo solo a propósito)
+   Empieza cuando:
+   Cada vez, debe:
+   NUNCA debe:
+   El registro con el que la comparo (no la pantalla de la propia herramienta): calendario / registro de llamadas del teléfono / lista de pedidos / otro:
+   Dónde está el registro propio de la herramienta:
+   Cómo la apago:          Plan de respaldo, hecho a mano:          Última vez que probé el interruptor de apagado:
+
+2. CON QUÉ FRECUENCIA (ajustada a lo que cuesta un error)
+   Lo que está en juego: [ ] bajo (una nota interna)   [ ] medio (un cliente lo ve)   [ ] alto (dinero, una promesa o datos que el mensaje no necesita)
+   Ritmo: a diario la primera semana / cada semana el primer mes / después ______ . También después de cualquier cambio (vea 6).
+   ¿Una persona aprueba cada ejecución en lugar de una revisión después? [ ] sí   [ ] no
+
+3. CUENTE AMBOS LADOS (desde el registro, no de memoria)
+   Debió ocurrir (según MI registro):                                    ______
+   La herramienta dice que lo hizo:                                      ______
+   Correcto: la persona correcta, la hora correcta, una vez:             ______
+   Ocurrió dos veces o más para un mismo trabajo:                        ______
+   Persona, hora o redacción equivocadas:                                ______
+   Ocurrió cuando debía estar apagada (opt-out, cancelado):              ______
+   Debió ocurrir, no se hizo correctamente (nada, o solo uno equivocado):______
+   ¿Correcto + No hecho correctamente es igual a lo que debió ocurrir?             sí / no
+   ¿Correcto + dos veces + equivocado + cuando estaba apagada es igual a lo que la herramienta dice que hizo?   sí / no
+   Opt-outs este mes (según MI registro): ______   Buscados en el registro de la herramienta: ______   Algo enviado después: ______
+   Cada diferencia recibe una causa abajo. "Todavía no sé" está permitido; dejarla en blanco no.
+
+4. LEA UNA MUESTRA (5, o todos si son menos; lea lo que el cliente recibió, no la plantilla)
+   Elemento (fecha y hora, sin nombres) | ¿Persona correcta? | ¿Hora correcta? | ¿Redacción y datos correctos? | ¿Algo que no debería estar?
+
+5. REVISE EL RESULTADO PARA EL QUE EXISTE (vea la página mensual)
+   El resultado que quería:                          Este mes:          Antes:          Rango habitual:
+   Qué otra cosa podría explicar un cambio (temporada, mezcla de trabajos, un cambio de precio o de redacción, un mes de distinta duración):
+   ¿El conteo de la automatización es correcto pero el resultado no cambió?   sí / no   Si es así, la automatización quizá no es la palanca.
+
+6. QUÉ CAMBIÓ DESDE LA ÚLTIMA VEZ (cualquier "sí" significa una revisión ahora, no el próximo mes)
+   La herramienta o su servicio envió un aviso, cambió un plan o cambió sus pantallas:   sí / no
+   Un servicio conectado (teléfono, calendario, formulario, banco, correo) cambió o se reconectó:   sí / no
+   Cambió una contraseña, un inicio de sesión o un método de pago de la herramienta:    sí / no
+   Cambié la redacción, las reglas o la lista con la que trabaja:        sí / no
+   Alguien tiene acceso que no debería, o que ya no lo necesita:         sí / no
+
+7. REGLAS PARA APAGAR (cualquier "sí": apáguela ahora, use el plan de respaldo, luego investigue)
+   ¿Salió algo que no puedo relacionar con mis reglas, o a una hora en que debía estar apagada?   sí / no
+   ¿Salió sin mi aprobación algo que debía esperar por ella?                                       sí / no
+   ¿Algo fue a alguien que había hecho opt-out, o los datos de un cliente llegaron a otro?        sí / no
+   ¿Escribió un precio, una promesa o un monto que yo nunca aprobé?                                sí / no
+   ¿Mostró datos que no debía, a alguien?                                                          sí / no
+   Si los datos de un cliente llegaron a otra persona, o alguien tuvo acceso que no debía: pregunte a un abogado ese mismo día qué hay que hacer y para cuándo. Sugerencia de IBR: nada por un canal que detuvieron, ni siquiera una disculpa.
+
+8. HALLAZGOS Y DECISIÓN
+   Fecha | Lo que encontré | Causa (o "desconocida") | Decisión: conservar / corregir / apagar | Hecho el | Revisada de nuevo con un caso inventado el | Encendida de nuevo el
+   Próxima revisión el:          Una cosa que cambiaré antes (o "nada"), qué espero, para cuándo:</code></pre>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Todas las páginas de abajo se abrieron mediante una herramienta de consulta el 7 de diciembre de 2026; la herramienta informó de copias almacenadas del 6 de diciembre de 2026.</p>
+<ul><li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="noopener" class="out">FTC: CAN-SPAM Act, a compliance guide for business</a> (Estados Unidos, federal; leída el 7 de diciembre de 2026: las solicitudes de opt-out se respetan dentro de 10 días hábiles, el mecanismo de opt-out debe funcionar al menos 30 días después del envío, una empresa no puede eludir su responsabilidad contratando a un remitente, y un mensaje transaccional o de relación está exento de la mayoría de las disposiciones, una categoría que la ley ve de manera estricta)</li><li><a href="https://www.law.cornell.edu/cfr/text/47/64.1200" rel="noopener" class="out">47 CFR 64.1200, Cornell Legal Information Institute</a> (Estados Unidos, federal; leída el 7 de diciembre de 2026: una revocación del consentimiento se respeta dentro de un plazo razonable que no exceda diez días hábiles, párrafo (a)(10); se permite un solo mensaje de texto que meramente confirme el opt-out, sin marketing, y se presume dentro del consentimiento del consumidor si se envía dentro de cinco minutos, párrafo (a)(12); un sitio de información legal, no el texto oficial, y su copia puede ir por detrás)</li><li>No se hizo: la página de ayuda de un proveedor sobre registros o historial de ejecuciones, ninguna regla estatal ni local, ni una revisión de un abogado, de un dueño que ejecute una automatización o de una persona que haya hecho esta revisión. IBR no ha recorrido ningún producto de automatización.</li></ul>
+<p>El conteo de dos lados, el ritmo ajustado a lo que está en juego y la regla de decisión son métodos propios de IBR. Las cinco reglas para apagar están adaptadas de la guía original de la Academia, que las tomó de revisiones de aceptación escritas para automatizaciones de prototipo. Ninguna se ha probado en un negocio real, y ninguna es un estándar oficial. Esta guía no usa cifras de terceros.</p>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Un abogado, para las reglas sobre opt-outs y sobre qué hacer después de un incidente de privacidad. Configurar y cuidar una automatización es un trabajo que ofrece, entre otros, Impact Business Solutions. La revisión de esta hoja está completa sin ello, y nada en esta guía depende de ello.</p>
+
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 55 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Alrededor de 30 minutos para preparar la hoja de una automatización, después unos 20 minutos al mes por cada una (estimación propia de IBR, sin probar), con más frecuencia el primer mes</dd><dt>Costo</dt><dd>Gratis. Una página o un archivo de texto, y los registros que ya lleva</dd><dt>Nivel</dt><dd>Crecer</dd><dt>Objetivos</dt><dd>Decidir qué automatizar, Conocer sus números</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>7 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método de revisión se aplica en cualquier lugar. Cuando una automatización envía mensajes a clientes, se aplican reglas sobre consentimiento y opt-outs. Federal (Estados Unidos): las reglas de la FTC sobre correo comercial y las reglas de la FCC sobre llamadas y mensajes de texto automáticos, de las cuales esta guía reporta solo los límites sobre opt-outs, la excepción para el correo transaccional y el mensaje de texto de confirmación único que leyó. Estatal: algunos estados tienen sus propias leyes sobre mensajes de texto y telemercadeo, que IBR no ha revisado. Local: IBR no conoce ninguna regla de ciudad o condado sobre esto y no pudo revisar todas las localidades. Otros países difieren. Esto no es asesoría legal.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a><ol><li><a href="#what-the-law-adds-and-what-this-guide-leaves-out">Lo que añade la ley, y lo que esta guía deja fuera</a></li></ol></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a><ol><li><a href="#investigate-is-the-automation-why-the-outcome-moved">Investigue: ¿es la automatización la razón por la que el resultado se movió?</a></li></ol></li><li><a href="#worked-example">Ejemplo resuelto</a><ol><li><a href="#a-business-that-sells-hours-rosa-s-month">Un negocio que vende horas: el mes de Rosa</a></li><li><a href="#a-business-that-makes-things-first-kofi-s-pre-orders">Un negocio que primero fabrica: los pedidos anticipados de Kofi</a></li></ol></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a><ol><li><a href="#when-the-method-does-not-fit">Cuando el método no encaja</a></li></ol></li><li><a href="#check-your-work">Revise su trabajo</a></li><li><a href="#prompts-for-an-ai-assistant">Instrucciones para un asistente de IA</a></li><li><a href="#template">Plantilla</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li><li><a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a></li><li><a href="../../academy/guides/text-back-missed-calls.html">Responda con un mensaje de texto a las llamadas perdidas</a></li><li><a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a></li><li><a href="../../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Configure un asistente de IA para redactar sus mensajes a clientes</a></li><li><a href="../../academy/guides/read-your-numbers.html">Lea sus números: una página al mes</a></li><li><a href="../../academy/guides/write-down-your-three-main-jobs.html">Escriba cómo hace sus tres trabajos principales</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#automation-check">Hoja de verificación de automatización</a> <small>v1.2</small></li></ul></section>
+<section class="panel" aria-labelledby="bp-h"><h2 id="bp-h">Parte de un Plano</h2><p><small>Un Plano une varias guías en un sistema de trabajo.</small></p><ul><li><a href="../../blueprints/appointments-and-communication.html">Un sistema de citas y comunicación para un negocio pequeño</a> <small>BP02</small></li><li><a href="../../blueprints/customer-management.html">Un sistema de administración de clientes para un negocio pequeño</a> <small>BP01</small></li></ul></section>
+<section class="panel" aria-labelledby="rq-h"><h2 id="rq-h">Preguntas de investigación abiertas</h2><p><small>Pregunta candidata: aún no hay resultados.</small></p><ul><li><a href="../../research/index.html#q4"><span class="ref">Q4</span> Cuando un negocio pequeño automatiza una rutina, ¿cómo debería medirse el tiempo ahorrado para no dejar fuera el tiempo de supervisión?</a></li></ul></section>
+<section class="panel same" aria-label="La misma idea en otros lugares"><h2>La misma idea en otros lugares</h2><p><small>Otros lugares que enseñan, aplican o investigan una idea con la que también trabaja esta página. Cada entrada nombra las ideas que comparte con esta página.</small></p><h3>Biblioteca de recursos</h3><ul><li><a href="../../library/index.html#automation-scoring-sheet">Hoja de puntuación de automatización y registro de decisión</a> <small>Shares: Costo de supervisión</small></li></ul></section>
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Escrita por un agente de IA el 7 de diciembre de 2026 como revisión de la guía original de la Academia, cuya revisión independiente con IA del 4 de diciembre de 2026 no es una revisión humana ni profesional. Revisada el mismo día (r2) por un agente de IA tras una revisión independiente con IA, que tampoco es una revisión humana: las dos sumas ahora cuadran en ambos ejemplos, y un elemento pendiente que recibió solo un mensaje equivocado se cuenta como no hecho correctamente; ambos ejemplos piden el consentimiento y buscan todos los opt-outs; la razón de Kofi para automatizar sigue las guías sobre decidir qué automatizar y sobre recordatorios; las prácticas de IBR se rotulan como de IBR, no como ley; las cinco reglas para apagar (entonces llamadas reglas de parada) se atribuyen como adaptadas. Ninguna persona ha revisado esta guía, ningún dueño ha probado la revisión en una automatización en funcionamiento y ningún abogado ha leído sus notas sobre opt-outs e incidentes. Se abrieron dos páginas externas mediante una herramienta de consulta el 7 de diciembre de 2026 (una guía de cumplimiento de la FTC y el texto federal sobre la revocación del consentimiento a través de un sitio de información legal; la herramienta informó de copias almacenadas del 6 de diciembre de 2026); no se leyó ninguna página de ayuda de un proveedor, ni regla estatal ni local. Las cinco reglas para apagar (llamadas reglas de parada hasta la r5) están adaptadas de la guía original, que las tomó de revisiones de aceptación escritas para automatizaciones de prototipo; no son un estándar oficial. La definición de "funciona" como conteos, el conteo de dos lados, el ajuste de la rutina a lo que está en juego y la regla de decisión para los casos en que el método no encaja son propios de IBR y no se han probado. Los ejemplos son inventados y sus conteos provienen del registro compartido de escenarios. Revisión r3, 9 de diciembre de 2026: un agente de IA, tras una nueva revisión independiente con IA (no una revisión humana), cambió el ejemplo para que ya no diga que se pidió el consentimiento a cada persona que llamó y no fue atendida, y redactó la cuarta condición de Kofi como en la guía sobre decidir qué automatizar. Revisión r4, 9 de diciembre de 2026: un agente de IA, tras otra revisión independiente con IA (no una revisión humana), cambió el recuadro del ejemplo para que, como en la guía sobre recordatorios de citas, la confirmación de un abogado y del servicio de envío quede ligada a ambas automatizaciones y no solo al texto de respuesta, y añadió a la cuarta condición de Kofi que solo están en su lista los clientes que aceptaron. Ninguna persona ha revisado esta revisión. La redacción de lo que puede decir un texto de respuesta o un recordatorio, y la condición de Kofi, todavía necesitan la lectura de un abogado. Revisión r5, 10 de diciembre de 2026: un agente de IA, tras una revisión con IA del Plano de citas y comunicación (no una revisión de una persona), rebautizó las cinco reglas de parada como reglas para apagar, para que el nombre no se use para las reglas de la guía sobre decidir qué automatizar ni para la solicitud de un cliente de que se detengan los mensajes; nada más cambió en la guía. Ninguna persona ha revisado esta revisión. Revisión r6, escrita el 10 de diciembre de 2026 por un agente de IA tras una nueva revisión con IA de la r5 (no una revisión de una persona), rotula los párrafos estatal y local como "(Estados Unidos)", como ya lo estaba el párrafo federal; ninguna otra oración cambió. Ninguna persona ha revisado esta guía, ni siquiera la r6, y ningún abogado la ha leído.</dd><dt>Revisión de IBR</dt><dd>r6, 10 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>AI6</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r6, preparada el 10 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

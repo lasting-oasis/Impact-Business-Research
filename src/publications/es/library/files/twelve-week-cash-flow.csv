@@ -1,0 +1,19 @@
+Week,Starts on,Start,Cash in,Cash out,End,Floor,
+1,,,,,=C2+D2-E2
+2,,=F2,,,=C3+D3-E3
+3,,=F3,,,=C4+D4-E4
+4,,=F4,,,=C5+D5-E5
+5,,=F5,,,=C6+D6-E6
+6,,=F6,,,=C7+D7-E7
+7,,=F7,,,=C8+D8-E8
+8,,=F8,,,=C9+D9-E9
+9,,=F9,,,=C10+D10-E10
+10,,=F10,,,=C11+D11-E11
+11,,=F11,,,=C12+D12-E12
+12,,=F12,,,=C13+D13-E13
+
+Lowest week end,"=MINIFS(F:F,A:A,"">0"")"
+Weeks below the floor,"=COUNTIFS(A:A,"">0"",F:F,""<""&H1)"
+Total in,"=SUMIFS(D:D,A:A,"">0"")"
+Total out,"=SUMIFS(E:E,A:A,"">0"")"
+Check (must equal last End),"=INDEX(C:C,2)+SUMIFS(D:D,A:A,"">0"")-SUMIFS(E:E,A:A,"">0"")"

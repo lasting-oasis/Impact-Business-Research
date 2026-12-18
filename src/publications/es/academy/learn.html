@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Aprender · Impact Business Research</title>
+<meta name="description" content="Twelve lessons in a suggested order, read in short steps, with practice that comes back after a few days. Nothing is locked.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+.prose .lessons{margin-top:.9rem}.prose .lessons li+li{margin-top:1rem}.prose .lessons li::marker{font-weight:800}.prose .lessons h3{margin:0;font-size:1.1rem}.lessons p{margin:.2rem 0 0}.lessons .size{color:var(--ink-soft);font-size:.92rem}
+.acad{margin-top:1.4rem}.acad ul{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}.acad a{display:inline-flex;align-items:center;min-height:2.25rem;padding:.3rem .75rem;border:2px solid var(--muted);border-radius:.5rem;color:var(--sheet);font-size:.95rem;font-weight:700;line-height:1.1;text-decoration:none}.acad a:hover{border-color:var(--pop);color:var(--pop)}.acad a[aria-current="page"]{border-color:var(--pop);background:var(--pop);color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}.acad a[aria-current="page"]:hover{color:var(--ink)}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../academy/index.html" aria-current="page">Academia</a>
+      <a href="../research/index.html">Investigación</a>
+      <a href="../blueprints/index.html">Planos</a>
+      <a href="../library/index.html">Biblioteca de recursos</a>
+      <a href="../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../academy/learn.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead" data-art="academy">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <span aria-current="page">Aprender</span></nav>
+    <p class="phead-tags"><span class="tag form">Conceptual</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Aprender</h1>
+    <p class="phead-sum">Doce lecciones en un orden sugerido, que se leen en pasos cortos, con práctica que vuelve a aparecer después de unos días. Nada está bloqueado.</p>
+    <nav class="acad" aria-label="Secciones de la Academia"><ul><li><a href="index.html">Resumen</a></li><li><a href="learn.html" aria-current="page">Aprender</a></li><li><a href="practice.html">Práctica</a></li><li><a href="labs/index.html">Laboratorios</a></li><li><a href="projects.html">Proyectos</a></li><li><a href="progress.html">Progreso</a></li><li><a href="discover.html">Descubrir</a></li><li><a href="resources.html">Recursos</a></li></ul></nav>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="course-business-of-business">Los fundamentos del negocio</h2>
+<p>Doce lecciones sobre cómo funciona un negocio: qué es, qué vende y a quién, cómo se mueve el dinero, cómo dependen entre sí sus partes, cómo decide, mide y mejora, qué pueden y qué no pueden hacer por él las herramientas de IA, y cómo trabajar con otras personas. La base sobre la que se construyen todas las demás rutas. <a href="../academy/paths/business-of-business.html">Acerca de este curso</a>.</p>
+<ol class="lessons"><li id="lesson-bb1"><h3><a href="../academy/lessons/what-a-business-is.html">Qué es un negocio</a></h3><p>Un negocio es un intercambio repetido: hace algo de valor para otra persona, se le paga por ello y tiene que seguir haciéndolo por más de lo que cuesta. Todo lo demás en esta ruta se construye sobre esa oración.</p><p class="size">15 steps, 10 practice questions. Unos 17 minutos de lectura; unos 3 más para las fuentes.</p></li><li id="lesson-bb2"><h3><a href="../academy/lessons/value.html">Productos, servicios y valor</a></h3><p>Lo que un cliente realmente paga es un resultado, no un objeto ni una hora. Los productos y los servicios entregan resultados de maneras distintas, y esa diferencia influye en la fijación de precios, el efectivo y la forma en que puede crecer un negocio.</p><p class="size">15 steps, 10 practice questions. Unos 17 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb3"><h3><a href="../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a></h3><p>Un cliente es una persona con un problema particular en un momento particular. Un mercado es todas las personas con ese problema a las que usted podría llegar. La demanda es cuántas de ellas pagarán, a qué precio y con qué frecuencia. Calcular mal cualquiera de las tres hunde a un negocio que hace todo lo demás bien.</p><p class="size">17 steps, 10 practice questions. Unos 18 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb4"><h3><a href="../academy/lessons/selling-and-delivering.html">Vender y entregar son trabajos distintos</a></h3><p>Vender crea una promesa; entregar la cumple. Requieren habilidades distintas, ocurren en momentos distintos y fallan de maneras distintas, y el traspaso entre ellos es donde pueden empezar muchas disputas evitables.</p><p class="size">16 steps, 10 practice questions. Unos 18 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb5"><h3><a href="../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a></h3><p>Los ingresos son lo que se les cobra a los clientes; los costos son lo que se necesita para entregar; la ganancia es la diferencia durante un periodo; el efectivo es lo que hay en el banco hoy. Un negocio puede tener ganancias y quedarse sin efectivo, o tener efectivo y estar perdiendo dinero. Aprender a distinguir las cuatro cosas es la hora más útil de este camino.</p><p class="size">19 steps, 19 practice questions. Unos 25 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb6"><h3><a href="../academy/lessons/functions.html">Las funciones de un negocio y cómo dependen unas de otras</a></h3><p>Todo negocio, incluso uno de una sola persona, hace el mismo puñado de trabajos: decidir, encontrar clientes, entregar, manejar el dinero, llevar registros y cumplir con las normas. El resultado de cada uno es la materia prima de otro, así que una debilidad en uno aparece en otro lugar.</p><p class="size">17 steps, 10 practice questions. Unos 17 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb7"><h3><a href="../academy/lessons/informal-and-formal.html">Informal y formal: cuándo una actividad se convierte en un negocio</a></h3><p>Los negocios pueden empezar de manera informal, como favores pagados o trabajo adicional. La ley y la autoridad tributaria pueden tratar la actividad como un negocio mucho antes que su dueño. Formalizar es una serie de pasos separados, cada uno con su propio propósito, no un interruptor único.</p><p class="size">17 steps, 10 practice questions. Unos 21 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb8"><h3><a href="../academy/lessons/processes-and-systems.html">Procesos y sistemas</a></h3><p>Un proceso es un trabajo hecho de la misma manera cada vez. Un sistema son varios procesos unidos por los registros que se pasan entre sí, de modo que el conjunto funciona sin que la persona dueña recuerde cada paso. Escribir los procesos viene antes de conectarlos, y conectarlos viene antes de automatizar nada. El conocimiento práctico que no se puede escribir, y la única persona o el único registro del que todo depende, son los límites para los que hay que planear.</p><p class="size">17 steps, 10 practice questions. Unos 20 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb9"><h3><a href="../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a></h3><p>Un objetivo dice qué intenta lograr el negocio; una estrategia dice cómo, y qué no hará; una decisión compromete tiempo o dinero con una opción. Escribir las tres cosas, con la evidencia detrás de cada decisión, es como un negocio pequeño aprende de sus propias elecciones.</p><p class="size">16 steps, 10 practice questions. Unos 19 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb10"><h3><a href="../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></h3><p>Un negocio mejora midiendo unas pocas cosas con honestidad, cambiando una cosa a la vez y verificando el resultado. La tecnología y la automatización son herramientas para pasos que ya se entienden bien; hacen más rápido un buen proceso y empeoran uno malo.</p><p class="size">18 steps, 10 practice questions. Unos 20 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-bb11"><h3><a href="../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a></h3><p>Una herramienta de IA generativa escribe texto probable, no hechos verificados, y una conectada a sus registros aún puede malinterpretarlos. Se gana un lugar en una tarea cuando una persona verifica cada resultado y, para el mismo resultado aceptable, todo lo que cuesta es menos que hacer la tarea usted mismo, o compra una ganancia que usted puede ver donde un error cuesta poco; el negocio sigue siendo responsable del resultado, sin importar qué herramienta escribió las palabras.</p><p class="size">21 steps, 10 practice questions. Unos 27 minutos de lectura de la lección hasta sus cinco problemas; unos 15 más para los cinco problemas; unos 5 minutos más para la sección de referencia sobre la ley, cuando la necesite; unos 8 más para las fuentes.</p></li><li id="lesson-bb12"><h3><a href="../academy/lessons/working-with-other-people.html">Trabajar con otras personas: lo que usted pide, recompensa y verifica</a></h3><p>Cuando una parte del trabajo pasa a otra persona, usted ya no la hace, pero sigue respondiendo por ella. Lo que usted controla es lo que pide, lo que recompensa el arreglo y lo que verifica; cuando los tres no coinciden, las personas tienden a seguir la recompensa y la verificación. Dos preguntas enmarcan el tema: si la ayuda es siquiera la respuesta y cómo juzgar a las personas con justicia.</p><p class="size">24 steps, 10 practice questions. Unos 29 minutos de lectura; alrededor de 15 más para los cinco problemas; alrededor de 6 más para las fuentes.</p></li></ol>
+<h2 id="course-economics-of-business">Economía del negocio <span class="chip wait">borrador: en revisión</span></h2>
+<p>Un curso intermedio sobre las ideas económicas detrás de las decisiones cotidianas de un negocio pequeño: recursos escasos, costos relevantes, usos alternativos, demanda, cambios en el costo, vendedores que compiten, las consecuencias de tratar otra vez con las mismas personas y cuánto vale tener más de un recurso que ya está lleno. Las seis lecciones previstas están escritas como borradores. Ninguna persona lo ha revisado aún. <a href="../academy/courses/economics-of-business.html">Acerca de este curso</a>.</p>
+<ol class="lessons"><li id="lesson-ec1"><h3><a href="../academy/lessons/when-something-runs-out.html">Cuando algo se agota: qué trabajo elegir y qué costos cuentan</a></h3><p>Cuando un negocio tiene más trabajo disponible del que puede hacer, la pregunta cambia de "¿este trabajo paga?" a una más difícil. Esta lección enseña cómo ordenar el trabajo cuando no se puede hacer todo, cuándo ese orden deja de decidir, y cómo influyen en una elección dos clases de costo: el dinero ya gastado, y las horas y los ahorros del propio dueño o dueña.</p><p class="size">15 steps, 9 practice questions. Unos 20 minutos de lectura; unos 3 más para las fuentes.</p></li><li id="lesson-ec2"><h3><a href="../academy/lessons/when-the-price-changes.html">Cuando cambia el precio: qué tanto responden los clientes y qué efecto tiene en lo que usted gana</a></h3><p>Cuando usted cambia un precio, algunos clientes dejan de comprar o empiezan a comprar. Esta lección enseña cómo saber qué tan fuerte respondieron, si el cambio lo dejó mejor o peor, y cuándo las cifras no pueden decirle lo que hizo el precio.</p><p class="size">15 steps, 8 practice questions. Unos 18 minutos de lectura; unos 3 más para las fuentes.</p></li><li id="lesson-ec3"><h3><a href="../academy/lessons/when-the-work-grows.html">Cuando el trabajo crece: cómo se mueven los costos con él y qué costo necesita una decisión</a></h3><p>Algunos costos suben con cada trabajo o cada hogaza, otros se quedan donde están, y otros saltan cuando el trabajo supera lo que usted tiene. Esta lección enseña cómo calcular lo que realmente cuesta más trabajo, lo que cuesta una unidad al volumen que usted tiene, y cuál de esas dos cifras necesita una decisión.</p><p class="size">17 steps, 9 practice questions. Unos 19 minutos de lectura; unos 3 más para las fuentes.</p></li><li id="lesson-ec4"><h3><a href="../academy/lessons/when-others-sell-it-too.html">Cuando otros también lo venden: a quién más pueden acudir sus clientes y qué le permite eso cobrar</a></h3><p>Rara vez es usted la única manera en que un cliente puede obtener el resultado que vende. Esta lección enseña a averiguar a quién más acuden sus clientes, qué tan difícil sería que alguien nuevo se instalara a su lado y qué significan ambas cosas para el precio que puede cobrar y para cuánto tiempo se mantendrán sus ganancias.</p><p class="size">16 steps, 9 practice questions. Unos 19 minutos de lectura; unos 4 más para las fuentes.</p></li><li id="lesson-ec5"><h3><a href="../academy/lessons/dealing-with-the-same-people-again.html">Volver a tratar con las mismas personas</a></h3><p>A veces una venta es el comienzo de otra decisión, no el final de una. Esta lección examina qué significa la conducta de hoy para las elecciones que un comprador o un proveedor haga más adelante.</p><p class="size">16 steps, 9 practice questions. Unos 20 minutos de lectura; unos 4 más para las fuentes.</p></li><li id="lesson-ec6"><h3><a href="../academy/lessons/choosing-under-constraints.html">Elegir con restricciones</a></h3><p>Cuando algo está lleno, conseguir más de ese recurso suele significar pagar por un bloque completo, como el turno de un ayudante o un segundo horno para una mañana. Esta lección enseña a saber si un bloque rinde, por qué puede valer menos de lo que parece y cómo elegir cuando se agotan dos cosas a la vez.</p><p class="size">16 steps, 9 practice questions. Unos 18 minutos de lectura; unos 2 más para las fuentes.</p></li></ol>
+<h2 id="course-financial-understanding">Comprensión financiera y desempeño del negocio <span class="chip wait">borrador: en revisión</span></h2>
+<p>Un curso intermedio sobre cómo leer y usar las cifras que lleva un negocio pequeño: sus estados financieros, cómo la mezcla de ventas mueve la ganancia, el punto de equilibrio, el capital de trabajo, los presupuestos y algunas razones financieras. Las seis lecciones previstas están escritas como borradores. Ninguna persona lo ha revisado aún. <a href="../academy/courses/financial-understanding.html">Acerca de este curso</a>.</p>
+<ol class="lessons"><li id="lesson-fu1"><h3><a href="../academy/lessons/reading-the-three-statements.html">Leer los tres estados como usuario</a></h3><p>El informe de una persona que lleva la contabilidad básica tiene tres páginas, y cada una responde una pregunta distinta. Aprenda a elegir la página que responde la suya, a seguir un mismo hecho a través de las tres, y a juzgar qué puede y qué no puede decirle el informe antes de decidir.</p><p class="size">17 steps, 9 practice questions. Unos 18 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-fu2"><h3><a href="../academy/lessons/same-count-different-result.html">Mismo conteo, resultado distinto</a></h3><p>El calendario está lleno otra vez. Los precios se han mantenido estables. Siga los trabajos detrás del total para descubrir por qué un mes ocupado puede dejarle menos a la persona dueña.</p><p class="size">17 steps, 8 practice questions. Unos 15 minutos de lectura; unos 1 más para las fuentes.</p></li><li id="lesson-fu3"><h3><a href="../academy/lessons/how-many-cancellations-can-the-plan-take.html">¿Cuántas cancelaciones puede soportar el plan?</a></h3><p>Dos clientes llaman para cancelar. Parece que el plan puede prescindir de ambos pedidos. Descubra por qué los tamaños de esas dos órdenes podrían cambiar la respuesta.</p><p class="size">16 steps, 7 practice questions. Unos 15 minutos de lectura; 1 más para las fuentes.</p></li><li id="lesson-fu4"><h3><a href="../academy/lessons/what-the-shelves-cannot-pay.html">Lo que los estantes no pueden pagar</a></h3><p>Kofi puede poner más harina en sus estantes antes del viernes. Siga el cambio a través de sus libros y decida qué podría aún pagar esa mañana.</p><p class="size">16 steps, 7 practice questions. Unos 15 minutos de lectura; alrededor de 1 más para las fuentes.</p></li><li id="lesson-fu5"><h3><a href="../academy/lessons/which-number-did-we-expect.html">¿Qué número esperábamos?</a></h3><p>Rosa cierra el mes por encima de una cifra de su cuaderno y por debajo de otra. Decida qué puede decirle cada comparación antes de que vuelva a reservar ayuda.</p><p class="size">16 steps, 7 practice questions. Unos 15 minutos de lectura; alrededor de 1 más para las fuentes.</p></li><li id="lesson-fu6"><h3><a href="../academy/lessons/a-few-ratios-and-their-limits.html">Algunas razones financieras y sus límites</a></h3><p>Calcule algunas razones a partir del informe de una persona que lleva la contabilidad básica, compárelas entre periodos de la misma duración y léalas junto a los montos en dólares.</p><p class="size">17 steps, 9 practice questions. Unos 17 minutos de lectura; unos 2 más para las fuentes.</p></li></ol>
+<h2 id="course-customers-and-positioning">Clientes, mercados y posicionamiento competitivo <span class="chip wait">borrador: en revisión</span></h2>
+<p>Un curso intermedio sobre las decisiones que toma un negocio pequeño cuando trata de entender y atender a sus clientes. Las seis lecciones previstas están escritas como borradores. Ninguna persona lo ha revisado aún. <a href="../academy/courses/customers-and-positioning.html">Acerca de este curso</a>.</p>
+<ol class="lessons"><li id="lesson-cm1"><h3><a href="../academy/lessons/finding-out-what-customers-need.html">Descubrir lo que necesitan los clientes</a></h3><p>Una persona dueña oye una solicitud y tiene que decidir qué cambiar. Aprenda a averiguar qué ocurrió, a darle sentido a relatos que se contradicen y a decidir hasta dónde llega la evidencia.</p><p class="size">13 steps, 7 practice questions. Unos 14 minutos de lectura y 25 minutos de práctica.</p></li><li id="lesson-cm2"><h3><a href="../academy/lessons/choosing-whom-to-serve.html">Elegir a quién atender</a></h3><p>Más personas piden un cambio. Un grupo más pequeño podría beneficiarse primero. Use sus elecciones para decidir qué oferta probar y qué podría revertir su decisión.</p><p class="size">13 steps, 7 practice questions. Unos 12 minutos de lectura y 25 minutos de práctica.</p></li><li id="lesson-cm3"><h3><a href="../academy/lessons/a-reason-to-choose-you.html">¿Qué puede prometer?</a></h3><p>Otra persona vende lo mismo, o eso parece. Averigüe qué puede obtener realmente quien compra y decida qué puede permitirse prometer.</p><p class="size">13 steps, 7 practice questions. Unos 12 minutos de lectura y 25 minutos de práctica.</p></li><li id="lesson-cm4"><h3><a href="../academy/lessons/a-price-that-works-for-both-sides.html">Un precio que funcione para ambas partes</a></h3><p>El mismo trabajo puede tener sentido en un día tranquilo y dejarle peor en uno ocupado. Calcule cuándo es posible un trato y cómo comparar dos cotizaciones.</p><p class="size">13 steps, 7 practice questions. Unos 12 minutos de lectura y 25 minutos de práctica.</p></li><li id="lesson-cm5"><h3><a href="../academy/lessons/what-changed-the-orders.html">¿Qué cambió los pedidos?</a></h3><p>Un letrero nuevo trajo más pedidos, o eso sugiere el conteo. Decida qué puede decirle ese conteo y cuándo dejar una decisión abierta.</p><p class="size">13 steps, 7 practice questions. Unos 12 minutos de lectura y 25 minutos de práctica.</p></li><li id="lesson-cm6"><h3><a href="../academy/lessons/what-a-new-buyer-brings-back.html">Lo que trae de vuelta un comprador nuevo</a></h3><p>Un anuncio trae trabajos de limpieza. Las primeras visitas dejan menos de lo que costó el anuncio. ¿Debería Rosa volver a pagarlo?</p><p class="size">13 steps, 7 practice questions. Unos 13 minutos de lectura y 25 minutos de práctica.</p></li></ol>
+<h2 id="course-operations-and-systems">Operaciones y sistemas del negocio <span class="chip wait">borrador: en revisión</span></h2>
+<p>Un curso intermedio sobre cómo se hace el trabajo de un negocio pequeño: los pasos por los que pasa, cuánto entregan y cómo se sostienen. Las seis lecciones previstas están escritas como borradores. Ninguna persona lo ha revisado aún. <a href="../academy/courses/operations-and-systems.html">Acerca de este curso</a>.</p>
+<ol class="lessons"><li id="lesson-os1"><h3><a href="../academy/lessons/how-much-the-work-delivers.html">Cuánto rinde el trabajo</a></h3><p>Un trabajo pasa por varios pasos, y cada paso solo puede manejar cierta cantidad en un día. Esta lección muestra cómo calcular lo que el proceso completo entrega en un periodo, qué tan lleno está cada paso y cuál de esas cifras responde a la decisión que usted tiene enfrente.</p><p class="size">16 steps, 9 practice questions. Unos 17 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-os2"><h3><a href="../academy/lessons/where-an-hour-counts.html">Dónde cuenta una hora</a></h3><p>En un proceso de varios pasos, un paso decide cuánto entrega el conjunto. Esta lección muestra cuánto vale una hora perdida o ahorrada en cada paso, y cómo mantener funcionando ese paso a través de una sorpresa.</p><p class="size">15 steps, 8 practice questions. Unos 18 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-os3"><h3><a href="../academy/lessons/when-the-work-comes-unevenly.html">Cuando el trabajo llega de forma despareja</a></h3><p>Los clientes y los pedidos rara vez llegan a un ritmo parejo, y los trabajos rara vez toman el mismo tiempo. Esta lección muestra por qué el trabajo espera en un paso que en promedio tiene tiempo de sobra, qué tan rápido crece esa espera a medida que el paso se llena, y cuánto inventario mantener mientras viene en camino la entrega de un proveedor.</p><p class="size">17 steps, 9 practice questions. Unos 19 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-os4"><h3><a href="../academy/lessons/the-tools-that-hold-your-records.html">Las herramientas que guardan sus registros</a></h3><p>Un negocio pequeño guarda sus reservas, pedidos y clientes en varias herramientas, y los mismos datos a menudo pasan de una a otra a mano. Esta lección muestra cómo seguir un registro a través de sus herramientas, cuánto cuesta cambiar las herramientas que guardan sus registros, y cómo decidir si conservar una herramienta, cambiarla o dejar de usarla.</p><p class="size">17 steps, 9 practice questions. Unos 18 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-os5"><h3><a href="../academy/lessons/getting-the-result-right.html">Lograr el resultado correcto, junto con el cliente</a></h3><p>Un trabajo puede pasar cada línea de la propia lista de un negocio y aun así no ser lo que el cliente necesitaba. Esta lección muestra cómo anotar qué es un resultado correcto, contar con qué frecuencia los trabajos salen bien y planificar la parte que los clientes tienen en un servicio, que cambia tanto cuánto dura un trabajo como si sale bien.</p><p class="size">15 steps, 9 practice questions. Unos 16 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-os6"><h3><a href="../academy/lessons/keeping-going-and-keeping-count.html">Seguir adelante y llevar la cuenta</a></h3><p>Un negocio pequeño puede quedar detenido por una enfermedad o una descompostura, y puede perder dinero o existencias que ningún registro muestra. Esta lección muestra cómo ponerle una cifra anual a lo que cuestan las interrupciones, cómo sopesar las maneras de seguir adelante frente a su precio, y cómo organizar quién maneja el dinero y las existencias para que un error o una pérdida se note.</p><p class="size">16 steps, 9 practice questions. Unos 18 minutos de lectura; unos 3 más para las fuentes.</p></li></ol>
+<h2 id="course-people-and-leadership">Personas, liderazgo y decisiones de la organización <span class="chip wait">borrador: en revisión</span></h2>
+<p>Un curso intermedio sobre cómo pasa el trabajo entre las personas y las decisiones que toma una persona dueña a medida que crece un negocio. Las seis lecciones previstas están escritas como borradores. Ninguna persona ha revisado este curso. <a href="../academy/courses/people-and-leadership.html">Acerca de este curso</a>.</p>
+<ol class="lessons"><li id="lesson-pl1"><h3><a href="../academy/lessons/when-work-needs-more-than-one-person.html">Cuando el trabajo requiere a más de una persona</a></h3><p>Un problema puede persistir aunque cada persona parezca conocer su trabajo. Aprenda a comparar explicaciones, usar la evidencia y decidir qué debe cambiar el dueño o la dueña antes de hacer otra promesa.</p><p class="size">16 steps, 7 practice questions. Unos 18 minutos de lectura; unos 15 más para la práctica.</p></li><li id="lesson-pl2"><h3><a href="../academy/lessons/what-changed-when-the-tally-went-up.html">¿Qué cambió cuando subió el conteo?</a></h3><p>Un equipo presenta más ideas después de que la persona dueña empieza a agradecer a quienes contribuyen. Use los registros para decidir qué mejoró y qué sigue sin saberse sobre el interés en el trabajo.</p><p class="size">16 steps, 7 practice questions. Unos 13 minutos de lectura y 16 más de práctica.</p></li><li id="lesson-pl3"><h3><a href="../academy/lessons/who-can-change-the-promise.html">¿Quién puede cambiar la promesa?</a></h3><p>Un ayudante ve un hueco en el calendario. Una persona que llama lo quiere. Siga una reserva desde la primera llamada hasta el día de la visita.</p><p class="size">16 steps, 7 practice questions. Unos 13 minutos de lectura y 16 más de práctica.</p></li><li id="lesson-pl4"><h3><a href="../academy/lessons/when-the-records-disagree.html">Cuando los registros no coinciden</a></h3><p>Un ayudante discute una visita que se omitió. Separe la evidencia de la explicación, escuche la corrección y decidan juntos qué verificar.</p><p class="size">16 steps, 7 practice questions. Unos 11 minutos de lectura y 16 más de práctica.</p></li><li id="lesson-pl5"><h3><a href="../academy/lessons/before-you-take-the-offer.html">Antes de aceptar la oferta</a></h3><p>Un administrador de edificio le ofrece a Rosa un trabajo por la noche. Un segundo cliente necesita una respuesta hoy. Prepare una nota para la conversación antes de que se llene la noche.</p><p class="size">16 steps, 7 practice questions. Unos 13 minutos de lectura y 16 más de práctica.</p></li><li id="lesson-pl6"><h3><a href="../academy/lessons/the-argument-that-keeps-coming-back.html">El argumento que siempre vuelve</a></h3><p>Un equipo de limpieza sigue resolviendo la misma discusión. Siga lo que ocurre en el siguiente trabajo y decida qué debe hacer la persona dueña cuando la sala se queda en silencio.</p><p class="size">16 steps, 7 practice questions. Unos 15 minutos de lectura y unos 1 más para las fuentes.</p></li></ol>
+<h2 id="course-strategy-and-growth">Estrategia, inteligencia y crecimiento sostenible <span class="chip wait">borrador: en revisión</span></h2>
+<p>Un curso intermedio sobre cómo elegir un rumbo para un negocio pequeño y mantenerlo en medio de la incertidumbre y el crecimiento: objetivos y las opciones que toma una estrategia, competencia local, dónde competir, qué es difícil de copiar, decisiones bajo incertidumbre y los efectos secundarios del crecimiento. Las seis lecciones previstas están escritas como borradores. Ninguna persona lo ha revisado aún. <a href="../academy/courses/strategy-and-growth.html">Acerca de este curso</a>.</p>
+<ol class="lessons"><li id="lesson-sg1"><h3><a href="../academy/lessons/strategy-as-choice.html">Objetivos y estrategia como elección</a></h3><p>Algunas maneras de atender a los clientes se estorban entre sí, de modo que hacer bien una empeora la otra. Esta lección muestra cómo calcular lo que le dejaría a un negocio cada manera, y una mezcla de ellas, cómo distinguir un conflicto real de una semana llena que la ayuda podría aliviar, y cómo el objetivo del negocio decide qué camino tomar y qué rechazar.</p><p class="size">16 steps, 9 practice questions. Unos 18 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-sg2"><h3><a href="../academy/lessons/when-rivals-answer.html">Cuando los competidores responden</a></h3><p>Pocas jugadas en un mercado local quedan sin respuesta por mucho tiempo. Esta lección muestra cómo calcular lo que le deja un precio más bajo o una nueva oferta una vez que los vendedores a quienes perjudica han respondido, cómo leer lo que es probable que haga un competidor, y cómo elegir su propia respuesta cuando un competidor se mueve primero o llega un nuevo vendedor.</p><p class="size">17 steps, 9 practice questions. Unos 17 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-sg3"><h3><a href="../academy/lessons/where-to-compete.html">Dónde competir y cómo diferenciarse</a></h3><p>Un negocio que atiende a todos de la misma manera compite con todos los vendedores que hacen lo mismo. Esta lección muestra cómo calcular lo que dejaría una oferta pensada para un grupo de compradores, cómo saber si un grupo elegirá una oferta así en lugar de lo que ya usa, y cómo juzgar a qué grupo, si a alguno, debe orientarse un negocio y a qué renuncia al hacerlo.</p><p class="size">16 steps, 9 practice questions. Unos 15 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-sg4"><h3><a href="../academy/lessons/hard-to-copy.html">Qué hace difícil copiar a un negocio pequeño</a></h3><p>La mayoría de las cosas que un negocio pequeño hace de manera distinta, un competidor puede ofrecerlas tarde o temprano. Esta lección muestra cómo calcular cuánto vale para usted una diferencia mientras los competidores no pueden ofrecerla, cómo leer qué tan pronto podría hacerlo uno, y cómo elegir qué diferencia construir.</p><p class="size">15 steps, 9 practice questions. Unos 15 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-sg5"><h3><a href="../academy/lessons/deciding-under-uncertainty.html">Decidir con incertidumbre</a></h3><p>Muchas elecciones en un negocio pequeño hay que hacerlas antes de que nadie sepa cómo resultará la temporada o el año. Esta lección muestra cómo plantear dos o tres maneras en que una elección podría resultar, comparar las opciones en todas ellas y ver qué le haría cambiar de opinión.</p><p class="size">14 steps, 8 practice questions. Unos 17 minutos de lectura; unos 2 más para las fuentes.</p></li><li id="lesson-sg6"><h3><a href="../academy/lessons/growth-and-its-side-effects.html">El crecimiento y sus efectos secundarios</a></h3><p>Más trabajo puede tensar a un negocio pequeño antes de que rinda: retiene efectivo mientras dura, llena la máquina o la persona más ocupada y hace que una interrupción cueste más. Esta lección muestra cómo contar el efectivo que retendría el trabajo nuevo, cómo encontrar dónde se quedaría corto primero un negocio y cómo juzgar cuánto trabajo nuevo aceptar ahora.</p><p class="size">15 steps, 9 practice questions. Unos 17 minutos de lectura; unos 2 más para las fuentes.</p></li></ol>
+<h2 id="how-a-lesson-works">Cómo funciona una lección</h2>
+<p>Una lección se lee en pasos cortos, y la lista de sus pasos siempre está a una sola acción de distancia. Sus preguntas de práctica vuelven para repasarse después de unos días, con la razón a la vista. El orden de las lecciones es una sugerencia y nada está bloqueado.</p>
+<p>Una lección guarda un registro solo con los scripts activados y solo en este navegador. Con los scripts desactivados no se guarda nada, y cada pregunta de práctica muestra su respuesta y su razonamiento en la página de la lección. <a href="../academy/progress.html">Su progreso</a>
+muestra el registro y le permite borrarlo, y <a href="../academy/practice.html">Reseña de práctica</a> vuelve a traer las preguntas.</p>
+<h2 id="investigate">Preguntas que vale la pena investigar</h2>
+<p>Cada lección termina con preguntas que usted responde a partir de sus propios registros.</p>
+<ul><li><a href="../academy/lessons/what-a-business-is.html#questions-worth-investigating">Qué es un negocio</a></li><li><a href="../academy/lessons/value.html#questions-worth-investigating">Productos, servicios y valor</a></li><li><a href="../academy/lessons/customers-and-markets.html#questions-worth-investigating">Clientes, mercados y demanda</a></li><li><a href="../academy/lessons/selling-and-delivering.html#questions-worth-investigating">Vender y entregar son trabajos distintos</a></li><li><a href="../academy/lessons/money-in-a-business.html#questions-worth-investigating">Ingresos, costos, ganancia y efectivo</a></li><li><a href="../academy/lessons/functions.html#questions-worth-investigating">Las funciones de un negocio y cómo dependen unas de otras</a></li><li><a href="../academy/lessons/informal-and-formal.html#questions-worth-investigating">Informal y formal: cuándo una actividad se convierte en un negocio</a></li><li><a href="../academy/lessons/processes-and-systems.html#questions-worth-investigating">Procesos y sistemas</a></li><li><a href="../academy/lessons/objectives-strategies-decisions.html#questions-worth-investigating">Objetivos, estrategias y decisiones</a></li><li><a href="../academy/lessons/measure-improve-automate.html#questions-worth-investigating">Medir, mejorar y dónde encaja la tecnología</a></li><li><a href="../academy/lessons/what-ai-tools-are.html#questions-worth-investigating">Qué son las herramientas de IA y qué no son</a></li><li><a href="../academy/lessons/working-with-other-people.html#questions-worth-investigating">Trabajar con otras personas: lo que usted pide, recompensa y verifica</a></li><li><a href="../academy/lessons/when-something-runs-out.html#questions-worth-investigating">Cuando algo se agota: qué trabajo elegir y qué costos cuentan</a></li><li><a href="../academy/lessons/when-the-price-changes.html#questions-worth-investigating">Cuando cambia el precio: qué tanto responden los clientes y qué efecto tiene en lo que usted gana</a></li><li><a href="../academy/lessons/when-the-work-grows.html#questions-worth-investigating">Cuando el trabajo crece: cómo se mueven los costos con él y qué costo necesita una decisión</a></li><li><a href="../academy/lessons/when-others-sell-it-too.html#questions-worth-investigating">Cuando otros también lo venden: a quién más pueden acudir sus clientes y qué le permite eso cobrar</a></li><li><a href="../academy/lessons/dealing-with-the-same-people-again.html#questions-worth-investigating">Volver a tratar con las mismas personas</a></li><li><a href="../academy/lessons/choosing-under-constraints.html#questions-worth-investigating">Elegir con restricciones</a></li><li><a href="../academy/lessons/reading-the-three-statements.html#questions-worth-investigating">Leer los tres estados como usuario</a></li><li><a href="../academy/lessons/same-count-different-result.html#questions-worth-investigating">Mismo conteo, resultado distinto</a></li><li><a href="../academy/lessons/how-many-cancellations-can-the-plan-take.html#questions-worth-investigating">¿Cuántas cancelaciones puede soportar el plan?</a></li><li><a href="../academy/lessons/what-the-shelves-cannot-pay.html#questions-worth-investigating">Lo que los estantes no pueden pagar</a></li><li><a href="../academy/lessons/which-number-did-we-expect.html#questions-worth-investigating">¿Qué número esperábamos?</a></li><li><a href="../academy/lessons/a-few-ratios-and-their-limits.html#questions-worth-investigating">Algunas razones financieras y sus límites</a></li><li><a href="../academy/lessons/finding-out-what-customers-need.html#questions-worth-investigating">Descubrir lo que necesitan los clientes</a></li><li><a href="../academy/lessons/choosing-whom-to-serve.html#questions-worth-investigating">Elegir a quién atender</a></li><li><a href="../academy/lessons/a-reason-to-choose-you.html#questions-worth-investigating">¿Qué puede prometer?</a></li><li><a href="../academy/lessons/a-price-that-works-for-both-sides.html#questions-worth-investigating">Un precio que funcione para ambas partes</a></li><li><a href="../academy/lessons/what-changed-the-orders.html#questions-worth-investigating">¿Qué cambió los pedidos?</a></li><li><a href="../academy/lessons/what-a-new-buyer-brings-back.html#questions-worth-investigating">Lo que trae de vuelta un comprador nuevo</a></li><li><a href="../academy/lessons/how-much-the-work-delivers.html#questions-worth-investigating">Cuánto rinde el trabajo</a></li><li><a href="../academy/lessons/where-an-hour-counts.html#questions-worth-investigating">Dónde cuenta una hora</a></li><li><a href="../academy/lessons/when-the-work-comes-unevenly.html#questions-worth-investigating">Cuando el trabajo llega de forma despareja</a></li><li><a href="../academy/lessons/the-tools-that-hold-your-records.html#questions-worth-investigating">Las herramientas que guardan sus registros</a></li><li><a href="../academy/lessons/getting-the-result-right.html#questions-worth-investigating">Lograr el resultado correcto, junto con el cliente</a></li><li><a href="../academy/lessons/keeping-going-and-keeping-count.html#questions-worth-investigating">Seguir adelante y llevar la cuenta</a></li><li><a href="../academy/lessons/when-work-needs-more-than-one-person.html#questions-worth-investigating">Cuando el trabajo requiere a más de una persona</a></li><li><a href="../academy/lessons/what-changed-when-the-tally-went-up.html#questions-worth-investigating">¿Qué cambió cuando subió el conteo?</a></li><li><a href="../academy/lessons/who-can-change-the-promise.html#questions-worth-investigating">¿Quién puede cambiar la promesa?</a></li><li><a href="../academy/lessons/when-the-records-disagree.html#questions-worth-investigating">Cuando los registros no coinciden</a></li><li><a href="../academy/lessons/before-you-take-the-offer.html#questions-worth-investigating">Antes de aceptar la oferta</a></li><li><a href="../academy/lessons/the-argument-that-keeps-coming-back.html#questions-worth-investigating">El argumento que siempre vuelve</a></li><li><a href="../academy/lessons/strategy-as-choice.html#questions-worth-investigating">Objetivos y estrategia como elección</a></li><li><a href="../academy/lessons/when-rivals-answer.html#questions-worth-investigating">Cuando los competidores responden</a></li><li><a href="../academy/lessons/where-to-compete.html#questions-worth-investigating">Dónde competir y cómo diferenciarse</a></li><li><a href="../academy/lessons/hard-to-copy.html#questions-worth-investigating">Qué hace difícil copiar a un negocio pequeño</a></li><li><a href="../academy/lessons/deciding-under-uncertainty.html#questions-worth-investigating">Decidir con incertidumbre</a></li><li><a href="../academy/lessons/growth-and-its-side-effects.html#questions-worth-investigating">El crecimiento y sus efectos secundarios</a></li></ul>
+<h2 id="checks">Verificaciones en la edición preliminar</h2>
+<p>Estas páginas son una edición preliminar. Ninguna persona las ha revisado: un agente de IA las escribió y las verificó, y una verificación de IA no es la revisión de una persona. Las páginas de las verificaciones se pueden leer sin scripts. Con los scripts activados, la verificación breve le permite elegir respuestas y no guarda nada; las páginas de los negocios guardan, solo en este navegador, lo que usted terminó y cómo respondió antes.</p><ul id="learn-check-links"><li><a href="../academy/check/index.html">El fundamento en seis negocios nuevos</a>: los seis negocios inventados, con el resultado que pide cada pregunta.</li><li><a href="../academy/check/diagnostic.html">Por dónde empezar: una verificación breve</a>: dos preguntas por cada lección y una regla para aplicar a mano.</li><li><a href="../academy/check/customers-and-positioning/index.html">Clientes, mercados y posicionamiento competitivo en tres negocios nuevos</a>: para después de las lecciones del curso, con el resultado que pide cada pregunta.</li><li><a href="../academy/check/economics-of-business/index.html">Economía del negocio en tres negocios nuevos</a>: para después de las lecciones del curso, con el resultado que pide cada pregunta.</li><li><a href="../academy/check/financial-understanding/index.html">Comprensión financiera y desempeño del negocio en tres negocios nuevos</a>: para después de las lecciones del curso, con el resultado que pide cada pregunta.</li><li><a href="../academy/check/operations-and-systems/index.html">Operaciones y sistemas del negocio en tres negocios nuevos</a>: para después de las lecciones del curso, con el resultado que pide cada pregunta.</li><li><a href="../academy/check/people-and-leadership/index.html">Personas, liderazgo y decisiones organizacionales en tres negocios nuevos</a>: para después de las lecciones del curso, con el resultado que pide cada pregunta.</li><li><a href="../academy/check/strategy-and-growth/index.html">Estrategia, inteligencia y crecimiento sostenible en tres negocios nuevos</a>: para después de las lecciones del curso, con el resultado que pide cada pregunta.</li></ul>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#course-business-of-business">Los fundamentos del negocio</a></li><li><a href="#course-economics-of-business">Economía del negocio</a></li><li><a href="#course-financial-understanding">Comprensión financiera y desempeño del negocio</a></li><li><a href="#course-customers-and-positioning">Clientes, mercados y posicionamiento competitivo</a></li><li><a href="#course-operations-and-systems">Operaciones y sistemas del negocio</a></li><li><a href="#course-people-and-leadership">Personas, liderazgo y decisiones de la organización</a></li><li><a href="#course-strategy-and-growth">Estrategia, inteligencia y crecimiento sostenible</a></li><li><a href="#how-a-lesson-works">Cómo funciona una lección</a></li><li><a href="#investigate">Preguntas que vale la pena investigar</a></li><li><a href="#checks">Verificaciones en la edición preliminar</a></li></ol></nav>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r1, preparada el 11 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+
+<script src="../assets/art.js?v=c9e65d22" data-three="../vendor/three.min.js" defer></script>
+</body>
+</html>

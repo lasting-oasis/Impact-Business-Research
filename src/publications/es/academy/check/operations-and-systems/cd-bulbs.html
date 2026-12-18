@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Una tienda de bulbos de flores por correo (inventada) · Impact Business Research</title>
+<meta name="description" content="5 questions on Operaciones y sistemas del negocio and a written answer, on one made-up business. An early edition, still under review.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+.chk-table caption{text-align:left;font-weight:700;padding:.5rem .7rem;background:#F2F3F7;border-bottom:2px solid var(--ink)}
+.chk-table td.num,.chk-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chk-answer,.chk-version{margin:.75rem 0}
+.chk-answer>summary,.chk-version>summary,.chk-criteria>summary{cursor:pointer;font-weight:700}
+.chk-question{border-left:4px solid var(--ink);padding:.1rem 0 .1rem 1rem;margin:1.5rem 0}
+.chk-options{list-style-type:upper-alpha;padding-left:2rem}
+.chk-line{margin:.4rem 0;font-weight:600}
+.chk-line[data-pline]:not([hidden]),.chk-line[data-bline]:not([hidden]){display:block}
+.chk-live{margin:.75rem 0}
+#chk-suggestion,#results{scroll-margin-top:calc(var(--stick) + 1rem)}
+.chk-pair,.chk-finish,.chk-results,.chk-suggest{margin:1.25rem 0}
+.chk-result-list{display:grid;gap:.4rem;margin:0;padding:0}
+.chk-result-list .chk-line{display:block;margin:0;font-weight:400}
+
+</style>
+<style>html:not(.learn-ready) .p-live,html:not(.learn-ready) .js-only{display:none}</style>
+<link rel="stylesheet" href="../../../assets/practice.css?v=4cccce9f">
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../../research/index.html">Investigación</a>
+      <a href="../../../blueprints/index.html">Planos</a>
+      <a href="../../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../../academy/check/operations-and-systems/cd-bulbs.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../../academy/courses/operations-and-systems.html">Operaciones y sistemas del negocio</a> <span aria-hidden="true">›</span> <a href="../../../academy/check/operations-and-systems/index.html">Operaciones y sistemas del negocio en tres negocios nuevos</a> <span aria-hidden="true">›</span> <span aria-current="page">Una tienda de bulbos de flores por correo (inventada)</span></nav>
+    <p class="phead-tags"><span class="tag">Conceptual y aplicado</span><span class="tag">Verificación del curso</span><span class="tag state">Edición preliminar, todavía en revisión</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Una tienda de bulbos de flores por correo (inventada)</h1>
+    <p class="phead-sum">5 questions on Operaciones y sistemas del negocio and a written answer, on one made-up business. An early edition, still under review.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="how">Cómo usar esta página</h2>
+<p><strong>Esto es práctica en su navegador. No es la evaluación que describe la página de Certificación: IBR no ofrece ninguna evaluación ni certificación.</strong></p><p>This is a made-up business, with 5 questions on Operaciones y sistemas del negocio and one written answer. Take the businesses of the check in any order, on different days if you like.</p><p>Lea la ficha, responda cada pregunta y luego abra su respuesta y su razonamiento. Cada pregunta tiene una segunda versión en una sección cerrada aparte: plantea la misma idea en otra situación, y puede usarla para intentarlo de nuevo después de leer el razonamiento. Si puede aplicar la idea en un negocio nuevo es algo que usted debe juzgar según cómo le fue.</p><p>Esta página es la edición preliminar, todavía en revisión. Ninguna persona la ha revisado: un agente de IA la escribió y la verificó, y una verificación de IA no es la revisión de una persona.</p>
+<p class="p-static">Llevar un registro de sus respuestas y retener cada respuesta hasta que termine un negocio requieren scripts. Esta página no tiene ninguno, así que no registra nada y no envía nada, y no puede saber si usted miró una respuesta antes de dar la suya. Por esa razón nunca dice que usted acertó en un negocio nuevo.</p><p class="p-static">Esta página no registra nada y no envía nada. No necesita ningún script: cada respuesta está en una sección cerrada que usted abre cuando quiera.</p>
+<p class="p-live">Elija una respuesta para cada pregunta. No se muestra nada y no se guarda nada hasta que presione "Terminar este negocio" al final de la página. Entonces la página guarda, solo en este navegador, qué preguntas respondió correctamente antes de ver cualquier respuesta, y muestra cada respuesta y su razonamiento. No se envía nada a ninguna parte. Lo que escriba en la respuesta escrita nunca se guarda.</p>
+<p>Los otros negocios están en <a href="../../../academy/check/operations-and-systems/index.html">el índice de la verificación</a>.</p>
+<h2 id="card">El negocio</h2>
+<p>Radomir vende bulbos de flores por pedido por correo desde un almacén pequeño. Los clientes piden y pagan en su tienda en línea; su empacador Kasimir toma cada pedido de los estantes, lo empaca e imprime su etiqueta de envío. Radomir compra los bulbos a cultivadores en otoño y primavera y los guarda hasta que se venden.</p><p>Cada pedido se vuelve a digitar a mano después de que el cliente lo hace: Kasimir lo copia en la hoja de cálculo de pedidos, unos 2 minutos por pedido, y luego en la herramienta de etiquetas de envío, unos 1 minuto más. En temporada la tienda recibe unos 120 pedidos por semana. Radomir valora una hora de su tiempo o del de Kasimir en $30, lo que pagaría a otra persona por ella.</p><p>Su tulipán más vendido se vende a razón de unos 400 bulbos por semana. Su cultivador suele entregar 3 semanas después de un pedido, a veces más tarde. Kasimir cuenta el inventario de los estantes y lleva la hoja de inventario; la tienda en línea registra cada pedido, y Radomir firma cada entrega. A principios de marzo Radomir contó él mismo 3,000 de ese tulipán.</p><p>Todas las cifras de la ficha son inventadas. Se enumeran aquí para que pueda encontrarlas mientras trabaja.</p><div class="table" tabindex="0" role="region" aria-label="Las cifras de la ficha, tabla, se desplaza hacia los lados si es ancha"><table class="chk-table"><caption>Las cifras de la ficha</caption><thead><tr><th scope="col">Cifra</th><th scope="col" class="num">Valor</th></tr></thead><tbody><tr><th scope="row">Minutos para copiar un pedido en la hoja de cálculo</th><td class="num">2 minutos</td></tr><tr><th scope="row">Minutos para copiar un pedido en la herramienta de etiquetas</th><td class="num">1 minuto</td></tr><tr><th scope="row">Pedidos por semana en temporada</th><td class="num">120</td></tr><tr><th scope="row">Lo que valora una hora de su tiempo o del empacador</th><td class="num">$30</td></tr><tr><th scope="row">Bulbos de tulipán vendidos en una semana promedio</th><td class="num">400</td></tr><tr><th scope="row">Semanas que suele tardar el cultivador en entregar</th><td class="num">3</td></tr><tr><th scope="row">Bulbos de tulipán que Radomir contó a principios de marzo</th><td class="num">3,000</td></tr></tbody></table></div><div class="table" tabindex="0" role="region" aria-label="Lo que dice la ficha sobre cómo funciona el negocio, tabla, se desplaza hacia los lados si es ancha"><table class="chk-table"><caption>Lo que dice la ficha sobre cómo funciona el negocio</caption><thead><tr><th scope="col">Pregunta</th><th scope="col">Lo que dice la ficha</th></tr></thead><tbody><tr><th scope="row">Cuándo se fabrica o se compra lo que se vende</th><td>Los bulbos se compran a los cultivadores y se guardan durante semanas o meses antes de venderse.</td></tr><tr><th scope="row">Qué limita cuánto puede hacer</th><td>El efectivo para comprar los bulbos antes de la temporada, y las horas del empacador.</td></tr><tr><th scope="row">Cuándo se mueve el dinero</th><td>Los clientes pagan cuando piden, antes de que el pedido se prepare y se envíe; los bulbos se pagan cuando se compran.</td></tr><tr><th scope="row">Lo que hace el cliente</th><td>El cliente elige entre lo que ofrece la tienda y no participa más.</td></tr><tr><th scope="row">Qué reglas pueden aplicarse</th><td>Estados Unidos. Las reglas federales, estatales y locales, como las reglas federales y estatales sobre el traslado de plantas y bulbos entre estados, el impuesto estatal sobre las ventas y las reglas de un pueblo para un almacén, pueden aplicar a una tienda como la suya; cuáles y cómo son preguntas para un abogado o abogada y las oficinas correspondientes, y ninguna pregunta aquí depende de ellas.</td></tr><tr><th scope="row">Quién hace el trabajo</th><td>Radomir, con un empacador de medio tiempo que prepara, empaca y cuenta el inventario.</td></tr></tbody></table></div>
+<h2 id="questions">Las preguntas</h2>
+<div class="chk-question" id="cd-bulbs-p1" data-part="cd-bulbs-p1"><h3>Question 1 of 5: El tulipán más vendido</h3><p><small>Desde <a href="../../../academy/lessons/when-the-work-comes-unevenly.html">Cuando el trabajo llega de forma despareja</a>, objective 2: Calcular cuánto inventario mantener frente a la espera de entrega de un proveedor, y el nivel al cual reordenar, a partir del uso esperado durante esa espera y lo máximo que ha sido.</small></p><div data-static><p>Radomir vende unos 400 bulbos por semana de su tulipán más vendido. El cultivador suele entregar 3 semanas después de un pedido, pero ha tardado hasta 4. Lo máximo que ha vendido en cualquier periodo de 4 semanas es 1,900. ¿Cuántos bulbos debería tener como inventario de seguridad?</p><p><small>Su respuesta es un número de bulbos.</small></p></div><div class="p-live practice chk-live" data-form="cd-bulbs-p1" data-version="base"><div class="p-numeric"><label for="cd-bulbs-p1-base-in" class="p-prompt">Radomir vende unos 400 bulbos por semana de su tulipán más vendido. El cultivador suele entregar 3 semanas después de un pedido, pero ha tardado hasta 4. Lo máximo que ha vendido en cualquier periodo de 4 semanas es 1,900. ¿Cuántos bulbos debería tener como inventario de seguridad?</label><p class="p-hint" id="cd-bulbs-p1-base-hint">Escriba un número; la unidad son bulbos.</p><input type="text" inputmode="decimal" autocomplete="off" id="cd-bulbs-p1-base-in" class="p-in" aria-describedby="cd-bulbs-p1-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 1</summary><p><strong>Respuesta:</strong> 700 bulbos</p><p>Correcto. Lo esperado durante las 3 semanas habituales es 1,200; lo máximo durante la espera más larga es 1,900; 700 se tienen además de eso.</p><p>Durante la espera habitual de 3 semanas espera vender 3 × 400 = 1,200. Cuando la espera misma varía, tome lo máximo vendido durante la espera más larga, 1,900, menos el uso esperado durante la habitual: 700 es el inventario de seguridad. Vuelve a pedir cuando el estante baja a 1,200 + 700 = 1,900.</p><p><strong>Si encontró otro número:</strong></p><ul><li>1,900 bulbs: Ese es el nivel al que se vuelve a pedir: el uso esperado más el inventario de seguridad.</li><li>300 bulbs: Eso toma el uso esperado durante 4 semanas, así que la espera más larga se cubre dos veces.</li></ul><p>No exactamente. Tome lo máximo vendido durante la espera más larga y reste el uso esperado durante la espera habitual.</p></details><details class="chk-version" id="cd-bulbs-p1-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 1</summary><div class="p-static"><p>Números inventados: suponga en cambio que vende unos 250 de un narciso por semana, que el cultivador suele tardar 2 semanas pero ha tardado hasta 3, y que lo máximo que ha vendido en cualquier periodo de 3 semanas es 950. ¿Cuántos bulbos debería tener como inventario de seguridad?</p><p><small>Su respuesta es un número de bulbos.</small></p></div><div class="p-live practice chk-live" data-form="cd-bulbs-p1" data-version="v1"><div class="p-numeric"><label for="cd-bulbs-p1-v1-in" class="p-prompt">Números inventados: suponga en cambio que vende unos 250 de un narciso por semana, que el cultivador suele tardar 2 semanas pero ha tardado hasta 3, y que lo máximo que ha vendido en cualquier periodo de 3 semanas es 950. ¿Cuántos bulbos debería tener como inventario de seguridad?</label><p class="p-hint" id="cd-bulbs-p1-v1-hint">Escriba un número; la unidad son bulbos.</p><input type="text" inputmode="decimal" autocomplete="off" id="cd-bulbs-p1-v1-in" class="p-in" aria-describedby="cd-bulbs-p1-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 1</summary><p><strong>Respuesta:</strong> 450 bulbos</p><p>Correcto. 950 menos los 500 esperados durante las 2 semanas habituales: 450.</p><p>Lo esperado durante las 2 semanas habituales: 500. Lo máximo durante la espera más larga es 950, así que el inventario de seguridad es 450.</p><p><strong>Si encontró otro número:</strong></p><ul><li>950 bulbs: Ese es el nivel al que se vuelve a pedir, no el inventario de seguridad.</li><li>200 bulbs: Eso toma el uso esperado durante 3 semanas, así que la espera más larga cuenta dos veces.</li></ul><p>No exactamente. Tome 950, lo máximo durante la espera más larga, menos el uso esperado durante las 2 semanas habituales.</p></details></details></div>
+<div class="chk-question" id="cd-bulbs-p2" data-part="cd-bulbs-p2"><h3>Question 2 of 5: Un pedido, digitado otra vez</h3><p><small>Desde <a href="../../../academy/lessons/the-tools-that-hold-your-records.html">Las herramientas que guardan sus registros</a>, objective 1: Seguir un tipo de registro a través de las herramientas y las personas de un negocio, y encontrar dónde se vuelve a escribir a mano, dónde espera, y de qué herramienta o registro depende todo lo que viene después.</small></p><div data-static><p>Un cliente digita un pedido en la tienda en línea. Kasimir lo copia entonces en la hoja de cálculo de pedidos, 2 minutos por pedido, y en la herramienta de etiquetas de envío, 1 minuto más. En una semana de temporada la tienda recibe 120 pedidos. ¿Cuántos minutos por semana se van en volver a digitar pedidos a mano?</p><p><small>Su respuesta es un número de minutos.</small></p></div><div class="p-live practice chk-live" data-form="cd-bulbs-p2" data-version="base"><div class="p-numeric"><label for="cd-bulbs-p2-base-in" class="p-prompt">Un cliente digita un pedido en la tienda en línea. Kasimir lo copia entonces en la hoja de cálculo de pedidos, 2 minutos por pedido, y en la herramienta de etiquetas de envío, 1 minuto más. En una semana de temporada la tienda recibe 120 pedidos. ¿Cuántos minutos por semana se van en volver a digitar pedidos a mano?</label><p class="p-hint" id="cd-bulbs-p2-base-hint">Escriba un número; la unidad es minutos.</p><input type="text" inputmode="decimal" autocomplete="off" id="cd-bulbs-p2-base-in" class="p-in" aria-describedby="cd-bulbs-p2-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 2</summary><p><strong>Respuesta:</strong> 360 minutos</p><p>Correcto. 2 + 1 = 3 minutos por pedido, por 120: 360 minutos, 6 horas por semana.</p><p>Siga el pedido: el cliente lo escribe una vez en la tienda en línea, donde comienza; Kasimir lo digita otra vez en la hoja de cálculo (2 minutos) y en la herramienta de etiquetas (1 minuto). Son 3 minutos por pedido, 360 minutos por 120 pedidos, y dos oportunidades por semana de copiar mal una dirección.</p><p><strong>Si encontró otro número:</strong></p><ul><li>240 minutes: Eso cuenta solo la hoja de cálculo. Cada pedido se digita también en la herramienta de etiquetas.</li><li>3 minutes: Esos son los minutos de un pedido. La semana tiene 120.</li></ul><p>No exactamente. Sume los minutos de cada copia hecha a mano y multiplique por los pedidos.</p></details><details class="chk-version" id="cd-bulbs-p2-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 2</summary><div class="p-static"><p>Números inventados: suponga en cambio que copiar en la hoja de cálculo toma 3 minutos por pedido y en la herramienta de etiquetas 2 minutos, y que la tienda recibe 90 pedidos por semana. ¿Cuántos minutos por semana se van en volver a digitar pedidos a mano?</p><p><small>Su respuesta es un número de minutos.</small></p></div><div class="p-live practice chk-live" data-form="cd-bulbs-p2" data-version="v1"><div class="p-numeric"><label for="cd-bulbs-p2-v1-in" class="p-prompt">Números inventados: suponga en cambio que copiar en la hoja de cálculo toma 3 minutos por pedido y en la herramienta de etiquetas 2 minutos, y que la tienda recibe 90 pedidos por semana. ¿Cuántos minutos por semana se van en volver a digitar pedidos a mano?</label><p class="p-hint" id="cd-bulbs-p2-v1-hint">Escriba un número; la unidad es minutos.</p><input type="text" inputmode="decimal" autocomplete="off" id="cd-bulbs-p2-v1-in" class="p-in" aria-describedby="cd-bulbs-p2-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 2</summary><p><strong>Respuesta:</strong> 450 minutos</p><p>Correcto. 5 minutos por pedido por 90 pedidos: 450 minutos.</p><p>3 + 2 = 5 minutos por pedido, por 90 pedidos: 450 minutos por semana.</p><p><strong>Si encontró otro número:</strong></p><ul><li>270 minutes: Eso cuenta solo la hoja de cálculo; cada pedido va también a la herramienta de etiquetas.</li><li>5 minutes: Esos son los minutos de un pedido; la semana tiene 90.</li></ul><p>No exactamente. Sume los 3 y 2 minutos de las copias de cada pedido y multiplique por los 90 pedidos.</p></details></details></div>
+<div class="chk-question" id="cd-bulbs-p3" data-part="cd-bulbs-p3"><h3>Question 3 of 5: Una herramienta de envíos conectada</h3><p><small>Desde <a href="../../../academy/lessons/the-tools-that-hold-your-records.html">Las herramientas que guardan sus registros</a>, objective 2: Calcular cuánto cuesta una sola vez pasarse a una herramienta, o dejar una, y cuántos meses del ahorro de la nueva manera hacen falta para cubrirlo.</small></p><div data-static><p>Una herramienta de envíos que lee los pedidos directamente de la tienda en línea pondría fin a las copias. Cambiar cuesta una sola vez 20 horas del tiempo de Radomir a $30 la hora y $300 por operar de ambas formas durante un mes. Ahorra 10 horas de digitación al mes a $30 la hora, y cuesta $75 al mes. Él pagó $450 por preparar la hoja de cálculo el año pasado. ¿En cuántos meses se recupera el cambio?</p><p><small>Su respuesta es un número de meses.</small></p></div><div class="p-live practice chk-live" data-form="cd-bulbs-p3" data-version="base"><div class="p-numeric"><label for="cd-bulbs-p3-base-in" class="p-prompt">Una herramienta de envíos que lee los pedidos directamente de la tienda en línea pondría fin a las copias. Cambiar cuesta una sola vez 20 horas del tiempo de Radomir a $30 la hora y $300 por operar de ambas formas durante un mes. Ahorra 10 horas de digitación al mes a $30 la hora, y cuesta $75 al mes. Él pagó $450 por preparar la hoja de cálculo el año pasado. ¿En cuántos meses se recupera el cambio?</label><p class="p-hint" id="cd-bulbs-p3-base-hint">Escriba un número; la unidad son meses.</p><input type="text" inputmode="decimal" autocomplete="off" id="cd-bulbs-p3-base-in" class="p-in" aria-describedby="cd-bulbs-p3-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 3</summary><p><strong>Respuesta:</strong> 4 meses</p><p>Correcto. Una vez: $600 + $300 = $900. Cada mes: $300 ahorrados menos $75, $225. $900 ÷ $225 = 4 meses.</p><p>El costo único es 20 horas a $30, $600, más $300 por operar de ambas formas: $900. Cada mes la herramienta ahorra 10 horas, $300, y cuesta $75, así que deja $225. $900 ÷ $225 = 4 meses para recuperarse. Los $450 gastados en la hoja de cálculo se gastaron de cualquier modo.</p><p><strong>Si encontró otro número:</strong></p><ul><li>3 months: Eso omite los $75 al mes de la herramienta, que se restan de lo que ahorra.</li><li>6 months: Eso suma los $450 ya gastados en la hoja de cálculo, que son los mismos elija lo que elija.</li></ul><p>No exactamente. Sume los costos únicos, reste el precio de la herramienta de lo que ahorra cada mes y divida.</p></details><details class="chk-version" id="cd-bulbs-p3-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 3</summary><div class="p-static"><p>Números inventados: suponga en cambio que cambiar toma 30 horas a $25 la hora y $250 por operar de ambas formas, y que la herramienta ahorra 10 horas al mes a $25 la hora y cuesta $50 al mes. La hoja de cálculo costó $400 prepararla. ¿En cuántos meses se recupera el cambio?</p><p><small>Su respuesta es un número de meses.</small></p></div><div class="p-live practice chk-live" data-form="cd-bulbs-p3" data-version="v1"><div class="p-numeric"><label for="cd-bulbs-p3-v1-in" class="p-prompt">Números inventados: suponga en cambio que cambiar toma 30 horas a $25 la hora y $250 por operar de ambas formas, y que la herramienta ahorra 10 horas al mes a $25 la hora y cuesta $50 al mes. La hoja de cálculo costó $400 prepararla. ¿En cuántos meses se recupera el cambio?</label><p class="p-hint" id="cd-bulbs-p3-v1-hint">Escriba un número; la unidad son meses.</p><input type="text" inputmode="decimal" autocomplete="off" id="cd-bulbs-p3-v1-in" class="p-in" aria-describedby="cd-bulbs-p3-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 3</summary><p><strong>Respuesta:</strong> 5 meses</p><p>Correcto. $1,000 una vez y $200 al mes: 5 meses.</p><p>Una vez: 30 × $25 = $750, más $250, $1,000. Cada mes: 10 × $25 = $250 menos $50, $200. $1,000 ÷ $200 = 5 meses; los $400 se gastaron de cualquier modo.</p><p><strong>Si encontró otro número:</strong></p><ul><li>4 months: Eso omite los $50 al mes de la herramienta, que se restan de lo que ahorra.</li><li>7 months: Eso suma los $400 ya gastados en la hoja de cálculo, que se gastaron de cualquier modo.</li></ul><p>No exactamente. Sume $750 y $250, reste $50 de los $250 ahorrados cada mes y divida.</p></details></details></div>
+<div class="chk-question" id="cd-bulbs-p4" data-part="cd-bulbs-p4"><h3>Question 4 of 5: Mantener, cambiar o volver atrás</h3><p><small>Desde <a href="../../../academy/lessons/the-tools-that-hold-your-records.html">Las herramientas que guardan sus registros</a>, objective 3: Juzgar si conservar una herramienta, pasarse a otra o volver a hacer el paso a mano, contando solo lo que cuesta cada opción de aquí en adelante frente a lo que ahorra durante el tiempo que usted espera usarla.</small></p><div data-static><p>La herramienta de envíos conectada recuperaría sus $900 en 4 meses y luego dejaría $225 al mes. Radomir espera operar la tienda durante años. Gastó $450 en preparar la hoja de cálculo el año pasado, y a Kasimir le gusta. Una herramienta de etiquetas gratuita también pondría fin a parte de las copias, pero requiere 30 horas para prepararla. ¿Qué debería hacer?</p><ol class="chk-options"><li>Conservar la hoja de cálculo, porque se invirtieron $450 en prepararla</li><li>Tomar la herramienta de etiquetas gratuita, porque no cuesta nada usarla cada mes</li><li>Cambiar a la herramienta conectada, porque se recupera mucho antes de que él deje de usarla</li><li>Cambiar a la herramienta que se recupere más rápido, porque eso lo decide todo</li></ol></div><div class="p-live practice chk-live" data-form="cd-bulbs-p4" data-version="base"><fieldset><legend>La herramienta de envíos conectada recuperaría sus $900 en 4 meses y luego dejaría $225 al mes. Radomir espera operar la tienda durante años. Gastó $450 en preparar la hoja de cálculo el año pasado, y a Kasimir le gusta. Una herramienta de etiquetas gratuita también pondría fin a parte de las copias, pero requiere 30 horas para prepararla. ¿Qué debería hacer?</legend><div class="p-opt"><label><input type="radio" name="cd-bulbs-p4-base" value="a"> <span>Conservar la hoja de cálculo, porque se invirtieron $450 en prepararla</span></label></div><div class="p-opt"><label><input type="radio" name="cd-bulbs-p4-base" value="b"> <span>Tomar la herramienta de etiquetas gratuita, porque no cuesta nada usarla cada mes</span></label></div><div class="p-opt"><label><input type="radio" name="cd-bulbs-p4-base" value="c"> <span>Cambiar a la herramienta conectada, porque se recupera mucho antes de que él deje de usarla</span></label></div><div class="p-opt"><label><input type="radio" name="cd-bulbs-p4-base" value="d"> <span>Cambiar a la herramienta que se recupere más rápido, porque eso lo decide todo</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 4</summary><p><strong>Respuesta:</strong> C, Cambiar a la herramienta conectada, porque se recupera mucho antes de que él deje de usarla</p><p>Cuente solo lo que cuesta cada forma de ahora en adelante frente a lo que ahorra durante el tiempo que espera usarla. La herramienta conectada cuesta $900 una vez y deja $225 al mes después, durante años. La preparación de la hoja de cálculo se gastó de cualquier modo. Las 30 horas de la herramienta gratuita también son $900, por menos ahorro.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Conservar la hoja de cálculo, porque se invirtieron $450 en prepararla: Los $450 ya están gastados elija lo que elija; no sirven para distinguir las formas.</li><li>B, Tomar la herramienta de etiquetas gratuita, porque no cuesta nada usarla cada mes: Sus 30 horas de preparación también cuestan $900, y solo elimina parte de las copias.</li><li>D, Cambiar a la herramienta que se recupere más rápido, porque eso lo decide todo: La recuperación sola ignora lo que cada forma deja después y por cuánto tiempo.</li></ul><p><strong>Por qué esta respuesta es defendible:</strong> La regla de la lección: mantenga, cambie o vuelva atrás según lo que cuesta cada forma de ahora en adelante frente a lo que ahorra durante el tiempo que se usará; lo gastado es lo mismo en ambos casos. Las cifras de la tarjeta dan $900 una vez y $225 al mes durante años.</p><p><strong>Lo que usted debe juzgar:</strong> Si el gusto de Kasimir por la hoja de cálculo, o la preocupación de depender de una empresa más, pesa en contra del cambio lo debe juzgar Radomir; las cifras no los incluyen.</p></details><details class="chk-version" id="cd-bulbs-p4-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 4</summary><div class="p-static"><p>Suponga en cambio que Radomir planea cerrar la venta por correo después de esta temporada, en 3 meses, y vender solo en mercados. La herramienta conectada seguiría costando $900 una vez y dejaría $225 al mes. ¿Qué debería hacer con las copias?</p><ol class="chk-options"><li>Mantener las copias a mano, porque el cambio no se recuperaría a tiempo</li><li>Cambiar a la herramienta conectada, porque ahorra $225 cada mes que funciona</li><li>Rehacer la hoja de cálculo, porque ya se invirtieron $450 en prepararla</li><li>Tomar una herramienta de etiquetas gratuita, porque una herramienta sin precio no le cuesta nada</li></ol></div><div class="p-live practice chk-live" data-form="cd-bulbs-p4" data-version="d1"><fieldset><legend>Suponga en cambio que Radomir planea cerrar la venta por correo después de esta temporada, en 3 meses, y vender solo en mercados. La herramienta conectada seguiría costando $900 una vez y dejaría $225 al mes. ¿Qué debería hacer con las copias?</legend><div class="p-opt"><label><input type="radio" name="cd-bulbs-p4-d1" value="a"> <span>Mantener las copias a mano, porque el cambio no se recuperaría a tiempo</span></label></div><div class="p-opt"><label><input type="radio" name="cd-bulbs-p4-d1" value="b"> <span>Cambiar a la herramienta conectada, porque ahorra $225 cada mes que funciona</span></label></div><div class="p-opt"><label><input type="radio" name="cd-bulbs-p4-d1" value="c"> <span>Rehacer la hoja de cálculo, porque ya se invirtieron $450 en prepararla</span></label></div><div class="p-opt"><label><input type="radio" name="cd-bulbs-p4-d1" value="d"> <span>Tomar una herramienta de etiquetas gratuita, porque una herramienta sin precio no le cuesta nada</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 4</summary><p><strong>Respuesta:</strong> A, Mantener las copias a mano, porque el cambio no se recuperaría a tiempo</p><p>En los 3 meses que quedan, la herramienta conectada dejaría 3 × $225 = $675, menos que los $900 que cuesta una vez, así que mantener las copias a mano cuesta menos de ahora en adelante.</p><p><strong>Las otras opciones:</strong></p><ul><li>B, Cambiar a la herramienta conectada, porque ahorra $225 cada mes que funciona: Así es, pero solo por 3 meses: $675 frente a $900.</li><li>C, Rehacer la hoja de cálculo, porque ya se invirtieron $450 en prepararla: Los $450 ya están gastados haga lo que haga; solo deciden los costos de ahora en adelante.</li><li>D, Tomar una herramienta de etiquetas gratuita, porque una herramienta sin precio no le cuesta nada: Prepararla cuesta horas que 3 meses no recuperarían.</li></ul></details></details></div>
+<div class="chk-question" id="cd-bulbs-p5" data-part="cd-bulbs-p5"><h3>Question 5 of 5: La hoja de inventario</h3><p><small>Desde <a href="../../../academy/lessons/keeping-going-and-keeping-count.html">Seguir adelante y llevar la cuenta</a>, objective 2: Encontrar dónde una misma persona maneja y registra el mismo dinero o las mismas existencias, y calcular, a partir de un conteo hecho por otra persona, qué debería mostrar el registro y cuánto se desvía.</small></p><div data-static><p>Kasimir prepara los tulipanes y lleva la hoja de inventario. El conteo propio de Radomir a principios de marzo fue 3,000 bulbos; firmó una entrega de 1,200; la tienda en línea muestra 1,650 bulbos pedidos y enviados en marzo. A fines de marzo la hoja de Kasimir muestra 2,600. ¿Por cuántos bulbos está la hoja por encima de lo que debería mostrar?</p><p><small>Su respuesta es un número de bulbos.</small></p></div><div class="p-live practice chk-live" data-form="cd-bulbs-p5" data-version="base"><div class="p-numeric"><label for="cd-bulbs-p5-base-in" class="p-prompt">Kasimir prepara los tulipanes y lleva la hoja de inventario. El conteo propio de Radomir a principios de marzo fue 3,000 bulbos; firmó una entrega de 1,200; la tienda en línea muestra 1,650 bulbos pedidos y enviados en marzo. A fines de marzo la hoja de Kasimir muestra 2,600. ¿Por cuántos bulbos está la hoja por encima de lo que debería mostrar?</label><p class="p-hint" id="cd-bulbs-p5-base-hint">Escriba un número; la unidad son bulbos.</p><input type="text" inputmode="decimal" autocomplete="off" id="cd-bulbs-p5-base-in" class="p-in" aria-describedby="cd-bulbs-p5-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 5</summary><p><strong>Respuesta:</strong> 50 bulbos</p><p>Correcto. 3,000 + 1,200 − 1,650 = 2,550 deberían estar; la hoja muestra 2,600, 50 más.</p><p>Las cifras que no lleva la persona que maneja el inventario dan lo que la hoja debería mostrar: 3,000 contados por Radomir, más 1,200 que firmó, menos 1,650 que envió la tienda en línea: 2,550. Los 2,600 de la hoja están 50 por encima. Una diferencia es una pregunta que investigar, tan a menudo un error de conteo como cualquier otra cosa.</p><p><strong>Si encontró otro número:</strong></p><ul><li>2,550 bulbs: Eso es lo que la hoja debería mostrar. La pregunta es cuánto está por encima.</li><li>1,250 bulbs: Eso omite los 1,200 entregados, que la hoja debería incluir.</li><li>0 bulbs: La hoja coincide consigo misma porque la persona que la lleva también maneja los bulbos; las cifras que llevan otras personas muestran una diferencia.</li></ul><p>No exactamente. Calcule lo que debería haber a partir del conteo inicial, la entrega y los pedidos, y compare con la hoja.</p></details><details class="chk-version" id="cd-bulbs-p5-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 5</summary><div class="p-static"><p>Números inventados: suponga en cambio que Radomir contó 2,400 bulbos a principios de abril, firmó 800, y la tienda en línea muestra 1,900 enviados en abril. La hoja de Kasimir muestra 1,380 a fines de abril. ¿Por cuántos bulbos está la hoja por encima de lo que debería mostrar?</p><p><small>Su respuesta es un número de bulbos.</small></p></div><div class="p-live practice chk-live" data-form="cd-bulbs-p5" data-version="v1"><div class="p-numeric"><label for="cd-bulbs-p5-v1-in" class="p-prompt">Números inventados: suponga en cambio que Radomir contó 2,400 bulbos a principios de abril, firmó 800, y la tienda en línea muestra 1,900 enviados en abril. La hoja de Kasimir muestra 1,380 a fines de abril. ¿Por cuántos bulbos está la hoja por encima de lo que debería mostrar?</label><p class="p-hint" id="cd-bulbs-p5-v1-hint">Escriba un número; la unidad son bulbos.</p><input type="text" inputmode="decimal" autocomplete="off" id="cd-bulbs-p5-v1-in" class="p-in" aria-describedby="cd-bulbs-p5-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 5</summary><p><strong>Respuesta:</strong> 80 bulbos</p><p>Correcto. 1,300 deberían estar; 1,380 es 80 más.</p><p>2,400 + 800 − 1,900 = 1,300 deberían estar; los 1,380 de la hoja están 80 por encima.</p><p><strong>Si encontró otro número:</strong></p><ul><li>1,300 bulbs: Eso es lo que la hoja debería mostrar, no cuánto se desvía.</li><li>880 bulbs: Eso omite los 800 entregados.</li><li>0 bulbs: La hoja coincide consigo misma; las cifras que llevan otras personas muestran una diferencia.</li></ul><p>No exactamente. Sume los 800 a los 2,400 contados, reste los 1,900 enviados y compare con 1,380.</p></details></details></div>
+<h2 id="written">Your written answer: quién lleva el conteo</h2>
+<p>Escriba el cambio que haría Radomir para que se pueda confiar en la hoja de inventario: quién maneja los bulbos, quién los registra, qué se compara con qué y con qué frecuencia, qué le dirá a Kasimir al respecto y qué hace cuando las cifras difieren.</p><p class="p-static">Escriba su respuesta en papel o en su propio archivo. Esta página nunca la ve y ninguna persona la lee. Cuando la haya escrito, abra la sección de abajo y compárela usted mismo con los criterios y la respuesta modelo. Esa comparación es su propio informe.</p><p class="p-live">Escriba su respuesta en el cuadro de abajo o en papel. Ninguna persona la lee. Después de terminar el negocio, se abren los criterios y una respuesta modelo: compare usted mismo su respuesta con ellos. Esa comparación es su propio informe.</p><div class="p-live practice chk-written"><form class="p-response" autocomplete="off"><label for="written-text">Su respuesta escrita</label><p class="p-hint" id="written-hint">Escríbala aquí o en su propio archivo. Lo que escriba aquí no se guarda ni se envía: desaparece cuando sale de la página. Después de terminar el negocio, se abren los criterios y una respuesta modelo, y "Registrar que comparé" se activa una vez que haya escrito algo.</p><textarea id="written-text" rows="6" autocomplete="off" aria-describedby="written-hint"></textarea></form><p class="p-actions"><button type="button" class="btn" data-record disabled>Registrar que comparé</button></p><p class="chk-line" data-written-line role="status"></p></div><details class="chk-criteria" data-after data-criteria><summary>Mostrar los criterios y la respuesta modelo</summary><h3>Los criterios</h3><ol><li>Separa el manejo del registro, o nombra una verificación por parte de otra persona en lugar de una división.</li><li>Dice con qué cifras que no lleva el empacador se compara la hoja, como los pedidos de la tienda en línea y las entregas firmadas.</li><li>Fija con qué frecuencia se hace la comparación y quién la hace.</li><li>Dice a Kasimir qué cambia y por qué, como una verificación del registro, no de su honestidad.</li><li>Trata una diferencia como una pregunta que investigar, como un error de conteo o un pedido enviado dos veces, antes de sacar una conclusión.</li></ol><h3>Una respuesta modelo</h3><p>Una respuesta defendible, entre otras: Kasimir sigue preparando y empacando; la hoja de inventario se calcula a partir de los pedidos de la tienda en línea y las entregas que firma Radomir. Cada mes Radomir cuenta él mismo los más vendidos y compara su conteo con la hoja. Le dice a Kasimir que la verificación es del registro, que detecta errores de conteo honestos tan a menudo como cualquier otra cosa, y que lo probarán durante la temporada. Cuando las cifras difieren, buscan primero un pedido enviado dos veces, una entrega incompleta o una caja mal contada, antes que cualquier otra cosa.</p><p><strong>También aceptable:</strong> Radomir eligiendo al azar una muestra de variedades cada semana; una segunda persona que cuente en lugar de Radomir; un periodo de prueba más corto.</p><p><strong>Lo que se queda corto:</strong> Una hoja que sigue llevando y verificando solo la persona que maneja el inventario; una diferencia tratada como prueba de robo; nada dicho sobre lo que se le comunica a Kasimir.</p></details>
+<section class="p-live practice chk-finish" aria-labelledby="finish-h"><h2 id="finish-h">Terminar este negocio</h2><p>Usted tiene 5 preguntas. Elegir una respuesta no guarda nada: sus elecciones permanecen en esta página hasta que usted presione "Finish this business", y se pierden si cierra la página antes. Cuando termina, la página guarda, solo en este navegador, el día y, por cada pregunta que usted respondió, si la respuesta era correcta antes de que viera alguna respuesta. Entonces se abren todas las respuestas y su razonamiento. Las respuestas que usted dé después son práctica: se guardan y nunca se muestran como usadas en un negocio nuevo.</p><p class="p-status-line"><span class="p-status" data-count role="status">Aún no se ha respondido nada</span></p><p class="p-actions" data-finish-row><button type="button" class="btn" data-finish>Terminar este negocio</button></p><div class="p-confirm" data-confirm hidden><p id="finish-confirm-text" data-confirm-text></p><p class="p-actions"><button type="button" class="btn" data-finish-yes aria-describedby="finish-confirm-text">Terminar este negocio ahora</button><button type="button" class="btn" data-finish-no aria-describedby="finish-confirm-text">Volver</button></p></div><p class="p-storage" role="status" hidden>Este navegador no está guardando su progreso. Todo en la página sigue funcionando; nada se recordará.</p><p class="p-newer" role="status" hidden></p><p class="p-dropped" role="status" data-held hidden></p><p class="p-note" role="status" tabindex="-1" data-note></p></section><section class="p-live practice chk-results" id="results" aria-labelledby="results-h" data-results hidden><h2 id="results-h" tabindex="-1">Sus respuestas en este negocio</h2><p data-results-intro></p><ul class="chk-result-list" data-results-list></ul></section>
+<script type="application/json" id="chk-data">{"h":"3da495c026cf","id":"cd-bulbs","key":"check:operations-and-systems","label":"Una tienda de bulbos de flores por correo (inventada)","parts":[{"h":"8793e8bc514a","id":"cd-bulbs-p1","k":{"base":{"a":700,"t":0},"v1":{"a":450,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"1874381237a9","id":"cd-bulbs-p2","k":{"base":{"a":360,"t":0},"v1":{"a":450,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"890373ff020b","id":"cd-bulbs-p3","k":{"base":{"a":4,"t":0},"v1":{"a":5,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"a6b6e586c830","id":"cd-bulbs-p4","k":{"base":"c","d1":"a"},"type":"choice","versions":["base","d1"]},{"h":"4eef30d18229","id":"cd-bulbs-p5","k":{"base":{"a":50,"t":0},"v1":{"a":80,"t":0}},"type":"numeric","versions":["base","v1"]}],"wh":"06a5cc0442e0"}</script>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Qué es</dt><dd>Un negocio inventado, 5 preguntas y una respuesta escrita</dd><dt>Scripts</dt><dd>No se necesita para leer; se necesita para llevar un registro</dd><dt>Registros</dt><dd>Nada sin scripts. Con scripts, solo en este navegador: lo que respondió antes de terminar y el día</dd><dt>Marcas</dt><dd>Ninguno: usted compara su propia respuesta</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#how">Cómo usar esta página</a></li><li><a href="#card">El negocio</a></li><li><a href="#questions">Las preguntas</a></li><li><a href="#written">Your written answer: quién lleva el conteo</a></li></ol></nav>
+<section class="panel"><h2>La verificación</h2><p><a href="../../../academy/check/operations-and-systems/index.html">Los 3 negocios</a>, y dónde se pregunta cada resultado.</p></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Versión 1. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+
+<script src="../../../assets/core.js?v=18242e3c"></script>
+<script src="../../../assets/page-business.js?v=1c43c1d0"></script>
+</body>
+</html>

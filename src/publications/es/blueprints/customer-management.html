@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Un sistema de administración de clientes para un negocio pequeño · Impact Business Research</title>
+<meta name="description" content="Reciba una consulta desde un formulario, lleve una lista de clientes con una pestaña Do not contact que lee cada etapa, envíe cotizaciones y dé seguimiento, y envíe un correo mensual, como un solo sistema cuyas partes se entregan registros unas a otras por clave, por marca de tiempo y por número de cotización.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../academy/index.html">Academia</a>
+      <a href="../research/index.html">Investigación</a>
+      <a href="../blueprints/index.html" aria-current="page">Planos</a>
+      <a href="../library/index.html">Biblioteca de recursos</a>
+      <a href="../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../blueprints/customer-management.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../blueprints/index.html">Planos</a> <span aria-hidden="true">›</span> <span aria-current="page">Un sistema de administración de clientes para un negocio pequeño</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Plano</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag">Sin probar en un negocio real</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Un sistema de administración de clientes para un negocio pequeño</h1>
+    <p class="phead-sum">Reciba una consulta desde un formulario, lleve una lista de clientes con una pestaña Do not contact que lee cada etapa, envíe cotizaciones y dé seguimiento, y envíe un correo mensual, como un solo sistema cuyas partes se entregan registros unas a otras por clave, por marca de tiempo y por número de cotización.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<div class="box caution"><p class="box-title">Qué es y qué no es este Plano</p><p>Un marco educativo reproducible. Une cinco guías en un solo sistema y añade únicamente cómo se entregan sus registros unos a otros. Se ha verificado solo con registros inventados, y solo en parte: el procedimiento de validación dice qué partes. No se ha probado en un negocio real. Es información general para los Estados Unidos, no asesoría legal, y no enuncia ninguna ley propia: cada punto legal está en una guía, con fecha y etiqueta. Todo lo que sigue puede construirse con una hoja de cálculo, un formulario o un libro de consultas en papel, un procesador de textos y papel; no hace falta comprar nada. Nada en él envía un mensaje por sí solo.</p></div>
+<h2 id="where-this-applies">Dónde se aplica esto</h2>
+<p>Primero los Estados Unidos. El método se aplica en cualquier lugar: conserve solo lo que usa, escriba cada dato de contacto de una sola manera, registre a qué accedió cada persona y deténgase cuando falte algo. Las reglas que hay detrás no se aplican en cualquier lugar, y este Plano no repite ninguna. Las guías las dan en tres niveles, cada una con la fecha en que se leyó.</p>
+<ul><li><strong>Federal (Estados Unidos).</strong> La orientación de la FTC sobre la protección de la información personal y sus reglas sobre el correo comercial (CAN-SPAM), en <a href="../academy/guides/customer-contact-list.html">Una lista sencilla de todos sus clientes</a> y <a href="../academy/guides/email-past-customers.html">Escriba a sus clientes anteriores una vez al mes</a>. Los textos tienen reglas federales distintas, que resume <a href="../academy/guides/appointment-reminders.html">Recordatorios de citas</a>.</li><li><strong>Estatal (Estados Unidos).</strong> Cada estado tiene sus propias leyes sobre cómo notificar a las personas cuando su información queda expuesta, y algunos tienen leyes de privacidad más amplias. La guía de la lista de contactos da ejemplos e indica qué puntos corresponden a un abogado o abogada.</li><li><strong>Local (Estados Unidos).</strong> IBR no conoce ninguna regla de ciudad o condado sobre llevar una lista de clientes, y no pudo revisar todas las localidades.</li></ul>
+<p>Otros países tienen reglas distintas. Nada de lo que aparece aquí es una conclusión sobre la ley.</p>
+<h2 id="the-problem-it-addresses">El problema que aborda</h2>
+<p>En un negocio pequeño, un contacto pasa por varias entregas: una consulta se convierte en una conversación, una conversación en una cotización, una cotización en un trabajo, un trabajo pone a un cliente en una lista, y un cliente de la lista puede aceptar un correo mensual. En cualquiera de ellas la persona puede decir que pare. Cuando cada paso se guarda en un lugar distinto, salen mal tres cosas. Un stop se escribe en un lugar y el siguiente mensaje sale desde otro, de modo que la persona que pidió que la dejaran en paz vuelve a saber de usted. La misma persona aparece dos veces, con dos formas de escribir un mismo número de teléfono, y nada une las filas. Y nadie puede mostrar a qué accedió una persona, con qué palabras ni en qué fecha. Con las cotizaciones no es mejor: a algunas nunca se les da seguimiento, y a otras se les da seguimiento después de que la persona dijo que no.</p>
+<h2 id="the-principles-behind-the-solution">Los principios detrás de la solución</h2>
+<ol><li><strong>Una sola lista de stops, leída por cada etapa.</strong> Una línea de Do not contact nunca se borra, y cada etapa mira allí antes de contactar a alguien. Una verificación que no depende de la memoria de una sola persona es lo que la lección <a href="../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> llama un control interno.</li><li><strong>Una clave para cada dato.</strong> Un teléfono de diez dígitos o un correo en minúsculas une el formulario, la lista, la cotización y el envío mensual. Una clave nombra un dato, no una persona, así que un nombre solo detiene una fila para que usted la mire.</li><li><strong>Cuando falte algo, deténgase.</strong> Ninguna respuesta, "unknown", un dato sin clave y una coincidencia con una línea de stop del canal que está por usar significan, todos, ningún contacto hasta que una persona haya mirado. Una línea de otro canal se lee, nunca se omite.</li><li><strong>Un sí es un registro, y una cotización no es un sí.</strong> Pedir un precio, o llenar un formulario de consulta, no es aceptar un correo mensual. La lección <a href="../academy/lessons/selling-and-delivering.html">Vender y entregar son trabajos distintos</a> explica la promesa escrita que es una cotización; la lección <a href="../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a> explica por qué un registro de quién compró de verdad vale más que una suposición.</li><li><strong>Conserve el registro que escribe el formulario y conserve solo lo que usa.</strong> La pestaña propia del formulario es el registro y nadie la edita; cada una de las demás columnas existe porque algo que usted hace la necesita. La lección <a href="../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a> llama minimización de datos a la segunda idea.</li><li><strong>Las personas antes que el software.</strong> Un formulario escribe una fila y las fórmulas muestran indicadores; una persona decide cada mensaje. La lección <a href="../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a> da las condiciones en que vale la pena automatizar una tarea, y la última de ellas es la razón por la que nada aquí envía nada.</li></ol>
+<h2 id="required-information-and-prerequisites">Información requerida y requisitos previos</h2>
+<ul><li>Una hoja de cálculo en una cuenta que pertenezca al negocio, con inicio de sesión en dos pasos activado, que abran solo las personas que la necesitan (<a href="../academy/guides/secure-your-accounts.html">Proteja sus cuentas</a>). No una computadora familiar compartida, ni la cuenta personal de un ayudante.</li><li>Su precio para un trabajo, para la cotización (<a href="../academy/guides/price-a-job.html">Fije el precio de un trabajo para que le pague a usted</a>).</li><li>A qué han accedido sus clientes hasta ahora, si a algo. Para la mayoría de los negocios pequeños la respuesta es a nada, y todos empiezan como "unknown".</li><li>Tiempo. Las cinco guías calculan algo más de cuatro horas para configurar todo (una hora cada una para la lista de contactos, el formulario y el correo mensual, 30 minutos para la plantilla de cotización y 45 minutos para la lista de seguimiento), y luego unos cinco minutos al día con el formulario, dos minutos por trabajo en la lista, cinco minutos por cotización, diez minutos dos veces por semana en seguimientos y unos 30 minutos al mes con el correo. Son los cálculos de las propias guías sumados, no medidos para todo el sistema.</li></ul>
+<h2 id="system-architecture">Arquitectura del sistema</h2>
+<ol class="flow" aria-label="Las seis etapas, en orden"><li><b>1. Consulta</b><small>Fila del formulario, nunca editada</small></li><li><b>2. Vista de trabajo</b><small>Claves y marcas, leídas como instrucciones</small></li><li><b>3. Lista de clientes</b><small>Una fila por cliente, con un sí registrado</small></li><li><b>4. Cotización</b><small>Numerado, con una fecha de detención hasta la cual se retiene</small></li><li><b>5. Seguimiento</b><small>Como máximo tres, y luego un cierre</small></li><li><b>6. Correo electrónico mensual</b><small>Lista de envío construida con los pasos de la lista</small></li></ol><p class="flow-note">Cada etapa traspasa su registro a la siguiente mediante un campo que ambas leen: la clave, la marca de tiempo del formulario, el número de cotización. Cada etapa lee la pestaña Do not contact antes de contactar a nadie, y un stop de cualquier etapa se anota allí el mismo día.</p>
+<h2 id="components-and-relationships">Componentes y relaciones</h2>
+<div class="table" tabindex="0" role="region" aria-label="Componentes y relaciones, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Etapa</th><th scope="col">Recibe</th><th scope="col">Produce</th><th scope="col">Quién y cuándo</th><th scope="col">Se enseña en</th></tr></thead><tbody><tr><th scope="row">1. Consulta</th><td>Una persona llena el formulario</td><td>Una fila en la pestaña propia del formulario, con una marca de tiempo, que nunca se edita</td><td>Nadie: la escribe el formulario</td><td><a href="../academy/guides/form-to-contact-list.html">Conecte un formulario a su lista de contactos</a></td></tr><tr><th scope="row">2. Vista de trabajo</th><td>Esa fila y la pestaña Do not contact</td><td>Una clave de teléfono, una clave de correo, un conteo de consultas anteriores, un indicador de stop, los canales por los que puede responder, un indicador de novedades: cada uno es una señal, nunca un veredicto</td><td>La persona dueña lee cada fila nueva una vez al día, antes de cualquier respuesta</td><td><a href="../academy/guides/form-to-contact-list.html">Conecte un formulario a su lista de contactos</a></td></tr><tr><th scope="row">3. Lista de clientes</th><td>Un cliente al que usted atendió, y a qué accedió</td><td>Una fila por cliente, con claves escritas como texto, un sí para cada propósito y canal con su fecha, sus palabras y su dirección, y un indicador de stop</td><td>La persona dueña, el día en que termina el trabajo</td><td><a href="../academy/guides/customer-contact-list.html">Una lista sencilla de todos sus clientes</a></td></tr><tr><th scope="row">4. Cotización</th><td>Una persona que pidió un precio, y su precio</td><td>Una cotización numerada con alcance, exclusiones, tipo de precio y una fecha hasta la cual se mantiene, y una línea en la lista de cotizaciones abiertas que lleva el número de cotización y la clave de contacto</td><td>La persona dueña, el día en que ve el trabajo</td><td><a href="../academy/guides/quote-template.html">Escriba una cotización que evite discusiones</a></td></tr><tr><th scope="row">5. Seguimiento</th><td>La lista de cotizaciones abiertas</td><td>Como máximo tres mensajes, nunca después de que el precio deje de mantenerse, y un cierre por escrito</td><td>La persona dueña, dos veces por semana</td><td><a href="../academy/guides/follow-up-quotes.html">Dé seguimiento a las cotizaciones abiertas</a></td></tr><tr><th scope="row">6. Correo mensual</th><td>Filas de la lista de clientes cuyo Marketing email dice yes</td><td>Una lista de envío armada con los pasos de la lista de contactos en su orden, un conteo en el registro de envíos, un correo</td><td>La persona dueña, una vez al mes</td><td><a href="../academy/guides/email-past-customers.html">Escriba a sus clientes anteriores una vez al mes</a></td></tr><tr><th scope="row">Stops, desde cualquier etapa</th><td>Cualquier "stop", con cualesquiera palabras</td><td>Una línea en Do not contact para cada clave, con su canal, y Marketing email puesto en no donde corresponda</td><td>La persona dueña, el mismo día</td><td><a href="../academy/guides/customer-contact-list.html">Una lista sencilla de todos sus clientes</a></td></tr></tbody></table></div>
+<h3 id="the-fields-that-join-the-stages">Los campos que unen las etapas</h3>
+<p>Un registro se entrega mediante un campo que leen ambas partes. Estos son los campos y lo que hace cada uno.</p>
+<div class="table" tabindex="0" role="region" aria-label="Los campos que unen las etapas, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Campo</th><th scope="col">Escrito</th><th scope="col">Leer</th><th scope="col">Qué une</th></tr></thead><tbody><tr><th scope="row">Clave de contacto (clave de teléfono, clave de correo)</th><td>Con las fórmulas de la vista de trabajo en una fila del formulario; la escribe usted en la lista de clientes, en una línea de Do not contact y en la hoja de cotizaciones abiertas</td><td>Por la vista de trabajo y por la fórmula de la lista de clientes frente a la pestaña Do not contact; por la comprobación de stops de la hoja de cotizaciones abiertas; por usted antes de cada seguimiento; por la lista de envío</td><td>Una consulta, un cliente, un stop, una cotización y un envío mensual, como los datos de una misma persona</td></tr><tr><th scope="row">Marca de tiempo del formulario, y el número de la fila de trabajo</th><td>Por el formulario</td><td>Por la vista de trabajo, que lee la fila del formulario con el mismo número; usted la copia en Asked again de una línea y en Consent noted como la fecha de un sí a las novedades</td><td>Una fila de trabajo con su consulta; un stop o un sí con el momento en que se dio</td></tr><tr><th scope="row">Línea de Do not contact: clave, canal, fecha, palabras exactas, nombre</th><td>Por usted, el día en que llega un stop</td><td>Por la vista de trabajo y por la fórmula de la lista de clientes, por cada lista de envío y por usted antes de cada seguimiento</td><td>Cada etapa con cada stop</td></tr><tr><th scope="row">Marketing email, con Consent noted</th><td>Por usted, al terminar un trabajo, o a partir de un sí a las novedades en el formulario</td><td>Por la lista de envío, que filtra por yes</td><td>Un cliente con el único propósito al que accedió</td></tr><tr><th scope="row">Número de cotización</th><td>En la propia cotización; usted lo copia en la primera columna de la hoja de cotizaciones abiertas</td><td>Por usted cuando un cliente responde, y en cualquier factura que siga</td><td>Una cotización con sus seguimientos y su cierre; una cotización aceptada con la factura, que es la segunda etapa del <a href="../blueprints/financial-system.html">Plano del sistema financiero</a></td></tr><tr><th scope="row">Nombre</th><td>Se escribe en cada registro</td><td>Por usted, como una búsqueda en la columna Name de la pestaña Do not contact</td><td>Nada. Una coincidencia de nombre solo detiene una fila hasta que usted haya mirado</td></tr></tbody></table></div>
+<p>La guía de cotización y la guía de seguimiento enseñan por sí mismas estos campos: el número de la cotización se escribe en la cotización y en la primera columna de la única hoja de cotizaciones abiertas, la hoja lleva la clave de contacto en la forma de la lista de contactos, y su comprobación de stops lee la pestaña Do not contact por clave y por canal. Hay una sola lista de cotizaciones abiertas, la hoja, y la lista corta al pie de la plantilla de cotización anterior ya no existe. Lo que este Plano añade es solo cómo se encuentran las etapas. El paso 1 de la guía de seguimiento enseña que la hoja lee la pestaña en su propio libro de trabajo, así que la hoja pertenece al libro de trabajo de la lista de contactos, y da dos rutas: pegar las líneas de la lista de stops en la pestaña Do not contact vacía con la que viene el libro de trabajo de la Biblioteca, o escribir las fórmulas de la hoja en una pestaña del libro de trabajo de la lista de contactos.</p>
+<h3 id="the-shared-rules-word-for-word">Las reglas compartidas, palabra por palabra</h3>
+<p>Estas son las reglas de las que dependen la clave, la detención, la lista de stops y el sí. Son el primer bloque de tres plantillas de la Biblioteca, la lista de contactos, la hoja del formulario de consultas y el correo mensual, y se leen igual en las tres. Se copian aquí, sin cambios, porque cada etapa de arriba depende de ellas; si una guía las cambia, cambie este bloque con ella. La palabra "send" en ellas abarca también una respuesta.</p>
+<pre tabindex="0"><code>REGLAS COMPARTIDAS (las mismas palabras en la lista de contactos, la hoja del formulario de consultas y el correo mensual) CLAVE Un dato de contacto, escrito de una sola manera: un teléfono como diez dígitos (5555550100), un correo electrónico en minúsculas (dana@example.com). Una clave es texto: dé a las celdas de clave el formato de texto plano antes de escribir o pegar una. Una clave nombra un dato, no una persona: un hogar puede compartir un teléfono, y una persona puede tener dos datos. Un dato que no es sencillo (una extensión, dos direcciones en una casilla, un número de otro país, una letra manuscrita que no se puede leer) no tiene clave. Es "check by hand". Las hojas encuentran una línea de Do not contact sin importar cómo se haya escrito (espacios, guiones, mayúsculas, +1), y la verificación de líneas en esa pestaña marca una línea que no está en forma de clave, para que pueda volver a escribirla. Pegue una clave como valor (Pegado especial, solo valores), para que no se pegue ninguna fórmula ni formato. DETENCIÓN Cuando algo falte, no esté claro o esté en conflicto, no inicia ningún contacto. Eso incluye la falta de respuesta, "unknown", un sí sin una dirección utilizable, dos registros que no coinciden y cualquier coincidencia con una línea de Do not contact para el canal que está a punto de usar. Un dato sin clave detiene el canal al que pertenece: un correo electrónico sin clave detiene el correo electrónico, un teléfono sin clave detiene las llamadas y los mensajes de texto a ese número, y ninguno detiene al otro. Una detención no es una conclusión sobre la ley, y no borra nada. STOP Do not contact tiene una línea por cada clave: clave, canal (text, email, call o all), fecha, las palabras exactas de la persona, nombre. Una coincidencia de clave saca la fila del envío, o la detiene. Una coincidencia de nombre detiene la fila hasta que haya verificado a mano si es la misma persona; nunca quita una fila por sí sola. Nada borra una línea, y una línea detiene la clave que nombra, para el canal que nombra. Una línea de otro canal distinto del que está a punto de usar no quita la fila por sí sola, y nunca se omite: léala. Si sus palabras van más allá de su canal, o no puede saberlo, detenga. Si una persona que dejó de recibir contactos por un canal todavía puede ser contactada por otro es una pregunta para un abogado o una abogada. Solo la persona puede pedir que la contacten de nuevo, con sus propias palabras: escriba las palabras y la fecha en Asked again. Después usted decide a mano qué se reanuda, y lo escribe en Resumed for, con la fecha en Decided on: reply (responda lo que enviaron, por el canal que eligieron, y nada más), marketing email (también el correo mensual) o all (todo lo que detuvo la línea). Una respuesta no levanta nada más. Un cuarto valor, follow-ups, levanta los seguimientos de cotizaciones abiertas y nada más. La línea permanece, y un nuevo stop de la misma persona es una línea nueva. Un nuevo sí de una persona que está en la lista es esa persona pidiendo de nuevo: regístrelo en su línea y decida; nunca agregue una línea de stop por eso. Consejo de IBR, más estricto que la regla federal sobre el correo electrónico tal como la lee IBR: una nueva consulta, un nuevo trabajo, una casilla marcada o el paso del tiempo no revierte una línea por sí solo, y si no está seguro de si puede responder a alguien que está en la lista y que lo contacta primero, no lo haga, hasta que un abogado o una abogada lo haya indicado. SÍ Un sí es un registro, no una suposición. El correo de marketing es un sí solo cuando la persona dijo que sí para ese propósito, por ese canal, y dio la dirección. La fila contiene la fecha, cómo lo dijo y la dirección. Un número de teléfono, un trabajo anterior y el silencio no son un sí. EN BLANCO Una celda en blanco no prueba nada: puede que falte su fórmula, o que la lista no se haya buscado. Verifique antes de confiar en una. ANTES DE CUALQUIER ENVÍO O RESPUESTA 1 El dato que va a usar tiene una clave. 2 La clave no está en una línea de Do not contact para el canal que está a punto de usar, y usted leyó cualquier línea en la que esté para otro canal. 3 El nombre no está en Do not contact, o usted verificó a mano que es otra persona. 4 La fila registra el sí para lo que está a punto de enviar: correo de marketing para un correo de marketing, el canal que eligieron para una respuesta a su consulta. Cualquier no, y cualquier "no estoy seguro", es una detención.</code></pre>
+<p>Las columnas de la lista de stops, tal como las da la plantilla de la lista de contactos, son estas. Key permanece en la columna A, donde la leen las fórmulas.</p>
+<pre tabindex="0"><code>A Key (texto: un teléfono como diez dígitos, o un correo electrónico en minúsculas) B Channel (text / email / call / all; una línea de text o call no detiene el correo electrónico mensual, una línea de email o all sí) C Date D Exact words E Name F Asked again (sus propias palabras y la fecha en que las dijeron; en blanco salvo que lo hayan pedido) G Resumed for (reply / marketing email / all / follow-ups; en blanco salvo que usted haya decidido a mano qué se reanuda) H Decided on (la fecha en que usted decidió, y sus iniciales, nunca una nota; una decisión sin fecha no levanta nada)</code></pre>
+<p>La única fórmula de la lista de contactos, M2, lee esas columnas para el envío del correo. En las palabras de la propia plantilla:</p>
+<blockquote><p>Lee las dos claves frente a la columna A de la pestaña Do not contact sin importar cómo se haya escrito cada línea, y muestra una de estas: STOP - check line (una línea de email o all detiene esa clave); ASKED AGAIN - decide (la persona pidió que se la contacte de nuevo, y todavía ninguna decisión con fecha reanuda el marketing email o all para ella: una decisión de reply no lo hace, ni tampoco una de follow-ups); KEY MISSING (el correo electrónico no tiene una clave simple); PHONE KEY MISSING (el teléfono no tiene una clave de diez dígitos: eso detiene las llamadas y los mensajes de texto a ese número, no el correo electrónico); o nada.</p></blockquote>
+<blockquote><p>Este es el envío de correo electrónico, así que aquí no se lee una línea cuyo Channel sea text o call: una persona que dejó de recibir mensajes de texto o llamadas solo permanece en el envío si dijo que sí a este.</p></blockquote>
+<blockquote><p>Una clave que está en la lista prevalece sobre una clave que falta.</p></blockquote>
+<p>Las fórmulas mismas están en el <a href="../library/index.html#contact-list">archivo de la lista de contactos</a> y en la <a href="../library/index.html#inquiry-form-sheet">hoja del formulario de consultas</a>, donde las guías las explican; no se copian aquí.</p>
+<p>La hoja del formulario lee una línea de manera distinta. Su fórmula muestra STOP ante cualquier coincidencia de clave, sea cual sea el canal de la línea, y entonces la respuesta queda detenida: la guía dice que un STOP significa que la hoja no ofrece respuesta, y le pide leer el canal de la línea. Eso es prudente, porque una respuesta puede ir por cualquier canal que la persona haya marcado. La fórmula de la lista de contactos es solo para el envío del correo. Lea el canal de la línea antes de decidir nada.</p>
+<h2 id="implementation">Implementación</h2>
+<ol><li>Confirme los requisitos previos de arriba. Decida dónde viven las listas y quién puede abrirlas (<a href="../academy/guides/customer-contact-list.html">Una lista sencilla de todos sus clientes</a>, "Before you start").</li><li><strong>Construya primero la lista de clientes y la pestaña Do not contact</strong> (<a href="../academy/guides/customer-contact-list.html">GR2</a>, pasos 1 a 9): las columnas de la plantilla, las columnas de claves con formato de texto, las columnas de respuestas como listas desplegables, la fórmula en On Do not contact? y la columna Line check. Cada etapa posterior lee esta pestaña, así que existe antes que cualquiera de ellas.</li><li><strong>Decida cómo se comparte la lista de stops con el formulario.</strong> La manera más limpia es un solo libro de trabajo que contenga las respuestas del formulario y sus listas, si su herramienta de formularios le permite elegir una hoja de cálculo existente para las respuestas: el paso 5 de la guía de consultas dice que el menú de formularios de Google lo ofrece, y qué revisar después. Si en cambio crea una hoja de cálculo nueva para las respuestas, quedan dos copias de la pestaña Do not contact. Si tiene dos, el consejo de IBR es tratar la de la lista de clientes como la maestra, pegar cada línea nueva en la otra el mismo día, y contar las líneas de ambas antes de cada envío y de las respuestas de cada día. Una diferencia detiene el envío hasta que encuentre la línea.</li><li><strong>Construya el formulario en una copia de prueba</strong> solo con respuestas inventadas (<a href="../academy/guides/form-to-contact-list.html">AI5</a>, pasos 1 a 10): el aviso, la pregunta sobre cómo puede contactarlos, la casilla de novedades que empieza sin marcar y es una pregunta aparte, la vista de trabajo y la verificación diaria. La verificación se escribe una sola vez, en la guía y en su plantilla, y este Plano no la repite. Borre la prueba y luego construya el formulario real de la misma manera.</li><li><strong>Haga la cotización y la única lista de cotizaciones abiertas</strong> (<a href="../academy/guides/quote-template.html">OP2</a>, <a href="../academy/guides/follow-up-quotes.html">GR1</a>): la <a href="../library/index.html#quote-template">plantilla de cotización</a> con su número arriba, y la <a href="../library/index.html#open-quotes">hoja de cotizaciones abiertas</a> en el mismo libro de trabajo que la lista de contactos, como enseña el paso 1 de la guía de seguimiento (pegue las líneas de stop en la propia pestaña Do not contact del libro de trabajo de la Biblioteca, o escriba las fórmulas de la hoja en una pestaña del libro de trabajo de la lista de contactos, nunca copie la pestaña de un libro a otro, y haga la prueba que da ese paso), para que su comprobación de stops pueda leer la pestaña Do not contact. Escriba los tres mensajes de seguimiento y ponga dos recordatorios por semana en su calendario.</li><li><strong>Agregue el correo mensual al final</strong> (<a href="../academy/guides/email-past-customers.html">GR4</a>). Arma su lista de envío a partir de la lista de clientes con los pasos de esa guía, en su orden, así que necesita la lista, las columnas de claves y una lista de stops que se haya probado.</li><li>Ejecute el procedimiento de validación de abajo con registros inventados, en una copia de cada hoja, antes de la primera consulta real.</li><li>Solo entonces encienda el formulario real.</li></ol>
+<p><strong>La rutina, en orden de la frecuencia con que se repite:</strong></p>
+<ul><li><em>Cada fila de consulta nueva, una vez al día:</em> la verificación diaria de <a href="../academy/guides/form-to-contact-list.html">AI5</a>, antes de cualquier respuesta.</li><li><em>Cada stop, el mismo día:</em> la línea o las líneas en Do not contact, con las palabras exactas de la persona, y Marketing email puesto en no donde corresponda (<a href="../academy/guides/customer-contact-list.html">GR2</a>, paso 7). Entonces la comprobación de stops de la hoja de cotizaciones abiertas muestra STOP - check line en cada cotización abierta que lleve la clave, y usted cierra cada una (<a href="../academy/guides/follow-up-quotes.html">GR1</a>, paso 9), escribiendo la fecha y sus palabras en Ended how. La hoja muestra el stop y detiene el seguimiento; solo usted cierra la cotización.</li><li><em>Cada trabajo que termina:</em> agregue al cliente el mismo día y pregunte por el correo mensual (<a href="../academy/guides/customer-contact-list.html">GR2</a>, pasos 6 y 10). Un sí a las novedades desde el formulario se registra con la marca de tiempo del formulario como su fecha.</li><li><em>Cada cotización:</em> numérela, y escriba el número y la clave de contacto en su línea de la lista de cotizaciones abiertas el día en que la envíe (<a href="../academy/guides/quote-template.html">OP2</a>, paso 8).</li><li><em>Cada seguimiento, dos veces por semana:</em> las cinco preguntas del paso 7 de <a href="../academy/guides/follow-up-quotes.html">GR1</a>: la cotización está abierta, el precio se mantiene, la comprobación de stops está en blanco y usted buscó el nombre en la columna Name, este es el canal y la fecha que la persona eligió, y cualquier correo o texto tiene respondidas las preguntas legales de la guía. Si el contacto no tiene clave (un número con extensión), la hoja muestra CHECK BY HAND y usted busca el nombre. Un seguimiento es lo más parecido a una respuesta, así que la guía lo trata como tal: donde la línea de una persona está en la lista, el consejo de la guía es que la cotización que pidió es la respuesta, y los seguimientos esperan hasta que la persona diga con sus propias palabras que los quiere (entonces follow-ups en Resumed for levanta la detención de la hoja y deja detenido el correo mensual). Si eso es correcto para su estado es una pregunta para un abogado o abogada, y la guía lo dice.</li><li><em>Cada mes:</em> la lista de envío con los pasos de la lista de contactos (<a href="../academy/guides/customer-contact-list.html">GR2</a>, paso 9), el conteo en su registro de envíos y el correo (<a href="../academy/guides/email-past-customers.html">GR4</a>).</li><li><em>Cada trimestre:</em> la limpieza de <a href="../academy/guides/customer-contact-list.html">GR2</a>, paso 12, y, si lleva dos copias de la lista de stops, como consejo de IBR, una comparación línea por línea de sus claves.</li></ul>
+<h2 id="manual-alternatives">Alternativas manuales</h2>
+<div class="table" tabindex="0" role="region" aria-label="Alternativas manuales, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Etapa</th><th scope="col">Con software gratuito</th><th scope="col">Totalmente a mano</th></tr></thead><tbody><tr><th scope="row">Consulta y vista de trabajo</th><td>Una herramienta de formularios vinculada a una hoja de cálculo; el ejemplo de la guía es el de un proveedor, tal como se leían sus páginas de ayuda el 9 de diciembre de 2026, y no se recorrió</td><td>Un libro de consultas en papel con las mismas preguntas y la casilla de novedades sin marcar al empezar; usted lee cada entrada contra la página de Do not contact antes de responder</td></tr><tr><th scope="row">Lista de clientes y Do not contact</th><td>Una hoja de cálculo en una cuenta que pertenezca al negocio</td><td>Un cuaderno rayado con las columnas de la plantilla, y la página de Do not contact al principio; usted busca la clave y el nombre en esa página cada vez, que es lo que hace la fórmula</td></tr><tr><th scope="row">Cotización y cotizaciones abiertas</th><td>Un procesador de textos guardado como PDF; la hoja de cotizaciones abiertas</td><td>Un talonario numerado de cotizaciones con papel carbón y una página de cotizaciones abiertas en el mismo cuaderno, con una columna de número de cotización y una columna de clave de contacto</td></tr><tr><th scope="row">Seguimiento</th><td>Recordatorios de calendario dos veces por semana; mensajes enviados a mano</td><td>Un calendario de pared</td></tr></tbody></table></div>
+<p>El correo mensual es de <a href="../academy/guides/email-past-customers.html">GR4</a>, y nada de esta tabla cambia cómo se envía. Estas alternativas son consejo de IBR. No se han probado.</p>
+<h2 id="validation-procedure">Procedimiento de validación</h2>
+<p>Use solo registros inventados, en una copia de cada hoja. Todas las comprobaciones deben pasar; si una falla, corríjala y ejecútelas todas de nuevo.</p>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning, sus clientes y todos los números de aquí son inventados. Los números de teléfono son números de prueba ficticios y las direcciones son de example.com. Es una serie corta de registros que se sostiene por sí sola: no forma parte de la historia que cuentan las lecciones sobre ella, y un nombre que aparece en otro ejemplo no es la misma persona.</p></div>
+<p>La pestaña Do not contact contiene dos líneas antes de empezar. Clave 5555550141, canal all, "please stop contacting me", Mia B. Clave 5555550142, canal text, "stop texting me", Omar T.</p>
+<ol><li><strong>Claves y la vista de trabajo del formulario.</strong> Escriba estas cinco respuestas en una copia de prueba de la pestaña del formulario. Debería ver que la vista de trabajo muestra lo que dice la tabla.</li></ol>
+<div class="table" tabindex="0" role="region" aria-label="Procedimiento de validación, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Fila</th><th scope="col">Nombre</th><th scope="col">Teléfono escrito</th><th scope="col">Correo electrónico escrito</th><th scope="col">Marcado</th><th scope="col">Casilla de noticias</th><th scope="col">Espere</th></tr></thead><tbody><tr><th scope="row">1</th><td>Mia B</td><td>(555) 555-0141</td><td>ninguno</td><td>Llamada telefónica</td><td>no</td><td>Phone key 5555550141; Do not contact STOP - check list; May reply by HOLD</td></tr><tr><th scope="row">2</th><td>Omar T</td><td>555.555.0142</td><td>omar@example.com</td><td>Correo electrónico</td><td>no</td><td>Phone key 5555550142; email key omar@example.com; STOP - check list; HOLD, porque esta hoja muestra STOP ante cualquier coincidencia de clave, sea cual sea el canal de la línea</td></tr><tr><th scope="row">3</th><td>Hana S</td><td>555-0143 ext 2</td><td>ninguno</td><td>Llamada telefónica</td><td>no</td><td>Phone key CHECK BY HAND; Do not contact CHECK BY HAND; HOLD</td></tr><tr><th scope="row">4</th><td>Luis R</td><td>ninguno</td><td>Luis.R@Example.com</td><td>Correo electrónico</td><td>marcada</td><td>Email key luis.r@example.com; Do not contact en blanco; May reply by Email; News NEWS YES</td></tr><tr><th scope="row">5</th><td>Mia B</td><td>ninguno</td><td>mia.b@example.com</td><td>Correo electrónico</td><td>no</td><td>Email key mia.b@example.com; Do not contact en blanco; May reply by Email. Al buscar en la columna Name se encuentra a Mia B, así que usted detiene la fila a mano</td></tr></tbody></table></div>
+<ol><li><strong>La misma lista de stops en la lista de clientes.</strong> Anote estos cuatro clientes, cada uno con Marketing email yes. Debería ver que la fórmula de On Do not contact? muestra lo que dice la tabla.</li></ol>
+<div class="table" tabindex="0" role="region" aria-label="Procedimiento de validación, tabla 2, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Cliente</th><th scope="col">Clave de teléfono</th><th scope="col">Clave de correo electrónico</th><th scope="col">Espere</th></tr></thead><tbody><tr><th scope="row">Mia B</th><td>5555550141</td><td>mia.b@example.com</td><td>STOP - check line, aunque su fila todavía dice yes: la lista detectó lo que la memoria no</td></tr><tr><th scope="row">Omar T</th><td>5555550142</td><td>omar@example.com</td><td>En blanco: su línea es de texto, que el envío del correo no lee</td></tr><tr><th scope="row">Hana S</th><td>ninguna, el número tiene una extensión</td><td>hana@example.com</td><td>PHONE KEY MISSING, que detiene ese teléfono y no el correo</td></tr><tr><th scope="row">Luis R</th><td>ninguna</td><td>luis.r@example.com</td><td>En blanco</td></tr></tbody></table></div>
+<p>Luego arme la lista de envío con el paso 9 de la lista de contactos. Debería ver que Mia B queda fuera, y que Hana S, Luis R y Omar T quedan. El nombre de Omar T está en la pestaña, así que la comprobación de nombre detiene su fila para que usted la lea, y usted encuentra que su única línea es de texto: el paso 9 dice que una línea así no detiene el correo mensual, así que usted conserva la fila, como hace la fórmula, y escribe en Notes que la leyó. El conteo es 3. Si eso es correcto para su estado es la pregunta que la plantilla de la guía de la lista de contactos le plantea a un abogado o abogada.</p>
+<ol><li><strong>El camino de regreso.</strong> En la línea de Mia B escriba, en Asked again, un mensaje inventado y su fecha, y nada más. Debería ver ASKED AGAIN - decide. Agregue reply en Resumed for y un Decided on con fecha: debería seguir viendo ASKED AGAIN - decide, porque un reply no levanta nada para el correo mensual. Cambie Resumed for a marketing email con la fecha: debería ver un blanco. Quite la fecha: debería volver a ver ASKED AGAIN - decide, y la columna Line check debería decir RESUME NEEDS THEIR WORDS AND A DATE. Escriba solo iniciales en Decided on: debería ver lo mismo, porque un Decided on es una fecha solo si contiene un dígito. Luego ponga resumed for follow-ups con la fecha: debería ver ASKED AGAIN - decide en la lista de clientes, porque follow-ups no levanta nada para el correo mensual; levanta únicamente la detención de la hoja de cotizaciones abiertas.</li><li><strong>Números de cotización, seguimientos y la pestaña de stops.</strong> Ponga la hoja de cotizaciones abiertas en el mismo libro de trabajo que la pestaña Do not contact, escriba una fecha en K2 de esa pestaña (mientras K2 esté en blanco, cada comprobación de stops dice STOP LIST NOT CONFIRMED), y agregue a la pestaña una tercera línea: clave tess@example.com, canal all, "please stop contacting me", Tess W, con fecha del 6 de enero. Anote estas cotizaciones con sus números y claves. Cotización 0021, Luis R, enviada el lunes 4 de enero de 2027, el precio se mantiene hasta el 31 de enero: debería ver fechas de seguimiento del 6, el 11 y el 18 de enero y una comprobación de stops en blanco. Cotización 0022, Hana S, enviada el 5 de enero, clave de contacto "check by hand", se mantiene hasta el 12 de enero: debería ver el 7 y el 12 de enero y ninguna tercera fecha, porque caería después de que el precio deja de mantenerse, y CHECK BY HAND - search the name en la comprobación de stops. La cotización 0023 y la cotización 0024 llevan ambas tess@example.com. Escriba "stopped Jan 6" en Ended how de la 0023: debería ver que sus fechas desaparecen y que su comprobación de stops queda en blanco. Debería ver que las fechas de la 0024 se conservan (7, 12 y 19 de enero), porque las fechas siguen al precio, y que su comprobación de stops dice STOP - check line. Luego cierre la 0024 de la misma manera, y debería ver que sus fechas desaparecen y que su comprobación de stops queda en blanco. La columna Due? no se puede mostrar con fechas de 2027; la prueba de la hoja en la propia guía la cubre con fechas contadas desde el día en que se ejecuta.</li><li><strong>A mano: el stop llega a cada etapa.</strong> La comprobación 4 le dio a Tess W una línea para tess@example.com y cerró sus cotizaciones 0023 y 0024, lo que una cotización cerrada no puede mostrar. Agregue una línea más en Do not contact, para su clave de teléfono 5555550145, con canal all y sus palabras exactas. Agregue una fila de cliente para ella (clave de teléfono 5555550145, clave de correo tess@example.com, Marketing email yes), una fila de formulario para ella (teléfono 555.555.0145, correo tess@example.com, marcado Email) y una cotización abierta nueva, 0025, enviada el lunes 11 de enero de 2027, con el precio vigente hasta el 31 de enero, clave de contacto tess@example.com. Debería ver STOP - check line en la lista de clientes, STOP - check list en la vista de trabajo del formulario y STOP - check line en la cotización 0025, sin ninguna otra edición. Luego cierre usted mismo la 0025, como en la comprobación 4, y debería ver que su comprobación de stops queda en blanco.</li><li><strong>A mano: una sola lista de stops.</strong> Si lleva dos copias de la pestaña Do not contact, cuente las líneas de cada una. Debería obtener el mismo número. Como consejo de IBR, que las guías no dan, lea también las claves de las dos pestañas lado a lado, en el mismo orden, y no debería ver ninguna diferencia.</li><li><strong>A mano: las reglas.</strong> Compare el primer bloque de las tres plantillas de la Biblioteca con el de esta página. No debería ver ninguna diferencia.</li></ol>
+<p>Las primeras cuatro comprobaciones se recalcularon en LibreOffice 24.2 en un libro de trabajo armado con las fórmulas de los archivos de la Biblioteca, con los valores de las tablas de arriba, y las hojas los mostraron. Los valores esperados los dedujo de las palabras de las guías el agente que escribió esta página, que también ejecutó las hojas; ninguna persona verificó ni lo uno ni lo otro. La comprobación 5 la recalculó en LibreOffice el agente que la reconstruyó; las comprobaciones 6 y 7 no se ejecutaron. No se ejecutó nada en Google Sheets ni en Excel, y las guías dicen lo mismo de sus propias fórmulas. Esa coincidencia muestra que las entregas entre estas hojas son coherentes con las palabras de las guías, en filas inventadas. No muestra cómo se comporta una herramienta de formularios real, una hoja de cálculo real ni un cliente real.</p>
+<h2 id="failure-modes-and-limitations">Modos de falla y limitaciones</h2>
+<ul><li><strong>Un stop se escribe en una sola pestaña.</strong> La cotización se cierra pero la persona sigue en el correo mensual, o al revés. La regla del mismo día se aplica a ambas pestañas y a cada cotización abierta que lleve su clave.</li><li><strong>La hoja de cotizaciones abiertas está en un lugar que no puede leer la lista de stops.</strong> Copiada sola como CSV, o con su pestaña quitada, muestra CANNOT READ THE Do not contact TAB en cada cotización y detiene cada seguimiento. El libro de trabajo de la Biblioteca, tal como viene, tiene una pestaña Do not contact vacía, y hasta que se escriba una fecha (o ninguna) en la K2 de esa pestaña muestra STOP LIST NOT CONFIRMED en cada cotización y también detiene cada seguimiento. Una vez llena la K2, la hoja lee lo que contenga la pestaña, así que una copia desactualizada de la lista de stops se lee tal como está. Manténgala en el libro de trabajo de la lista de contactos, y cuente las líneas si lleva dos copias.</li><li><strong>Dos copias de la pestaña Do not contact se desfasan.</strong> A una le falta una línea que tiene la otra. Cuente las líneas antes de cada envío.</li><li><strong>Una clave escrita de otra manera.</strong> Las fórmulas encuentran una línea sin importar cómo se escribió, pero una hoja que mezcla formas es más difícil de leer, y una línea que Line check marca puede no encontrarse. Vuelva a escribirla.</li><li><strong>Una persona que detuvo solo los textos, o solo las llamadas.</strong> La hoja del formulario muestra STOP y detiene la respuesta, y el envío de correo de la lista de contactos no; la comprobación de nombre de la lista de envío detiene la fila para que usted la lea, y el paso 9 de la guía de la lista de contactos dice que se conserve si todas las líneas de la persona son de texto o de llamada y su Marketing email dice yes. Su plantilla le pregunta a un abogado o abogada si eso es correcto. Mientras no se responda, quizá prefiera detener una fila así: detenerla es la respuesta segura.</li><li><strong>Un sí que es una suposición.</strong> Una consulta, una cotización o un trabajo antiguo no es un sí al correo mensual. Solo lo es el sí registrado, con sus propias palabras, con su fecha y la dirección.</li><li><strong>Un blanco.</strong> Un indicador en blanco puede significar que no hay coincidencia, o que la fórmula ya no está, o que nunca se escribió una clave. Mire antes de confiar en uno.</li><li><strong>Alcance.</strong> Una persona dueña, un negocio, y correos y respuestas que usted mismo envía. Los textos de marketing, las respuestas automáticas, los pagos, cualquier sistema de clientes que escriba en su lista, la información de salud o de menores y cualquier cosa fuera de los Estados Unidos quedan fuera. Una cotización que se acepta pasa a la factura, que es tema de otro Plano.</li><li><strong>Evidencia.</strong> Cuatro comprobaciones se recalcularon en filas inventadas, solo en LibreOffice. Las fórmulas no se han ejecutado en Google Sheets ni en Excel, los pasos de la herramienta de formularios provienen de sus páginas de ayuda y no se recorrieron, y ninguna persona ha leído este Plano ni las guías que une.</li></ul>
+<h2 id="maintenance-and-improvement">Mantenimiento y mejora</h2>
+<ul><li>Lea cada oración legal de las guías el día en que se apoye en ella. Cada una tiene la fecha en que se leyó, y varias nombran cifras y reglas que cambian; este Plano no enuncia ninguna.</li><li>Cuando cambien las palabras del formulario, copie primero las palabras anteriores y la fecha en el registro de redacciones. Un sí registrado significa las palabras vigentes cuando se dio.</li><li>Una vez por trimestre, ordene la lista como dice la guía de la lista de contactos, conserve cada línea de Do not contact y compare las copias de la lista de stops.</li><li>Una vez al mes, lea los cierres de la hoja de cotizaciones abiertas (<a href="../academy/guides/follow-up-quotes.html">GR1</a>, paso 12). Si un motivo se repite, eso le dice qué cambiar en la cotización o en el precio; no cambie una cotización que ya se envió.</li><li>Guarde una nota breve de cada cambio en una plantilla y su fecha, para poder comparar los registros hechos antes y después.</li></ul>
+<h2 id="professional-and-automation-pathways-optional">Vías profesionales y de automatización (opcional)</h2>
+<p>Usted puede construir y operar todo lo anterior por su cuenta. Si prefiere que alguien haga parte de ello:</p>
+<ul><li><strong>La configuración profesional</strong> de una lista de clientes, un formulario o un sistema de cotizaciones es un trabajo de servicio, que ofrece, entre otros, Impact Business Solutions. IBR no la vende ni la gestiona, y nada de este Plano depende de ella.</li><li><strong>La automatización</strong> de partes rutinarias, como una respuesta a una consulta, la ofrece, entre otros, Impact Business Network, cuyos servicios de automatización están en desarrollo. Lea <a href="../academy/guides/decide-what-to-automate-first.html">Decida primero qué automatizar</a> antes de automatizar cualquier paso, y <a href="../academy/guides/check-what-an-automation-is-doing.html">Verifique qué está haciendo una automatización</a> antes de depender de una. Cualquier cosa automática debe usar redacción que usted aprobó, ir solo por un canal que la persona marcó y revisar primero la lista de stops.</li><li>Un <strong>abogado o abogada</strong> es el único costo externo que vale la pena planear: para leer el aviso, la redacción del sí, las líneas de conservación y las preguntas al final de cada plantilla.</li></ul>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#where-this-applies">Dónde se aplica esto</a></li><li><a href="#the-problem-it-addresses">El problema que aborda</a></li><li><a href="#the-principles-behind-the-solution">Los principios detrás de la solución</a></li><li><a href="#required-information-and-prerequisites">Información requerida y requisitos previos</a></li><li><a href="#system-architecture">Arquitectura del sistema</a></li><li><a href="#components-and-relationships">Componentes y relaciones</a></li><li><a href="#implementation">Implementación</a></li><li><a href="#manual-alternatives">Alternativas manuales</a></li><li><a href="#validation-procedure">Procedimiento de validación</a></li><li><a href="#failure-modes-and-limitations">Modos de falla y limitaciones</a></li><li><a href="#maintenance-and-improvement">Mantenimiento y mejora</a></li><li><a href="#professional-and-automation-pathways-optional">Vías profesionales y de automatización (opcional)</a></li></ol></nav>
+<section class="panel"><h2>Guías que une</h2><ul><li><a href="../academy/guides/form-to-contact-list.html">Conecte un formulario a su lista de contactos</a></li><li><a href="../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de todos sus clientes</a></li><li><a href="../academy/guides/email-past-customers.html">Envíe un correo a clientes anteriores una vez al mes</a></li><li><a href="../academy/guides/quote-template.html">Escriba una cotización que evite discusiones</a></li><li><a href="../academy/guides/follow-up-quotes.html">Dé seguimiento a las cotizaciones abiertas</a></li><li><a href="../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a></li><li><a href="../academy/guides/check-what-an-automation-is-doing.html">Revise qué está haciendo una automatización</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../library/index.html#contact-list">Lista de contactos de clientes y lista Do not contact</a> <small>v1.2</small></li><li><a href="../library/index.html#inquiry-form-sheet">Hoja del formulario de consultas: fórmulas, filas de prueba y revisión diaria</a> <small>v1.2</small></li><li><a href="../library/index.html#monthly-email">Correo mensual, lista de envío y registro de envíos</a> <small>v1.1</small></li><li><a href="../library/index.html#open-quotes">Cotizaciones abiertas y fechas de seguimiento</a> <small>v2.3</small></li></ul></section>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../academy/lessons/value.html">Productos, servicios y valor</a></li><li><a href="../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a></li><li><a href="../academy/lessons/selling-and-delivering.html">Vender y entregar son trabajos distintos</a></li><li><a href="../academy/lessons/processes-and-systems.html">Procesos y sistemas</a></li><li><a href="../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a></li><li><a href="../academy/lessons/measure-improve-automate.html">Medir, mejorar y dónde encaja la tecnología</a></li><li><a href="../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a></li></ul></section>
+<section class="panel" aria-labelledby="rq-h"><h2 id="rq-h">Preguntas de investigación abiertas</h2><p><small>Pregunta candidata: aún no hay resultados.</small></p><ul><li><a href="../research/index.html#q2"><span class="ref">Q2</span> ¿Las exclusiones por escrito en una cotización reducen las disputas sobre el alcance? ¿Qué contaría como evidencia?</a></li><li><a href="../research/index.html#q4"><span class="ref">Q4</span> Cuando un negocio pequeño automatiza una rutina, ¿cómo debería medirse el tiempo ahorrado para no dejar fuera el tiempo de supervisión?</a></li></ul></section>
+<section class="panel same" aria-label="La misma idea en otros lugares"><h2>La misma idea en otros lugares</h2><p><small>Otros lugares que enseñan, aplican o investigan una idea con la que también trabaja esta página. Cada entrada nombra las ideas que comparte con esta página.</small></p><h3>Guías</h3><ul><li><a href="../academy/guides/contracts-and-intake-forms.html">Contratos sencillos y formularios de admisión, y cuándo pagar a un abogado</a> <small>Shares: Minimización de datos</small></li><li><a href="../academy/guides/weekly-books.html">Lleve la contabilidad básica en una hora a la semana</a> <small>Shares: Registro</small></li><li><a href="../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Configure un asistente de IA para redactar sus mensajes a clientes</a> <small>Shares: Minimización de datos</small></li></ul><h3>Planos</h3><ul><li><a href="../blueprints/appointments-and-communication.html">Un sistema de citas y comunicación para un negocio pequeño</a> <small>Shares: Condiciones para automatizar, Minimización de datos, Registro</small></li><li><a href="../blueprints/financial-system.html">Un sistema financiero para un negocio pequeño</a> <small>Shares: Cotización escrita, Registro</small></li></ul><h3>Biblioteca de recursos</h3><ul><li><a href="../library/index.html#weekly-books">Contabilidad semanal</a> <small>Shares: Registro</small></li><li><a href="../library/index.html#quote-template">Plantilla de cotización</a> <small>Shares: Cotización escrita</small></li><li><a href="../library/index.html#automation-scoring-sheet">Hoja de puntuación de automatización y registro de decisión</a> <small>Shares: Condiciones para automatizar</small></li><li><a href="../library/index.html#assistant-brief">Encargo para el asistente de IA y revisión antes de enviar</a> <small>Shares: Minimización de datos</small></li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Plano en borrador, revisión r4, escrito el 10 de diciembre de 2026 por un agente de IA después de una nueva verificación de la r3 hecha por IA. La r4 sigue las sextas revisiones de las guías de la lista de contactos y del formulario, la quinta de la guía del correo mensual y la quinta de la guía de seguimiento: el bloque de reglas compartidas y la columna Channel se copiaron de nuevo palabra por palabra (un stop solo de llamadas es el canal call), el principio 3 ahora dice lo que dicen las reglas compartidas, las viñetas de Dónde se aplica nombran a los Estados Unidos, la comprobación 4 le indica escribir una fecha en K2 de la pestaña Do not contact, y el modo de falla de una hoja que no puede leer la lista de stops ahora describe el libro de trabajo tal como se entrega (una pestaña vacía, una K2 en blanco, STOP LIST NOT CONFIRMED). La nota de validación ahora dice que la comprobación 5 se recalculó. La revisión r3, escrita el mismo día, se escribió después de una nueva verificación de la r2 hecha por IA; para entonces cuatro agentes de IA habían escrito la página, ninguno de ellos una persona: la r1 unió cinco guías (el formulario de consultas, la lista de contactos, el correo mensual, la plantilla de cotización y la guía de seguimiento) y copió sus reglas compartidas palabra por palabra; la r2 la escribieron otros dos agentes el mismo día, uno siguiendo las cuartas revisiones de las guías del formulario y de la lista de contactos y el otro las terceras de las guías de cotización y seguimiento (una sola lista de cotizaciones abiertas con número de cotización, una clave de contacto y una comprobación de stops; una sola lista de stops; el camino de regreso; un stop solo de textos); la r3 sigue las quintas revisiones de las guías de la lista de contactos y del formulario, la cuarta de la guía del correo mensual y la cuarta de la guía de seguimiento: el bloque de reglas compartidas se copió de nuevo palabra por palabra (una coincidencia con una línea del canal que está por usar detiene el envío, se lee una línea de otro canal, y Resumed for puede ser follow-ups), el libro de cotizaciones abiertas ahora se entrega con una pestaña Do not contact vacía y se nombran sus dos rutas, la comprobación de validación 5 se reconstruyó para que pueda mostrar lo que espera, y dos añadidos que las guías no enseñan ahora están marcados como consejo de IBR. Cada agente recalculó en LibreOffice, con filas inventadas, las comprobaciones que cambió, a partir de las fórmulas de los archivos de la Biblioteca, y dedujo los valores esperados de las palabras de las guías; ninguna persona verificó ni lo uno ni lo otro. No se ejecutó nada en Google Sheets ni en Excel, nadie ha recorrido el sistema completo y no se ha ejecutado con los registros de ningún negocio real. Ninguna persona lo ha revisado ni ha revisado las guías que une, incluidas sus revisiones sexta, quinta y cuarta: ningún abogado, profesional de la privacidad, usuario de hojas de cálculo, dueño de negocio, docente o lector lo ha leído, y las verificaciones propias de un agente de IA y una revisión de IA no son una revisión hecha por una persona.</dd><dt>Revisión de IBR</dt><dd>r4, 10 December 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r4, preparada el 10 December 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

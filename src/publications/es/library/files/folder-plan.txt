@@ -1,0 +1,34 @@
+FOLDER PLAN
+01 Money
+   Invoices sent/[year]    Invoices received/[year]    Receipts/[year]
+   Bank and card statements/[year]    Books    Tax/[year]
+02 Customers
+   Customer list (the one place for names, addresses and phone numbers)
+   Access file, locked (entry codes and key notes only; nothing else)
+03 Jobs   (rename it to fit: Market days, Orders, Projects)
+   Procedures    Quotes/[year]    Job photos/[year]
+04 Admin
+   Registration and tax ID    Insurance    Licenses and permits    Contracts
+05 Marketing
+   Brand sheet    Photos    Price sheet
+06 People   (leave it out until someone else works with you)
+   One folder for each person, shared only with the owner
+
+NAMING RULE: date first (year-month-day), what it is, a number.   e.g. 2027-01-08 invoice 0011
+Customer names stay out of file and folder names where a number will do.
+
+MY RULES
+Main home: ____________________    Sign-in protected by two steps: yes / no
+Copy plan: see the backup plan    Last restore test: __________
+Customer details kept only in: ____________________
+Entry codes and keys kept only in (locked): ____________________
+Shared folders and who can open them: ____________________
+
+WHAT I KEEP AND FOR HOW LONG (read the IRS page first; ask my accountant about anything longer)
+Kind of record | Keep for | Why (which situation applies) | Date I decide to look again
+
+IF A PHONE OR LAPTOP IS LOST
+Tell: ____________   Change the passwords for: ____________   Where this list is kept: ____________
+
+FIND TEST (ask someone to name three documents from the last three months)
+Date: ______   Opened in a minute: ___ of 3   What failed: ____________   Fixed on: ______   Ask again on: ______

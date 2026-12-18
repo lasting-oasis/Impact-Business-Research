@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Una pequeña escuela de vela en un lago (inventada) · Impact Business Research</title>
+<meta name="description" content="5 questions on Estrategia, inteligencia y crecimiento sostenible and a written answer, on one made-up business. An early edition, still under review.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+.chk-table caption{text-align:left;font-weight:700;padding:.5rem .7rem;background:#F2F3F7;border-bottom:2px solid var(--ink)}
+.chk-table td.num,.chk-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chk-answer,.chk-version{margin:.75rem 0}
+.chk-answer>summary,.chk-version>summary,.chk-criteria>summary{cursor:pointer;font-weight:700}
+.chk-question{border-left:4px solid var(--ink);padding:.1rem 0 .1rem 1rem;margin:1.5rem 0}
+.chk-options{list-style-type:upper-alpha;padding-left:2rem}
+.chk-line{margin:.4rem 0;font-weight:600}
+.chk-line[data-pline]:not([hidden]),.chk-line[data-bline]:not([hidden]){display:block}
+.chk-live{margin:.75rem 0}
+#chk-suggestion,#results{scroll-margin-top:calc(var(--stick) + 1rem)}
+.chk-pair,.chk-finish,.chk-results,.chk-suggest{margin:1.25rem 0}
+.chk-result-list{display:grid;gap:.4rem;margin:0;padding:0}
+.chk-result-list .chk-line{display:block;margin:0;font-weight:400}
+
+</style>
+<style>html:not(.learn-ready) .p-live,html:not(.learn-ready) .js-only{display:none}</style>
+<link rel="stylesheet" href="../../../assets/practice.css?v=4cccce9f">
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../../research/index.html">Investigación</a>
+      <a href="../../../blueprints/index.html">Planos</a>
+      <a href="../../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../../academy/check/strategy-and-growth/cf-sailing.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../../academy/courses/strategy-and-growth.html">Estrategia, inteligencia y crecimiento sostenible</a> <span aria-hidden="true">›</span> <a href="../../../academy/check/strategy-and-growth/index.html">Estrategia, inteligencia y crecimiento sostenible en tres negocios nuevos</a> <span aria-hidden="true">›</span> <span aria-current="page">Una pequeña escuela de vela en un lago (inventada)</span></nav>
+    <p class="phead-tags"><span class="tag">Conceptual y aplicado</span><span class="tag">Verificación del curso</span><span class="tag state">Edición preliminar, todavía en revisión</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Una pequeña escuela de vela en un lago (inventada)</h1>
+    <p class="phead-sum">5 questions on Estrategia, inteligencia y crecimiento sostenible and a written answer, on one made-up business. An early edition, still under review.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="how">Cómo usar esta página</h2>
+<p><strong>Esto es práctica en su navegador. No es la evaluación que describe la página de Certificación: IBR no ofrece ninguna evaluación ni certificación.</strong></p><p>This is a made-up business, with 5 questions on Estrategia, inteligencia y crecimiento sostenible and one written answer. Take the businesses of the check in any order, on different days if you like.</p><p>Lea la ficha, responda cada pregunta y luego abra su respuesta y su razonamiento. Cada pregunta tiene una segunda versión en una sección cerrada aparte: plantea la misma idea en otra situación, y puede usarla para intentarlo de nuevo después de leer el razonamiento. Si puede aplicar la idea en un negocio nuevo es algo que usted debe juzgar según cómo le fue.</p><p>Esta página es la edición preliminar, todavía en revisión. Ninguna persona la ha revisado: un agente de IA la escribió y la verificó, y una verificación de IA no es la revisión de una persona.</p>
+<p class="p-static">Llevar un registro de sus respuestas y retener cada respuesta hasta que termine un negocio requieren scripts. Esta página no tiene ninguno, así que no registra nada y no envía nada, y no puede saber si usted miró una respuesta antes de dar la suya. Por esa razón nunca dice que usted acertó en un negocio nuevo.</p><p class="p-static">Esta página no registra nada y no envía nada. No necesita ningún script: cada respuesta está en una sección cerrada que usted abre cuando quiera.</p>
+<p class="p-live">Elija una respuesta para cada pregunta. No se muestra nada y no se guarda nada hasta que presione "Terminar este negocio" al final de la página. Entonces la página guarda, solo en este navegador, qué preguntas respondió correctamente antes de ver cualquier respuesta, y muestra cada respuesta y su razonamiento. No se envía nada a ninguna parte. Lo que escriba en la respuesta escrita nunca se guarda.</p>
+<p>Los otros negocios están en <a href="../../../academy/check/strategy-and-growth/index.html">el índice de la verificación</a>.</p>
+<h2 id="card">El negocio</h2>
+<p>Svetlana dirige una pequeña escuela de vela en un lago a las afueras de un pueblo concurrido. Enseña a la gente a navegar en pequeños botes de vela en cursos que duran un trimestre de tardes y fines de semana, desde un muelle alquilado, y sus cursos hasta ahora son generales: aprender a navegar, para cualquier persona adulta que se inscriba.</p><p>Un curso tiene 12 botes, y cada uno lleva a una persona en un curso general, o a una familia que navega junta; su curso de los jueves tiene 10, y cada una le deja $70 por trimestre después del muelle, el mantenimiento de los botes y el seguro. Ha notado varios grupos entre las personas que preguntan por los cursos: padres y madres que quieren navegar con sus hijos, jubilados que quieren navegar con calma entre semana y personas que quieren competir.</p><p>Guarda unos $2,000 en ahorros para la escuela y no quiere arriesgar más. El muelle es suyo solo los jueves por la tarde y los fines de semana; una segunda flota de botes podría arrendarse por año o por trimestre.</p><p>Todas las cifras de la ficha son inventadas. Se enumeran aquí para que pueda encontrarlas mientras trabaja.</p><div class="table" tabindex="0" role="region" aria-label="Las cifras de la ficha, tabla, se desplaza hacia los lados si es ancha"><table class="chk-table"><caption>Las cifras de la ficha</caption><thead><tr><th scope="col">Cifra</th><th scope="col" class="num">Valor</th></tr></thead><tbody><tr><th scope="row">Botes en un curso</th><td class="num">12</td></tr><tr><th scope="row">Personas en su curso general de los jueves</th><td class="num">10</td></tr><tr><th scope="row">Lo que le deja por trimestre una persona del curso general</th><td class="num">$70</td></tr><tr><th scope="row">Ahorros que guarda para la escuela</th><td class="num">$2,000</td></tr></tbody></table></div><div class="table" tabindex="0" role="region" aria-label="Lo que dice la ficha sobre cómo funciona el negocio, tabla, se desplaza hacia los lados si es ancha"><table class="chk-table"><caption>Lo que dice la ficha sobre cómo funciona el negocio</caption><thead><tr><th scope="col">Pregunta</th><th scope="col">Lo que dice la ficha</th></tr></thead><tbody><tr><th scope="row">Cuándo se fabrica o se compra lo que se vende</th><td>Cada curso se enseña en el agua durante un trimestre, a las personas que se inscribieron.</td></tr><tr><th scope="row">Qué limita cuánto puede hacer</th><td>Los horarios en que el muelle y los botes son suyos.</td></tr><tr><th scope="row">Cuándo se mueve el dinero</th><td>Las personas pagan el trimestre al inscribirse, antes de que se imparta el curso.</td></tr><tr><th scope="row">Lo que hace el cliente</th><td>Las personas navegan ellas mismas los botes en cada sesión; lo que hacen en el agua es el curso.</td></tr><tr><th scope="row">Qué reglas pueden aplicarse</th><td>Estados Unidos. Las reglas federales, estatales y locales, como las reglas federales sobre equipo de seguridad en la navegación, las reglas de educación náutica de un estado y las reglas de una autoridad del lago para sus muelles, pueden aplicarse a una escuela como la suya; cuáles y de qué manera son preguntas para un abogado o abogada y las oficinas correspondientes, y ninguna pregunta de aquí depende de ellas.</td></tr><tr><th scope="row">Quién hace el trabajo</th><td>Svetlana, que enseña sola.</td></tr></tbody></table></div>
+<h2 id="questions">Las preguntas</h2>
+<div class="chk-question" id="cf-sailing-p1" data-part="cf-sailing-p1"><h3>Question 1 of 5: Un curso para familias</h3><p><small>Desde <a href="../../../academy/lessons/where-to-compete.html">Dónde competir y cómo diferenciarse</a>, objective 1: Calcular lo que una oferta pensada para un grupo de compradores le dejaría a un negocio, contando los compradores que la elegirían y para los que el negocio tiene espacio, a lo que deja cada uno una vez pagada la adaptación.</small></p><div data-static><p>Un curso familiar para padres, madres e hijos cobraría más: cada familia le dejaría a Svetlana $130 por trimestre después del muelle y el mantenimiento. Un segundo instructor en los botes costaría $35 por familia. Unas 18 familias dicen que lo elegirían en lugar del curso general. Cada familia navega junta en un bote, así que la flota admite 12 familias. ¿Qué le dejaría el curso por trimestre?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="cf-sailing-p1" data-version="base"><div class="p-numeric"><label for="cf-sailing-p1-base-in" class="p-prompt">Un curso familiar para padres, madres e hijos cobraría más: cada familia le dejaría a Svetlana $130 por trimestre después del muelle y el mantenimiento. Un segundo instructor en los botes costaría $35 por familia. Unas 18 familias dicen que lo elegirían en lugar del curso general. Cada familia navega junta en un bote, así que la flota admite 12 familias. ¿Qué le dejaría el curso por trimestre?</label><p class="p-hint" id="cf-sailing-p1-base-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="cf-sailing-p1-base-in" class="p-in" aria-describedby="cf-sailing-p1-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 1</summary><p><strong>Respuesta:</strong> $1,140</p><p>Correcto. 12 familias a $130 − $35 = $95: $1,140 por trimestre.</p><p>Cuente los compradores que lo elegirían y para los que ella tiene espacio: 12 de las 18. Cada una deja $130 menos los $35 que cuesta el segundo instructor: $95. El curso le dejaría 12 × $95 = $1,140 por trimestre.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$1,710: Eso cuenta a las 18 que lo elegirían; la flota admite 12 familias.</li><li>$1,560: Eso omite los $35 por familia que cuesta el segundo instructor.</li></ul><p>No exactamente. Cuente las familias para las que la flota tiene espacio, a lo que deja cada una una vez pagada la adaptación.</p></details><details class="chk-version" id="cf-sailing-p1-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 1</summary><div class="p-static"><p>Cifras inventadas: suponga en cambio que cada familia le dejaría $150 por trimestre, el segundo instructor cuesta $40 por familia, unas 15 familias lo elegirían y la flota admite 10 familias, una por bote. ¿Qué le dejaría el curso por trimestre?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="cf-sailing-p1" data-version="v1"><div class="p-numeric"><label for="cf-sailing-p1-v1-in" class="p-prompt">Cifras inventadas: suponga en cambio que cada familia le dejaría $150 por trimestre, el segundo instructor cuesta $40 por familia, unas 15 familias lo elegirían y la flota admite 10 familias, una por bote. ¿Qué le dejaría el curso por trimestre?</label><p class="p-hint" id="cf-sailing-p1-v1-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="cf-sailing-p1-v1-in" class="p-in" aria-describedby="cf-sailing-p1-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 1</summary><p><strong>Respuesta:</strong> $1,100</p><p>Correcto. 10 a $110: $1,100.</p><p>10 familias a $150 − $40 = $110: $1,100 por trimestre.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$1,650: Eso cuenta a las 15; la flota admite 10 familias.</li><li>$1,500: Eso omite los $40 por familia que cuesta el instructor.</li></ul><p>No exactamente. Cuente 10 familias a $150 menos $40.</p></details></details></div>
+<div class="chk-question" id="cf-sailing-p2" data-part="cf-sailing-p2"><h3>Question 2 of 5: Qué grupo podría sostener una oferta</h3><p><small>Desde <a href="../../../academy/lessons/where-to-compete.html">Dónde competir y cómo diferenciarse</a>, objective 2: Saber si un grupo podría sostener una oferta así, según si sus compradores eligen la diferencia cuando la oferta ordinaria está a su lado y si las alternativas que ya usan ya se la dan.</small></p><div data-static><p>Svetlana puso tres hojas de inscripción junto a la del curso general. De 20 jubilados que dijeron que les encantaría navegar con calma entre semana, 17 se inscribieron en el curso general, en el mismo horario y al mismo precio. La mayoría de las personas que quieren competir pertenece al club náutico, que ya entrena a sus socios para competir. De 22 familias, 18 se inscribieron en el curso familiar, y ninguna escuela del lago ofrece uno. ¿Qué grupo podría sostener una oferta propia?</p><ol class="chk-options"><li>Los jubilados, porque 20 de ellos dijeron que les encantaría el curso</li><li>Los competidores, porque los socios del club náutico podrían pagarlo fácilmente</li><li>Las familias, porque lo eligieron con el curso general al lado</li><li>Los jubilados, porque son el más numeroso de los tres grupos</li></ol></div><div class="p-live practice chk-live" data-form="cf-sailing-p2" data-version="base"><fieldset><legend>Svetlana puso tres hojas de inscripción junto a la del curso general. De 20 jubilados que dijeron que les encantaría navegar con calma entre semana, 17 se inscribieron en el curso general, en el mismo horario y al mismo precio. La mayoría de las personas que quieren competir pertenece al club náutico, que ya entrena a sus socios para competir. De 22 familias, 18 se inscribieron en el curso familiar, y ninguna escuela del lago ofrece uno. ¿Qué grupo podría sostener una oferta propia?</legend><div class="p-opt"><label><input type="radio" name="cf-sailing-p2-base" value="a"> <span>Los jubilados, porque 20 de ellos dijeron que les encantaría el curso</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p2-base" value="b"> <span>Los competidores, porque los socios del club náutico podrían pagarlo fácilmente</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p2-base" value="c"> <span>Las familias, porque lo eligieron con el curso general al lado</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p2-base" value="d"> <span>Los jubilados, porque son el más numeroso de los tres grupos</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 2</summary><p><strong>Respuesta:</strong> C, Las familias, porque lo eligieron con el curso general al lado</p><p>Pregunte de cada grupo si sus compradores eligen la diferencia cuando la oferta ordinaria está al lado, y si las alternativas que usan ya la dan. Los jubilados dicen que les gustaría pero eligieron el curso general. El club ya les da a los competidores lo que daría la oferta. Las familias la eligieron, 18 de 22, y ninguna escuela del lago la ofrece.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Los jubilados, porque 20 de ellos dijeron que les encantaría el curso: Con el curso general al lado, 17 de los 20 lo eligieron: lo dicen, pero no lo eligen.</li><li>B, Los competidores, porque los socios del club náutico podrían pagarlo fácilmente: El club ya entrena a sus socios para competir.</li><li>D, Los jubilados, porque son el más numeroso de los tres grupos: El tamaño no es la cuestión; lo es si eligen la diferencia.</li></ul></details><details class="chk-version" id="cf-sailing-p2-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 2</summary><div class="p-static"><p>Suponga en cambio que el club náutico ahora ofrece cursos familiares gratis para sus socios, y que de 20 jubilados a quienes se les ofreció navegar entre semana junto al curso general, en el mismo horario y al mismo precio, 15 eligieron navegar entre semana; ninguna escuela del lago lo ofrece. Los competidores siguen entrenando en el club. ¿Qué grupo podría sostener una oferta propia?</p><ol class="chk-options"><li>Las familias, porque 18 de ellas eligieron el curso familiar la vez anterior</li><li>Los jubilados, porque 15 de 20 eligieron navegar entre semana con el otro al lado</li><li>Los competidores, porque los socios del club náutico podrían pagarlo fácilmente</li><li>Las familias, porque son el grupo más numeroso del lago</li></ol></div><div class="p-live practice chk-live" data-form="cf-sailing-p2" data-version="d1"><fieldset><legend>Suponga en cambio que el club náutico ahora ofrece cursos familiares gratis para sus socios, y que de 20 jubilados a quienes se les ofreció navegar entre semana junto al curso general, en el mismo horario y al mismo precio, 15 eligieron navegar entre semana; ninguna escuela del lago lo ofrece. Los competidores siguen entrenando en el club. ¿Qué grupo podría sostener una oferta propia?</legend><div class="p-opt"><label><input type="radio" name="cf-sailing-p2-d1" value="a"> <span>Las familias, porque 18 de ellas eligieron el curso familiar la vez anterior</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p2-d1" value="b"> <span>Los jubilados, porque 15 de 20 eligieron navegar entre semana con el otro al lado</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p2-d1" value="c"> <span>Los competidores, porque los socios del club náutico podrían pagarlo fácilmente</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p2-d1" value="d"> <span>Las familias, porque son el grupo más numeroso del lago</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 2</summary><p><strong>Respuesta:</strong> B, Los jubilados, porque 15 de 20 eligieron navegar entre semana con el otro al lado</p><p>Ahora la alternativa de las familias, el curso gratuito del club, da la diferencia. Los jubilados eligieron navegar entre semana con el curso general al lado, y ninguna escuela del lago lo da: podrían sostenerlo.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Las familias, porque 18 de ellas eligieron el curso familiar la vez anterior: El club ahora les da lo mismo gratis.</li><li>C, Los competidores, porque los socios del club náutico podrían pagarlo fácilmente: El club ya lo da.</li><li>D, Las familias, porque son el grupo más numeroso del lago: El tamaño no es la cuestión; su alternativa ahora da la diferencia.</li></ul></details></details></div>
+<div class="chk-question" id="cf-sailing-p3" data-part="cf-sailing-p3"><h3>Question 3 of 5: A qué grupo orientarse</h3><p><small>Desde <a href="../../../academy/lessons/where-to-compete.html">Dónde competir y cómo diferenciarse</a>, objective 3: Juzgar a qué grupo, si a alguno, debe orientarse un negocio, comparando lo que dejaría cada uno con lo que el negocio tiene ahora y a lo que renuncia, contando las alternativas de cada grupo.</small></p><div data-static><p>Svetlana tiene el muelle para un curso más solo si renuncia a su curso general de los jueves: 10 personas que le dejan $70 cada una por trimestre. Un curso familiar le dejaría $1,140 por trimestre. Un curso entre semana para jubilados atraería a unos 8, que le dejarían $90 cada uno. Los competidores entrenan en el club náutico. ¿A qué grupo, si a alguno, debería orientarse?</p><ol class="chk-options"><li>A las familias, porque su curso deja $440 más de lo que sacrifica</li><li>A los jubilados, porque son el grupo más numeroso que pregunta por cursos</li><li>A las familias, porque su curso deja $1,140, lo más de cualquier curso</li><li>A los competidores, porque los socios del club pueden pagar sus tarifas</li></ol></div><div class="p-live practice chk-live" data-form="cf-sailing-p3" data-version="base"><fieldset><legend>Svetlana tiene el muelle para un curso más solo si renuncia a su curso general de los jueves: 10 personas que le dejan $70 cada una por trimestre. Un curso familiar le dejaría $1,140 por trimestre. Un curso entre semana para jubilados atraería a unos 8, que le dejarían $90 cada uno. Los competidores entrenan en el club náutico. ¿A qué grupo, si a alguno, debería orientarse?</legend><div class="p-opt"><label><input type="radio" name="cf-sailing-p3-base" value="a"> <span>A las familias, porque su curso deja $440 más de lo que sacrifica</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p3-base" value="b"> <span>A los jubilados, porque son el grupo más numeroso que pregunta por cursos</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p3-base" value="c"> <span>A las familias, porque su curso deja $1,140, lo más de cualquier curso</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p3-base" value="d"> <span>A los competidores, porque los socios del club pueden pagar sus tarifas</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 3</summary><p><strong>Respuesta:</strong> A, A las familias, porque su curso deja $440 más de lo que sacrifica</p><p>Compare lo que dejaría el curso de cada grupo con lo que ella tiene ahora y sacrifica: los 10 × $70 = $700 del curso de los jueves. Familias: $1,140, $440 más. Jubilados: 8 × $90 = $720, $20 más. Competidores: nada, porque el club ya lo da. Orientarse a las familias es lo que más deja.</p><p><strong>Las otras opciones:</strong></p><ul><li>B, A los jubilados, porque son el grupo más numeroso que pregunta por cursos: Su curso deja $720, $20 más de lo que sacrifica; el de las familias deja mucho más.</li><li>C, A las familias, porque su curso deja $1,140, lo más de cualquier curso: Eso omite los $700 que deja ahora el curso de los jueves, que ella sacrifica.</li><li>D, A los competidores, porque los socios del club pueden pagar sus tarifas: El club ya los entrena para competir.</li></ul><p><strong>Por qué esta respuesta es defendible:</strong> La regla de la lección: orientarse a un grupo comparando lo que dejaría su oferta con lo que el negocio tiene ahora y sacrifica, contando las alternativas de cada grupo. La tarjeta da $700 sacrificados, $1,140 y $720.</p><p><strong>Lo que usted debe juzgar:</strong> Si algunas personas del curso de los jueves se unirían a uno de sus otros cursos, lo que haría que renunciar al curso de los jueves costara menos, es algo que ella puede preguntarles antes de decidir.</p></details><details class="chk-version" id="cf-sailing-p3-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 3</summary><div class="p-static"><p>Suponga en cambio que su curso de los jueves está lleno, 12 personas que le dejan $100 cada una por trimestre, y que solo podría hacer espacio renunciando a él. Un curso familiar le dejaría $1,140 por trimestre y un curso para jubilados $720. ¿A qué grupo, si a alguno, debería orientarse?</p><ol class="chk-options"><li>A las familias, porque su curso es el que más deja de cualquier curso nuevo</li><li>A los jubilados, porque son el grupo más numeroso que pregunta por cursos</li><li>A ninguno todavía, porque su curso lleno de los jueves deja más que ambos</li><li>A los competidores, porque los socios del club pueden pagar sus tarifas</li></ol></div><div class="p-live practice chk-live" data-form="cf-sailing-p3" data-version="d1"><fieldset><legend>Suponga en cambio que su curso de los jueves está lleno, 12 personas que le dejan $100 cada una por trimestre, y que solo podría hacer espacio renunciando a él. Un curso familiar le dejaría $1,140 por trimestre y un curso para jubilados $720. ¿A qué grupo, si a alguno, debería orientarse?</legend><div class="p-opt"><label><input type="radio" name="cf-sailing-p3-d1" value="a"> <span>A las familias, porque su curso es el que más deja de cualquier curso nuevo</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p3-d1" value="b"> <span>A los jubilados, porque son el grupo más numeroso que pregunta por cursos</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p3-d1" value="c"> <span>A ninguno todavía, porque su curso lleno de los jueves deja más que ambos</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p3-d1" value="d"> <span>A los competidores, porque los socios del club pueden pagar sus tarifas</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 3</summary><p><strong>Respuesta:</strong> C, A ninguno todavía, porque su curso lleno de los jueves deja más que ambos</p><p>El curso lleno de los jueves deja 12 × $100 = $1,200, más que el curso de cualquiera de los dos grupos. No orientarse a ninguno es lo que más conserva.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, A las familias, porque su curso es el que más deja de cualquier curso nuevo: Deja $1,140, menos que los $1,200 que sacrificaría.</li><li>B, A los jubilados, porque son el grupo más numeroso que pregunta por cursos: Su curso deja $720 frente a $1,200 sacrificados.</li><li>D, A los competidores, porque los socios del club pueden pagar sus tarifas: El club ya los entrena para competir.</li></ul></details></details></div>
+<div class="chk-question" id="cf-sailing-p4" data-part="cf-sailing-p4"><h3>Question 4 of 5: Qué diferencia construir</h3><p><small>Desde <a href="../../../academy/lessons/hard-to-copy.html">Qué hace difícil copiar a un negocio pequeño</a>, objective 3: Juzgar qué diferencia construir, comparando lo que cada una le dejaría antes de que un competidor la ofrezca con lo que cuesta, y según si a los compradores les importa siquiera.</small></p><div data-static><p>Para el curso familiar, Svetlana puede construir una diferencia. Un acuerdo con las escuelas primarias del pueblo para que envíen familias cada trimestre costaría $600 de su tiempo para empezar y $50 por trimestre para mantenerlo, aportaría $500 más por trimestre, y a un rival le tomaría unos 4 trimestres igualarlo. Una aplicación de reservas costaría $400, aportaría $300 por trimestre y se copiaría en 1 trimestre. Un logotipo en las velas costaría $200; las familias no eligen un curso por su logotipo. ¿Cuál debería construir?</p><ol class="chk-options"><li>La aplicación, porque aporta más el primer trimestre que el logotipo</li><li>El acuerdo, porque deja $1,200 antes de que se iguale</li><li>El logotipo, porque una escuela que se ve mejor atrae a más familias</li><li>La aplicación y el logotipo, porque cada uno cuesta menos que el acuerdo</li></ol></div><div class="p-live practice chk-live" data-form="cf-sailing-p4" data-version="base"><fieldset><legend>Para el curso familiar, Svetlana puede construir una diferencia. Un acuerdo con las escuelas primarias del pueblo para que envíen familias cada trimestre costaría $600 de su tiempo para empezar y $50 por trimestre para mantenerlo, aportaría $500 más por trimestre, y a un rival le tomaría unos 4 trimestres igualarlo. Una aplicación de reservas costaría $400, aportaría $300 por trimestre y se copiaría en 1 trimestre. Un logotipo en las velas costaría $200; las familias no eligen un curso por su logotipo. ¿Cuál debería construir?</legend><div class="p-opt"><label><input type="radio" name="cf-sailing-p4-base" value="a"> <span>La aplicación, porque aporta más el primer trimestre que el logotipo</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p4-base" value="b"> <span>El acuerdo, porque deja $1,200 antes de que se iguale</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p4-base" value="c"> <span>El logotipo, porque una escuela que se ve mejor atrae a más familias</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p4-base" value="d"> <span>La aplicación y el logotipo, porque cada uno cuesta menos que el acuerdo</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 4</summary><p><strong>Respuesta:</strong> B, El acuerdo, porque deja $1,200 antes de que se iguale</p><p>Compare lo que deja cada diferencia antes de que un rival la ofrezca con lo que cuesta. El acuerdo: 4 trimestres de $500 − $50, $1,800, menos $600: $1,200. La aplicación: 1 trimestre de $300, menos $400: −$100. El logotipo: −$200, porque los compradores no eligen por él. El acuerdo se apoya en una confianza construida con el tiempo, y por eso dura.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, La aplicación, porque aporta más el primer trimestre que el logotipo: Deja $300 − $400 = −$100 antes de que se copie.</li><li>C, El logotipo, porque una escuela que se ve mejor atrae a más familias: Las familias no eligen por eso: cuesta $200 y no aporta nada.</li><li>D, La aplicación y el logotipo, porque cada uno cuesta menos que el acuerdo: Cada uno deja menos de lo que cuesta; más barato de empezar no es más ganancia.</li></ul><p><strong>Por qué esta respuesta es defendible:</strong> La regla de la lección: construir la diferencia que más deja antes de que un rival la ofrezca, después de ponerla en marcha y mantenerla, y solo una que les importe a los compradores. Las cifras de la tarjeta dan $1,200, −$100 y −$200.</p><p><strong>Lo que usted debe juzgar:</strong> Cuánto tardaría realmente un rival en ganarse la confianza de las escuelas es una estimación de ella; si una escuela rival ya está hablando con los directores, debería volver a contarlo.</p></details><details class="chk-version" id="cf-sailing-p4-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 4</summary><div class="p-static"><p>Suponga en cambio que el club náutico anuncia que ofrecerá cursos familiares desde el próximo trimestre, de modo que el acuerdo aportaría $500 más por trimestre solo durante 1 trimestre. Seguiría costando $600 empezar y $50 por trimestre mantenerlo. La aplicación y el logotipo siguen como antes: $400 que aportan $300 durante 1 trimestre, y $200 que no aportan nada. ¿Cuál debería construir?</p><ol class="chk-options"><li>El acuerdo con las escuelas, porque es el que más aporta cada trimestre</li><li>La aplicación, porque cuesta menos que el acuerdo para empezar</li><li>Ninguna, porque cada una cuesta más de lo que dejaría</li><li>El logotipo, porque una escuela debería construir alguna diferencia</li></ol></div><div class="p-live practice chk-live" data-form="cf-sailing-p4" data-version="d1"><fieldset><legend>Suponga en cambio que el club náutico anuncia que ofrecerá cursos familiares desde el próximo trimestre, de modo que el acuerdo aportaría $500 más por trimestre solo durante 1 trimestre. Seguiría costando $600 empezar y $50 por trimestre mantenerlo. La aplicación y el logotipo siguen como antes: $400 que aportan $300 durante 1 trimestre, y $200 que no aportan nada. ¿Cuál debería construir?</legend><div class="p-opt"><label><input type="radio" name="cf-sailing-p4-d1" value="a"> <span>El acuerdo con las escuelas, porque es el que más aporta cada trimestre</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p4-d1" value="b"> <span>La aplicación, porque cuesta menos que el acuerdo para empezar</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p4-d1" value="c"> <span>Ninguna, porque cada una cuesta más de lo que dejaría</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p4-d1" value="d"> <span>El logotipo, porque una escuela debería construir alguna diferencia</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 4</summary><p><strong>Respuesta:</strong> C, Ninguna, porque cada una cuesta más de lo que dejaría</p><p>Con 1 trimestre antes de que el club ofrezca lo mismo, el acuerdo deja $450 − $600 = −$150, la aplicación −$100 y el logotipo −$200. No construir ninguna es lo que más conserva.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, El acuerdo con las escuelas, porque es el que más aporta cada trimestre: Por 1 trimestre: $450 menos $600, −$150.</li><li>B, La aplicación, porque cuesta menos que el acuerdo para empezar: Aun así deja −$100.</li><li>D, El logotipo, porque una escuela debería construir alguna diferencia: Una diferencia vale la pena construirla solo si deja más de lo que cuesta.</li></ul></details></details></div>
+<div class="chk-question" id="cf-sailing-p5" data-part="cf-sailing-p5"><h3>Question 5 of 5: Una segunda flota</h3><p><small>Desde <a href="../../../academy/lessons/deciding-under-uncertainty.html">Decidir con incertidumbre</a>, objective 1: Comparar opciones cuyos resultados son inciertos escribiendo dos o tres maneras en que las cosas podrían resultar, juzgar qué opción se sostiene en todas ellas y decir qué cambiaría la elección.</small></p><div data-static><p>Una segunda flota de botes le permitiría a Svetlana ofrecer el curso familiar y más. El arrendamiento de un año cuesta $4,800. Para el año ella anota tres escenarios: bueno (probabilidad 30%), que deja $4,200 después del arrendamiento; intermedio (50%), $1,200; malo (20%), una pérdida de $3,000. Arrendar por trimestre, $1,600 por trimestre, le permite detenerse después del primero: bueno e intermedio como antes, y el malo una pérdida de $1,000. Tiene $2,000 en ahorros. ¿Cuál debería elegir?</p><ol class="chk-options"><li>El arrendamiento de un año, porque su escenario bueno le deja $4,200 después del arrendamiento</li><li>El arrendamiento de un año, porque el escenario intermedio, el más probable, deja $1,200</li><li>Ninguna segunda flota, porque cada forma de arrendarla podría perder dinero</li><li>Por trimestre, porque da $1,660 ponderados y una pérdida que puede soportar</li></ol></div><div class="p-live practice chk-live" data-form="cf-sailing-p5" data-version="base"><fieldset><legend>Una segunda flota de botes le permitiría a Svetlana ofrecer el curso familiar y más. El arrendamiento de un año cuesta $4,800. Para el año ella anota tres escenarios: bueno (probabilidad 30%), que deja $4,200 después del arrendamiento; intermedio (50%), $1,200; malo (20%), una pérdida de $3,000. Arrendar por trimestre, $1,600 por trimestre, le permite detenerse después del primero: bueno e intermedio como antes, y el malo una pérdida de $1,000. Tiene $2,000 en ahorros. ¿Cuál debería elegir?</legend><div class="p-opt"><label><input type="radio" name="cf-sailing-p5-base" value="a"> <span>El arrendamiento de un año, porque su escenario bueno le deja $4,200 después del arrendamiento</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p5-base" value="b"> <span>El arrendamiento de un año, porque el escenario intermedio, el más probable, deja $1,200</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p5-base" value="c"> <span>Ninguna segunda flota, porque cada forma de arrendarla podría perder dinero</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p5-base" value="d"> <span>Por trimestre, porque da $1,660 ponderados y una pérdida que puede soportar</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 5</summary><p><strong>Respuesta:</strong> D, Por trimestre, porque da $1,660 ponderados y una pérdida que puede soportar</p><p>Pondere cada resultado por su probabilidad y sume. El arrendamiento: 0.3 × $4,200 + 0.5 × $1,200 − 0.2 × $3,000 = $1,260. Por trimestre: $1,260 + $600 − $200 = $1,660. El escenario malo del arrendamiento, una pérdida de $3,000, es más que sus ahorros de $2,000, un resultado que no podría soportar; el del trimestre, $1,000, sí. Lo que cambiaría la elección: un arrendamiento más barato, o probabilidades en las que confíe menos.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, El arrendamiento de un año, porque su escenario bueno le deja $4,200 después del arrendamiento: El escenario bueno es del 30%; ponderado, el arrendamiento da $1,260, y su escenario malo cuesta más de lo que ella tiene.</li><li>B, El arrendamiento de un año, porque el escenario intermedio, el más probable, deja $1,200: El escenario intermedio es uno de tres; el bueno y el malo también cuentan, y el malo pierde $3,000.</li><li>C, Ninguna segunda flota, porque cada forma de arrendarla podría perder dinero: Por trimestre, el resultado ponderado es $1,660 y su escenario malo, $1,000, se puede sobrellevar.</li></ul><p><strong>Por qué esta respuesta es defendible:</strong> La regla de la lección: anotar las maneras en que podrían salir las cosas, ponderar cada resultado por su probabilidad y elegir lo que resiste en todas ellas, dejando fuera cualquier opción cuyo escenario malo el negocio no podría soportar. La tarjeta da $1,260 y $1,660, y $2,000 en ahorros.</p><p><strong>Lo que usted debe juzgar:</strong> Las probabilidades son estimaciones de ella; si piensa que el escenario malo es más probable que el 20%, ambas opciones bajan, y ella puede decir qué tan alto tendría que ser antes de no arrendar nada.</p></details><details class="chk-version" id="cf-sailing-p5-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 5</summary><div class="p-static"><p>Suponga en cambio que el astillero ofrece el arrendamiento de un año por $3,600, de modo que los tres escenarios del arrendamiento dejan $5,400 (probabilidad 30%), $2,400 (50%) y una pérdida de $1,800 (20%). Arrendar por trimestre seguiría dando $1,660 ponderados, con un escenario malo que pierde $1,000. Tiene $2,000 en ahorros. ¿Cuál debería elegir?</p><ol class="chk-options"><li>Por trimestre, porque su escenario malo pierde solo $1,000 en el peor caso</li><li>Ninguna segunda flota, porque cada forma de arrendarla podría perder dinero</li><li>El arrendamiento de un año, porque ponderado ahora supera al de por trimestre</li><li>El arrendamiento de un año, porque su escenario bueno le deja $5,400</li></ol></div><div class="p-live practice chk-live" data-form="cf-sailing-p5" data-version="d1"><fieldset><legend>Suponga en cambio que el astillero ofrece el arrendamiento de un año por $3,600, de modo que los tres escenarios del arrendamiento dejan $5,400 (probabilidad 30%), $2,400 (50%) y una pérdida de $1,800 (20%). Arrendar por trimestre seguiría dando $1,660 ponderados, con un escenario malo que pierde $1,000. Tiene $2,000 en ahorros. ¿Cuál debería elegir?</legend><div class="p-opt"><label><input type="radio" name="cf-sailing-p5-d1" value="a"> <span>Por trimestre, porque su escenario malo pierde solo $1,000 en el peor caso</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p5-d1" value="b"> <span>Ninguna segunda flota, porque cada forma de arrendarla podría perder dinero</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p5-d1" value="c"> <span>El arrendamiento de un año, porque ponderado ahora supera al de por trimestre</span></label></div><div class="p-opt"><label><input type="radio" name="cf-sailing-p5-d1" value="d"> <span>El arrendamiento de un año, porque su escenario bueno le deja $5,400</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 5</summary><p><strong>Respuesta:</strong> C, El arrendamiento de un año, porque ponderado ahora supera al de por trimestre</p><p>Ponderado, el arrendamiento ahora da 0.3 × $5,400 + 0.5 × $2,400 − 0.2 × $1,800 = $2,460, más que los $1,660 por trimestre, y su escenario malo, $1,800, ella podría soportarlo con $2,000 ahorrados.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Por trimestre, porque su escenario malo pierde solo $1,000 en el peor caso: El escenario malo del arrendamiento, $1,800, ella también puede soportarlo, y da $2,460 ponderados.</li><li>B, Ninguna segunda flota, porque cada forma de arrendarla podría perder dinero: Ambas tienen escenarios malos que ella podría soportar; el arrendamiento da $2,460 ponderados.</li><li>D, El arrendamiento de un año, porque su escenario bueno le deja $5,400: El escenario bueno es del 30%; lo que decide es el resultado ponderado, con un escenario malo que se puede soportar.</li></ul></details></details></div>
+<h2 id="written">Your written answer: el próximo año de la escuela</h2>
+<p>Escriba el plan de Svetlana para el próximo año: a qué grupo se orienta y qué sacrifica por ello, la diferencia que construye y cuánto espera que dure, cómo consigue los botes que necesita dado lo que podría salir mal, y qué la haría cambiar de rumbo.</p><p class="p-static">Escriba su respuesta en papel o en su propio archivo. Esta página nunca la ve y ninguna persona la lee. Cuando la haya escrito, abra la sección de abajo y compárela usted mismo con los criterios y la respuesta modelo. Esa comparación es su propio informe.</p><p class="p-live">Escriba su respuesta en el cuadro de abajo o en papel. Ninguna persona la lee. Después de terminar el negocio, se abren los criterios y una respuesta modelo: compare usted mismo su respuesta con ellos. Esa comparación es su propio informe.</p><div class="p-live practice chk-written"><form class="p-response" autocomplete="off"><label for="written-text">Su respuesta escrita</label><p class="p-hint" id="written-hint">Escríbala aquí o en su propio archivo. Lo que escriba aquí no se guarda ni se envía: desaparece cuando sale de la página. Después de terminar el negocio, se abren los criterios y una respuesta modelo, y "Registrar que comparé" se activa una vez que haya escrito algo.</p><textarea id="written-text" rows="6" autocomplete="off" aria-describedby="written-hint"></textarea></form><p class="p-actions"><button type="button" class="btn" data-record disabled>Registrar que comparé</button></p><p class="chk-line" data-written-line role="status"></p></div><details class="chk-criteria" data-after data-criteria><summary>Mostrar los criterios y la respuesta modelo</summary><h3>Los criterios</h3><ol><li>Elige un grupo por lo que dejaría su oferta frente a lo que ella sacrifica, contando las alternativas del grupo.</li><li>Elige una diferencia por lo que deja antes de que un rival la ofrezca, y dice cuánto cuesta mantenerla.</li><li>Anota dos o tres maneras en que podría salir el año, con probabilidades aproximadas, y evita cualquier resultado que no podría soportar.</li><li>Dice qué cambiaría el plan, como que el club náutico empiece cursos familiares o que se inscriban menos familias.</li><li>No presenta una probabilidad ni una proyección como un hecho; las cifras son estimaciones de ella.</li></ol><h3>Una respuesta modelo</h3><p>Una respuesta defendible, entre otras: Se orienta a las familias, cuyo curso deja $1,140 por trimestre frente a los $700 del curso de los jueves, y ofrece a las personas del curso de los jueves lugares en sus cursos generales de fin de semana donde haya cupo. Construye el acuerdo con las escuelas primarias, unos $1,200 en los cuatro trimestres que espera antes de que un rival pueda igualarlo, y lo mantiene con un informe por trimestre a los directores. Arrienda la segunda flota por trimestre: ponderado da unos $1,660, y su escenario malo, una pérdida de $1,000, cabe dentro de sus ahorros. Si el club náutico anuncia cursos familiares, o se inscriben menos de 8 familias en un trimestre, vuelve a los cursos generales y deja de arrendar.</p><p><strong>También aceptable:</strong> Orientarse a los jubilados si argumenta su curso con números; un arrendamiento anual si se muestra que su escenario malo cabe dentro de sus ahorros.</p><p><strong>Lo que se queda corto:</strong> Elegir el grupo más numeroso; un logotipo o una aplicación como diferencia duradera; arrendar según el mejor escenario solamente; probabilidades presentadas como hechos.</p></details>
+<section class="p-live practice chk-finish" aria-labelledby="finish-h"><h2 id="finish-h">Terminar este negocio</h2><p>Usted tiene 5 preguntas. Elegir una respuesta no guarda nada: sus elecciones permanecen en esta página hasta que usted presione "Finish this business", y se pierden si cierra la página antes. Cuando termina, la página guarda, solo en este navegador, el día y, por cada pregunta que usted respondió, si la respuesta era correcta antes de que viera alguna respuesta. Entonces se abren todas las respuestas y su razonamiento. Las respuestas que usted dé después son práctica: se guardan y nunca se muestran como usadas en un negocio nuevo.</p><p class="p-status-line"><span class="p-status" data-count role="status">Aún no se ha respondido nada</span></p><p class="p-actions" data-finish-row><button type="button" class="btn" data-finish>Terminar este negocio</button></p><div class="p-confirm" data-confirm hidden><p id="finish-confirm-text" data-confirm-text></p><p class="p-actions"><button type="button" class="btn" data-finish-yes aria-describedby="finish-confirm-text">Terminar este negocio ahora</button><button type="button" class="btn" data-finish-no aria-describedby="finish-confirm-text">Volver</button></p></div><p class="p-storage" role="status" hidden>Este navegador no está guardando su progreso. Todo en la página sigue funcionando; nada se recordará.</p><p class="p-newer" role="status" hidden></p><p class="p-dropped" role="status" data-held hidden></p><p class="p-note" role="status" tabindex="-1" data-note></p></section><section class="p-live practice chk-results" id="results" aria-labelledby="results-h" data-results hidden><h2 id="results-h" tabindex="-1">Sus respuestas en este negocio</h2><p data-results-intro></p><ul class="chk-result-list" data-results-list></ul></section>
+<script type="application/json" id="chk-data">{"h":"7e5ccc921153","id":"cf-sailing","key":"check:strategy-and-growth","label":"Una pequeña escuela de vela en un lago (inventada)","parts":[{"h":"f1d6b69b9953","id":"cf-sailing-p1","k":{"base":{"a":1140,"t":0},"v1":{"a":1100,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"fc6b35193755","id":"cf-sailing-p2","k":{"base":"c","d1":"b"},"type":"choice","versions":["base","d1"]},{"h":"10c76bbfa041","id":"cf-sailing-p3","k":{"base":"a","d1":"c"},"type":"choice","versions":["base","d1"]},{"h":"17eb93ecdafc","id":"cf-sailing-p4","k":{"base":"b","d1":"c"},"type":"choice","versions":["base","d1"]},{"h":"2c0e83584927","id":"cf-sailing-p5","k":{"base":"d","d1":"c"},"type":"choice","versions":["base","d1"]}],"wh":"729460e2a894"}</script>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Qué es</dt><dd>Un negocio inventado, 5 preguntas y una respuesta escrita</dd><dt>Scripts</dt><dd>No se necesita para leer; se necesita para llevar un registro</dd><dt>Registros</dt><dd>Nada sin scripts. Con scripts, solo en este navegador: lo que respondió antes de terminar y el día</dd><dt>Marcas</dt><dd>Ninguno: usted compara su propia respuesta</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#how">Cómo usar esta página</a></li><li><a href="#card">El negocio</a></li><li><a href="#questions">Las preguntas</a></li><li><a href="#written">Your written answer: el próximo año de la escuela</a></li></ol></nav>
+<section class="panel"><h2>La verificación</h2><p><a href="../../../academy/check/strategy-and-growth/index.html">Los 3 negocios</a>, y dónde se pregunta cada resultado.</p></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Versión 1. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+
+<script src="../../../assets/core.js?v=18242e3c"></script>
+<script src="../../../assets/page-business.js?v=1c43c1d0"></script>
+</body>
+</html>

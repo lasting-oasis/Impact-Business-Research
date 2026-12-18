@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Programar al personal · Impact Business Research</title>
+<meta name="description" content="Una semana laboral fija, un horario armado a partir de los trabajos con cada hora de trabajo anotada, una verificación de las horas de cada persona antes de publicar la semana y de nuevo antes del día de pago, y una forma de decidir qué hacer cuando alguien pasaría de 40 horas comparando lo que de verdad cuesta cada opción. Información general sobre las reglas de Estados Unidos, no asesoría legal ni de nómina.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/schedule-staff.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-people">Personas y administración</a> <span aria-hidden="true">›</span> <span aria-current="page">Programar al personal</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Tutorial</span><span class="tag">Personas y administración</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Programar al personal</h1>
+    <p class="phead-sum">Una semana laboral fija, un horario armado a partir de los trabajos con cada hora de trabajo anotada, una verificación de las horas de cada persona antes de publicar la semana y de nuevo antes del día de pago, y una forma de decidir qué hacer cuando alguien pasaría de 40 horas comparando lo que de verdad cuesta cada opción. Información general sobre las reglas de Estados Unidos, no asesoría legal ni de nómina.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Fijar una semana laboral y mantenerla; armar el horario de cada semana a partir de los trabajos reservados con cada hora de trabajo anotada, incluidas las que es fácil pasar por alto; sumar las horas de cada persona antes de publicar y de nuevo, a partir de las horas realmente trabajadas, antes del día de pago; y, cuando alguien pasaría de 40 horas, comparar las opciones reales según lo que cuesta cada una y decidir antes de que empiece la semana, no el día de pago.</p>
+<p>Esta guía es para personas que son empleadas y a quienes se les pagan horas extras. Si una persona es empleada lo deciden los hechos, no se elige; <a href="../../academy/guides/hire-your-first-helper.html">Contrate a su primer ayudante</a> trata esa cuestión y lo que cuesta un empleado. Esto es información general sobre las reglas de Estados Unidos, no asesoría legal ni de nómina, y ningún abogado ni profesional de nómina la ha leído todavía.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Un horario es donde se encuentran dos cosas: el trabajo que el negocio ha prometido a sus clientes y las horas que ha prometido pagar. La lección <a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas</a> explica por qué la ayuda llega en turnos completos mientras que el trabajo llega en pedazos; un horario es la versión semanal de ese problema. Equivocarse cuesta de dos maneras. Las horas que se trabajaron pero nunca se anotaron, como el trayecto entre dos trabajos, se siguen debiendo, con horas extras si pasan de 40. Y una semana que pasa de 40 horas es una decisión que alguien tomó, la haya notado o no.</p>
+<p>También es fácil equivocarse en la otra dirección. Las horas extras parecen caras, así que una persona dueña se queda con un día de trabajos para evitarlas, sin contar para qué era ese día de su propio tiempo. La lección <a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a> llama a esto el costo de oportunidad de una decisión: lo que habría dado la mejor opción no tomada.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>La semana laboral es fija.</strong> Según la ley federal, una semana laboral es un periodo fijo y recurrente de 168 horas, siete días seguidos. Usted elige cuándo empieza, y no la mueve para trasladar horas de una semana a otra.</li><li><strong>Las horas trabajadas son más que el tiempo en los trabajos.</strong> El Departamento de Trabajo cuenta el viaje de un lugar de trabajo a otro durante la jornada; la capacitación y las reuniones, a menos que se cumplan estas cuatro condiciones: fuera del horario normal, voluntarias, sin relación con el trabajo, y sin que se haga otro trabajo en ese momento (así que la capacitación obligatoria siempre cuenta); los descansos cortos, por lo general de 20 minutos o menos; y el trabajo que usted no pidió pero sabe, o tiene motivos para creer, que se está realizando. El viaje ordinario de la casa al trabajo no son horas trabajadas. Si una persona empleada debe presentarse primero en un lugar fijo para recoger herramientas o instrucciones, el trayecto desde allí hasta el trabajo es parte de la labor del día.</li><li><strong>Las horas extras se rigen por la semana laboral.</strong> Para las personas empleadas a quienes se les deben, la ley federal exige al menos una vez y media la tarifa regular por cada hora que pase de 40 en la semana laboral. Las horas no pueden promediarse en dos semanas, aunque usted pague cada dos semanas.</li><li><strong>La tarifa regular puede ser más que el salario por hora.</strong> Incluye todo el pago por el trabajo, como un bono prometido por terminar trabajos, dividido entre las horas trabajadas.</li><li><strong>Compare toda la diferencia, no la prima.</strong> Cuando alguien pasaría de 40, las opciones rara vez son "pagar horas extras o no pagar nada". Pasar trabajo a otra persona también pasa sus salarios, y pasarlo a usted gasta horas que tenía planeadas para otra cosa. La prima de horas extras es solo la media vez adicional sobre las horas que pasan de 40. El costo que hay que comparar es todo lo que cambia entre las opciones: los salarios que se mueven, los impuestos y seguros del empleador sobre ellos, y el valor de las horas que quitan a quien hace el trabajo en su lugar (la lección <a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a> para los costos, la lección BB9 para la comparación).</li><li><strong>Pague según el registro, no según el plan.</strong> El horario es lo que usted espera; el registro de tiempo es lo que ocurrió. Los salarios se deben por las horas trabajadas.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Sabe quién trabaja para usted como empleado, a qué tarifa, y a cuáles se les deben horas extras. Según la ley federal, a la mayoría de los trabajadores por hora; si no está seguro de alguien, consulte a un profesional de nómina o a un abogado laboral.</li><li>Tiene los trabajos reservados de la próxima semana con sus direcciones y cuánto dura cada uno.</li><li>Cada trabajo está escrito de modo que quien lo haga sepa qué significa terminado (<a href="../../academy/guides/write-down-your-three-main-jobs.html">Escriba cómo hace sus tres trabajos principales</a>).</li><li>Conoce las reglas de su estado sobre horas extras y descansos, y si su ciudad tiene una ley de horarios. El departamento de trabajo de su estado las publica.</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Fije la semana laboral y anótela.</strong> Elija una, como de lunes 00:00 a domingo 24:00, y manténgala.</li><li><strong>Arme el horario de la próxima semana a partir de los trabajos.</strong> Una fila por trabajo: día, hora de inicio, cuánto dura, quién lo hace. No use nombres de clientes; basta un número de trabajo o una zona.</li><li><strong>Añada cada otra hora de trabajo como su propia línea.</strong> El viaje entre trabajos el mismo día; el trayecto de su base al primer trabajo si el personal debe presentarse primero allí; la capacitación y las reuniones obligatorias; cualquier otra cosa que usted pida. Las líneas que no se anotan son las que se pasan por alto.</li><li><strong>Sume las horas de cada persona para la semana laboral.</strong> Horas de trabajos, viaje entre trabajos, de la base al primer trabajo, capacitación y reuniones, otro trabajo. Marque a quien pase de 40, y a quien pase del límite diario de su estado si lo tiene.</li><li><strong>Decida antes de publicar.</strong> Para cualquiera que pase de 40, escriba las opciones y lo que cambia cada una: de quién suben o bajan las horas, en cuánto, a cuánto ascienden los salarios y los impuestos y seguros del empleador sobre ellos, y qué habría hecho con esas horas la persona que toma el trabajo. Elija, y anote la elección en la verificación de horas. Si alguien trabaja después horas que usted no aprobó, esas horas se pagan igual una vez que usted sabe de ellas o tiene motivos para creer que se trabajaron; hable con la persona al respecto, y pague.</li><li><strong>Publique a la misma hora cada semana,</strong> de la misma manera para todos, para que nadie pueda decir que no lo vio. Si su ciudad tiene una ley de horarios que cubre su negocio, puede fijar con cuánta anticipación.</li><li><strong>Fije una regla de cambios.</strong> Cambios solo entre el personal, solo con su visto bueno, con el horario modificado el mismo día, y las horas de ambas personas recontadas.</li><li><strong>Registre las horas realmente trabajadas, todos los días.</strong> Inicio, final y cualquier descanso para comer durante el cual la persona estuvo totalmente libre de servicio, anotados por la persona o por una aplicación de reloj de tiempo, y verificados por usted cada semana. Pague según estas horas.</li><li><strong>Conserve los registros.</strong> El Departamento de Trabajo dice que los registros de nómina se conservan al menos tres años y los registros a partir de los cuales se calculan los salarios, como las tarjetas de tiempo, al menos dos. El IRS dice que se conserven los registros de impuestos de empleo al menos cuatro años después de la fecha en que vence o se paga el impuesto, lo que ocurra después. Conservarlos todos cuatro años cumple ambos.</li></ol>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>El negocio, las personas y cada número aquí son inventados. La tarifa de pago, la tasa estatal de desempleo y la prima del seguro son inventadas para el ejemplo; no son salarios sugeridos ni tasas típicas.</p></div>
+<h3 id="a-business-with-a-full-time-employee-marisol-s-window-cleaning">Un negocio con un empleado o empleada de tiempo completo: la limpieza de ventanas de Marisol</h3>
+<p>Rosa’s Cleaning no tiene ningún empleado de tiempo completo en su historia, así que este ejemplo usa otro negocio. Marisol limpia ventanas de casas y tiendas y tiene un empleado de tiempo completo, Andre, a quien se le pagan $18 por hora y se le deben horas extras, sin bonos. Su semana laboral va de lunes a domingo. Andre va de su casa directo al primer trabajo cada día.</p>
+<p>La semana próxima, en octubre, el tiempo de trabajos de Andre es 8 + 8 + 7.5 + 7.5 + 7 (viernes) = 38 horas. Marisol añade el viaje entre trabajos el mismo día: 45 minutos de lunes a miércoles y 30 minutos el jueves y el viernes, que son 2.25 + 1 = 3.25 horas. La semana es 38 + 3.25 = 41.25 horas, 1.25 por encima de 40. Su tarifa regular es $18 y su tarifa de horas extras al menos $27.</p>
+<ul><li>Tiempo normal: 40 × $18 = $720.00.</li><li>Horas extras: 1.25 × $27 = $33.75.</li><li>Pago bruto de la semana: $720.00 + $33.75 = $753.75.</li></ul>
+<p>De los $33.75, la prima de horas extras, la media vez sobre su tarifa normal, es 1.25 × $9 = $11.25.</p>
+<p><strong>Dos omisiones fáciles.</strong> Si Andre además tuviera esa semana una capacitación de seguridad obligatoria de 30 minutos, la semana sería de 41.75 horas y el pago bruto $720.00 + 1.75 × $27 = $767.25. Si tuviera que empezar cada día en la base de Marisol para cargar las escaleras, con 30 minutos de manejo hasta el primer trabajo, esas 5 × 0.5 = 2.5 horas también cuentan: 43.75 horas, y el pago bruto $720.00 + 3.75 × $27 = $821.25.</p>
+<p><strong>La decisión.</strong> Marisol compara dos opciones para la semana de 41.25 horas. En la segunda, ella misma limpia los dos trabajos del viernes, lo que pasa 7 horas de trabajos y 0.5 de viaje, 7.5 horas, de Andre a ella.</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio con un empleado o empleada de tiempo completo: la limpieza de ventanas de Marisol, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col"></th><th scope="col">Mantener el horario</th><th scope="col">Marisol acepta los dos trabajos del viernes</th></tr></thead><tbody><tr><th scope="row">Horas de Andre</th><td>41.25</td><td>31 de trabajos + 2.75 de viaje = 33.75</td></tr><tr><th scope="row">Pago bruto de Andre</th><td>$753.75</td><td>33.75 × $18 = $607.50</td></tr><tr><th scope="row">Prima de horas extras</th><td>$11.25</td><td>Ninguna</td></tr><tr><th scope="row">El viernes de Marisol</th><td>7.5 horas para visitas de cotización y los libros</td><td>7.5 horas limpiando ventanas</td></tr><tr><th scope="row">Trabajo hecho para los clientes</th><td>Los mismos cinco días de trabajos</td><td>Los mismos cinco días de trabajos</td></tr></tbody></table></div>
+<p>La prima de horas extras no es la diferencia entre estas opciones. Lo que cambia es todo lo que se le pagaría a Andre por el viernes, y lo que el negocio paga además de eso:</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio con un empleado o empleada de tiempo completo: la limpieza de ventanas de Marisol, tabla 2, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Lo que añade mantener el horario</th><th scope="col">Cálculo</th><th scope="col">Monto</th></tr></thead><tbody><tr><th scope="row">Salarios de Andre</th><td>$753.75 − $607.50</td><td>$146.25</td></tr><tr><th scope="row">Seguro Social del empleador</th><td>6.2% × $146.25</td><td>$9.07</td></tr><tr><th scope="row">Medicare del empleador</th><td>1.45% × $146.25</td><td>$2.12</td></tr><tr><th scope="row">Impuesto federal de desempleo</th><td>Ninguno: a Andre ya se le han pagado más de $7,000 este año</td><td>$0.00</td></tr><tr><th scope="row">Impuesto estatal de desempleo</th><td>Una tasa inventada de 2.0% × $146.25, todavía por debajo de la base salarial inventada del estado</td><td>$2.93</td></tr><tr><th scope="row">Seguro de compensación laboral</th><td>Una prima inventada de $5.00 por cada $100 de salarios</td><td>$7.31</td></tr><tr><th scope="row"><strong>Salarios e impuestos del empleador</strong></th><td>$146.25 + $9.07 + $2.12 + $2.93</td><td><strong>$160.37</strong></td></tr><tr><th scope="row"><strong>Con el seguro</strong></th><td>$160.37 + $7.31</td><td><strong>$167.68</strong></td></tr></tbody></table></div>
+<p>Los $11.25 de prima son parte de los $146.25; la mayor parte de la diferencia son 7.5 horas de trabajo que pasan de Andre a Marisol. En una semana temprano en el año, antes de que a Andre se le hubieran pagado $7,000, el impuesto federal de desempleo añadiría 0.6% × $146.25 = $0.88. Así que Marisol mantiene el horario solo si sus 7.5 horas del viernes valen para el negocio más de $167.68, unos $22.36 por hora. Una regla que comparara solo la prima la haría mantener el horario aunque su viernes valiera $12.</p>
+<p>Ella escribe la decisión como un registro:</p>
+<div class="table" tabindex="0" role="region" aria-label="Un negocio con un empleado o empleada de tiempo completo: la limpieza de ventanas de Marisol, tabla 3, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Registro</th><th scope="col">El registro de Marisol</th></tr></thead><tbody><tr><th scope="row">La decisión</th><td>Mantener el horario; Andre trabaja 41.25 horas y se le pagan $753.75</td></tr><tr><th scope="row">Las opciones consideradas</th><td>Mantenerlo; tomar ella misma los dos trabajos del viernes; reordenar las rutas para reducir el viaje (todavía no probado)</td></tr><tr><th scope="row">La evidencia</th><td>Esta semana, mantenerlo cuesta $167.68 más que tomar el viernes; el viernes es su único día entre semana para visitas de cotización este mes</td></tr><tr><th scope="row">Lo que espera</th><td>Las visitas de cotización de cada viernes que deja libre traen, en cuatro semanas, más contribución que el costo adicional de esa semana ($167.68 esta semana)</td></tr><tr><th scope="row">Cuándo volverá a mirar</th><td>Cuatro semanas después del cuarto viernes así</td></tr><tr><th scope="row">Qué la haría revertirlo</th><td>Las cotizaciones de esos cuatro viernes traen menos, sumadas, que los costos adicionales de las cuatro semanas sumados</td></tr></tbody></table></div>
+<p>Ella vuelve a calcular el costo adicional cada semana, porque las horas de Andre, y por tanto las horas del viernes que se moverían, no son las mismas cada semana. El costo de una semana se compara con las cotizaciones de un viernes, y los costos de cuatro semanas con cuatro viernes.</p>
+<h3 id="kofi-where-this-guide-does-and-does-not-fit">Kofi: dónde encaja esta guía y dónde no</h3>
+<p>Kofi no tiene ningún empleado. En la lección BB12, su prima ha seguido una vez su horneado escrito, y la lección deja abierto cómo podría pagársele alguna vez; si sería empleada es la pregunta que <a href="../../academy/guides/hire-your-first-helper.html">Contrate a su primer ayudante</a> lleva a un profesional. Así que esta guía todavía no se aplica a él. Si empleara a alguien en el puesto, la semana laboral y la línea de 40 horas funcionarían exactamente como para Andre. Lo que sería distinto es dónde se esconden las omisiones fáciles: no en el viaje entre trabajos, sino en las horas alrededor del mercado, cargar la camioneta después del horneado de las 5 a. m., armar el puesto y contar lo que queda a las 2 p. m., que son trabajo si él lo pide o lo deja suceder.</p>
+<p><strong>El mismo ejemplo, con un supuesto cambiado.</strong> Supongamos que el tiempo de trabajos del viernes es de 6 horas, no 7. La semana de Andre es 8 + 8 + 7.5 + 7.5 + 6 = 37 horas de trabajos y 3.25 de viaje, 40.25 horas, 0.25 por encima de 40. Su pago bruto es $720.00 + 0.25 x $27 = $726.75, y la prima de horas extras es 0.25 x $9 = $2.25. Si Marisol toma los trabajos del viernes, se mueven 6 horas y 0.5 de viaje, la semana de Andre es de 33.75 horas y su pago es $607.50, igual que antes. Mantener el horario añade $726.75 - $607.50 = $119.25 de salarios. Con el Seguro Social del empleador $7.39, Medicare $1.73, el impuesto estatal de desempleo inventado $2.39 y la compensación laboral inventada $5.96, el costo adicional es $136.72. Las 6.5 horas de Marisol deben valer unos $21.03 por hora para el negocio, frente a $22.36. La diferencia: la prima de horas extras es solo $2.25 de ello, y la mayor parte del costo sigue siendo las 6.5 horas que se mueven.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Use su propio negocio, o uno que conozca bien; nada de lo que escriba aquí se guarda.</p>
+<ol><li>Escriba una semana que conozca, para una persona: las horas de cada trabajo y cada otra línea del paso 3. Súmela.</li><li>Si pasa de 40, escriba otras dos maneras de hacer la misma semana. Para cada una, calcule de quién cambian las horas y el pago, los impuestos del empleador sobre el cambio, y qué habría hecho en cambio la persona que toma el trabajo.</li><li>Escriba la decisión en las seis líneas del registro. ¿Qué número le haría elegir al revés?</li></ol>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Dejar fuera del horario el viaje entre trabajos.</strong> Son horas trabajadas, y con frecuencia es lo que pasa de 40.</li><li><strong>Comparar solo la prima de horas extras.</strong> La opción mueve salarios y horas, y las horas que usted recupera tienen un uso.</li><li><strong>Promediar dos semanas.</strong> Las horas extras se rigen por la semana laboral, incluso con un periodo de pago de dos semanas.</li><li><strong>Pagar según el horario.</strong> Pague según las horas registradas; un horario dice lo que se planeó.</li><li><strong>No pagar las horas no aprobadas.</strong> El trabajo que usted sabe, o tiene motivos para creer, que se está realizando se paga, esté aprobado o no. Trátelo como una cuestión de conducta, no dejando de pagar.</li><li><strong>Tratar las reglas federales como toda la historia.</strong> California, por ejemplo, exige una vez y media la tarifa regular por las horas que pasan de ocho en un día laboral, de 40 en una semana laboral y por las primeras ocho horas de un séptimo día de trabajo seguido en la semana laboral, y el doble por lo que pase de 12 en un día laboral y de ocho en ese séptimo día. La ordenanza de horarios de Seattle exige que los empleadores cubiertos (establecimientos de venta al por menor y de servicio de comidas con 500 o más empleados en el mundo; los restaurantes de servicio completo también deben tener 40 o más locales de servicio completo en el mundo) publiquen los horarios con al menos 14 días de anticipación. Verifique su propio estado y ciudad.</li><li><strong>Los límites de esta guía.</strong> Cubre a las personas empleadas pagadas por hora y a quienes se les deben horas extras, una semana laboral a la vez. Nada de ella ha sido leído por un abogado ni por un profesional de nómina.</li></ul>
+<h3 id="when-the-method-does-not-fit">Cuando el método no encaja</h3>
+<ul><li><strong>La persona no es empleada, o está exenta.</strong> Un contratista fija sus propias horas, y la verificación de horas no se aplica. Algunas personas empleadas con salario están exentas de las horas extras según pruebas que esta guía no enseña; consulte a un profesional antes de tratar a alguien como exento.</li><li><strong>Un pago que no es solo por hora.</strong> Los bonos, las comisiones, una tarifa por día o dos tarifas por hora distintas cambian la tarifa regular; un profesional de nómina debe preparar el cálculo.</li><li><strong>Tiempo de guardia, viajes largos y tiempo de sueño.</strong> Si son horas trabajadas depende de hechos que las hojas informativas del Departamento de Trabajo tratan por separado; esta guía no los cubre.</li><li><strong>Sin trabajos a partir de los cuales programar.</strong> Una tienda abierta en horas fijas programa según el horario de apertura, no según los trabajos. La verificación de horas, la decisión y los registros siguen aplicándose.</li></ul>
+<h2 id="check-your-work">Revise su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Su semana laboral está anotada y no se ha movido.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El horario de la próxima semana tiene el viaje entre trabajos, de la base al primer trabajo, y la capacitación como líneas propias.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nadie pasa de 40 horas, o la elección se anotó antes de publicar la semana, con lo que cuesta cada opción.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El costo que comparó incluye los salarios que se mueven y los impuestos del empleador sobre ellos, no solo la prima.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El pago de la semana pasada se calculó a partir de las horas registradas.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Nadie trabajó fuera del reloj, y cualquier capacitación o reunión que usted exigió está en el registro de tiempo.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Verificó las reglas de su estado sobre horas extras y descansos, y cualquier ley de horarios de la ciudad.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Rehaga la semana de Andre: 41.25 horas y $753.75; con el inicio en la base, 43.75 horas y $821.25; la diferencia con que Marisol tome el viernes, $146.25 en salarios y $167.68 en total.</span></label></li></ul>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>SEMANA LABORAL: empieza ________ a las ____, termina ________ a las ____ (fija)
+Horario publicado cada ________ a más tardar ________ (cómo)
+
+HORARIO: semana de ________
+Día | Trabajo (número o zona, sin nombres de clientes) | Inicio | Horas | Persona | Viaje al siguiente trabajo (horas)
+
+VERIFICACIÓN DE HORAS (antes de publicar, y de nuevo a partir del registro de tiempo antes del día de pago)
+Persona | Horas de trabajos | Viaje entre trabajos | Base al primer trabajo | Capacitación y reuniones | Otro trabajo | Total | ¿Más de 40? | ¿Más del límite diario del estado?
+
+DECISIÓN, para cualquiera que pase de 40 (escríbala antes de publicar)
+Opción | De quién cambian las horas, en cuánto | Salarios que se mueven | Impuestos y seguros del empleador sobre ellos | Para qué se usarían esas horas en cambio
+Elegida: ________   Costo adicional esta semana: ________
+Volver a mirar el: ________   Revertir si: ________
+(Compare lo mismo con lo mismo: el costo adicional de una semana con el resultado de una semana, el de cuatro semanas con el de cuatro semanas.)
+
+HORAS REALES, POR DÍA (del registro de tiempo, no del horario)
+Persona | Día | Inicio | Final | Descanso para comer, totalmente libre de servicio | Horas | De las cuales viaje, capacitación, otro
+
+REGLA DE CAMBIOS
+Cambios solo entre el personal, solo con mi visto bueno, horario modificado el mismo día, horas de ambas personas recontadas.
+
+REGISTROS: conservados 4 años en ________</code></pre>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Cada página se abrió de nuevo el 9 de diciembre de 2026 mediante una herramienta de consulta, que devuelve una copia almacenada y puede resumirla. Cada entrada da la fecha que la página muestra de sí misma, o dice que no muestra ninguna, y la fecha de la copia almacenada donde la herramienta la dio; una página puede cambiar después de su copia.</p>
+<ul><li><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" rel="noopener" class="out">US Department of Labor: Fact Sheet 23, overtime pay</a> (Estados Unidos, federal; revisada en octubre de 2019: una vez y media por las horas que pasan de 40 en una semana laboral; una semana laboral fija y recurrente de 168 horas; sin promediar en dos o más semanas; las horas extras se pagan normalmente en el día de pago regular)</li><li><a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked" rel="noopener" class="out">US Department of Labor: Fact Sheet 22, hours worked</a> (Estados Unidos, federal; revisada en noviembre de 2026: trabajo no solicitado pero sufrido o permitido; "If an employer knows or has reason to believe that work is being performed, the time must be counted as hours worked"; descansos por lo general de 20 minutos o menos; períodos de comida de buena fe; capacitación y reuniones y las cuatro condiciones. Envía el viaje a la Hoja Informativa 22A)</li><li><a href="https://www.dol.gov/agencies/whd/fact-sheets/22a-flsa-travel-time" rel="noopener" class="out">US Department of Labor: Fact Sheet 22A, travel time</a> (Estados Unidos, federal; revisada en noviembre de 2026: viaje de la casa al trabajo; viaje de un lugar de trabajo a otro; presentarse en un lugar de reunión para instrucciones o herramientas)</li><li><a href="https://www.dol.gov/agencies/whd/fact-sheets/56a-regular-rate" rel="noopener" class="out">US Department of Labor: Fact Sheet 56A, the regular rate</a> (Estados Unidos, federal; diciembre de 2019: toda la remuneración por el empleo, con las exclusiones que enumera la ley; pago total dividido entre las horas trabajadas)</li><li><a href="https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping" rel="noopener" class="out">US Department of Labor: Fact Sheet 21, recordkeeping</a> (Estados Unidos, federal; revisada en julio de 2008: horas de cada día y de cada semana laboral; registros de nómina tres años; registros a partir de los cuales se calculan los salarios, dos años)</li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records" rel="noopener" class="out">IRS: How long should I keep records?</a> (Estados Unidos, federal; revisada el 30 de junio de 2026, copia del 9 de diciembre de 2026: registros de impuestos de empleo al menos cuatro años después de la fecha en que vence o se paga el impuesto, lo que ocurra después)</li><li><a href="https://www.irs.gov/taxtopics/tc751" rel="noopener" class="out">IRS: Topic 751, Social Security and Medicare withholding rates</a> (Estados Unidos, federal; revisada el 9 de noviembre de 2026, copia del 9 de diciembre de 2026: 6.2% y 1.45% para el empleador)</li><li><a href="https://www.irs.gov/taxtopics/tc759" rel="noopener" class="out">IRS: Topic 759, Form 940 and FUTA</a> (Estados Unidos, federal; revisada el 9 de noviembre de 2026, copia del 9 de diciembre de 2026: 6.0% sobre los primeros $7,000 pagados a cada empleado en un año; 0.6% después del crédito completo)</li><li><a href="https://www.dir.ca.gov/dlse/faq_overtime.htm" rel="noopener" class="out">California Department of Industrial Relations: Overtime FAQ</a> (Estados Unidos, ejemplo estatal; sin fecha mostrada, copia del 9 de diciembre de 2026: horas extras por más de ocho horas en un día laboral, por más de 40 en una semana laboral y por las primeras ocho horas del séptimo día seguido; el doble por más de 12 en un día laboral y por más de ocho en el séptimo día)</li><li><a href="https://seattle.gov/laborstandards/ordinances/secure-scheduling" rel="noopener" class="out">Seattle Office of Labor Standards: Secure Scheduling</a> (Estados Unidos, ejemplo local; sin fecha mostrada; en vigor desde el 1 de julio de 2017: establecimientos de venta al por menor y de servicio de comidas con 500 o más empleados en el mundo, restaurantes de servicio completo también con 40 o más locales de servicio completo en el mundo; horarios con 14 días de anticipación)</li></ul>
+<p>La comparación de toda la diferencia entre dos horarios, y el registro de decisión para ella, son un resumen didáctico propio de IBR de las lecciones BB5, BB9 y BB12, y una recomendación sin probar.</p>
+<h2 id="outside-figures-this-guide-uses">Cifras externas que usa esta guía</h2>
+<p>Las cifras tributarias cambian; verifíquelas de nuevo en cada año tributario nuevo. Se leyeron el 9 de diciembre de 2026.</p>
+<div class="table" tabindex="0" role="region" aria-label="Cifras externas que usa esta guía, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Cifra</th><th scope="col">Valor</th><th scope="col">Verificada</th><th scope="col">Fuente</th></tr></thead><tbody><tr><th scope="row">Semana laboral</th><td>168 horas, siete días seguidos</td><td>9 de diciembre de 2026</td><td>Fact Sheet 23</td></tr><tr><th scope="row">Horas extras</th><td>Una vez y media la tarifa regular por encima de 40 horas en una semana laboral</td><td>9 de diciembre de 2026</td><td>Fact Sheet 23</td></tr><tr><th scope="row">Descansos cortos</th><td>Por lo general 20 minutos o menos, contados como horas trabajadas</td><td>9 de diciembre de 2026</td><td>Fact Sheet 22</td></tr><tr><th scope="row">Registros</th><td>Nómina 3 años; registros de tiempo 2 años; registros de impuestos de empleo 4 años</td><td>9 de diciembre de 2026</td><td>Fact Sheet 21; IRS</td></tr><tr><th scope="row">Seguro Social y Medicare del empleador</th><td>6.2% y 1.45% de los salarios</td><td>9 de diciembre de 2026</td><td>IRS Topic 751</td></tr><tr><th scope="row">Impuesto federal de desempleo</th><td>0.6% después del crédito completo, sobre los primeros $7,000 al año</td><td>9 de diciembre de 2026</td><td>IRS Topic 759</td></tr><tr><th scope="row">Horas extras diarias de California</th><td>Más de 8 horas al día; las primeras 8 horas de un séptimo día seguido; el doble por más de 12 al día y más de 8 en ese séptimo día</td><td>9 de diciembre de 2026</td><td>California DIR</td></tr><tr><th scope="row">Horarios de Seattle</th><td>Publicados con 14 días de anticipación, para empleadores cubiertos</td><td>9 de diciembre de 2026</td><td>Seattle Office of Labor Standards</td></tr></tbody></table></div>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Antes de su primer empleado, y siempre que el pago no sea una simple tarifa por hora: un profesional de nómina para la nómina y los registros, y un abogado laboral para saber a quiénes se les deben horas extras y para las reglas de su estado y su ciudad. Nada en esta guía depende de ningún servicio en particular.</p>
+
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 36 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Aproximadamente una hora para prepararlo, luego unos 20 minutos por semana</dd><dt>Costo</dt><dd>Gratis con papel o una hoja de cálculo que ya tenga</dd><dt>Nivel</dt><dd>Crecer</dd><dt>Objetivos</dt><dd>Trabaje con otras personas, Organice el trabajo</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>9 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>Armar un horario a partir del trabajo y verificarlo antes de publicarlo se aplica en cualquier lugar. Las reglas son reglas de Estados Unidos en tres niveles. Federal: la Fair Labor Standards Act (ley federal de normas justas de trabajo) tal como la describen las hojas informativas del Departamento de Trabajo (la semana laboral, las horas trabajadas, las horas extras, la tarifa regular, los registros) y el IRS sobre conservar los registros de impuestos de empleo. Estatal: muchos estados añaden sus propias reglas de horas extras, descansos, días de pago y registros; las horas extras diarias de California son el único ejemplo dado. Local: algunas ciudades tienen leyes de horarios para ciertos empleadores; la de Seattle es el único ejemplo dado. Otros países tienen reglas distintas.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a></li><li><a href="#worked-example">Ejemplo resuelto</a><ol><li><a href="#a-business-with-a-full-time-employee-marisol-s-window-cleaning">Un negocio con un empleado o empleada de tiempo completo: la limpieza de ventanas de Marisol</a></li><li><a href="#kofi-where-this-guide-does-and-does-not-fit">Kofi: dónde encaja esta guía y dónde no</a></li></ol></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a><ol><li><a href="#when-the-method-does-not-fit">Cuando el método no encaja</a></li></ol></li><li><a href="#check-your-work">Revise su trabajo</a></li><li><a href="#template">Plantilla</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#outside-figures-this-guide-uses">Cifras externas que usa esta guía</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/working-with-other-people.html">Trabajar con otras personas: lo que usted pide, recompensa y verifica</a></li><li><a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a></li><li><a href="../../academy/lessons/money-in-a-business.html">Ingresos, costos, ganancia y efectivo</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/hire-your-first-helper.html">Contrate a su primer ayudante</a></li><li><a href="../../academy/guides/write-down-your-three-main-jobs.html">Escriba cómo hace sus tres trabajos principales</a></li><li><a href="../../academy/guides/a-weekly-task-board.html">Un tablero semanal de tareas</a></li><li><a href="../../academy/guides/twelve-week-cash-flow.html">Una hoja de flujo de efectivo para las próximas doce semanas</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#staff-schedule">Horario del personal y verificación de horas</a> <small>v1.1</small></li></ul></section>
+
+
+
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Borrador. Reescrita para IBR el 9 de diciembre de 2026 por un agente de IA a partir del tutorial original de la Academia "Schedule staff" (revisión r1). La reescritura añade las ideas antes de los pasos, traslada la semana resuelta a un negocio inventado que tiene un empleado de tiempo completo (Rosa’s Cleaning no tiene ningún empleado de tiempo completo), corrige la decisión resuelta para que compare la diferencia completa entre las dos opciones (los salarios que se mueven y los impuestos y seguros del empleador sobre ellos) y no solo la prima de horas extras, escribe esa decisión en forma de registro de decisión, y añade un párrafo sobre el puesto de Kofi, una nota sobre cuándo no encaja el método, y ejemplos estatales y locales. Quién es empleado, y cuánto cuesta un primer ayudante, se dejan para la guía sobre contratar a un primer ayudante. Cada página externa se abrió de nuevo el 9 de diciembre de 2026 mediante una herramienta de consulta que devuelve copias almacenadas, algunas hechas antes (la lista de fuentes da las fechas). Ninguna persona ha revisado esta guía: ningún abogado laboral, profesional de nómina, dueño de negocio con personal, docente ni persona lectora la ha leído, y las propias verificaciones de un agente de IA no son una revisión. Como describe la ley de salarios y horas, necesita la lectura de un abogado laboral y de un profesional de nómina antes de que pueda proponerse para publicación. Esto es información general, no asesoría legal ni de nómina. Revisión r2, 9 de diciembre de 2026, después de una revisión de IA independiente de r1 (una revisión de IA, no humana): un agente de IA abrió de nuevo ese día cada página externa y volvió a fechar cada fuente (la hoja informativa del Departamento de Trabajo sobre horas trabajadas es ahora su revisión de noviembre de 2026); hizo explícita la unidad del registro de decisión resuelto, de modo que el costo adicional de cada viernes se compara con lo que traen las visitas de cotización de ese viernes; declaró que la capacitación obligatoria siempre cuenta como horas trabajadas y que el trabajo que un empleador sabe o tiene motivos para creer que se realiza son horas trabajadas, incluido el caso de Kofi; añadió la regla del séptimo día de California; y corrigió qué restaurantes de servicio completo cubre la ley de horarios de Seattle. Ninguna persona ha revisado r2: todavía se debe la lectura de un abogado laboral y de un profesional de nómina antes de que pueda proponerse para publicación. Revisada de nuevo el 10 de diciembre de 2026 por un agente de IA (r3) después de una nueva verificación de IA, que no es una revisión humana: el registro de decisión ahora vuelve a mirar cuatro semanas después del cuarto viernes, cuando ya pueden haber llegado las cotizaciones del último viernes, y las cifras externas llevan una oración que dice que se vuelvan a verificar las cifras tributarias cada año tributario nuevo. No cambió ninguna línea de derecho laboral. Ninguna persona ha revisado r3: todavía se debe la lectura de un abogado laboral y de un profesional de nómina. Revisión r3, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había cambiado después de r2 sin una nueva revisión: el 10 de diciembre de 2026 se cambiaron una fila de tabla sobre cuándo volver a mirar y una oración que dice que las cifras tributarias se verifican en cada año tributario nuevo; el 11 de diciembre de 2026 se añadió una segunda versión del ejemplo resuelto con un supuesto cambiado. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r3 incluida. Revisión r4, 12 de diciembre de 2026, por un agente de IA después de una revisión de IA del texto añadido el 11 de diciembre de 2026 (una revisión de IA, no una revisión por una persona): la variación con supuesto cambiado nombra el impuesto estatal de desempleo. No se cambió nada más en esta revisión. Ninguna persona ha revisado esta guía, r4 incluida.</dd><dt>Revisión de IBR</dt><dd>r4, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>OP6</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r4, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

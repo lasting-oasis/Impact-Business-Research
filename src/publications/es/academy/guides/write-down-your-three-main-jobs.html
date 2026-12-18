@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Escriba cómo hace sus tres trabajos principales · Impact Business Research</title>
+<meta name="description" content="Elija los tres trabajos que vale la pena escribir, anote lo que realmente hace y convierta cada uno en un procedimiento de una página con un desencadenante, una persona responsable, pasos con puntos de control, qué hacer cuando algo es distinto, cómo se ve el trabajo terminado y una verificación. Luego pruébelo con alguien que nunca lo ha visto trabajar y cuente cuánto se equivoca.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/write-down-your-three-main-jobs.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-operations">Operaciones</a> <span aria-hidden="true">›</span> <span aria-current="page">Escriba cómo hace sus tres trabajos principales</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Plantilla</span><span class="tag">Operaciones</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Escriba cómo hace sus tres trabajos principales</h1>
+    <p class="phead-sum">Elija los tres trabajos que vale la pena escribir, anote lo que realmente hace y convierta cada uno en un procedimiento de una página con un desencadenante, una persona responsable, pasos con puntos de control, qué hacer cuando algo es distinto, cómo se ve el trabajo terminado y una verificación. Luego pruébelo con alguien que nunca lo ha visto trabajar y cuente cuánto se equivoca.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Elegir los tres trabajos de su negocio que más vale la pena escribir, y decir por qué esos tres. Anotar lo que realmente hace, no lo que cree que hace. Escribir cada trabajo como un procedimiento de una página que un desconocido competente pueda seguir: qué lo inicia, quién es responsable, los pasos, los lugares donde revisar, qué hacer cuando algo es distinto, cómo se ve el trabajo "terminado" y cómo puede saber cualquiera después que se hizo de esta manera. Probarlo con alguien que nunca lo ha visto trabajar, y contar tanto las preguntas que hace como los errores que comete sin preguntar. Decidir, para cada trabajo, si el tamaño correcto es un procedimiento completo, una lista de verificación breve o solo una nota.</p>
+<p>Esta guía enseña un método. No le dice la manera correcta de limpiar un apartamento u hornear una hogaza. Eso es su propio oficio, y el procedimiento es donde usted lo escribe.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Un negocio que funciona con los hábitos de una sola persona tiene trabajo que vive en la cabeza de alguien: qué paño para el vidrio, cuántas tandas en un sábado de lluvia, qué cuenta como un horno limpio. Eso funciona hasta que la persona se enferma, está ocupada o intenta enseñarle a otra, y entonces cada diferencia entre "cómo lo hago yo" y "cómo lo hace usted" aparece como una queja, un trabajo repetido o una pérdida.</p>
+<p>La lección <a href="../../academy/lessons/functions.html">Las funciones de un negocio</a> llama a esta función operaciones: hacer el trabajo como se prometió. La lección <a href="../../academy/lessons/selling-and-delivering.html">Vender y entregar son trabajos distintos</a> explica por qué la promesa hecha en la cotización es la especificación del trabajo, y un procedimiento escrito es la manera en que el lado de la entrega la mantiene. La lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> dice qué separa un hábito de un proceso: cinco partes, escritas. Esta guía es esa lección aplicada a los trabajos que le traen su dinero.</p>
+<p>Un procedimiento escrito también hace dos cosas más discretas. Le muestra lo que realmente hace, que puede no ser lo que diría que hace. Y es el primer paso hacia cualquier ayuda posterior de herramientas. <a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a> dice que una tarea debe estar bien definida antes de automatizarla, y un procedimiento es el aspecto que tiene lo bien definido en papel.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Un procedimiento es un mensaje para un lector con quien usted no puede estar presente.</strong> El lector puede ser un ayudante en su primer día, usted en una mañana mala, o alguien que cubre un trabajo cuando usted está enfermo. Escriba para quien sabe menos y menos puede preguntarle. Todo lo demás se sigue de ese lector.</li><li><strong>Los pasos solos no son un proceso.</strong> La lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> enumera cinco partes: desencadenante, pasos, resultado, persona responsable y verificación. Una página que solo tiene los pasos es una receta. El desencadenante dice cuándo empezar y qué debe ser verdad antes. El resultado dice qué existe cuando termina. La persona responsable dice quién responde por él. La verificación dice cómo puede saber cualquiera, a partir de un registro, que se hizo. La primera y la última son las más fáciles de omitir, y un trabajo puede fallar ahí: nadie notó que el trabajo debía haber empezado, y nadie pudo saber que había salido mal.</li><li><strong>Decida qué no debe variar y qué puede variar.</strong> Algunas cosas deben ser iguales cada vez: la seguridad, lo que se le prometió al cliente, un paso cuyo orden importa, una cantidad que cuesta dinero. Otras las puede decidir en el momento una persona competente. Un procedimiento que fija todo se ignora; uno que no fija nada es inútil. Marque cuál es cuál, y para cualquier regla que una persona cansada se vería tentada a saltarse, escriba la razón en la misma línea. Una regla con su razón sobrevive mejor a un día ocupado que una instrucción desnuda.</li><li><strong>Ponga el detalle donde se gana su lugar.</strong> Gaste palabras en un paso en tres casos: alguien nuevo lo haría mal, un error es costoso, o un error no se puede ver después (el interior de un gabinete, el leudado de la masa). Deje fuera lo que cualquier persona competente ya sabe.</li><li><strong>Escriba lo que hace ahora y luego mejórelo.</strong> <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> pone el orden: descríbalo como se hace, haga que funcione a mano y solo entonces cámbielo. Si escribe la versión idealizada, documenta una ficción, y el procedimiento falla justo donde sus hábitos reales difieren de ella. Mejorar el trabajo es una decisión aparte, que se toma cuando puede ver el trabajo real.</li><li><strong>Una prueba mide dos cosas, no una.</strong> Cuando alguien nuevo sigue su página, las preguntas que hace muestran las líneas que faltan. Los errores que comete sin preguntar muestran algo peor: líneas que se leen con claridad pero significan algo distinto para esa persona. Esos son los que llegan a un cliente. Así que cuente ambas cosas, y juzgue el resultado comparando lo que produjo con su "así se ve terminado", no por si dijo que estaba claro.</li><li><strong>Un procedimiento se desvía, y la desviación tiene cinco causas distintas.</strong> La línea puede faltar, estar mal, ignorarse, ser imposible de encontrar en el momento en que se necesita, o estar desactualizada porque algo cambió. Cada una necesita un arreglo distinto. Reescribir la página no sirve de nada si nadie la abre. Cuando algo sale mal, pregunte cuál de las cinco fue antes de cambiar nada.</li><li><strong>En un negocio de productos el procedimiento llega hacia atrás y hacia adelante.</strong> Un servicio termina en la puerta del cliente. Un negocio de productos a menudo tiene que decidir cuánto hacer antes de saber cuánto venderá, así que el procedimiento depende de una decisión anterior (para cuántas tandas se hizo el pedido) y produce un número que necesita la siguiente decisión (lo que sobró). Escriba esos dos vínculos; son las uniones que, según la lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a>, forman un sistema.</li><li><strong>Deje a las personas fuera de la página.</strong> Un procedimiento dice "la cocina del cliente", nunca un nombre, una dirección ni un código de puerta. Eso lo hace seguro para entregarlo a un ayudante, para imprimirlo y dejarlo en una camioneta, y más adelante para dárselo a un asistente de IA bajo la regla de la casa de IBR de más abajo.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Mire las facturas del mes pasado, o sus ventas y pedidos, y cuente cuántas veces hizo cada tipo de trabajo. Si todavía no tiene registros, cuente lo que recuerde y márquelo como una suposición.</li><li>Elija un día para hacer cada trabajo en que también pueda tomar notas: un cuaderno, la aplicación de notas de su teléfono o fotos del propio trabajo. Una nota de voz de usted mismo está bien. No grabe a otras personas, en la casa de un cliente ni en ningún otro lugar, sin su acuerdo; las leyes sobre grabaciones pueden diferir según el estado, e IBR no las ha revisado. El método de abajo no necesita grabar a nadie más que a usted.</li><li>Busque a una persona que no lo haya visto hacer el trabajo y que le dé una hora para una práctica de prueba de cada uno. Sirve un amigo o un familiar. Para un trabajo manual, la práctica se hace en su propia casa o cocina, no en la de un cliente, y la comida hecha para una práctica de prueba no se vende.</li><li>Tenga a la mano las etiquetas de los productos y las hojas de datos de seguridad de cualquier sustancia química que use, y los papeles de las reglas de comida que le aplican (vea el paso 8).</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Elija los tres trabajos y escriba por qué.</strong> Para cada tipo de trabajo que hace, califíquelo con cuatro preguntas y escriba una línea para cada uno de sus tres:<ul><li>¿Con qué frecuencia lo hace? Un trabajo que hace once veces al mes devuelve el costo de su página más rápido que uno que hace dos veces.</li><li>¿Cuánto cuesta un error? Un error que daña la propiedad de un cliente o que acaba en la boca de alguien pesa más que uno estético.</li><li>¿Cuánto difiere entre personas? Un trabajo que dos personas competentes harían de manera distinta es donde más ayuda una página.</li><li>¿Lo haría otra persona? Si espera un ayudante, un reemplazo o un sucesor, va primero.</li></ul></li></ol>
+<p>Los trabajos que traen más dinero son un desempate razonable, no la prueba principal. Si uno de los tres es un trabajo que hace pocas veces, escriba por qué está ahí.</p>
+<ol><li><strong>Anote lo que realmente pasa.</strong> La próxima vez que haga el trabajo, tome notas sobre la marcha, o fotografíe cada etapa. No trate de escribir el procedimiento todavía. Anote lo que hace, en orden, incluidas las partes que nunca mencionaría: el atajo, lo que revisa por instinto, el paso que siempre hace dos veces. Anote también cada punto donde tomó una decisión y qué miró para tomarla.</li><li><strong>Decida la forma.</strong> Use la regla de abajo. Un procedimiento completo sirve para un trabajo en que el lector tiene que aprender la técnica o el orden importa. Una lista de verificación sirve para un trabajo que el lector ya sabe hacer, donde el riesgo es olvidar un paso. Una nota sirve para un trabajo que probablemente hará una sola vez. La regla está en "Errores comunes y límites".</li><li><strong>Escriba primero el marco: desencadenante, persona responsable, resultado.</strong> Antes de cualquier paso, complete qué inicia el trabajo y qué debe ser verdad antes de empezar, quién es responsable y qué existe cuando termina. Escribir "así se ve terminado" antes de los pasos hace los pasos más cortos, porque cada paso ahora tiene que ganarse su lugar sirviendo al resultado.</li><li><strong>Escriba los pasos, una acción cada uno.</strong> Empiece cada uno con un verbo. Donde el orden importa, numérelo; donde no, dígalo. Agregue "porque" a cualquier paso que una persona cansada podría saltarse o reordenar. Donde lo bueno depende del criterio, describa cómo se ve lo bueno: "limpie hasta que el paño salga limpio", no "limpie a fondo".</li><li><strong>Escriba "cuando algo es distinto".</strong> Enumere las dos o tres sorpresas que realmente ha encontrado, cada una como "si esto, entonces aquello". Incluya una línea para qué hacer cuando el procedimiento no cubre lo que está viendo: por lo general, parar, tomar una foto y preguntar a la persona responsable. Un procedimiento sin esta línea enseña a las personas a improvisar en silencio.</li><li><strong>Coloque los puntos de control.</strong> Un punto de control es un lugar para detenerse y mirar antes de seguir. Ponga uno donde un error es barato de arreglar ahora y caro después, y donde el trabajo está por quedar tapado o ya no se puede deshacer. Bastan dos o tres. Diga qué revisar, con palabras que se puedan responder con sí o no.</li><li><strong>Escriba las líneas de seguridad y reglas.</strong> Copie lo que dicen la etiqueta y la hoja de datos de seguridad de un producto; no invente diluciones ni temperaturas. Para la comida, copie lo que le aplica: las reglas de su estado sobre la comida elaborada para la venta y, si tiene uno, su permiso o licencia. Si no está seguro de qué reglas le aplican, pregunte a la oficina que regula las ventas de comida donde usted vende, que puede ser una agencia estatal o una oficina de salud del condado o de la ciudad. Si tiene trabajadores, lea la nota del ejemplo sobre a quién obligan estas reglas.</li><li><strong>Deje fuera los datos del cliente.</strong> Revise la página por si hay algún nombre, dirección, número de teléfono o código de entrada y quítelo. Donde un trabajo necesite uno, escriba dónde se guarda ("en la lista de clientes"), no cuál es.</li><li><strong>Pruébelo en frío.</strong> Dele la página a su persona y obsérvela seguirla sin responder preguntas. Use la práctica para completar el registro de prueba de la plantilla: cada pregunta que haga, cada error que vea que comete sin preguntar y qué cambió usted. Luego compare lo que produjo con "así se ve terminado". Cambie la página, no a la persona. Una segunda práctica de la misma persona solo verifica las líneas que cambió; antes de decir que la página está probada, désela a alguien nuevo, y repita hasta que una práctica no tenga preguntas, ni errores silenciosos y un resultado que coincida.</li></ol>
+<p>En una práctica de prueba, una persona que no ha sido capacitada en un producto peligroso no lo usa. Lee esos pasos en voz alta, o lo observa a usted hacerlos. Nunca ponga a una persona sin capacitación en un trabajo real con un producto peligroso, y nunca haga la prueba un día en que se vaya a vender la comida que salga de ella.</p>
+<ol><li><strong>Póngale fecha y fije qué lo hace volver a mirarlo.</strong> Escriba una versión y una fecha. Fije una revisión como fecha y como suceso: después de un número de trabajos, cualquier queja, un cambio de producto o de proveedor. Una fecha de seis meses sola no detectará el día en que un proveedor cambie la etiqueta.</li><li><strong>Diga a qué lo pasa.</strong> Anote a qué proceso alimenta el resultado. Una limpieza de mudanza terminada desencadena una factura. Un conteo de hogazas sin vender alimenta el siguiente pedido. Esa línea es la que conecta un trabajo escrito con otro, y más adelante con la mirada semanal en <a href="../../academy/guides/a-weekly-task-board.html">Un tablero semanal de tareas</a>.</li></ol>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning y el puesto de pan de Kofi, sus trabajos, conteos y prácticas de prueba son inventados. Muestran cómo funciona el método, no lo que toma un trabajo en su negocio.</p></div>
+<h3 id="rosa-a-service">Rosa: un servicio</h3>
+<p>Rosa trabaja sola y quiere poder mandar a un ayudante a un trabajo algún día. Su trabajo principal son las limpiezas de mudanza (lección <a href="../../academy/lessons/objectives-strategies-decisions.html">Objetivos, estrategias y decisiones</a>); este mes también tiene limpiezas profundas y trabajos de solo horno. Cuenta los trabajos del mes pasado:</p>
+<div class="table" tabindex="0" role="region" aria-label="Rosa: un servicio, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">Trabajo</th><th scope="col">Veces el mes pasado</th></tr></thead><tbody><tr><th scope="row">Limpieza de mudanza</th><td>11</td></tr><tr><th scope="row">Limpieza profunda</th><td>6</td></tr><tr><th scope="row">Solo horno</th><td>3</td></tr><tr><th scope="row">Todos los trabajos</th><td>20</td></tr></tbody></table></div>
+<p>Califica los tipos de trabajo con las cuatro preguntas del paso 1. La limpieza de mudanza es la más frecuente y la que haría primero un ayudante. La limpieza profunda es la que más varía entre dos personas, porque "profunda" significa cosas distintas. El trabajo de solo horno es poco frecuente, pero usa el producto con las advertencias más fuertes en su etiqueta, y un error ahí daña un electrodoméstico del cliente. Esos son sus tres, con una línea que dice por qué.</p>
+<p>Toma notas durante su próxima limpieza de mudanza (alrededor de 3 horas para 1 persona). Al leerlas, descubre dos cosas que nunca habría dicho en voz alta: empieza con el limpiador de horno antes que nada para que tenga tiempo de actuar, y siempre quita el polvo del techo hacia abajo. Ambas están en su primer borrador como pasos con un "porque".</p>
+<p>Su hermana sigue el borrador en el apartamento de la propia Rosa. Rosa se queda fuera de la habitación y no responde preguntas, salvo en los pasos del horno: su hermana no ha sido capacitada en el limpiador de horno, así que los lee en voz alta y Rosa entra a hacerlos; lee la etiqueta de cada otro producto antes de usarlo. Hace seis preguntas ("¿Qué paño para el vidrio?" "¿Limpio por dentro del horno?" y cuatro más) y comete un error que nadie preguntó: limpia los espejos con el paño verde y deja pelusa. No preguntó porque no sabía que había uno azul. Rosa lo encontró solo porque comparó los espejos con su línea de "así se ve terminado", que dice "sin vetas ni pelusa desde la puerta". Agrega a la página "Vidrio y espejos: paño azul, seco. El paño verde deja pelusa" y las respuestas a sus seis preguntas. En la segunda práctica la hermana hace una pregunta, y Rosa cambia una línea. La hermana ya ha hecho el trabajo dos veces, así que una práctica suya sin preguntas solo mostraría lo que recuerda. Para la tercera práctica, una amiga que nunca ha visto el trabajo sigue la página modificada, leyendo en voz alta los pasos del horno mientras Rosa los hace; no hace preguntas y el resultado coincide. El procedimiento tiene 12 pasos y dos puntos de control, como sigue.</p>
+<pre tabindex="0"><code>PROCEDIMIENTO: Limpieza de mudanza, apartamento vacío
+Versión: 3   Fecha: 12 de marzo   Próxima revisión: después de cualquier queja o cambio de producto, y en seis meses
+Forma: procedimiento. Elegida porque: 12 pasos, dos verificaciones y un producto peligroso, y un ayudante lo seguirá sin Rosa.
+DESENCADENANTE: Se acepta una cotización de limpieza de mudanza. Empezar la noche anterior leyendo la lista de la cotización.
+RESPONSABLE: Rosa. Toma alrededor de 3 horas para 1 persona.
+LLEVAR: paños verdes (todo), paños azules (vidrio, espejos), limpiador multiusos, limpiavidrios, limpiador de horno
+(solo si la cotización incluye el horno), esponjas para fregar, cepillo del inodoro, aspiradora, trapeador y cubeta, bolsas de basura, guantes, la cotización.
+
+PASOS
+1. Lea la lista de la cotización. Recorra cada habitación vacía y anote cualquier cosa que la lista no cubra.
+2. Fotografíe cada habitación tal como la encontró, si el cliente aceptó las fotos.
+3. Si la cotización incluye el horno, aplique el limpiador de horno y anote la hora, porque necesita la espera que indica su etiqueta
+   y se enjuaga al final.
+4. Quite el polvo de arriba hacia abajo: ventiladores, lámparas, la parte de arriba de los gabinetes, marcos de puertas,
+   zócalos, porque el polvo cae.
+5. Limpie la cocina: el interior de gabinetes y cajones, luego mostradores, fregadero, el exterior de los electrodomésticos.
+6. Enjuague el horno, si se cotizó. Limpie los estantes y cajones del refrigerador, si se cotizó.
+PUNTO DE CONTROL A: antes de salir de la cocina, revise el horno y el refrigerador contra la lista de la cotización, línea por línea.
+7. Limpie los baños: tina o regadera, lavabo, espejo, inodoro al final.
+8. Limpie los dormitorios y clósets: estantes, interruptores, manijas.
+9. Limpie vidrios y espejos con un paño azul, seco. El paño verde deja pelusa.
+PUNTO DE CONTROL B: antes de los pisos, párese en cada puerta con la luz encendida y busque pelusa, vetas y rincones que faltaron.
+10. Aspire, terminando en la puerta.
+11. Trapee, terminando en la puerta, para no pisar un piso mojado.
+12. Recorra todo una vez más, fotografíe cada habitación (si el cliente aceptó las fotos), tome sus bolsas y salga como indicó el cliente.
+
+CUANDO ALGO ES DISTINTO
+Si una mancha no sale después de dos intentos (una limpieza, un remojo según la etiqueta): pare, fotografíela, anótela
+en la nota de terminación. No cambie a un producto más fuerte.
+Si el cliente pide algo que no está en la cotización (balcón, ventanas por fuera): no lo haga. Diga al cliente que
+Rosa le enviará un precio, y avise a Rosa.
+Si no está seguro de qué hacer: pare, fotografíe, pregunte a Rosa.
+
+RESULTADO: Cada habitación coincide con la lista de la cotización. Desde cada puerta: sin polvo, vetas ni pelusa. Una nota de
+terminación indica lo que no se hizo y por qué. Fotos de cada habitación, si el cliente aceptó. La nota de terminación de un ayudante desencadena la factura de Rosa; cuando Rosa hace el trabajo ella misma
+factura antes de irse (como en la lección Procesos y sistemas).
+VERIFICACIÓN: Rosa lee la nota de terminación y las fotos el mismo día y marca cada punto de la lista de la cotización.
+
+SEGURIDAD Y REGLAS: Nunca mezcle productos. Lea la etiqueta y use guantes. Solo una persona capacitada en el limpiador de horno lo usa. Hojas de datos: carpeta roja.
+OMITIDO A PROPÓSITO: nombres, direcciones y códigos de entrada, que están en la lista de clientes.
+REGISTRO DE PRUEBA: práctica 1 (hermana): 6 preguntas, 1 error sin preguntar (pelusa en los espejos); práctica 2 (hermana, solo líneas cambiadas): 1 pregunta, 0 errores sin preguntar, el resultado coincidió; práctica 3 (amiga): ninguno, el resultado coincidió.</code></pre>
+<p>La página de Kofi, más abajo, deja fuera el encabezado y los bloques de seguridad y de prueba para ahorrar espacio; la plantilla los tiene. La verificación es la línea que lo convierte en un proceso.</p>
+<div class="box note"><p class="box-title">Reglas de seguridad y a quién obligan</p><p>Las líneas de seguridad de Rosa están en su página de arriba. La página de comunicación de peligros de OSHA (leída el 7 de diciembre de 2026) dice que los empleadores con sustancias químicas peligrosas en sus lugares de trabajo deben tener etiquetas y hojas de datos de seguridad para los trabajadores expuestos, y deben capacitar a esos trabajadores. Una hoja informativa conjunta de OSHA y NIOSH sobre productos químicos de limpieza (leída el mismo día) dice que mezclar productos de cloro y de amoníaco puede causar daño pulmonar grave o la muerte, y que la capacitación debe darse antes de que los trabajadores usen un producto peligroso (la hoja es orientativa, no una norma). Eso es federal. Rosa trabaja sola, así que no describe una obligación legal; el día que tenga un ayudante, si el ayudante es un empleado es una cuestión legal con respuestas federales y estatales; pregunte a un contador, a un abogado o a la oficina laboral del estado. Esta guía no investigó las reglas estatales ni locales del lugar de trabajo, que pueden añadirse a la federal.</p></div>
+<p><strong>Cambiando una suposición.</strong> Suponga que el ayudante no es una hermana sino una persona que ha limpiado profesionalmente por años. En la práctica de prueba no hace ninguna pregunta de técnica; pregunta cuál es el estándar de Rosa: "¿Qué tan limpio es limpio para un horno?" y "¿Fotografío el interior de las alacenas?" Los 12 pasos son demasiado para este lector, y la práctica lo muestra, porque los hojea y pasa por alto las dos cosas que son propias de Rosa (el paño azul, la nota de terminación). Rosa reduce la página a una lista de verificación de once líneas: las dos reglas que son suyas, la lista de la cotización, ambos puntos de control y el resultado. El procedimiento completo queda archivado para quien sea nuevo en el trabajo. El lector decide la forma, que es la regla de "Errores comunes y límites".</p>
+<h3 id="kofi-a-product">Kofi: un producto</h3>
+<p>El puesto de Kofi vende pan horneado desde las 5 a.m. del día de mercado; lo que queda sin vender a las 2 p.m. vale mucho menos. Pide los ingredientes el martes, paga la factura del proveedor el jueves y hornea el sábado. Su horno admite como máximo ocho tandas de 20 hogazas. Elige "el horneado del sábado y la instalación del puesto" como uno de sus tres, porque es el trabajo donde un error es caro (todo un horneado perdido), que corre contra el reloj y que su primo tendría que cubrir si él estuviera enfermo.</p>
+<p>Escribirlo le muestra algo que el ejemplo del servicio no muestra. La decisión más importante del horneado, cuántas tandas, no se toma el sábado. Se toma el martes, cuando sale el pedido; el sábado la harina ya está en el estante. Así que su procedimiento tiene un desencadenante que depende de otro proceso ("el pedido del martes, pagado el jueves") y un resultado que alimenta a otro ("el conteo de lo que sobra, que fija el pedido del martes siguiente"). Su primo lo sigue una vez, no en un sábado de mercado: es un horneado de práctica en la cocina de Kofi un día entre semana, nada de lo horneado se vende, y Kofi hace en casa los pasos de la instalación del puesto con un conteo inventado. Hace cinco preguntas y comete un error que nadie preguntó: en el conteo de las 2 p.m. cuenta las hogazas que quedan incluidas las que se apartaron para un pedido anticipado, así que el número que llegaría al pedido del martes está mal. Kofi lo encuentra porque el conteo y el registro de lo vendido no suman lo horneado. Agrega "Lo que queda significa sin vender y sin apartar". La página aún no está probada: se corrió una vez, con preguntas y un error, y la línea agregada no se ha corrido. La marca "probada una vez; volver a probar con alguien nuevo" y lo hace en el siguiente horneado de práctica.</p>
+<pre tabindex="0"><code>PROCEDIMIENTO: Horneado del sábado e instalación del puesto
+DESENCADENANTE: Viernes 6 p.m., cuando el pedido del martes está en el estante y la factura del jueves está pagada. No está listo hasta que ambas cosas sean verdad.
+RESPONSABLE: Kofi. Su primo puede hacerlo si Kofi está enfermo. Toma la noche del viernes y de las 5 a.m. hasta la apertura del mercado.
+LLEVAR: ingredientes para las tandas planeadas, fondo de efectivo, lector de tarjetas (cargado), letrero de precios, hoja de conteo, báscula,
+bolsas, los papeles que exigen las reglas de comida para él.
+
+PASOS
+1. Viernes: revise los ingredientes contra las tandas planeadas. Plan: 6 tandas, 120 hogazas, 20 hogazas por tanda. Nunca
+   más de 8 tandas, porque ese es el límite del horno.
+2. Viernes: pese los ingredientes secos de cada tanda en su propio recipiente, porque es más rápido y se presta menos a errores a las 5 a.m.
+3. Viernes: cargue el lector de tarjetas y ponga el fondo en la caja de efectivo. Ponga la alarma.
+4. Sábado, 5 a.m.: mezcle la primera tanda y encienda el horno.
+5. Hornee por rondas, empezando cada tanda según la hora escrita en los recipientes.
+PUNTO DE CONTROL A: después de la primera tanda, corte una hogaza y revísela contra el estándar, porque cada tanda posterior la repite.
+6. Enfríe las hogazas antes de embolsarlas.
+7. Cuente las hogazas horneadas y anótelo en la hoja de conteo.
+8. Cargue la camioneta con la lista de LLEVAR, revisada contra ella.
+9. En el puesto: instale el letrero, la báscula y el lector de tarjetas antes de abrir.
+PUNTO DE CONTROL B: antes de abrir, pruebe un pago con tarjeta y revise el fondo de efectivo.
+10. Durante el día: anote cada venta en efectivo y con tarjeta.
+11. A las 2 p.m.: cuente lo que queda (sin vender, sin apartar para un pedido anticipado) y anótelo en el conteo.
+12. Cierre; anote en el libro de conteo el efectivo del día, el total de tarjeta y el conteo de lo que queda.
+
+CUANDO ALGO ES DISTINTO
+Si la primera tanda no cumple el estándar: pare, no hornee el resto con los mismos ajustes; llame a Kofi.
+Si la entrega del proveedor llega corta: hornee menos tandas, nunca más; anote la diferencia.
+
+RESULTADO: Un puesto abierto antes de que empiece el mercado, el conteo del día completo, el número de hogazas que quedan anotado. El conteo
+de lo que queda se lee el martes para fijar el pedido de esa semana.
+VERIFICACIÓN: Kofi compara las hogazas horneadas, vendidas y sobrantes en el conteo; si no suman, averigua por qué antes de pedir.</code></pre>
+<p>Las páginas de Rosa y de Kofi comparten las mismas cinco partes. El detalle de Rosa está en cómo hacer el trabajo, el de Kofi en las cantidades y el reloj. La página de Kofi tiene 12 pasos y dos puntos de control. Las reglas de comida que aplican a un puesto pueden ser una ley estatal, un permiso o licencia, una exención de alimentos caseros (cottage food) o la oficina de salud local, y difieren según el estado; su procedimiento incluye solo lo que esas dicen una vez que las haya leído. Esta guía no las ha leído y no sabe cuáles son.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Escriba ahora un procedimiento, para el trabajo que calificó primero en el paso 1, usando la plantilla. Haga los doce pasos, incluida la práctica de prueba con una persona que no lo ha visto trabajar. Lleve el registro de prueba con honestidad: anote cada pregunta y cada error, incluso los que le dio vergüenza ver.</p>
+<p>Luego escriba respuestas breves a tres preguntas:</p>
+<ol><li>¿Qué paso sintió más tentación de omitir, y cuál es la razón que puso junto a él?</li><li>¿Qué línea agregó por un error que nadie preguntó, y qué le mostró sobre cómo lee sus propias palabras?</li><li>¿A qué siguiente proceso pasa este, y cuál es el registro que los conecta?</li></ol>
+<p>Repita con los otros dos trabajos durante las próximas dos semanas. Si no puede hacer una práctica de prueba, marque el procedimiento "no probado" arriba y trátelo como un borrador.</p>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Escribir cómo debería hacerse, no cómo lo hace.</strong> La primera prueba puede revelar la diferencia, a menudo como un error que nadie preguntó. Primero anote, después mejore.</li><li><strong>Pasos sin desencadenante, persona responsable ni verificación.</strong> Se obtiene una receta, no un proceso. Alguien tiene que saber que el trabajo debe empezar, quién responde por él y cómo se vería un mal resultado.</li><li><strong>Exceso de detalle.</strong> Un procedimiento que lo explica todo no se lee. Ponga palabras donde una persona nueva se equivocaría, donde un error es costoso o donde no se puede ver después.</li><li><strong>Juzgar la prueba por "eso estuvo claro".</strong> Alguien puede decirlo y aun así hacerlo distinto. Compare lo que produjo con "así se ve terminado".</li><li><strong>Probar con alguien que ya lo ha visto trabajar.</strong> Llena los vacíos de memoria. Use a alguien ajeno al trabajo; una segunda práctica de la misma persona solo verifica lo que usted cambió.</li><li><strong>Poner a una persona sin capacitación en un producto peligroso, o probar con comida que se va a vender.</strong> En una práctica de prueba lee esos pasos en voz alta o los observa.</li><li><strong>Poner datos del cliente en la página.</strong> Los nombres, direcciones y códigos de entrada pertenecen a sus registros de clientes, en otro archivo. Escribir los procedimientos sin ellos los mantiene seguros para compartir y, bajo la regla de la casa de IBR de más abajo, seguros para dárselos a un asistente.</li><li><strong>Una fecha de revisión y nada más.</strong> Revise después de una queja, un cambio de producto, un cambio de proveedor o después de un número de trabajos, además de en una fecha.</li><li><strong>Escribir las reglas de seguridad de memoria.</strong> Cópielas de la etiqueta y de la hoja de datos. Para la comida, use las reglas que le aplican: las reglas estatales, un permiso o licencia si tiene uno, o el consejo de la oficina local. Un procedimiento que contradice una etiqueta es peor que ninguno.</li><li><strong>Dejar una copia donde otra persona la use cuando ya esté desactualizada.</strong> Guarde una copia maestra y diga dónde está. Ponga una versión y una fecha en cada copia.</li></ul>
+<h3 id="when-the-method-does-not-fit-a-rule">Cuando el método no encaja: una regla</h3>
+<p>Haga dos preguntas sobre el trabajo y el lector, y elija la forma según las respuestas.</p>
+<div class="table" tabindex="0" role="region" aria-label="Cuando el método no encaja: una regla, tabla, se desplaza de lado si es ancha"><table><thead><tr><th scope="col">El trabajo</th><th scope="col">El lector ya conoce el oficio</th><th scope="col">El lector tendría que aprenderlo</th></tr></thead><tbody><tr><th scope="row"><strong>El trabajo se repite y sus pasos son estables</strong></th><td>Una lista de verificación: unas diez líneas, las reglas que son suyas, la lista de la cotización, los puntos de control y el resultado</td><td>Un procedimiento completo, como en esta guía</td></tr><tr><th scope="row"><strong>El trabajo varía mucho de una vez a otra</strong></th><td>Escriba el inicio (lo que pregunta o confirma antes) y el final (puntos de control y cómo se ve terminado); deje el medio al criterio</td><td>No escriba pasos para el medio. Enséñelo trabajando junto a la persona, y escriba solo el inicio y el final</td></tr><tr><th scope="row"><strong>Espera hacerlo una sola vez</strong></th><td>Una nota: lo que hizo, lo que salió mal, lo que haría la próxima vez</td><td>La misma nota, más una línea para la persona que lo aprende</td></tr></tbody></table></div>
+<p>Las diez líneas y la idea de "estable" son sugerencias de IBR y no se han probado. Dos casos más.</p>
+<ul><li><strong>Un trabajo demasiado variado para escribirlo paso a paso.</strong> Si dos trabajos con el mismo nombre difieren en más de lo que comparten (una limpieza profunda puede ser una casa entera o una sola habitación), una página paso a paso estará mal la mitad de las veces y enseñará a las personas a ignorarla. Fije lo que no debe variar (el alcance acordado antes, la seguridad, los puntos de control, cómo se ve terminado) y deje el medio al criterio.</li><li><strong>Un trabajo que hará una vez, o quizá dos.</strong> Un procedimiento completo cuesta una hora o más. Si no repetirá el trabajo ni lo pasará a otra persona, basta una nota. Escriba el procedimiento la segunda vez, cuando sepa que volverá.</li></ul>
+<p>Un procedimiento no puede hacer que nadie sea seguro, hábil u honesto. Registra y difunde un estándar que usted ya eligió; si el estándar está mal, difunde el error más rápido.</p>
+<h2 id="check-your-work">Verifique su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Cada uno de los tres procedimientos tiene las cinco partes: desencadenante, pasos, resultado, persona responsable y verificación.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada paso tiene una acción y empieza con un verbo, y cada paso que alguien podría saltarse tiene su razón al lado.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada uno tiene al menos dos puntos de control, y cada uno dice algo que se puede responder con sí o no.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada uno tiene líneas de "cuando algo es distinto" para las sorpresas que realmente ocurrieron, y una línea para cuándo parar y preguntar.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada registro de prueba muestra preguntas y también errores cometidos sin preguntar, y la última práctica de cada uno no tuvo ni unas ni otros y un resultado que coincidió con "así se ve terminado".</span></label></li><li class="tick"><label><input type="checkbox"> <span>Una búsqueda de nombres, direcciones, números de teléfono y códigos de entrada no encuentra ninguno.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada línea de seguridad o de comida está copiada de una etiqueta, una hoja de datos, las reglas de comida que le aplican o su permiso o licencia, no de memoria.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Ninguna práctica de prueba hizo que una persona sin capacitación usara un producto peligroso, ni usó comida que luego se vendió.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada uno tiene una versión, una fecha y una revisión fijada por un suceso además de una fecha, y dice a qué proceso pasa.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Puede decir, para cada uno de los tres, por qué se eligió y si es un procedimiento, una lista de verificación o una nota.</span></label></li></ul>
+<h2 id="prompts-for-an-ai-assistant">Instrucciones para un asistente de IA</h2>
+<p>Opcional. Un asistente puede leer un borrador como lo haría un desconocido y señalar las líneas que se pueden leer de dos maneras. No puede hacer la práctica de prueba, y no ha visto su trabajo, así que no puede decirle si los pasos son correctos. Su resultado es una lista de preguntas para que usted responda, no una reescritura para aceptar.</p>
+<p><strong>Regla de la casa de IBR, más estricta que la ley:</strong> nada que identifique a un cliente o su hogar entra en un asistente. Quite nombres, direcciones y códigos de entrada antes de pegar nada, o deje la página fuera. Su propio procedimiento, escrito como describe esta guía, no tiene ninguno que quitar.</p>
+<pre tabindex="0"><code>Abajo hay un procedimiento escrito para un trabajo repetido de mi pequeño negocio. No tiene datos de clientes. Léalo como alguien
+que nunca ha hecho este trabajo. Enumere (1) cada paso que dos personas razonables podrían leer de maneras distintas, (2) cada pregunta
+que tendría que hacerme antes de poder seguirlo, y (3) cualquier paso que dependa de algo que la página nunca dice.
+No lo reescriba y no agregue pasos.
+
+[pegue el procedimiento]</code></pre>
+<h2 id="template">Plantilla</h2>
+<p>La página del procedimiento también está en la Biblioteca de recursos, donde se puede descargar como archivo.</p>
+<pre tabindex="0"><code>PROCEDIMIENTO: [nombre del trabajo]
+Versión: ____   Fecha: ____   Próxima revisión: ____ (una fecha, y también después de ____ trabajos o cualquier queja, o cualquier cambio de producto o proveedor)
+Forma: procedimiento / lista de verificación / nota.   Elegida porque:
+
+DESENCADENANTE (qué lo inicia, y qué debe ser verdad antes)
+Empieza cuando:
+No está listo hasta que:
+
+RESPONSABLE (una persona que responde por que se haga de esta manera)
+Responsable:
+Quién más puede hacerlo:
+Toma alrededor de: ____ horas para ____ personas
+
+LLEVAR
+- 
+- 
+
+PASOS (una acción cada uno, empezando con un verbo; agregue "porque ..." a cualquier paso que alguien podría saltarse)
+1.
+2.
+3.
+PUNTO DE CONTROL A: antes de seguir, revise ____________________ (un sí o un no)
+4.
+5.
+PUNTO DE CONTROL B: antes de seguir, revise ____________________ (un sí o un no)
+6.
+
+CUANDO ALGO ES DISTINTO (si esto, entonces aquello; sorpresas que realmente han ocurrido)
+Si:                         Entonces:
+Si:                         Entonces:
+Si no está seguro de qué hacer: pare, tome una foto, pregunte a ____________________
+
+RESULTADO (qué existe cuando está terminado)
+Lo que el cliente ve o recibe:
+Evidencia que usted guarda (foto, conteo, nota):
+A qué pasa esto, y el registro que los conecta:
+
+VERIFICACIÓN (cómo puede saber cualquiera, a partir de un registro, que se hizo de esta manera)
+Verificado por:                 Cuándo:                 Contra:
+
+SEGURIDAD Y REGLAS (copie de la etiqueta, la hoja de datos de seguridad o las reglas de comida que le aplican; no escriba de memoria)
+Nunca mezclar:
+Usar:
+Hojas de datos, papeles del permiso o licencia guardados en:
+
+OMITIDO A PROPÓSITO (los nombres, direcciones y códigos de entrada viven en otro archivo; diga cuál)
+
+REGISTRO DE PRUEBA (un bloque por práctica de prueba, hecha por alguien que no lo ha visto hacer el trabajo; una persona sin capacitación no usa un producto peligroso, y la comida de práctica no se vende)
+Seguido por:                 El:
+Preguntas que hizo:
+Errores que cometió sin preguntar:
+¿El resultado coincidió con "así se ve terminado"? (sí o no)
+Líneas agregadas o cambiadas:</code></pre>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<ul><li><a href="https://www.osha.gov/hazcom" rel="noopener" class="out">OSHA: Hazard communication</a> (abierta con una herramienta de consulta el 7 de diciembre de 2026, que devolvió una copia guardada el 6 de diciembre: los empleadores con sustancias químicas peligrosas en sus lugares de trabajo deben tener etiquetas y hojas de datos de seguridad para los trabajadores expuestos y capacitarlos; el texto leído no fija un número mínimo de trabajadores y no dice quién cuenta como empleado)</li><li><a href="https://www.osha.gov/sites/default/files/publications/OSHA3512.pdf" rel="noopener" class="out">NIOSH and OSHA: Protecting workers who use cleaning chemicals</a> (abierta el 7 de diciembre de 2026, copia guardada el 3 de diciembre; la frase sobre capacitación se verificó de nuevo el 9 de diciembre de 2026, cuando la herramienta de consulta devolvió una copia obtenida el 7 de diciembre: una hoja informativa de 2012 escrita para empleadores, orientativa y no una norma; dice "This training must be provided BEFORE the worker begins using the cleaner" y advierte sobre mezclar productos de cloro y de amoníaco)</li><li><a href="https://nationalaglawcenter.org/state-compilations/cottage-food-laws/" rel="noopener" class="out">National Agricultural Law Center: cottage food laws</a> (abierta el 7 de diciembre de 2026, sin fecha de copia dada por la herramienta de consulta: cada estado fija sus propias reglas sobre la comida elaborada para la venta, difieren mucho y cambian, y el FDA Food Code no obliga a los estados; el artículo no tiene fecha en la página y se refiere a la sesión legislativa de 2025; es contexto, no una declaración de la regla de ningún estado)</li><li><a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a>, <a href="../../academy/lessons/functions.html">Las funciones de un negocio</a> y <a href="../../academy/lessons/selling-and-delivering.html">Vender y entregar son trabajos distintos</a></li><li>Se buscó la página de un estudio sobre listas de verificación en medicina, pero su texto no se pudo abrir el 7 de diciembre de 2026, así que ninguna afirmación de esta guía se apoya en ella. No se leyó ninguna regla estatal ni local, etiqueta de producto ni hoja de datos de seguridad.</li></ul>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Si prefiere que alguien observe sus trabajos y escriba los procedimientos con usted, con fotos, es un trabajo profesional, que ofrece, entre otros, Impact Business Solutions. Nada en esta guía depende de ello: un cuaderno, una persona para la práctica de prueba y una hora por cada trabajo son todo el método.</p>
+<nav class="pager" aria-labelledby="pp-grow-past-yourself"><p class="pathpos" id="pp-grow-past-yourself">Paso 1 de 6 en <a href="../../academy/paths/grow-past-yourself.html">Crezca más allá de usted mismo</a></p><a rel="next" href="../../academy/guides/customer-contact-list.html">Una lista de contactos sencilla de todos sus clientes →</a></nav>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 54 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Alrededor de una hora de escritura y una práctica de prueba por cada trabajo, repartidas en dos semanas</dd><dt>Costo</dt><dd>Gratis. Un teléfono para notas y fotos, y papel o cualquier documento</dd><dt>Nivel</dt><dd>En curso</dd><dt>Objetivos</dt><dd>Organice el trabajo</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>7 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método para escribir un procedimiento se aplica en cualquier lugar. Dos notas opcionales nombran reglas de Estados Unidos. Federal: la regla de comunicación de peligros de OSHA, que concierne a los empleadores cuyos trabajadores están expuestos a sustancias químicas peligrosas; se describe a partir de las propias páginas de OSHA y no se interpreta. Estatal: las reglas sobre la comida elaborada para la venta las fija cada estado y difieren mucho; aquí no se resume ninguna. Local: una oficina del condado o de la ciudad puede expedir permisos o inspeccionar un puesto de mercado; eso no se investigó, así que pregunte a la oficina. Nada de esto es asesoría legal.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a></li><li><a href="#worked-example">Ejemplo resuelto</a><ol><li><a href="#rosa-a-service">Rosa: un servicio</a></li><li><a href="#kofi-a-product">Kofi: un producto</a></li></ol></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a><ol><li><a href="#when-the-method-does-not-fit-a-rule">Cuando el método no encaja: una regla</a></li></ol></li><li><a href="#check-your-work">Verifique su trabajo</a></li><li><a href="#prompts-for-an-ai-assistant">Instrucciones para un asistente de IA</a></li><li><a href="#template">Plantilla</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a></li><li><a href="../../academy/lessons/functions.html">Las funciones de un negocio y cómo dependen unas de otras</a></li><li><a href="../../academy/lessons/selling-and-delivering.html">Vender y entregar son trabajos distintos</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/quote-template.html">Escriba una cotización que evite discusiones</a></li><li><a href="../../academy/guides/a-weekly-task-board.html">Un tablero semanal de tareas</a></li><li><a href="../../academy/guides/decide-what-to-automate-first.html">Decida qué automatizar primero</a></li><li><a href="../../academy/guides/invoices-that-get-paid.html">Facturas que se pagan y recordatorios que se detienen a tiempo</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#job-procedure">Procedimiento del trabajo</a> <small>v1.0</small></li></ul></section>
+
+
+<section class="panel"><h2>En estas rutas</h2><ul><li><a href="../../academy/paths/grow-past-yourself.html">Crezca más allá de usted mismo</a> (paso 1 de 6)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Escrita con IA (por un agente de IA) el 7 de diciembre de 2026 como revisión del tutorial original de la Academia, cuyas propias revisiones simuladas por IA del 4 de diciembre no son una revisión humana. Revisada el mismo día (r2) tras una revisión independiente de IA, que no es una revisión humana ni profesional: la práctica de prueba mantiene a las personas sin capacitación lejos de los productos peligrosos y evita que la comida de la práctica se venda, las líneas de comida salen de las reglas que le aplican a usted y no solo de un permiso, y el ejemplo se vuelve a probar con alguien nuevo. Revisada de nuevo el 9 de diciembre de 2026 (r3) por un agente de IA tras otra nueva revisión independiente de IA (no humana), para corregir la redacción: la frase de la hoja de seguridad sobre capacitación, el ejemplo de la práctica de prueba, las líneas de Fecha y Forma de la página de Rosa, el registro de prueba más completo, un error común reformulado y las fechas de copia de las fuentes. Revisada el 9 de diciembre de 2026 (r4) por un agente de IA tras otra revisión independiente de IA (no humana): la regla de la práctica de prueba ahora habla de productos peligrosos, el ejemplo dice que la hermana de Rosa lee la etiqueta de cada otro producto antes de usarlo y que la amiga de la tercera práctica lee en voz alta los pasos del horno mientras Rosa los hace, y se hicieron coincidir las fechas de copia de la línea de fuente de OSHA; ninguna persona revisó esta revisión. Ninguna persona ha revisado esta guía, y ningún profesional de la limpieza, panadero, profesional de la seguridad ni abogado ha leído sus notas sobre seguridad y reglas de comida. Tres páginas externas se abrieron con una herramienta de consulta el 7 de diciembre de 2026, que devolvió copias guardadas de las dos páginas de OSHA (guardadas el 6 y el 3 de diciembre) y ninguna fecha de copia para la página del National Agricultural Law Center; no se leyó ninguna etiqueta de producto, hoja de datos de seguridad, regla estatal ni regla local. El marco de cinco partes viene de la lección BB8. La elección de los trabajos, los conteos de las prácticas de prueba y la regla para elegir entre una lista de verificación y un procedimiento son propios de IBR y no se han probado: nadie ha escrito y probado tres procedimientos de esta manera y ha informado de los resultados. Revisión r5, 18 de diciembre de 2026, por un agente de IA: ahora se dice que el puesto inventado de Kofi vende pan, como lo tiene el modelo de su historia (solo hogazas); no se cambió nada más. Ninguna persona ha revisado este cambio.</dd><dt>Revisión de IBR</dt><dd>r5, 18 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>OP1</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r5, preparada el 18 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

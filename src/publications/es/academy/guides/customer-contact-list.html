@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Una lista de contactos sencilla de todos sus clientes · Impact Business Research</title>
+<meta name="description" content="Mantenga una lista pequeña de los clientes a quienes ha atendido: solo lo que usa, lo que cada persona aceptó recibir de usted y una lista Do not contact (no contactar) que nada puede deshacer. Información general para Estados Unidos, no asesoría legal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/guides/customer-contact-list.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/resources.html#d-data">Datos e inteligencia de negocios</a> <span aria-hidden="true">›</span> <span aria-current="page">Una lista de contactos sencilla de todos sus clientes</span></nav>
+    <p class="phead-tags"><span class="tag form">Aplicado</span><span class="tag">Plantilla</span><span class="tag">Datos e inteligencia de negocios</span><span class="tag state">Revisión de IBR. Sin revisión humana ni profesional</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Una lista de contactos sencilla de todos sus clientes</h1>
+    <p class="phead-sum">Mantenga una lista pequeña de los clientes a quienes ha atendido: solo lo que usa, lo que cada persona aceptó recibir de usted y una lista Do not contact (no contactar) que nada puede deshacer. Información general para Estados Unidos, no asesoría legal.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="what-you-will-be-able-to-do">Lo que podrá hacer</h2>
+<p>Armar una lista de los clientes a quienes ha atendido que contenga solo lo que usa; escribir cada dato de contacto como una clave, para que el mismo dato se reconozca dondequiera que aparezca; registrar, para cada persona, lo que aceptó recibir de usted y por qué canal; mantener una lista Do not contact (no contactar) que ninguna entrada posterior pueda deshacer; armar la lista para cualquier envío en el mismo orden cada vez; y saber qué hacer si la lista queda expuesta.</p>
+<p>Es información general para Estados Unidos, no asesoría legal, y ningún abogado ni profesional de privacidad la ha leído todavía. No enseña a enviar mensajes de texto de mercadeo a los clientes ni a enviar el correo en sí: <a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a> dice lo que requieren los mensajes de texto, y <a href="../../academy/guides/email-past-customers.html">Envíe un correo a clientes anteriores una vez al mes</a> enseña el correo.</p>
+<h2 id="why-it-matters">Por qué importa</h2>
+<p>Una lista hace dos trabajos. Es el registro del que salen un seguimiento, un agradecimiento o un correo mensual, y es el lugar donde el "por favor, no más" de una persona tiene que sobrevivir a su memoria. Sin el registro, usted contacta a las personas a ciegas. Sin el stop, una lista que armó para atender a sus clientes es la manera de molestar a quien le pidió que lo dejara en paz.</p>
+<p>Una lista también es algo que hay que proteger. Cada dato adicional es una cosa más que se puede perder, compartir por error o ser leída por alguien que no debería. Así que la primera decisión es qué dejar fuera, y la segunda es qué aceptó cada persona. Esta guía toma ambas de la misma página de reglas, que las guías sobre <a href="../../academy/guides/form-to-contact-list.html">conectar un formulario</a> y sobre <a href="../../academy/guides/email-past-customers.html">el correo mensual</a> repiten palabra por palabra, para que las reglas no se separen a medida que el negocio crece.</p>
+<p>La lección <a href="../../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a> explica por qué un registro de quién realmente compró vale más que una suposición sobre quién podría comprar. Una lista que contiene solo a las personas que eligieron estar en ella le muestra eso, y nada más.</p>
+<h2 id="the-ideas-underneath">Las ideas de fondo</h2>
+<ul><li><strong>Una lista es un registro con un uso.</strong> Una fila existe porque algo que usted hace la necesita; una columna existe porque una fila la necesita. La lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> trata un registro como parte de un sistema, y un registro que nadie usa es un costo sin retorno. Si no puede decir para qué sirve una columna, déjela fuera.</li><li><strong>Guarde solo lo que necesita, solo mientras lo necesite.</strong> Este es el segundo de los cinco principios de la guía de la FTC para proteger la información personal ("scale down", reducir), y la lección <a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a> lo llama minimización de datos. Lo que no guarda no puede quedar expuesto.</li><li><strong>Una clave nombra un dato, no una persona.</strong> Dos personas pueden compartir un teléfono, y una persona puede tener dos. Una regla que coteje por nombres eliminará a la Dana K equivocada o se saltará a la correcta, así que el cotejo se hace con un dato escrito de una sola manera (una clave), y una coincidencia de nombre solo detiene una fila para que usted la revise. Una clave es texto, escrito igual en cada hoja que comparte la lista de stops; las fórmulas igual encuentran una línea escrita de otra manera, y una columna de comprobación le indica que la reescriba.</li><li><strong>Cuando falta algo, deténgase.</strong> Una comprobación que depende de recordar no es una comprobación. La lección <a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a> llama control interno a un paso que no depende de la memoria de una sola persona. La regla de detención es una sola: ninguna respuesta, "unknown", un dato sin clave y una coincidencia en una línea de stop para el canal que está a punto de usar significan todos no contactar, hasta que una persona haya mirado. Una línea de otro canal se lee, nunca se omite.</li><li><strong>Un sí es un registro, y el silencio no lo es.</strong> En la página de la FTC, la regla federal para el correo comercial es una regla de exclusión voluntaria (opt-out): describe lo que debe incluir y con qué rapidez debe respetar un stop, y la página no establece una regla general de que el permiso deba venir primero. IBR pide más: registra un sí, con la fecha, las palabras y la dirección, porque un sí que puede mostrar es más fácil de defender que un silencio que supuso, y porque los mensajes de texto y los estados pueden pedir más que el correo. Ese es un consejo de IBR, más estricto que la regla federal del correo.</li><li><strong>Un stop sobrevive a la lista, y la persona puede ponerle fin.</strong> Una línea en Do not contact nunca se borra. Una nueva consulta, un nuevo trabajo o el paso del tiempo no la revierten por sí solos. Si la persona quiere volver a saber de usted, lo dice con sus propias palabras; usted escribe esas palabras y la fecha en su línea, decide a mano qué se reanuda (responder lo que enviaron, el correo mensual o todo lo que la línea detuvo) y anota cuándo lo decidió. La línea permanece, de modo que el registro muestra ambas cosas. El consejo de IBR es que nada más que las palabras de la propia persona levanta un stop; la ley federal de correo permite volver a escribir después del consentimiento posterior de la propia persona (vea las reglas federales más abajo), así que esto es más estricto en cómo se registra, no en si la persona puede volver.</li></ul>
+<h2 id="before-you-start">Antes de empezar</h2>
+<ul><li>Elija dónde vivirá la lista: una hoja de cálculo en una cuenta que sea del negocio, con verificación en dos pasos activada (vea <a href="../../academy/guides/secure-your-accounts.html">Proteja sus cuentas</a>). No en una computadora familiar compartida, ni en la cuenta personal de un ayudante.</li><li>Decida quién puede abrirla. Por lo general, solo usted.</li><li>Reúna lo que ya tiene: facturas viejas, cotizaciones y los mensajes de su teléfono. Copiará solo lo que piden las columnas de la plantilla.</li><li>Sepa cómo han aceptado sus clientes hasta ahora, si es que lo han hecho. La mayoría de los negocios pequeños nunca ha preguntado; la respuesta entonces es "unknown" para todos, y ahí es donde empieza.</li></ul>
+<h2 id="steps">Pasos</h2>
+<ol><li><strong>Copie las columnas de la plantilla</strong> en una hoja de cálculo nueva, en una pestaña llamada "Customers". Una fila por cliente, no por trabajo. Agregue una segunda pestaña llamada "Do not contact".</li><li><strong>Agregue solo lo que usa.</strong> Nombre, teléfono y correo electrónico (cada uno en su propia columna, y solo si el cliente se lo dio), la zona donde vive (no la dirección completa a menos que la necesite para volver a hacer el trabajo), qué hizo y cuándo. Deje fuera cumpleaños, detalles de la familia, números de tarjetas de pago y todo lo que no querría que se leyera en voz alta.</li><li><strong>Escriba una clave para cada dato.</strong> Primero dé formato de texto sin formato a las dos columnas de claves, para que la hoja de cálculo no convierta una clave en un número. La clave de un teléfono es el número en diez dígitos, sin espacios, paréntesis ni guiones (5555550100); un número escrito con un 1 al inicio (15555550100) no es una clave, así que escríbalo sin el 1. Cuando pegue una clave, péguela como valor (Pegado especial, solo valores), para que no venga con ella ninguna fórmula ni formato. La clave de un correo es la dirección en minúsculas. Un dato que no es sencillo no tiene clave: no escriba nada en la columna de la clave y escriba "check by hand" en Notes. Un número con extensión, un número de otro país, dos direcciones en una sola casilla y una letra manuscrita que no puede leer no tienen clave. Un dato sin clave detiene solo el canal al que pertenece: un teléfono sin clave detiene las llamadas y los mensajes de texto a ese número, y el correo sencillo del cliente sigue en la lista de envío; un correo sin clave detiene el correo.</li><li><strong>Registre el consentimiento para cada propósito y cada canal.</strong> "Service messages" indica cómo puede contactar a alguien sobre un trabajo que reservó: texto, correo o llamada. "Marketing email" indica si aceptó recibir su correo, en la dirección de la columna Email. Escriba yes solo si el cliente dijo que sí a ese propósito en ese canal, y dio la dirección, y escriba la fecha, cómo lo dijo y la dirección en "Consent noted". Un número de teléfono no es permiso para enviar un correo de mercadeo, y un sí sin dirección no se puede usar. Si no lo sabe, escriba "unknown" y trátelo como no.</li><li><strong>Convierta las columnas de respuesta en listas desplegables.</strong> En Google Sheets, desde el menú Datos, elija Validación de datos, agregue una regla, elija Menú desplegable y escriba las opciones; la página de ayuda dice que las entradas que no coinciden con la lista se rechazan por defecto. En Excel, Validación de datos en la pestaña Datos, con Permitir en Lista y una alerta de error con el estilo Detener, rechaza las entradas que no están en la lista (página de Microsoft, con fecha del 23 de enero de 2026). Ambos pasos provienen de las páginas de ayuda de los proveedores, leídas el 9 de diciembre de 2026, y no se recorrieron. De otro modo, un "Yes " o un "y" escritos pueden escapar de un filtro y enviar a las personas equivocadas o dejar fuera a las correctas.</li><li><strong>Pregunte al final de cada trabajo.</strong> "¿Le gustaría recibir un correo mío más o menos una vez al mes con recordatorios de temporada? ¿Qué dirección debo usar? Puede dejar de recibirlo cuando quiera respondiendo STOP." Escriba ese mismo día la respuesta, la dirección y la fecha, y conserve por escrito la frase que dice con la fecha en que empezó a decirla: un sí registrado significa las palabras que estaban vigentes cuando se dio. En un puesto o en un mostrador, una hoja de papel que diga lo mismo hace el mismo trabajo; vea a Kofi, más abajo.</li><li><strong>Registre cada stop el mismo día, en ambas pestañas.</strong> Escriba las palabras exactas de la persona. "Dejen de enviarme correos" detiene el correo de mercadeo: ponga Marketing email en "no" y agregue una línea a Do not contact para la clave del correo, con canal "email". "Dejen de contactarme" lo detiene todo: agregue una línea con canal "all" para cada clave que tenga de esa persona, así que un teléfono y un correo son dos líneas. Una persona que dice "dejen de enviarme mensajes de texto" recibe una línea con canal "text" para su clave de teléfono, y una persona que dice "dejen de llamarme" recibe una línea con canal "call" para ella; ninguna de las dos líneas detiene el correo mensual, porque el correo es un canal distinto y puede que hayan dicho que sí a él. Nunca borre una línea. Una persona que más tarde pide volver a saber de usted lo hace con sus propias palabras. Usted escribe esas palabras y la fecha en Asked again en cada una de sus líneas de email o all, decide a mano qué se reanuda y lo escribe en Resumed for con la fecha en que lo decidió en Decided on, en cada una de esas líneas: reply (responder lo que enviaron, en el canal que eligieron, y nada más), marketing email (también el correo mensual) o all (todo lo que la línea detuvo). Una decisión de reply no devuelve a la persona al correo mensual, y tampoco una de follow-ups, un cuarto valor que solo lee la hoja de cotizaciones abiertas de <a href="../../academy/guides/follow-up-quotes.html">Dé seguimiento a las cotizaciones abiertas</a> y que levanta los seguimientos de una cotización abierta y nada más. Una persona que dijo "dejen de contactarme" tiene una línea por cada clave, y una línea que quede sin decidir sigue deteniendo el envío del correo. La línea permanece. Si la misma persona vuelve a pedir un stop más adelante, eso es una línea nueva. <strong>Una sola lista de stops.</strong> Si también usa el formulario de consultas de <a href="../../academy/guides/form-to-contact-list.html">Conecte un formulario a su lista de contactos</a>, la lista de stops debe ser una sola. La forma más limpia es hacer que las respuestas del formulario vayan a esta misma hoja de cálculo, como describe el paso 5 de esa guía, para que ambas hojas lean una sola pestaña Do not contact. Si las respuestas del formulario están en otra hoja de cálculo, esa hoja tiene su propia pestaña Do not contact, y nada mantiene iguales a las dos. Entonces el consejo de IBR es: esta pestaña es la maestra; pegue cada línea nueva en la otra el mismo día, como valor; antes de cada envío y de las respuestas de cada día, anote el número de líneas de cada una (escriba <code>=COUNTA(A2:A2000)</code> en una celda vacía); y si los dos números difieren, deténgase hasta encontrar la línea. Un stop que está solo en una pestaña protege solo a la hoja que lee esa pestaña.</li><li><strong>Deje que la pestaña Do not contact gane.</strong> Una línea se aplica a la clave que nombra, para el canal que nombra. La única fórmula de la plantilla, en la columna On Do not contact?, es para el envío del correo, así que lee las líneas cuyo canal es email o all, y no las líneas de text o call. Eso no hace que una línea de text o call se pueda omitir sin riesgo: la fórmula no muestra nada para ella, así que el paso 9 le pide leerla. La fórmula busca las claves de cada fila en la columna de claves de la lista de stops, sin importar cómo se escribió la línea (con espacios, guiones, mayúsculas o un +1 al inicio) y muestra STOP; o ASKED AGAIN cuando la línea contiene las palabras posteriores de la propia persona y ninguna decisión con fecha reanuda aún el correo de mercadeo o all para ella (un Decided on es una fecha solo si contiene un dígito, como 5 ene o 1/5; las iniciales solas, o una palabra como pending, no son una fecha. Cualquier cosa con un dígito se lee como fecha, así que escriba solo la fecha y sus iniciales en Decided on, nunca una nota como "llamar a las 2pm"; una decisión de reply o de follow-ups no la levanta); o KEY MISSING cuando el correo no tiene una clave sencilla; o PHONE KEY MISSING cuando el teléfono no la tiene. Si alguna celda de las columnas A a H de la pestaña Do not contact está en las filas 2001 a 20000, que las fórmulas no leen, cada fila muestra LIST PAST ROW 2000 y queda detenida. STOP va primero, de modo que una clave que está en la lista nunca queda oculta por una clave que falta. Una coincidencia de clave saca una fila de un envío, aunque su Marketing email siga diciendo yes. Una coincidencia de nombre no la saca: detiene la fila para que usted la revise a mano (paso 9), porque el mismo nombre puede pertenecer a dos personas.</li><li><strong>Arme la lista de envío siempre de la misma manera.</strong> Primero compruebe que la columna Line check de la pestaña Do not contact esté en blanco en todas las líneas; una línea que marca puede no ser encontrada, así que reescríbala. Filtre Marketing email en "yes". Quite las filas sin correo, o cuyo correo no tiene clave. Quite toda fila cuya On Do not contact? no esté en blanco, excepto PHONE KEY MISSING, que detiene ese teléfono y no el correo. Lea cada línea de la pestaña Do not contact cuyo canal sea text o call (la fórmula no las muestra) contra las filas que quedan, por clave y por nombre, y busque en su columna de nombres cada nombre que quede: una coincidencia en cualquiera de los dos detiene la fila, y usted revisa a mano si es la misma persona. Si no lo es, escriba por qué en Notes y conserve la fila. Si lo es, lea cada línea suya. Si todas sus líneas son de text o call, esas líneas no detienen el correo mensual, y la fórmula del paso 8 deja la fila en paz por la misma razón: conserve la fila si su Marketing email dice yes, y escriba en Notes que leyó la línea. Si sus palabras en la línea van más allá de los mensajes de texto o las llamadas (por ejemplo "no más mensajes"), agregue una línea para su clave de correo con canal email, y quite la fila. Si el sí de la fila es suyo, con sus propias palabras y con fecha posterior a la línea, esa es la persona pidiendo de nuevo: escriba esas palabras y la fecha en Asked again en cada una de sus líneas de email o all, decida, y conserve la fila solo para la dirección que dio; nunca agregue una línea de stop por un sí. Si no es ninguna de estas cosas, agregue una línea para cualquier dato suyo que aún no esté en la lista, y quite la fila. Quite las repeticiones de la misma clave de correo. Luego cuente lo que queda y escriba la cantidad en su registro de envíos. Que la cantidad coincida es una comprobación, no una prueba: si algo no coincide, deténgase y revise antes de enviar.</li><li><strong>Agregue a los clientes nuevos el día en que termine su trabajo,</strong> en los mismos dos minutos de la factura. Una persona que solo llenó su formulario de consultas aún no es cliente, así que no está en esta lista, aunque haya marcado la casilla de noticias: ese sí se queda en la hoja del formulario (<a href="../../academy/guides/form-to-contact-list.html">Conecte un formulario a su lista de contactos</a>). Cuando termine su primer trabajo, agréguela, y copie en Consent noted la marca de tiempo del formulario, las palabras de la casilla y la dirección.</li><li><strong>Manténgala segura.</strong> No envíe la lista completa por correo como archivo adjunto, y no se la entregue a nadie ni la venda. <strong>Regla de la casa de IBR, más estricta que la ley:</strong> nada que identifique a un cliente se introduce en un asistente de IA, para lo que sea que se use el asistente; si quiere ayuda con la redacción de un mensaje, escríbalo sin un nombre.</li><li><strong>Ordénela cada tres meses.</strong> Quite los datos que ya no use. Combine dos filas solo cuando la clave y la persona coincidan y esté seguro de que son el mismo cliente; nunca combine filas solo por el nombre. Pregúntese si todavía necesita a clientes que no atiende desde hace años, y conserve todas las líneas de Do not contact.</li><li><strong>Sepa qué hacer si se filtra.</strong> Si el archivo se comparte por error o alguien entra a una cuenta sin permiso, cambie la contraseña, active la verificación en dos pasos, anote qué pasó y cuándo, y pregunte a un abogado a quién debe avisar. La guía de la FTC para responder a una violación de datos dice: "notify law enforcement, other affected businesses, and affected individuals" (notifique a las autoridades, a otros negocios afectados y a las personas afectadas), y dice que cada estado tiene una ley de notificación de violaciones.</li></ol>
+<h3 id="federal-state-and-local-rules-told-apart">Reglas federales, estatales y locales, por separado</h3>
+<p>El método no depende de ninguna de ellas, pero se encontrará con los tres niveles, y no son la misma pregunta.</p>
+<p><strong>Federal (Estados Unidos).</strong> La guía de la FTC para proteger la información personal (página modificada por última vez el 2 de abril de 2024) da cinco principios: haga un inventario de lo que tiene, reduzca a lo que necesita, protéjalo bajo llave, descarte lo que ya no necesita y planee con anticipación para un incidente. Es una guía, y es lo que siguen el paso 2, el paso 11, el paso 12 y el paso 13. Para el correo que promueve su negocio, la guía de cumplimiento de la FTC sobre CAN-SPAM (publicada en agosto de 2023; editada en enero de 2024) establece requisitos sobre lo que contiene cada mensaje, dice que un opt-out debe respetarse dentro de 10 días hábiles, y dice que no puede vender ni transferir una dirección después de que la persona haya hecho opt-out. Esa página enumera sanciones de hasta $53,088 por cada correo en infracción; la cantidad se ajusta por inflación y puede cambiar, así que lea la página de nuevo antes de basarse en ella. Los mensajes de texto tienen sus propias reglas federales; <a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a> las resume y dice que se necesita un abogado antes de cualquier cosa automática.</p>
+<p><strong>Responder a alguien de la lista que le escribe primero.</strong> La regla de la plantilla es un consejo de IBR, no una regla que IBR haya encontrado: si no está seguro de si puede responder, no lo hace, hasta que un abogado lo haya dicho. Esto es lo que dice la ley federal de correo electrónico de Estados Unidos al respecto, según la lectura de IBR. La guía de cumplimiento de la FTC sobre CAN-SPAM (leída el 10 de diciembre de 2026) no dice qué hacer cuando una persona que hizo opt-out pide más tarde volver a saber de usted, y no dice si una respuesta a la propia consulta de alguien está cubierta. El texto de la ley, que la FTC publica en su propio sitio (leído el 10 de diciembre de 2026), dice que la prohibición de enviar correo después de un opt-out cubre un mensaje "that falls within the scope of the request" (que cae dentro del alcance de la solicitud), y que la prohibición "does not apply if there is affirmative consent by the recipient subsequent to the request" (no se aplica si hay consentimiento afirmativo del destinatario posterior a la solicitud). Define el consentimiento afirmativo como que el destinatario consienta expresamente "either in response to a clear and conspicuous request for such consent or at the recipient’s own initiative" (ya sea en respuesta a una solicitud clara y visible de ese consentimiento o por iniciativa propia del destinatario). Según la lectura de IBR, entonces, para el correo, una persona que más tarde dice que sí con sus propias palabras ha hecho algo que la propia ley cuenta, y el consejo de IBR es más estricto que eso: detiene la fila hasta que usted haya registrado sus palabras y decidido. Si una consulta por formulario de una persona de la lista es un sí así, y qué cubre, es una pregunta para un abogado. Las llamadas y los mensajes de texto tienen otras reglas, que IBR no leyó para esta guía; la plantilla pregunta por ellos aparte.</p>
+<p><strong>Estatal (Estados Unidos).</strong> La página de la FTC sobre cómo responder a una violación dice que todos los estados, el Distrito de Columbia, Puerto Rico y las Islas Vírgenes tienen leyes que exigen notificar una violación de seguridad que involucre información personal. La de Carolina del Norte es un ejemplo, y lo que sigue es la regla de Carolina del Norte, no una regla general. Su estatuto, G.S. 75-65, exige que un negocio que posee o tiene licencia sobre información personal notifique a la persona afectada de una violación de seguridad "without unreasonable delay" (sin demora irrazonable), exige que también se informe a la División de Protección al Consumidor de la Fiscalía General, y, cuando se notifica a más de 1,000 personas a la vez, exige que también se informe a las agencias nacionales de informes del consumidor. El inciso (a) abre diciendo a quién cubre, en estos fragmentos de su oración: "Any business that owns or licenses personal information of residents of North Carolina", "or any business that conducts business in North Carolina that owns or licenses personal information in any form" y "(whether computerized, paper, or otherwise)". Así que sus palabras alcanzan a un negocio que tiene información de residentes de Carolina del Norte, o que hace negocios en Carolina del Norte, tanto en papel como en una computadora; si el suyo es uno de esos negocios es una pregunta para un abogado. El deber se aplica a una "security breach" (violación de seguridad), que define G.S. 75-61(14). Su primera oración dice: "An incident of unauthorized access to and acquisition of unencrypted and unredacted records or data containing personal information where illegal use of the personal information has occurred or is reasonably likely to occur or that creates a material risk of harm to a consumer." La subdivisión sigue diciendo cómo se tratan los registros cifrados y la adquisición de buena fe por un empleado, y IBR no resumió esa parte. Lo que cuenta como información personal se define en otra sección, G.S. 75-61(10): "A person’s first name or first initial and last name in combination with identifying information as defined in G.S. 14-113.20(b)." Esa lista incluye "email names or addresses" y no nombra los números de teléfono. Pero la sección de notificación la reduce para la notificación. G.S. 75-65(a) dice: "For the purposes of this section, personal information shall not include electronic identification numbers, email names or addresses, internet account numbers, internet identification names, parent’s legal surname prior to marriage, or a password unless this information would permit access to a person’s financial account or resources." Así que, en las palabras del propio estatuto, para el deber de dar aviso una dirección de correo no es información personal a menos que permita acceso a una cuenta financiera o a recursos de una persona. IBR abrió las tres secciones el 10 de diciembre de 2026, la subdivisión 14 de la segunda otra vez para r4, y el inciso (a) de G.S. 75-65 otra vez para r5, y no leyó cómo los tribunales o la Fiscalía General las aplican, y IBR no es un abogado. Si una filtración de nombres, teléfonos y direcciones de correo es una violación de seguridad en ese sentido, y requiere aviso en Carolina del Norte o en su estado, es una pregunta para un abogado, quien debe leer el estatuto tal como esté vigente ese día. Algunos estados también tienen leyes de privacidad más amplias con umbrales. La Fiscalía General de California dice que su Ley de Privacidad del Consumidor se aplica a un negocio con fines de lucro que hace negocios allí y tiene ingresos brutos anuales de más de $25 millones (la página de la California Privacy Protection Agency, publicada el 8 de diciembre de 2026, dice que esa cantidad se ajusta: $26,625,000 para 2025 a 2026 y $28,488,750 desde el 1 de enero de 2027), o compra, vende o comparte la información personal de 100,000 o más residentes u hogares, o gana el 50 por ciento o más de sus ingresos vendiendo la información personal de residentes (página actualizada el 28 de agosto de 2026). La Fiscalía General de Texas dice que su ley generalmente exime a un negocio que cumple la definición de pequeño negocio de la Administración federal de Pequeños Negocios (Small Business Administration), salvo que ese negocio debe obtener el consentimiento de un consumidor antes de vender los datos sensibles de ese consumidor. Si un negocio está dentro de la ley de un estado depende de sus propios umbrales y definiciones, y un negocio por debajo de los umbrales de un estado aún puede estar cubierto por otra ley.</p>
+<p><strong>Local (Estados Unidos).</strong> IBR no conoce ninguna regla de ciudad o condado sobre llevar una lista de clientes, y no pudo revisar todas las localidades. Las reglas locales sobre letreros, licencias y publicidad aún pueden afectar lo que usted dice a los clientes.</p>
+<h2 id="worked-example">Ejemplo resuelto</h2>
+<div class="box example"><p class="box-title">Ejemplo inventado</p><p>Rosa’s Cleaning, sus clientes y todos los números aquí son inventados. Los números de teléfono son números de prueba ficticios y las direcciones están en example.com. Este es un mes de su lista, por sí solo: no forma parte de la historia que cuentan las lecciones sobre ella, y no comparte ninguna fecha con otro ejemplo. Un nombre que aparece en otro ejemplo no es la misma persona.</p></div>
+<h3 id="rosa-her-list-in-december-and-the-send-list-she-builds-from-it">Rosa: su lista en diciembre y la lista de envío que arma a partir de ella</h3>
+<p>Rosa empezó la lista hace unas semanas a partir de sus facturas. Hay ocho clientes en ella. Esta tabla muestra las columnas que deciden un envío; las demás (zona, último trabajo, fecha, mensajes de servicio) se omiten aquí.</p>
+<div class="table" tabindex="0" role="region" aria-label="Rosa: su lista en diciembre y la lista de envío que arma a partir de ella, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Cliente</th><th scope="col">Clave de teléfono</th><th scope="col">Clave de correo electrónico</th><th scope="col">Correo de marketing</th><th scope="col">Consentimiento anotado</th><th scope="col">Sobre ¿No contactar?</th></tr></thead><tbody><tr><td>Dana K</td><td>5555550101</td><td>dana@example.com</td><td>sí</td><td>4 nov, dijo que sí en la puerta, dio dana@example.com</td><td></td></tr><tr><td>Lee M</td><td></td><td>lee@example.com</td><td>desconocido</td><td></td><td></td></tr><tr><td>Sam R</td><td>5555550108</td><td>sam@example.com</td><td>no</td><td>30 sep, respondió "dejen de enviarme correos"</td><td>STOP - revisar línea</td></tr><tr><td>Priya S</td><td></td><td>priya@example.com</td><td>sí</td><td>12 nov, marcó la casilla de la factura para priya@example.com</td><td></td></tr><tr><td>Jo T</td><td>5555550112</td><td></td><td>desconocido</td><td>20 nov, dijo que sí pero no dio dirección de correo</td><td></td></tr><tr><td>Dana K</td><td>5555550131</td><td>dk.rentals@example.com</td><td>desconocido</td><td></td><td></td></tr><tr><td>Ana P</td><td>5555550115</td><td>ana@example.com</td><td>sí</td><td>6 nov, dijo que sí por teléfono, dio ana@example.com</td><td>STOP - revisar línea</td></tr><tr><td>Sam R</td><td>5555550140</td><td>sam.r@example.org</td><td>sí</td><td>1 dic, dijo que sí al final de un trabajo, dio sam.r@example.org</td><td></td></tr></tbody></table></div>
+<p>La pestaña Do not contact tiene tres líneas:</p>
+<div class="table" tabindex="0" role="region" aria-label="Rosa: su lista en diciembre y la lista de envío que arma a partir de ella, tabla 2, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Clave</th><th scope="col">Canal</th><th scope="col">Fecha</th><th scope="col">Palabras exactas</th><th scope="col">Nombre</th><th scope="col">Preguntado de nuevo</th></tr></thead><tbody><tr><th scope="row">sam@example.com</th><td>correo electrónico</td><td>30 sep</td><td>"dejen de enviarme correos"</td><td>Sam R</td><td></td></tr><tr><th scope="row">5555550115</th><td>todos</td><td>10 nov</td><td>"por favor, dejen de contactarme"</td><td>Ana P</td><td></td></tr><tr><th scope="row">ana@example.com</th><td>todos</td><td>10 nov</td><td>"por favor, dejen de contactarme"</td><td>Ana P</td><td></td></tr></tbody></table></div>
+<p><strong>La lista de envío.</strong> Cuatro filas dicen yes. La fila de Ana todavía dice yes, pero sus dos claves están en Do not contact con canal "all", así que la fórmula muestra STOP y su fila se quita; Rosa debió haberla puesto en "no" el día en que Ana lo pidió, y la lista de stops atrapó lo que su memoria no. El otro Sam R tiene un yes y claves distintas, así que ninguna clave coincide; pero el nombre Sam R está en la pestaña Do not contact, así que su fila queda detenida. Rosa no puede saber por la lista si es la misma persona, así que lo deja fuera del envío de este mes y preguntará en su próximo trabajo. No ha decidido que sea una persona distinta, y no lo ha agregado a la lista de stops. Si él le dice que es él y vuelve a decir que sí con sus propias palabras, ella escribe esas palabras y la fecha en Asked again en su línea de septiembre, decide, y no agrega una línea de stop por un sí. Quedan dos filas, Dana K y Priya S, con direcciones distintas. La lista de envío tiene 2 direcciones, y Rosa escribe 2 en su registro de envíos.</p>
+<p>Lee y la segunda Dana K son "unknown", así que no reciben nada. Jo dijo que sí pero no dio dirección, así que no hay adónde enviar y la fila dice "unknown"; Rosa pedirá una dirección la próxima vez. No combinó las dos filas de Dana K, porque sus claves de teléfono y de correo son distintas las dos.</p>
+<h3 id="kofi-a-stall-where-most-customers-are-strangers">Kofi: un puesto, donde la mayoría de los clientes son desconocidos</h3>
+<p>El título dice "todos sus clientes", y en un puesto eso nunca es cierto: la mayoría de las personas que compran un pan pagan en efectivo y siguen su camino, y Kofi no tiene ningún dato de contacto de ellas y no debería pedirlo. Su lista solo puede contener a las personas que eligieron estar en ella. Así que tiene una hoja de papel junto a la caja con un encabezado que dice qué enviará y con qué frecuencia ("Más o menos una vez al mes: las fechas de los pasteles por encargo y cualquier pan nuevo. Escriba su correo si lo quiere. Puede dejar de recibirlo cuando quiera respondiendo STOP"), una columna para la dirección y una casilla para marcar. En un mes, 9 personas escribieron en ella. Puede leer 8 de las direcciones; 1 no es legible. La que no puede leer no tiene clave, y se aplica la regla de detención: no adivina las letras, y no envía a una suposición. Esa persona es una a la que no llegó, y el costo de eso es pequeño.</p>
+<p>Todo lo demás de esta guía se aplica a las 8 de Kofi como a la lista de Rosa: las claves, el sí con su fecha y la dirección, la lista de stops. Lo que cambia es el primer paso. Rosa pregunta al final de un trabajo; Kofi pregunta en el puesto, en papel, y pasa la hoja a su lista el mismo día, así que la fecha de la línea es la fecha en que la persona escribió. Conserva las hojas de papel, o una foto de cada una con su encabezado, para poder mostrar las palabras que aceptaron.</p>
+<p><strong>El mismo ejemplo, con un supuesto cambiado.</strong> Suponga que Ana hubiera escrito "no más correos, por favor", y nada más. Rosa escribe exactamente esas palabras y la fecha, pone Marketing email en no y agrega una línea para ana@example.com con el canal email, no all. Su clave de teléfono no tiene línea. La lista de envío de diciembre es la misma, 2 direcciones, porque la fila de Ana todavía muestra STOP para la clave del correo y se quita. Lo que difiere es la pestaña: una línea, no dos, y un canal que nombra menos. La fórmula no decide si Rosa todavía puede enviar mensajes de texto o llamar a Ana por un trabajo reservado. Ella lee la línea, y si las palabras van más allá del canal o no puede saberlo, se detiene, como dice la regla de la guía, y pregunta a un abogado. La diferencia: el mismo envío, y un stop cuyo alcance depende de las palabras exactas, que es la razón por la que se escriben.</p>
+<h2 id="exercise">Ejercicio</h2>
+<p>Use diez clientes que invente, o diez que conozca, con sus datos cambiados; nada de lo que escriba aquí se guarda.</p>
+<ol><li>Escriba diez filas con las columnas de la plantilla. Incluya a una persona que dijo que sí y no dio dirección, un número con extensión y dos filas con el mismo nombre y datos distintos.</li><li>Escriba una clave para cada dato que tenga una, y escriba "check by hand" para el resto.</li><li>Escriba dos líneas en Do not contact: un stop solo de correo, y uno de "all" que necesita una clave de teléfono y una clave de correo.</li><li>Arme la lista de envío siguiendo el paso 9. Anote, fila por fila, por qué cada fila se conservó, se quitó o se detuvo.</li><li>Cambie una fila para que ahora deba quitarse, y vea si sus pasos lo detectan. ¿Qué lo habría detectado si se hubiera olvidado de escribir su clave?</li><li>Agregue a un cliente cuyo teléfono es de otro país y que dijo que sí a su correo. Escriba qué se detiene y qué no.</li><li>Una de sus personas con stop dice más tarde "sí, envíenmelo de nuevo". Escriba qué va en cada columna de esa línea, y quién decide.</li></ol>
+<h2 id="common-mistakes-and-limits">Errores comunes y límites</h2>
+<ul><li><strong>Tratar un número de teléfono como permiso.</strong> Un número que le dieron para un trabajo es para ese trabajo. No es un sí a nada más.</li><li><strong>Cotejar por nombres.</strong> Quitar solo por el nombre puede eliminar a la persona equivocada; combinar por el nombre puede unir a dos personas. Los nombres detienen una fila para que usted la mire; las claves la quitan.</li><li><strong>Borrar un stop para ordenar.</strong> La línea es la manera de cumplir su promesa. Consérvela, y conserve sus palabras exactas.</li><li><strong>Recopilar "por si acaso".</strong> Cada columna que no usa es algo que puede filtrarse y nada que ayude.</li><li><strong>Confiar en un espacio en blanco.</strong> Un espacio en blanco en On Do not contact? puede significar que no hay coincidencia, o puede significar que la clave nunca se escribió. Por eso una fila con correo y sin clave sencilla muestra KEY MISSING, y por eso la plantilla dice que un espacio en blanco no prueba nada.</li><li><strong>Escribir una clave de una manera distinta cada vez.</strong> Las fórmulas encuentran una línea sin importar cómo se escribió, pero una hoja que mezcla formas es más difícil de leer. Mantenga las claves como texto, en forma de clave, y reescriba toda línea que marque Line check.</li><li><strong>Levantar un stop sin las palabras de la persona.</strong> Solo Asked again, con sus palabras y una fecha, y luego su decisión con fecha en Resumed for, levanta una línea. Una nueva consulta o una casilla marcada no lo hacen, y tampoco una nota en Decided on: contiene solo la fecha y sus iniciales, y una nota con un dígito se lee como fecha.</li><li><strong>Tomar una respuesta por un sí al correo mensual.</strong> Responder lo que una persona envió es un propósito distinto de ponerla en el correo mensual. Escriba reply en Resumed for para lo primero; escriba marketing email solo cuando dijeron que sí al correo con sus propias palabras.</li><li><strong>Guardar la lista en un lugar que otros abren.</strong> Una lista en una computadora familiar o en la cuenta personal de un ayudante queda expuesta a personas que no tienen motivo para verla.</li><li><strong>Los límites de esta guía.</strong> Es una hoja de cálculo, no un sistema de clientes, y no tiene manera de bloquear una celda contra un error. Cubre el correo y los registros que lo respaldan, no los mensajes de texto de mercadeo. Las fórmulas se ejecutaron solo en LibreOffice, no en Google Sheets ni en Excel, y leen las filas 2 a 2000 de la pestaña Do not contact (1,999 líneas). Una celda de las columnas A a H en las filas 2001 a 20000 no se lee: la fórmula mensual muestra entonces LIST PAST ROW 2000 en cada fila, lo que detiene todas las filas. Leen un espacio sin separación (el espacio que puede traer una copia desde una página web) como UNICHAR(160), una función que tiene Google Sheets y que Excel tiene desde 2013; el Excel anterior muestra #NAME? en cada fila, lo que detiene todas las filas. Los puntos legales son la lectura de IBR de páginas de agencias, no asesoría legal, y ningún abogado las ha leído.</li></ul>
+<h3 id="when-the-method-does-not-fit">Cuando el método no encaja</h3>
+<ul><li><strong>La mayoría de sus clientes son desconocidos.</strong> En un puesto o un mostrador, la lista contiene solo a las personas que eligieron estar en ella. No la use para describir a sus clientes en conjunto; cuéntelos de otra manera.</li><li><strong>Usted guarda información sensible.</strong> La salud, los hijos, las finanzas y otra información similar traen reglas adicionales que esta guía no enseña. No ponga esos datos en esta lista sin asesoría.</li><li><strong>La lista ya es demasiado grande para una hoja de cálculo.</strong> Con muchos miles de filas, o con varias personas que ingresan datos, una hoja de cálculo no puede hacer cumplir nada. Las columnas de consentimiento y la lista de stops deben acompañar a cualquier sistema al que se mude, y un abogado o un profesional de privacidad debería mirar cómo guarda y elimina los registros.</li><li><strong>Fuera de Estados Unidos.</strong> El método sigue valiendo; toda regla legal nombrada aquí es una regla de Estados Unidos y no se aplica.</li></ul>
+<h2 id="check-your-work">Revise su trabajo</h2>
+<ul class="checks"><li class="tick"><label><input type="checkbox"> <span>Cada cliente del último mes tiene una fila.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada fila tiene una respuesta de Marketing email elegida de la lista desplegable: yes, no o unknown.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada yes tiene una fecha, cómo se dio y una dirección de correo.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Cada teléfono y correo sencillos tiene una clave; todo otro dato dice "check by hand".</span></label></li><li class="tick"><label><input type="checkbox"> <span>Todos los que dijeron stop están en la pestaña Do not contact con sus palabras exactas y el canal correcto, en una línea por cada clave, y la columna Line check está en blanco en todas las líneas.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Quien pidió volver a saber de usted tiene sus propias palabras y la fecha en Asked again, y su decisión y su fecha en Resumed for (reply, marketing email, follow-ups o all) y en Decided on, que contiene solo la fecha y sus iniciales; no se borró ninguna línea.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Quien detuvo solo los mensajes de texto, o solo las llamadas, está en la lista con canal text o call, sigue en el correo mensual solo si su Marketing email dice yes, y usted leyó su línea antes de cada envío.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Si las respuestas de su formulario están en otra hoja de cálculo, ambas pestañas Do not contact tienen el mismo número de líneas y las mismas claves, contadas antes de su último envío.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Su última lista de envío siguió el paso 9 en orden, y usted escribió su cantidad en su registro de envíos.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Ninguna fila se combinó solo por el nombre, y ninguna fila se quitó solo por el nombre.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Ninguna columna contiene números de tarjetas de pago, cumpleaños ni detalles de la familia.</span></label></li><li class="tick"><label><input type="checkbox"> <span>El archivo está en una cuenta que es del negocio, con verificación en dos pasos activada.</span></label></li><li class="tick"><label><input type="checkbox"> <span>Puede decir qué haría en la primera hora si el archivo quedara expuesto.</span></label></li></ul>
+<h2 id="template">Plantilla</h2>
+<pre tabindex="0"><code>REGLAS COMPARTIDAS (las mismas palabras en la lista de contactos, en la hoja del formulario de consultas y en el correo mensual)
+KEY     Un dato de contacto, escrito de una sola manera: un teléfono en diez dígitos (5555550100), un correo en
+        minúsculas (dana@example.com). Una clave es texto: dé formato de texto sin formato a las celdas de claves
+        antes de escribir o pegar una. Una clave nombra un dato, no una persona: un hogar puede compartir un
+        teléfono, y una persona puede tener dos datos. Un dato que no es sencillo (una extensión, dos direcciones
+        en una casilla, un número de otro país, una letra manuscrita que no puede leer) no tiene clave. Es "check by
+        hand". Las hojas encuentran una línea de Do not contact sin importar cómo se escribió (espacios, guiones,
+        mayúsculas, +1), y la comprobación de línea de esa pestaña marca una línea que no está en forma de clave,
+        para que pueda reescribirla. Pegue una clave como valor (Pegado especial, solo valores), para que no
+        venga con ella ninguna fórmula ni formato.
+HOLD    Cuando algo falta, no está claro o está en conflicto, usted no inicia ningún contacto. Eso incluye ninguna
+        respuesta, "unknown", un sí sin dirección utilizable, dos registros que no coinciden, y cualquier
+        coincidencia en una línea de Do not contact para el canal que está a punto de usar. Un dato sin
+        clave detiene el canal al que pertenece: un correo sin clave detiene el correo, un teléfono sin clave detiene las llamadas
+        y los mensajes de texto a ese número, y ninguno detiene al otro. Una detención no es una conclusión sobre la ley, y no
+        borra nada.
+STOP    Do not contact tiene una línea por cada clave: clave, canal (text, email, call o all), fecha, las palabras
+        exactas de la persona, nombre. Una coincidencia de clave saca la fila del envío, o la detiene. Una
+        coincidencia de nombre detiene la fila hasta que usted haya revisado a mano si es la misma persona; nunca
+        quita una fila por sí sola. Nada borra una línea, y una línea detiene la clave que nombra, para el canal que
+        nombra. Una línea de un canal distinto del que está a punto de usar no quita la fila por sí sola, y nunca se
+        omite: léala. Si sus palabras van más allá de su canal, o usted no puede saberlo, detenga. Si una persona
+        que detuvo un canal puede ser contactada por otro es una pregunta para un abogado. Solo la persona puede
+        pedir ser contactada de nuevo, con sus propias palabras: escriba las palabras y la fecha en Asked again.
+        Luego usted decide a mano qué se reanuda, y lo escribe en Resumed for, con la fecha en Decided on: reply
+        (responder lo que enviaron, en el canal que eligieron, y nada más), marketing email (también el correo
+        mensual) o all (todo lo que la línea detuvo). Un reply no levanta nada más. Un cuarto valor, follow-ups,
+        levanta los seguimientos de cotizaciones abiertas y nada más. La línea permanece, y un nuevo stop de la misma
+        persona es una línea nueva. Un nuevo sí de una persona de la lista es esa
+        persona pidiendo de nuevo: regístrelo en su línea y decida; nunca agregue una línea de stop por él. Consejo de
+        IBR, más estricto que la regla federal del correo según la lee IBR: una nueva consulta, un nuevo trabajo, una
+        casilla marcada o el paso del tiempo no revierte una línea por sí solo, y si no está seguro de si puede
+        responder a alguien de la lista que lo contacta primero, no lo hace, hasta que un abogado lo haya dicho.
+YES     Un sí es un registro, no una suposición. Marketing email es yes solo cuando la persona dijo que sí a ese
+        propósito, en ese canal, y dio la dirección. La fila contiene la fecha, cómo lo dijo y la dirección. Un
+        número de teléfono, un trabajo antiguo y el silencio no son un sí.
+BLANK   Una celda en blanco no prueba nada: puede que falte su fórmula, o que la lista no se haya buscado. Mire
+        antes de confiar en una.
+BEFORE ANY SEND OR REPLY (ANTES DE CUALQUIER ENVÍO O RESPUESTA)
+        1 El dato que usará tiene una clave.  2 La clave no está en una línea de Do not contact para el canal que
+        está a punto de usar, y usted leyó toda línea en que esté para otro canal.  3 El nombre no está en Do not
+        contact, o usted comprobó a mano que es otra persona.  4 La fila registra el sí para lo que está a punto de
+        enviar: marketing email para un correo de mercadeo, el canal que eligieron para una respuesta a su consulta.
+        Cualquier no, y cualquier "no estoy seguro", es una detención.
+
+PESTAÑA CUSTOMERS (una fila por cliente, no por trabajo; columnas de izquierda a derecha)
+A  First name (nombre)
+B  Last initial (inicial del apellido; el apellido completo solo si lo necesita)
+C  Phone (solo si lo dieron)
+D  Email (solo si lo dieron)
+E  Phone key (texto, diez dígitos; en blanco si no hay teléfono o no tiene clave)
+F  Email key (texto, minúsculas; en blanco si no hay correo)
+G  Area (pueblo o vecindario; la dirección completa solo si la necesita para el trabajo)
+H  Last job (último trabajo)
+I  Date of last job (fecha del último trabajo)
+J  Service messages by (lista desplegable: text / email / call / none)
+K  Marketing email (lista desplegable: yes / no / unknown; unknown cuenta como no)
+L  Consent noted (fecha, cómo lo dijeron, qué dirección)
+M  On Do not contact? (fórmula para el envío del correo; vea abajo)
+N  Notes (solo lo que le ayude a atenderlos)
+
+M2  =IF(COUNTA('Do not contact'!$A$2001:$H$20000)&gt;0,"LIST PAST ROW 2000 - not read",IF(SUMPRODUCT(ISNUMBER(FIND("|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|","|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(F2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(F2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&lt;&gt;"")*((TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&amp;"",UNICHAR(160),""))="")*1000+(TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&amp;"",UNICHAR(160),""))&lt;&gt;"")*(1-((LOWER(TRIM('Do not contact'!$G$2:$G$2000&amp;""))="marketing email")+(LOWER(TRIM('Do not contact'!$G$2:$G$2000&amp;""))="all"))*(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$H$2:$H$2000&amp;"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))&lt;LEN('Do not contact'!$H$2:$H$2000&amp;""))))*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))&lt;&gt;"text")*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))&lt;&gt;"call"))&gt;=1000,"STOP - check line",IF(SUMPRODUCT(ISNUMBER(FIND("|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|","|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(F2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|1"&amp;LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(F2&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&amp;"|"))*(LOWER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$A$2:$A$2000&amp;"",UNICHAR(160),""),CHAR(10),""),CHAR(9),"")," ",""),"-",""),"(",""),")",""),".",""),"+",""))&lt;&gt;"")*((TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&amp;"",UNICHAR(160),""))="")*1000+(TRIM(SUBSTITUTE('Do not contact'!$F$2:$F$2000&amp;"",UNICHAR(160),""))&lt;&gt;"")*(1-((LOWER(TRIM('Do not contact'!$G$2:$G$2000&amp;""))="marketing email")+(LOWER(TRIM('Do not contact'!$G$2:$G$2000&amp;""))="all"))*(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('Do not contact'!$H$2:$H$2000&amp;"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))&lt;LEN('Do not contact'!$H$2:$H$2000&amp;""))))*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))&lt;&gt;"text")*(LOWER(TRIM('Do not contact'!$B$2:$B$2000&amp;""))&lt;&gt;"call"))&gt;0,"ASKED AGAIN - decide",IF(AND(D2&lt;&gt;"",NOT(AND(F2&amp;""&lt;&gt;"",LEN(F2)&lt;=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(F2)&amp;REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,EXACT(F2&amp;"",LOWER(F2&amp;"")),LEN(F2)-LEN(SUBSTITUTE(F2,"@",""))=1,LEFT(F2,1)&lt;&gt;"@",ISNUMBER(SEARCH(".",MID(F2,SEARCH("@",F2)+2,200))),RIGHT(F2,1)&lt;&gt;"."))),"KEY MISSING",IF(AND(C2&lt;&gt;"",NOT(IFERROR(AND(LEN(E2&amp;"")=10,TEXT(VALUE(E2&amp;""),"0000000000")=E2&amp;""),FALSE))),"PHONE KEY MISSING","")))))
+Copie M2 hacia abajo por la columna. Lee las dos claves contra la columna A de la pestaña Do not contact sin importar cómo se escribió
+cada línea, y muestra una de estas: STOP - check line (una línea de email o all detiene esa clave); ASKED AGAIN - decide (la persona pidió
+ser contactada de nuevo, y ninguna decisión con fecha reanuda aún el marketing email o all para ella: una decisión de reply no lo hace, y tampoco una de follow-ups);
+KEY MISSING (el correo no tiene una clave sencilla); PHONE KEY MISSING (el teléfono no tiene una clave de diez dígitos: eso detiene las llamadas y los mensajes de texto
+a ese número, no el correo); o nada. Este es el envío del correo, así que aquí no se lee una línea cuyo Channel sea text o call: una
+persona que detuvo solo los mensajes de texto o solo las llamadas sigue en el envío si dijo que sí a él. Una línea cuyo Channel está en blanco o mal escrito se
+lee como si detuviera el correo, y su Line check lo dice. Una clave que está en la lista gana sobre una clave que falta. Si una celda de las columnas A a H de la pestaña Do not contact está en las filas 2001 a 20000, donde ninguna fórmula lee, cada fila muestra en su lugar LIST PAST ROW 2000 y queda detenida hasta que usted mueva o termine las líneas. No muestra nada para una coincidencia de nombre, ni para una persona cuya clave nunca escribió y que no tiene ningún dato: la lista de envío
+de abajo cubre ambos casos. Un Decided on cuenta como fecha solo si contiene un dígito, como 5 ene o 1/5; las iniciales solas, o una palabra como pending, no son una fecha y no levantan nada, y el Line check lo dice. Una nota con un dígito cuenta como fecha, así que escriba solo la fecha y sus iniciales.
+Espacio sin separación: una copia desde una página web o un mensaje puede traer uno, y las fórmulas lo leen como UNICHAR(160). Una celda de Asked again
+que contiene solo uno se lee como vacía: no son las palabras de la persona. UNICHAR está en
+Google Sheets y en Excel 2013 o posterior (el Excel anterior muestra #NAME? en cada celda, lo que detiene todas las filas). Estas fórmulas
+se ejecutaron solo en LibreOffice, no en Google Sheets ni en Excel.
+No inserte una fila encima de la fila 1 de una pestaña que contenga estas fórmulas. Leen una clave un carácter a la vez con
+ROW($1:$100), escrito para las filas 1 a 100, así que una fila insertada encima de la fila 1 mueve ese rango. IBR no probó qué pasa
+entonces; escriba los encabezados en la fila 1 y déjelos ahí.
+
+PESTAÑA DO NOT CONTACT (nunca borre una línea; Key permanece en la columna A, donde la fórmula la lee)
+A  Key (texto: un teléfono en diez dígitos, o un correo en minúsculas)
+B  Channel (text / email / call / all; una línea de text o call no detiene el correo mensual, una de email o all sí)
+C  Date (fecha)
+D  Exact words (palabras exactas)
+E  Name (nombre)
+F  Asked again (sus propias palabras y la fecha en que las dijeron; en blanco salvo que hayan pedido)
+G  Resumed for (reply / marketing email / all / follow-ups; en blanco salvo que usted haya decidido a mano qué se reanuda)
+H  Decided on (la fecha en que decidió, y sus iniciales, nunca una nota; una decisión sin fecha no levanta nada)
+I  Line check (fórmula, fila 2 abajo; cópiela hacia abajo hasta la fila 2000; en blanco significa que la línea está en orden)
+
+Do not contact I2  =IF(A2&amp;""="","",IF(OR(IFERROR(AND(OR(LEN(A2&amp;"")=10,AND(LEN(A2&amp;"")=11,LEFT(A2&amp;"",1)="1")),TEXT(VALUE(A2&amp;""),"0000000000")=A2&amp;""),FALSE),AND(A2&amp;""&lt;&gt;"",LEN(A2)&lt;=100,SUMPRODUCT(--ISERROR(FIND(MID(LOWER(A2)&amp;REPT("a",100),ROW($1:$100),1),"abcdefghijklmnopqrstuvwxyz0123456789@._-+")))=0,EXACT(A2&amp;"",LOWER(A2&amp;"")),LEN(A2)-LEN(SUBSTITUTE(A2,"@",""))=1,LEFT(A2,1)&lt;&gt;"@",ISNUMBER(SEARCH(".",MID(A2,SEARCH("@",A2)+2,200))),RIGHT(A2,1)&lt;&gt;".")),IF(AND(LOWER(TRIM(B2&amp;""))&lt;&gt;"text",LOWER(TRIM(B2&amp;""))&lt;&gt;"email",LOWER(TRIM(B2&amp;""))&lt;&gt;"call",LOWER(TRIM(B2&amp;""))&lt;&gt;"all"),"CHANNEL: TEXT, EMAIL, CALL OR ALL",IF(AND(TRIM(G2&amp;"")&lt;&gt;"",OR(TRIM(SUBSTITUTE(F2&amp;"",UNICHAR(160),""))="",LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(H2&amp;"","0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9",""))=LEN(H2&amp;""))),"RESUME NEEDS THEIR WORDS AND A DATE",IF(AND(TRIM(G2&amp;"")&lt;&gt;"",LOWER(TRIM(G2&amp;""))&lt;&gt;"reply",LOWER(TRIM(G2&amp;""))&lt;&gt;"marketing email",LOWER(TRIM(G2&amp;""))&lt;&gt;"follow-ups",LOWER(TRIM(G2&amp;""))&lt;&gt;"all"),"RESUMED FOR: REPLY, MARKETING EMAIL, FOLLOW-UPS OR ALL",""))),"NOT A KEY - retype"))
+
+LISTA DE ENVÍO (arme de nuevo cada vez, en este orden)
+1  Compruebe que la columna Line check de Do not contact esté en blanco en todas las líneas; reescriba cualquier línea que marque. Luego filtre
+   Marketing email en yes.                             2  Quite las filas sin correo, o con una clave de correo que no sea sencilla.
+3  Quite toda fila cuya On Do not contact? no esté en blanco, excepto PHONE KEY MISSING (detiene ese teléfono, no el correo).
+4  Lea cada línea de Do not contact cuyo Channel sea text o call (la fórmula no las muestra) contra las filas que quedan, por clave y
+   por nombre, y busque en su columna Name cada nombre que quede. Una coincidencia detiene la fila, por clave o por nombre: revise a mano si es la misma
+   persona. Si no lo es, escriba por qué en Notes y conserve la fila. Si lo es, lea cada línea suya. Si todas sus líneas son
+   de text o call, esas líneas no detienen el correo mensual: conserve la fila si su Marketing email dice yes, y escriba en Notes que
+   leyó la línea (si sus palabras van más allá de los mensajes de texto o las llamadas, agregue una línea para su clave de correo con canal email, y quite la fila). Si
+   el sí de la fila es suyo, con sus propias palabras y con fecha posterior a la línea, escriba esas palabras y la fecha en Asked again en cada una de
+   sus líneas de email o all, decida, y conserve la fila solo para la dirección que dio. Si no es ninguna de estas cosas, agregue una línea para
+   cualquier dato suyo que no esté en la lista, y quite la fila.
+5  Quite las repeticiones de la misma clave de correo.                 6  Cuente lo que queda. Escriba la cantidad en su registro de envíos.
+Que la cantidad coincida es una comprobación, no una prueba. Si algo no coincide, deténgase y revise antes de enviar.
+
+REGISTRAR UN STOP (el mismo día, en ambas pestañas)
+"Dejen de enviarme correos": Marketing email pasa a no; agregue una línea con canal email para la clave del correo.
+"Dejen de contactarme": agregue una línea con canal all para cada clave que tenga de esa persona (un teléfono y un correo son dos líneas).
+"Dejen de enviarme mensajes de texto": una línea con canal text para su clave de teléfono. "Dejen de llamarme": una línea con canal call para ella.
+Escriba sus palabras exactas. Nunca borre una línea. Una persona que pide volver a saber de usted: sus palabras y la fecha van en
+Asked again en cada una de sus líneas de email o all; usted decide a mano qué se reanuda: escriba reply, marketing email, follow-ups o all en Resumed for y la fecha en Decided on, en cada una de esas líneas.
+Solo marketing email o all, con una fecha, deja que el correo mensual vuelva a salir; follow-ups no.
+
+REGLAS DE LA LISTA
+- Solo la persona dueña la abre. Verificación en dos pasos activada. No en una computadora familiar compartida, ni en la cuenta personal de un ayudante.
+- Guarde solo lo que usa. Sin cumpleaños, detalles de la familia ni números de tarjetas de pago.
+- No la adjunte a un correo, no la comparta ni la venda.
+- Regla de la casa de IBR, más estricta que la ley: nada que identifique a un cliente se introduce en un asistente de IA.
+- Combine dos filas solo cuando la clave y la persona coincidan. Nunca por el nombre solo.
+- Ordénela cada tres meses (Next tidy: ________). Quite los datos que ya no necesite. Conserve toda línea de Do not contact.
+
+SI LA LISTA SE FILTRA
+Cambie la contraseña y active la verificación en dos pasos. Anote qué pasó y cuándo. Pregunte a un abogado a quién debe avisar:
+las reglas estatales de notificación de violaciones difieren.
+
+UNA SOLA LISTA DE STOPS (si las respuestas del formulario de consultas están en otra hoja de cálculo)
+Esta pestaña es la maestra. Pegue cada línea nueva en la otra pestaña Do not contact el mismo día, como valor. Antes de cada envío y de las
+respuestas de cada día, cuente las líneas de cada una (=COUNTA(A2:A2000)): si los números difieren, deténgase hasta encontrar la línea.   Counted on: ______
+
+PREGUNTAS PARA UN ABOGADO O UN PROFESIONAL DE PRIVACIDAD
+1  ¿Cuáles de las leyes de privacidad y de notificación de violaciones de mi estado se aplican a una lista de este tamaño?
+2  ¿Es suficiente mi redacción para pedir permiso, y por cuánto tiempo debo conservar el registro de ello?
+3  ¿Puedo responder a una persona de Do not contact que me escribe primero? Pregunte por separado: (a) por correo, para responder lo que enviaron;
+   (b) por teléfono o mensaje de texto, cuando su línea dice all; (c) ¿su nuevo sí, o su formulario, cuenta como un sí posterior, y para qué?
+4  ¿Por cuánto tiempo puedo conservar los datos de un cliente después del último trabajo?
+5  Una persona detuvo solo los mensajes de texto y dijo que sí a mi correo mensual: ¿puede seguir recibiéndolo, y puedo seguir llamándola? Una persona detuvo
+   solo las llamadas: ¿puedo seguir enviándole mensajes de texto o correos? ¿Y puede mi respuesta a una consulta
+   de una persona que detuvo el correo ser también el sí del correo mensual? (Esta lista dice que no, como consejo de IBR.)</code></pre>
+<h2 id="sources-and-references">Fuentes y referencias</h2>
+<p>Cada página se abrió el 9 de diciembre de 2026 (r1) y de nuevo, o por primera vez, el 10 de diciembre de 2026 (r2) mediante una herramienta de consulta, que devuelve una copia almacenada y puede resumirla. Para r3 las tres secciones de Carolina del Norte se abrieron de nuevo el 10 de diciembre de 2026, con el mismo tipo de herramienta. Donde la herramienta dio la hora de la copia, aparece abajo.</p>
+<ul><li><a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="noopener" class="out">FTC: Protecting personal information, a guide for business (guía para negocios)</a> (Estados Unidos, federal; copia del 9 de diciembre de 2026, 11:09 UTC; última modificación el 2 de abril de 2024: take stock, scale down, lock it, pitch it, plan ahead)</li><li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="noopener" class="out">FTC: CAN-SPAM Act, a compliance guide for business</a> (Estados Unidos, federal; copia del 9 de diciembre de 2026, 16:45 UTC, leída de nuevo el 10 de diciembre de 2026; publicada en agosto de 2023, editada en enero de 2024: diez días hábiles; ninguna venta o transferencia de una dirección después de un opt-out; sanciones de hasta $53,088 por cada correo; la página no establece una regla general de que el permiso deba venir primero, y no dice qué hacer cuando una persona que hizo opt-out pide más tarde volver a saber de usted)</li><li><a href="https://www.ftc.gov/sites/default/files/documents/cases/2007/11/canspam.pdf" rel="noopener" class="out">FTC: Text of the CAN-SPAM Act</a> (Estados Unidos, federal; el estatuto tal como lo publica la FTC; sin hora de copia, leído el 10 de diciembre de 2026 mediante una herramienta de consulta que lo citó por partes: la prohibición después de una objeción, dentro de "the scope of the request"; la excepción por "affirmative consent by the recipient subsequent to the request"; la definición de consentimiento afirmativo)</li><li><a href="https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business" rel="noopener" class="out">FTC: Data breach response, a guide for business</a> (Estados Unidos, federal; copia del 9 de diciembre de 2026, 21:23 UTC, leída de nuevo el 10 de diciembre de 2026; con fecha de agosto de 2023 en la página, modificada el 20 de junio de 2025: "notify law enforcement, other affected businesses, and affected individuals"; todos los estados tienen leyes de notificación de violaciones)</li><li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_75/GS_75-65.html" rel="noopener" class="out">North Carolina General Statutes, G.S. 75-65</a> (Estados Unidos, ejemplo estatal; copia del 9 de diciembre de 2026, 02:39 UTC, leída de nuevo el 10 de diciembre de 2026, y el inciso (a) una vez más para r5, mediante una herramienta de consulta que no dio hora de copia y citó el inciso (a) por partes, incluidas sus primeras palabras sobre a quién cubre; nota de historial "(2005-414, s. 1; 2009-355, s. 2; 2009-573, s. 10; 2025-25, s. 29(1), (3), (5).)": aviso sin demora irrazonable; aviso a la Fiscalía General; más de 1,000 personas; y, en el inciso (a), "personal information shall not include electronic identification numbers, email names or addresses, internet account numbers, internet identification names, parent’s legal surname prior to marriage, or a password unless this information would permit access to a person’s financial account or resources")</li><li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_75/GS_75-61.html" rel="noopener" class="out">North Carolina General Statutes, G.S. 75-61</a> (Estados Unidos, ejemplo estatal; copia del 9 de diciembre de 2026, 02:40 UTC, leída el 10 de diciembre de 2026, y de nuevo el 10 de diciembre para r3 y para r4 mediante una herramienta de consulta que no dio hora de copia; nota de historial "(2005-414, s. 1; 2015-193, s. 1.)"; subdivisión 14, "security breach": su primera oración, citada en el párrafo estatal; subdivisión 10, "personal information": un nombre o inicial del nombre y apellido combinados con información de identificación según se define en G.S. 14-113.20(b); algunos directorios públicos excluidos; esta sección no contiene ninguna exclusión de direcciones de correo, que está en G.S. 75-65(a))</li><li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_14/GS_14-113.20.html" rel="noopener" class="out">North Carolina General Statutes, G.S. 14-113.20</a> (Estados Unidos, ejemplo estatal; copia del 9 de diciembre de 2026, 02:11 UTC, leída el 10 de diciembre de 2026, y de nuevo el 10 de diciembre para r3 mediante una herramienta de consulta que no dio hora de copia; nota de historial "(1999-449, s. 1; 2000-140, s. 37; 2002-175, s. 4; 2005-414, s. 6; 2025-25, s. 29(1), (3).)"; inciso (b), "identifying information", elemento 8: "Electronic identification numbers, email names or addresses, internet account numbers, or internet identification names"; los números de teléfono no están en la lista)</li><li><a href="https://oag.ca.gov/privacy/ccpa" rel="noopener" class="out">California Attorney General: California Consumer Privacy Act</a> (Estados Unidos, ejemplo estatal; copia del 9 de diciembre de 2026, 02:09 UTC; página actualizada el 28 de agosto de 2026: los tres umbrales)</li><li><a href="https://www.cppa.ca.gov/regulations/cpi_adjustment.html" rel="noopener" class="out">California Privacy Protection Agency: Updated Monetary Thresholds in CCPA</a> (Estados Unidos, ejemplo estatal; copia del 9 de diciembre de 2026, 03:56 UTC, leída el 10 de diciembre de 2026; página publicada el 8 de diciembre de 2026: la cantidad de ingresos es $26,625,000 para 2025 a 2026 y $28,488,750 desde el 1 de enero de 2027)</li><li><a href="https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act" rel="noopener" class="out">Texas Attorney General: Texas Data Privacy and Security Act</a> (Estados Unidos, ejemplo estatal; sin hora de copia; en vigor desde el 1 de julio de 2024: los negocios pequeños generalmente están exentos, salvo por el consentimiento antes de vender datos sensibles)</li><li><a href="https://support.google.com/docs/answer/186103" rel="noopener" class="out">Google Docs Editors Help: add a drop-down list to a cell</a> (una página de ayuda de un proveedor, un ejemplo de un tipo de herramienta; copia del 4 de diciembre de 2026, 09:24 UTC; sin fecha en la página; no se recorrió)</li><li>Microsoft Support, "Create a drop-down list" (support.microsoft.com; una página de ayuda de un proveedor, encontrada por su título; la fecha de la propia página es el 23 de enero de 2026; no se recorrió)</li></ul>
+<p>Las fórmulas (una comparación de las claves de la fila con la lista de stops, y la propia comprobación de línea de la lista de stops) fueron recalculadas por IBR en LibreOffice con filas inventadas. Usan solo funciones que Google Sheets y Excel 2013 o posterior también tienen (UNICHAR es la más nueva), pero no se han ejecutado en ninguno de los dos; la comparación depende de que SUMPRODUCT funcione sobre un rango, lo que IBR espera pero no probó allí. La regla de que una clave quita una fila y un nombre solo la detiene, y la regla de que un espacio en blanco no prueba nada, son propias de IBR y no se han probado.</p>
+<h2 id="outside-figures-this-guide-uses">Cifras externas que usa esta guía</h2>
+<div class="table" tabindex="0" role="region" aria-label="Cifras externas que usa esta guía, tabla, se desplaza hacia los lados si es ancha"><table><thead><tr><th scope="col">Cifra</th><th scope="col">Valor</th><th scope="col">Verificado</th><th scope="col">Fuente</th></tr></thead><tbody><tr><th scope="row">Opt-out de CAN-SPAM</th><td>Respetarlo dentro de 10 días hábiles; la forma de hacer opt-out funciona durante al menos 30 días</td><td>9 de diciembre de 2026</td><td>Guía de cumplimiento de la FTC</td></tr><tr><th scope="row">Sanción de CAN-SPAM</th><td>Hasta $53,088 por cada correo en infracción; se ajusta por inflación, así que puede cambiar</td><td>9 y 10 de diciembre de 2026</td><td>Guía de cumplimiento de la FTC</td></tr><tr><th scope="row">Aviso de violación en Carolina del Norte</th><td>Aviso también a la Fiscalía General; más de 1,000 personas: también a las agencias de informes del consumidor</td><td>9 y 10 de diciembre de 2026</td><td>G.S. 75-65</td></tr><tr><th scope="row">La ley de privacidad de California se aplica</th><td>Más de $25 millones de ingresos (la página de la Fiscalía General); $26,625,000 para 2025 a 2026 y $28,488,750 desde el 1 de enero de 2027 (la página de la Privacy Protection Agency, publicada el 8 de diciembre de 2026); 100,000 o más residentes u hogares; 50 por ciento o más de los ingresos por ventas</td><td>9 y 10 de diciembre de 2026</td><td>California Attorney General; California Privacy Protection Agency</td></tr><tr><th scope="row">Violación de seguridad en Carolina del Norte</th><td>"An incident of unauthorized access to and acquisition of unencrypted and unredacted records or data containing personal information where illegal use of the personal information has occurred or is reasonably likely to occur or that creates a material risk of harm to a consumer" (primera oración de la definición)</td><td>10 de diciembre de 2026</td><td>G.S. 75-61(14)</td></tr><tr><th scope="row">Información personal en Carolina del Norte</th><td>Un nombre o inicial y apellido con información de identificación, que incluye direcciones de correo y no números de teléfono; pero para el deber de aviso "personal information shall not include ... email names or addresses ... unless this information would permit access to a person’s financial account or resources"</td><td>10 de diciembre de 2026</td><td>G.S. 75-61(10); G.S. 14-113.20(b); G.S. 75-65(a)</td></tr></tbody></table></div>
+<h2 id="if-you-want-help">Si quiere ayuda</h2>
+<p>Un abogado o un profesional de privacidad puede decir cuáles de las leyes de su estado alcanzan a una lista de su tamaño, si su redacción para pedir permiso es suficiente, por cuánto tiempo conservar qué, y qué debe hacer después de una filtración. Nada de esta guía depende de ningún servicio en particular.</p>
+<nav class="pager" aria-labelledby="pp-grow-past-yourself"><p class="pathpos" id="pp-grow-past-yourself">Paso 2 de 6 en <a href="../../academy/paths/grow-past-yourself.html">Crezca más allá de usted mismo</a></p><a rel="prev" href="../../academy/guides/write-down-your-three-main-jobs.html">← Escriba cómo hace sus tres trabajos principales</a><a rel="next" href="../../academy/guides/follow-up-quotes.html">Dé seguimiento a las cotizaciones abiertas →</a></nav>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Formulario</dt><dd>Aplicado</dd><dt>Tiempo de lectura</dt><dd>About 95 minutes to read</dd><dt>Tiempo para el trabajo</dt><dd>Cerca de 1 hora para prepararla, y luego cerca de 2 minutos por trabajo</dd><dt>Costo</dt><dd>Gratis. Una hoja de cálculo es la única herramienta, y el ejemplo nombra dos</dd><dt>Nivel</dt><dd>En curso</dd><dt>Objetivos</dt><dd>Hágase encontrar y gane clientes, Conozca sus números</dd><dt>Dónde se aplica</dt><dd>Estados Unidos: reglas federales, estatales y locales</dd><dt>Cifras externas verificadas por última vez</dt><dd>10 de diciembre de 2026</dd></dl></section>
+<section class="panel"><h2>Dónde se aplica esto</h2><p>El método de guardar solo lo que usa y registrar lo que cada persona aceptó se aplica en cualquier lugar. Las reglas son reglas de Estados Unidos en tres niveles. Federal: la guía de la FTC sobre cómo proteger la información personal y sus reglas sobre correo comercial (CAN-SPAM); los mensajes de texto tienen reglas federales aparte, que resume la guía sobre recordatorios de citas. Estatal: cada estado tiene una ley sobre cómo notificar a las personas cuando su información personal queda expuesta, y algunos estados tienen leyes de privacidad más amplias con umbrales; Carolina del Norte, California y Texas aparecen solo como ejemplos. Local: IBR no conoce ninguna regla de ciudad o condado sobre llevar una lista de clientes, pero no pudo revisar todas las localidades. Otros países tienen reglas distintas.</p></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#what-you-will-be-able-to-do">Lo que podrá hacer</a></li><li><a href="#why-it-matters">Por qué importa</a></li><li><a href="#the-ideas-underneath">Las ideas de fondo</a></li><li><a href="#before-you-start">Antes de empezar</a></li><li><a href="#steps">Pasos</a><ol><li><a href="#federal-state-and-local-rules-told-apart">Reglas federales, estatales y locales, por separado</a></li></ol></li><li><a href="#worked-example">Ejemplo resuelto</a><ol><li><a href="#rosa-her-list-in-december-and-the-send-list-she-builds-from-it">Rosa: su lista en diciembre y la lista de envío que arma a partir de ella</a></li><li><a href="#kofi-a-stall-where-most-customers-are-strangers">Kofi: un puesto, donde la mayoría de los clientes son desconocidos</a></li></ol></li><li><a href="#exercise">Ejercicio</a></li><li><a href="#common-mistakes-and-limits">Errores comunes y límites</a><ol><li><a href="#when-the-method-does-not-fit">Cuando el método no encaja</a></li></ol></li><li><a href="#check-your-work">Revise su trabajo</a></li><li><a href="#template">Plantilla</a></li><li><a href="#sources-and-references">Fuentes y referencias</a></li><li><a href="#outside-figures-this-guide-uses">Cifras externas que usa esta guía</a></li><li><a href="#if-you-want-help">Si quiere ayuda</a></li></ol></nav>
+<section class="panel"><h2>Las ideas detrás</h2><ul><li><a href="../../academy/lessons/processes-and-systems.html">Procesos y sistemas</a></li><li><a href="../../academy/lessons/what-ai-tools-are.html">Qué son las herramientas de IA y qué no son</a></li><li><a href="../../academy/lessons/customers-and-markets.html">Clientes, mercados y demanda</a></li></ul></section>
+<section class="panel"><h2>Aprendizaje relacionado</h2><ul><li><a href="../../academy/guides/form-to-contact-list.html">Conecte un formulario a su lista de contactos</a></li><li><a href="../../academy/guides/email-past-customers.html">Envíe un correo a clientes anteriores una vez al mes</a></li><li><a href="../../academy/guides/follow-up-quotes.html">Dé seguimiento a las cotizaciones abiertas</a></li><li><a href="../../academy/guides/appointment-reminders.html">Recordatorios de citas</a></li><li><a href="../../academy/guides/text-back-missed-calls.html">Responda con un mensaje de texto a las llamadas perdidas</a></li></ul></section>
+<section class="panel"><h2>Recursos</h2><ul><li><a href="../../library/index.html#contact-list">Lista de contactos de clientes y lista Do not contact</a> <small>v1.2</small></li></ul></section>
+<section class="panel" aria-labelledby="bp-h"><h2 id="bp-h">Parte de un Plano</h2><p><small>Un Plano une varias guías en un sistema de trabajo.</small></p><ul><li><a href="../../blueprints/appointments-and-communication.html">Un sistema de citas y comunicación para un negocio pequeño</a> <small>BP02</small></li><li><a href="../../blueprints/customer-management.html">Un sistema de administración de clientes para un negocio pequeño</a> <small>BP01</small></li></ul></section>
+
+<section class="panel same" aria-label="La misma idea en otros lugares"><h2>La misma idea en otros lugares</h2><p><small>Otros lugares que enseñan, aplican o investigan una idea con la que también trabaja esta página. Cada entrada nombra las ideas que comparte con esta página.</small></p><h3>Guías</h3><ul><li><a href="../../academy/guides/contracts-and-intake-forms.html">Contratos sencillos y formularios de admisión, y cuándo pagar a un abogado</a> <small>Shares: Minimización de datos</small></li><li><a href="../../academy/guides/weekly-books.html">Lleve la contabilidad básica en una hora a la semana</a> <small>Shares: Registro</small></li><li><a href="../../academy/guides/set-up-an-ai-assistant-for-customer-messages.html">Configure un asistente de IA para redactar sus mensajes a clientes</a> <small>Shares: Minimización de datos</small></li></ul><h3>Planos</h3><ul><li><a href="../../blueprints/financial-system.html">Un sistema financiero para un negocio pequeño</a> <small>Shares: Registro</small></li></ul><h3>Biblioteca de recursos</h3><ul><li><a href="../../library/index.html#weekly-books">Contabilidad semanal</a> <small>Shares: Registro</small></li><li><a href="../../library/index.html#assistant-brief">Encargo para el asistente de IA y revisión antes de enviar</a> <small>Shares: Minimización de datos</small></li></ul></section>
+<section class="panel"><h2>En estas rutas</h2><ul><li><a href="../../academy/paths/grow-past-yourself.html">Crezca más allá de usted mismo</a> (paso 2 de 6)</li></ul></section>
+<section class="panel prov" aria-labelledby="prov-h"><h2 id="prov-h">De dónde proviene esto</h2><dl><dt>Adaptado de</dt><dd>El material en borrador de la Academia de Impact Business Network, tal como se publicó el 5 December 2026</dd><dt>Qué se ha verificado y qué no</dt><dd>Borrador. Revisión r6, escrita el 10 de diciembre de 2026 por un agente de IA tras una nueva comprobación por IA de r5. r6 da a un stop de llamadas su propio canal, call, que las guías de recordatorios y de llamadas perdidas ya usaban: las reglas compartidas, la columna Channel, la fórmula del correo mensual, la Line check y la lista de envío ahora leen una línea de call como leen una línea de text (se lee, nunca se omite, y no detiene el correo mensual), y los encabezados de los párrafos federal, estatal y local nombran a Estados Unidos; si un stop de llamadas deja abiertos los mensajes de texto y el correo es una pregunta para un abogado, igual que siempre lo fue la misma pregunta para los mensajes de texto. Las fórmulas modificadas se recalcularon solo en LibreOffice. r5, escrita el mismo día tras una nueva comprobación por IA de r4, hizo que las reglas compartidas fueran coherentes consigo mismas: r4 decía a la vez que cualquier coincidencia en la lista Do not contact detiene un envío y que una línea retiene una clave para el canal que nombra, y r5 dice que una coincidencia en una línea del canal que está a punto de usar detiene el envío, que una línea de otro canal se lee y nunca se omite, que si sus palabras van más allá o usted no puede saberlo, detiene el envío, y que si una persona que detuvo un canal puede ser contactada por otro es una pregunta para un abogado (la misma lectura que las guías de mensajes de texto y de recordatorios); agrega follow-ups como cuarto valor de Resumed for, que solo lee la hoja de cotizaciones abiertas y que deja detenido el correo mensual; dice que un Decided on contiene solo una fecha y iniciales, porque cualquier cosa con un dígito se lee como fecha; lee como vacía una celda de Asked again que contiene solo un espacio sin separación, en la fórmula y en su Line check (la fórmula de r4 la tomaba como palabras de la persona, de modo que una decisión con fecha en esa línea levantaba el stop); hace que la lista de envío lea las líneas de text; y agrega las palabras de alcance de G.S. 75-65(a), citadas por partes de la página tal como se abrió el 10 de diciembre de 2026. r4 se escribió el mismo día tras una nueva comprobación por IA de r3. r4 hizo que la fórmula de Do not contact y su Line check coincidieran con las palabras de la plantilla de que una decisión sin fecha no levanta nada (un Decided on cuenta como fecha solo si contiene un dígito); dijo que una decisión posterior se escribe en cada una de las líneas de una persona; dijo que una persona cuya única línea es de text sigue en el envío mensual, tanto en la comprobación de nombres de la lista de envío como en la fórmula; dijo cómo se mantiene una sola lista de stops cuando las respuestas del formulario están en otra hoja de cálculo, y adónde va un nuevo sí del formulario; y agregó al párrafo de Carolina del Norte la definición de violación de seguridad de G.S. 75-61(14), citada del estatuto tal como se abrió el 10 de diciembre de 2026. r3 se escribió el mismo día tras una nueva comprobación por IA de r2, y r2 se escribió el mismo día a partir de r1 del 9 de diciembre de 2026, que a su vez era una reescritura para IBR de la guía original de la Academia "A simple contact list of every customer"; r3 había corregido el párrafo de Carolina del Norte (la sección de notificación, G.S. 75-65(a), dice que para la notificación la información personal no incluye nombres ni direcciones de correo electrónico a menos que permitan acceso a una cuenta financiera o a recursos de una persona; r2 había dicho lo contrario siguiendo la lectura de una revisión por IA de que nadie lo había comprobado contra esa sección) e hizo que la fórmula leyera el canal de una línea y que Resumed for nombrara lo que reanuda. Todas las páginas externas se abrieron el 9 o el 10 de diciembre de 2026 mediante una herramienta de consulta que devuelve copias almacenadas (la lista de fuentes da las fechas). Los pasos de la hoja de cálculo provienen de páginas de ayuda y no se recorrieron en una cuenta. Las fórmulas fueron recalculadas por IBR solo en LibreOffice, no en Google Sheets ni en Excel. Ninguna persona ha revisado esta guía, r6 incluida: ningún abogado, profesional de privacidad, dueño de negocio que lleve una lista así, constructor de hojas de cálculo, docente o lector la ha leído, y las comprobaciones propias de un agente de IA y una revisión por IA no son una revisión por una persona. Necesita la lectura de un abogado o de un profesional de privacidad antes de poder proponerse para publicación, y en particular del párrafo de Carolina del Norte. La revisión r7, escrita el 10 de diciembre de 2026 por un agente de IA tras una nueva comprobación por IA de r6 (no una revisión por una persona), cambia la fórmula M2 del correo mensual (versión 1.2 de la lista de contactos de la Biblioteca): cuando una celda de las columnas A a H de la pestaña Do not contact está en las filas 2001 a 20000, donde ninguna fórmula lee, cada fila muestra LIST PAST ROW 2000 y queda detenida, y la guía dice que las fórmulas leen las filas 2 a 2000 (1,999 líneas), no 2,000 líneas. Las reglas compartidas quedan como estaban. La fórmula modificada fue recalculada por IBR solo en LibreOffice, no en Google Sheets ni en Excel. Ninguna persona ha revisado esta guía, r7 incluida, y ningún abogado la ha leído. La revisión r8, 12 de diciembre de 2026, por un agente de IA para que la revisión coincida con el texto, que se había cambiado después de r7 sin una nueva revisión: el 10 de diciembre de 2026, la oración sobre una lista de stops que pasa de la fila 2000 se movió para que se diga una sola vez, como una oración; el 11 de diciembre de 2026 se agregó una segunda versión del ejemplo resuelto con un supuesto cambiado. En esta revisión no se cambió nada más. Ninguna persona ha revisado esta guía, r8 incluida.</dd><dt>Revisión de IBR</dt><dd>r8, 12 de diciembre de 2026</dd><dt>Estado de IBR</dt><dd>Revisión de IBR. Sin revisión humana ni profesional</dd><dt>Referencia original</dt><dd>GR2</dd></dl></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión r8, preparada el 12 de diciembre de 2026. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+<script src="../../assets/page-checks.js?v=1b324a7b"></script>
+</body>
+</html>

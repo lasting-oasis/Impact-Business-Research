@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>El expediente · Impact Business Research</title>
+<meta name="description" content="Un negocio de alquiler de carpas y mesas (inventado)">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+.cap-table caption{text-align:left;font-weight:700;padding:.5rem .7rem;background:#F2F3F7;border-bottom:2px solid var(--ink)}
+.cap-table td.num,.cap-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.cap-answer{margin:.75rem 0}
+.cap-answer>summary,.cap-compare>summary,.cap-help>summary,.cap-list>summary{cursor:pointer;font-weight:700}
+.cap-reading,.cap-criterion{border-left:4px solid var(--ink);padding:.1rem 0 .1rem 1rem;margin:1.25rem 0}
+.cap-options{list-style-type:upper-alpha;padding-left:2rem}
+@media print{
+.head,.private-preview,.skip,.side,.foot,.crumbs,.phead-tags{display:none!important}
+.phead{background:#fff!important;color:#000!important;padding:0!important}
+.phead h1{color:#000!important;font-size:1.8rem!important;max-width:none}
+.doc{display:block!important}.prose{max-width:none}
+.table{overflow:visible!important;border:1px solid #000}
+.cap-table{font-size:.8rem}
+.cap-table thead{display:table-header-group}.cap-table tr{break-inside:avoid}
+.cap-table thead th{background:#fff!important;color:#000!important;border-bottom:2px solid #000}
+details::details-content{content-visibility:visible}
+h2,h3{break-after:avoid}
+}
+
+</style>
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../research/index.html">Investigación</a>
+      <a href="../../blueprints/index.html">Planos</a>
+      <a href="../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../academy/capstone/dossier.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../academy/projects.html">Proyectos</a> <span aria-hidden="true">›</span> <span aria-current="page">El expediente</span></nav>
+    <p class="phead-tags"><span class="tag">Investigativo, conceptual y aplicado</span><span class="tag">Expediente</span><span class="tag state">Edición preliminar, todavía en revisión</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">El expediente</h1>
+    <p class="phead-sum">Un negocio de alquiler de carpas y mesas (inventado)</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="how">Cómo leer esta página</h2>
+<p>Un negocio inventado, un alquiler de carpas y mesas dirigido por Odalys, con un año de cifras, tres propuestas sobre su mesa y seis tareas que usan todas las lecciones de The Business of Business. No hay una única respuesta correcta: el análisis de referencia muestra un plan defendible y dice qué más es defendible y qué se queda corto. La página verifica sus lecturas de las cifras a medida que avanza. Usted compara sus respuestas escritas con los criterios; esa comparación es su propio informe, nadie lo lee y no se guarda. Nada aquí es una calificación, un puntaje, una aprobación ni un certificado. Calcule varias sesiones.</p>
+<p><strong>Esto es práctica en su navegador. No es la evaluación que describe la página de Certificación: IBR no ofrece ninguna evaluación ni certificación.</strong></p>
+<p>Todas las cifras y todas las fechas de esta página son inventadas, como dicen las notas junto a las cifras. Sus lecturas y comparaciones solo se recuerdan con los scripts activados; todo lo demás está aquí. Para conservar una copia, use el comando de impresión de su navegador: la página se imprime sin sus menús. Las seis tareas están en <a href="../../academy/capstone/index.html">la página de tareas</a>; ábrala junto a esta. Esta página no tiene lecturas propias y no envía nada.</p>
+<h2 id="people">Las personas</h2>
+<div class="table" tabindex="0" role="region" aria-label="Las personas del expediente, tabla, se desplaza hacia los lados si es ancha"><table class="cap-table"><caption>Las personas del expediente</caption><thead><tr><th scope="col">Nombre</th><th scope="col">Función</th></tr></thead><tbody><tr><th scope="row">Odalys</th><td>Dueña, propietaria única; vende, cotiza, lleva los registros de los libros y trabaja en la cuadrilla durante la temporada</td></tr><tr><th scope="row">Teodoro</th><td>Líder de cuadrilla, empleado todo el año; guarda las distribuciones en la cabeza</td></tr></tbody></table></div>
+<h2 id="context">El negocio</h2>
+<p>Odalys tiene un negocio de alquiler de carpas y mesas en un pueblo pequeño de Estados Unidos. Es dueña de carpas grandes y pequeñas, mesas plegables, sillas y un camión con remolque. Un cliente reserva un montaje para una fecha; su cuadrilla lo entrega, lo arma el día anterior y lo desmonta después.</p><p>Casi todos los eventos son en sábado, de abril a octubre. En invierno el equipo se limpia y se repara en un patio alquilado, y casi nada sale.</p><p>Empezó el negocio hace 6 años por su cuenta, y lo ha llevado como propietaria única desde entonces. Tiene una cuenta bancaria del negocio y un registro estatal a su nombre.</p>
+<h2 id="customers">Clientes</h2>
+<p>La mayoría de los clientes son hogares que celebran una fiesta familiar, una graduación o una reunión en un jardín o en un campo, para unas pocas docenas hasta un par de cientos de invitados. Reservan una vez, y muchos no vuelven a reservar; la impresión de Odalys, que no ha contado, es que muchos eventos grandes vienen de personas que fueron invitadas a uno anterior.</p><p>Los clientes eligen un montaje de una lista corta, dan la dirección y una descripción del terreno, y se les pide que estén presentes cuando la cuadrilla lo entrega.</p><p>Una empresa regional que organiza eventos comunitarios para sus empleados le ha ofrecido un contrato para eventos entre semana (propuesta B, más abajo).</p>
+<h2 id="market">El mercado</h2>
+<p>Odalys trabaja dentro de 35 millas de su patio. Hay unos 60,000 hogares en esa zona. Ella supone que entre 0.4% y 1.2% de ellos celebran un evento con carpa en un año; no tiene fuente para ninguna de las dos cifras.</p><p>Los clientes tienen otras opciones: un salón o un local con su propio espacio, toldos plegables comprados en una tienda y armados por la familia, o uno de 2 negocios de alquiler más, el mayor de los cuales tiene 3 cuadrillas.</p><p>La temporada pasada, de 118 consultas para fines de semana que la cuadrilla todavía podía atender, 60 reservaron. En los meses más ocupados rechazó consultas porque la cuadrilla estaba llena. Llegaron dentro del mes de la fecha pedida, después de que ese fin de semana ya se había llenado. Los conteos están en la tabla de la temporada pasada.</p>
+<h2 id="finances">Dinero</h2>
+<p>Un montaje pequeño le cuesta al cliente $1,850; uno grande, con una pista de baile e iluminación alquiladas a otra empresa, $5,600. Ella fija el precio grande en sus costos directos más 60%, y dice que se queda con esa proporción.</p><p>Los clientes pagan 30% del precio al reservar y el resto en el mes del evento. Un anticipo es efectivo cuando llega y se convierte en ingresos cuando ocurre el evento, en este expediente como en la lección sobre ingresos, costos, ganancia y efectivo.</p><p>Odalys se paga a sí misma $2,500 al mes. Como propietaria única, su pago es un retiro de la persona dueña, no un costo del negocio; un salario pagado por una sociedad sí sería un costo.</p><p>El año del expediente, mes por mes, está en la tabla del año. Todas las cifras de esa tabla las calcula el modelo a partir de los hechos anteriores; ninguna se escribe a mano.</p>
+<h2 id="operations">Operaciones</h2>
+<p>Una sola cuadrilla hace todos los montajes: Teodoro, que la dirige todo el año, y 3 integrantes de temporada. La cuadrilla tiene 5 medias jornadas antes de cada sábado para montar. Un montaje pequeño usa 2 de ellas y uno grande 3. Los eventos del sábado se desmontan el domingo, fuera de la ventana, y el camión sale para eso, así que de abril a octubre quedan pocos domingos libres.</p><p>Odalys tiene 2 carpas grandes y 4 pequeñas. Compró la segunda carpa grande la primavera pasada por $12,000, esperando atender dos eventos grandes en los fines de semana ocupados. Antes de comprarla verificó que el patio tuviera espacio para ella y que el remolque pudiera cargar las dos; no contó las medias jornadas de la cuadrilla.</p><p>Las dos carpas grandes salieron juntas solo en 2 de los 22 fines de semana ocupados de la temporada pasada. Cada vez la cuadrilla trabajó 1 media jornada más allá de su ventana, hasta la tarde del sábado, y el segundo montaje se retrasó.</p><p>Las reservas se toman por teléfono y mensaje. Odalys anota lo acordado en las notas de su teléfono y le dice a Teodoro la distribución la mañana del montaje. La temporada pasada, en 7 de 52 eventos, el cliente encontró algo faltante o mal armado, y ella hizo un reembolso cada vez.</p><p>Odalys trabaja ella misma en la cuadrilla durante la temporada, unas 30 horas a la semana, además de unas 16 horas de llamadas, cotizaciones y registros, y sus propias horas por cada evento.</p>
+<h2 id="organization">Personas y organización</h2>
+<p>Teodoro es empleado, con un pago de $2,400 al mes todo el año. Sabe armar todas las carpas, y solo él y Odalys conocen las distribuciones; nada está escrito.</p><p>Los integrantes de la cuadrilla de temporada reciben un monto fijo por cada evento, sin importar cuánto tome, en efectivo de la propia cuenta de Odalys. Ella se reembolsa de la cuenta del negocio cuando se acuerda; este modelo supone que lo hace en el mismo mes, de modo que la cuenta del negocio paga a la cuadrilla en el mes del evento. Los trata como contratistas independientes y no le ha preguntado a nadie si eso es correcto.</p><p>Una persona que lleva la contabilidad básica viene una vez al mes a registrar lo que Odalys le entrega.</p><p>Teodoro ha preguntado si puede usar el camión los domingos libres para entregar a vecinos los 2 toldos que tiene por su cuenta, por una tarifa que él se queda. Odalys no ha respondido.</p>
+<h2 id="rules">Reglas</h2>
+<p>Qué reglas aplican depende de dónde opera el negocio; este expediente nombra las preguntas y el nivel de gobierno al que pertenece cada una, y no responde ninguna. Nada aquí es asesoría legal ni tributaria.</p><p>Estados Unidos, federal: si la cuadrilla de temporada son empleados o contratistas independientes para fines de impuestos y salarios federales, y qué se sigue de ello para el negocio; si pagarles por hora con una lista de verificación que dirige el trabajo (propuesta C) influye en esa pregunta; si las horas extra de Teodoro en la propuesta B plantean preguntas sobre el pago de horas extras; qué método tributario pueden usar sus libros.</p><p>Estados Unidos, estatal: si alquilar carpas, mesas y sillas está sujeto a impuestos en su estado y, de ser así, cómo debe cobrarse el impuesto; las pruebas propias del estado para determinar quién es empleado y sus reglas salariales, para la cuadrilla y para las horas extra de Teodoro; a qué la obligaría el contrato del cliente de entre semana y qué seguro puede exigir; si los alquileres de toldos de Teodoro son un negocio propio de él, y qué significa para su seguro el uso de su camión para ellos; las reglas para un camión que arrastra un remolque para un negocio.</p><p>Estados Unidos, local: si su pueblo, y los pueblos donde monta, exigen un permiso o una inspección para una carpa de cierto tamaño, y si debe solicitarlo ella o el cliente; si la zonificación del patio permite el negocio.</p>
+<h2 id="strategy">Sus metas y las propuestas</h2>
+<p>Las metas de Odalys, en sus palabras: seguir pagándose al menos lo que se paga ahora, no trabajar más de 50 horas en una semana ocupada, y no volver a ver nunca la cuenta del negocio por debajo de $5,000. Son sus metas; el expediente no dice que sean las correctas.</p><p>Hay tres propuestas sobre su mesa. A: contratar a un segundo líder de cuadrilla de abril a octubre y comprar un camión usado en marzo, para que dos cuadrillas puedan trabajar cada fin de semana. Ella dejaría de trabajar en la cuadrilla y revisaría el trabajo de ambas; un cuarto integrante de temporada, a quien se pagarían $150 por cada evento de la primera cuadrilla, ocuparía su lugar en ella, cargando y subiendo el equipo pero sin dirigir, y el segundo camión costaría $300 al mes de mantener desde marzo, igual que el primero.</p><p>B: aceptar el contrato de la empresa regional para eventos entre semana de mayo a septiembre a $2,600 cada uno (a otras personas les cobraría $3,100), pagados 45 días después de cada evento. El cliente elige el día entre semana y la semana. La mayoría de los eventos serían en lunes o martes, montados el día anterior y desmontados la mañana siguiente, de modo que un evento del lunes se monta el domingo, después de los desmontajes de ese fin de semana; algunos serían en miércoles, desmontados el jueves por la mañana, dentro de la ventana de la cuadrilla para el sábado de esa semana. El cliente ha dicho cuántos caen en miércoles en cada mes, no en qué semanas. Los conteos están en la tabla del cliente. La cuadrilla de temporada trabajaría los eventos entre semana por el mismo pago fijo, y Teodoro unas 6 horas extra por cada uno, pagadas dentro del pago de la cuadrilla por él.</p><p>C: mantener una sola cuadrilla, cobrar $6,100 por un montaje grande de junio a agosto, pagar a la cuadrilla por hora con una lista de verificación escrita, y contratar ayuda de oficina por 10 horas a la semana de abril a octubre, para que se encargue de esa cantidad de sus propias horas de llamadas y cotizaciones, y a quien ella capacitaría y revisaría unas 3 horas a la semana, estimación suya. Fijaría el precio de verano a principios de enero, antes de que se reserve cualquier evento de verano.</p><p>También está pensando en una herramienta de IA que redactaría sus respuestas a las consultas a partir de su calendario y su lista de precios. En una prueba de dos semanas, 3 de 40 borradores ofrecieron una fecha que ya estaba reservada.</p>
+<h2 id="symptoms">Lo que ella ve que sale mal</h2>
+<ul><li>En junio, julio y agosto rechazó consultas casi todas las semanas.</li><li>Espera trabajar muy por encima de su propio límite en una semana promedio de junio este año.</li><li>La segunda carpa grande se quedó en el patio la mayoría de los fines de semana ocupados.</li><li>Las reseñas son cálidas, pero varias mencionan un montaje tardío o un artículo faltante.</li><li>El año es rentable en este modelo, pero ella espera que la cuenta baje a $3,340 en su punto más bajo, por debajo de su propio piso.</li><li>Se lleva casi toda la ganancia como su pago, y en este modelo no tiene nada reservado para impuestos.</li></ul>
+<h3 id="strategy-labels">Los cuatro planes que compara el expediente</h3><ul><li>Según lo planeado: una cuadrilla, el año como está reservado</li><li>A: una segunda cuadrilla y un camión usado</li><li>B: eventos entre semana para un solo cliente</li><li>C: una cuadrilla, precio de verano, cuadrilla por hora con lista de verificación, ayuda de oficina</li></ul>
+<h2 id="conventions">Cómo se cuentan las cifras</h2><p>Estas son las reglas que sigue el modelo que produjo las tablas. Son decisiones, escritas para que usted pueda verlas. Léalas antes de las tablas.</p><ol><li>Ambas tablas se llevan sobre una misma base, como en la lección sobre ingresos, costos, ganancia y efectivo, con la única excepción que esa lección también hace, el equipo (abajo): los ingresos se cuentan cuando ocurre el evento y un costo cuando se usa aquello que paga; la tabla de efectivo muestra cuándo se mueve realmente el dinero. Si su declaración de impuestos puede usar otro método es una pregunta federal para el contador o la contadora, y estas tablas no la deciden.</li><li>Un anticipo es efectivo cuando llega e ingresos cuando ocurre el evento.</li><li>Un costo pagado por adelantado por varios meses se cuenta mes a mes durante los meses que cubre. La prima del seguro se paga en marzo por un año de cobertura y se cuenta como $400 al mes; la prima del año pasado cubrió enero y febrero de la misma manera. Así que la ganancia de marzo es -$3,540, mientras que toda la prima sale de la cuenta en marzo. La lección cuenta el seguro de un mes en su mes y no muestra ningún costo pagado por adelantado; esto es un paso más allá.</li><li>El equipo (las sillas de reposición, el camión de la propuesta A) es la excepción a esa base: salida de efectivo cuando se compra y no un costo, y la depreciación se deja fuera, como en la lección; un contador o una contadora normalmente distribuiría su precio a lo largo de los años en que se usa.</li><li>El retiro de la persona dueña no es un costo.</li><li>El pago a la cuadrilla desde su propia cuenta se reembolsa de la cuenta del negocio en el mismo mes.</li><li>Las reservas después de diciembre siguen el patrón de este año.</li><li>Un evento tomado de una consulta rechazada paga su anticipo y el resto en su propio mes, porque esas consultas llegaron dentro del mes de la fecha.</li><li>Los eventos adicionales de la propuesta A: para cada tamaño, el conteo de rechazadas de la temporada multiplicado por la proporción que reserva, redondeado hacia abajo una sola vez para la temporada. Cada mes recibe primero la parte entera de su propio conteo multiplicado por la proporción; los eventos que quedan después de ese redondeo van uno a cada uno de los meses con los mayores residuos, el mes anterior primero. Redondear hacia abajo baja un poco A. La primera cuadrilla hace los eventos planeados y la segunda cuadrilla los adicionales; al integrante en el lugar de Odalys se le paga por cada evento planeado de abril a octubre.</li><li>Propuesta B: los eventos del sábado se montan dentro de la ventana y se desmontan el domingo, fuera de ella. El desmontaje del jueves de un evento del miércoles usa una media jornada de la ventana de esa semana, y cada evento del miércoles cae en una semana distinta. Cuando un mes tiene un fin de semana con espacio, el modelo coloca el evento del miércoles en esa semana, lo cual favorece a la propuesta B; en una semana cuya ventana ya está llena, Odalys renuncia al evento pequeño del sábado de esa semana. Si el cliente pusiera cada evento del miércoles en una semana llena mientras quedara alguno, ella renunciaría a 8 eventos pequeños del sábado en lugar de 6.</li><li>El cliente de entre semana paga en el segundo mes después de cada evento.</li><li>Su semana ocupada son sus horas semanales de oficina y de cuadrilla más sus horas de eventos de junio divididas entre los sábados de junio, con un decimal, redondeando las mitades hacia arriba.</li><li>Propuesta C: un cliente paga el precio cotizado cuando se reserva el evento. Odalys fija el precio de verano a principios de enero, de modo que se cotiza antes de que se reserve cualquier evento de verano y llega a todos los eventos grandes de junio a agosto, anticipo y resto; los eventos grandes se reservan con 5 meses de anticipación, así que un precio fijado después de March no llegaría a ninguno de los de este verano. El modelo supone que el precio más alto no pierde ninguna reserva, y que la cuadrilla por hora con su lista de verificación escrita acaba con todos los reembolsos por errores de montaje, como ella espera. Las horas de la ayuda de oficina reemplazan las suyas hora por hora, y se suma de nuevo su revisión de su trabajo.</li><li>La herramienta de IA: la configuraría en marzo y la usaría desde entonces hasta diciembre. Cada borrador le ahorra tiempo de respuesta menos el tiempo de pedirlo y revisarlo; un borrador que ofrece una fecha reservada se reescribe con su tiempo completo de respuesta, a la tasa de la prueba, redondeada a borradores enteros; la suscripción se paga desde marzo.</li><li>El dinero se maneja en centavos enteros, una proporción en puntos base (la centésima parte de un por ciento), y las horas que muestra la página en décimas de hora. Los eventos, los meses, las medias jornadas, los borradores y los minutos son números enteros.</li><li>Una cifra se redondea una sola vez, donde se forma por primera vez, y nunca sobre una suma de cifras redondeadas; una mitad se redondea alejándose de cero. Un monto multiplicado por una proporción se redondea una sola vez como un todo, al centavo.</li><li>Los sábados de un mes se cuentan según el calendario del año que cubre el expediente.</li></ol>
+<h2 id="omissions">Lo que las cifras dejan fuera</h2>
+<ul><li>Impuesto sobre la renta e impuesto de trabajo por cuenta propia: el modelo no reserva nada y no paga nada, algo que un plan real no podría hacer.</li><li>Depreciación: el camión, las carpas y las sillas de reposición son salida de efectivo cuando se compran, no se distribuyen a lo largo de los años en que se usan.</li><li>Impuesto sobre las ventas: los precios se muestran sin él, y si aplica es una de las preguntas del expediente.</li><li>Clima, cancelaciones y pagos atrasados distintos del único análisis de sensibilidad que se muestra.</li><li>Intereses y préstamos: el expediente no ofrece ningún préstamo, así que un plan que necesite uno lo nombra como una pregunta.</li><li>El año próximo: se supone que los anticipos y las reservas después de diciembre siguen el patrón de este año.</li><li>La cuadrilla entre semana: el modelo supone que la cuadrilla de temporada puede trabajar los eventos entre semana, y puede montar un evento del lunes el domingo de los desmontajes de ese fin de semana; las horas extra de Teodoro se cuentan en su pago, no contra ningún límite de su semana.</li><li>Cuando el cliente de entre semana nombra sus semanas: el modelo supone que las nombra antes de que se reserven los eventos pequeños del sábado de esas semanas, con un mes de anticipación, de modo que un evento al que Odalys renuncia nunca se reserva; si se nombraran después, sería una reserva cancelada y con su anticipo devuelto.</li></ul>
+<h2 id="year">La tabla del año</h2>
+<p>El año planificado, mes por mes: el año tal como está reservado, sin aceptar ninguna propuesta. Todas las cifras son inventadas. El dinero está en dólares. Las convenciones hablan de dos tablas, una de ganancia y otra de efectivo. Aquí son dos grupos de columnas de una misma tabla: de ingresos a ganancia, y luego de entradas de efectivo a saldo final. Las mismas cifras aparecen después como una lista para cada mes.</p>
+<div class="table" tabindex="0" role="region" aria-label="El año planificado, mes por mes (todas las cifras son inventadas), tabla, se desplaza hacia los lados si es ancha"><table class="cap-table"><caption>El año planificado, mes por mes (todas las cifras son inventadas)</caption><thead><tr><th scope="col">Mes</th><th scope="col" class="num">Eventos pequeños</th><th scope="col" class="num">Eventos grandes</th><th scope="col" class="num">Ingresos</th><th scope="col" class="num">Costos directos</th><th scope="col" class="num">Gastos generales</th><th scope="col" class="num">Ganancia</th><th scope="col" class="num">Entradas de efectivo</th><th scope="col" class="num">Salidas de efectivo</th><th scope="col" class="num">Saldo final</th></tr></thead><tbody><tr><th scope="row">Enero</th><td class="num">0</td><td class="num">0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$4,840</td><td class="num">-$4,840</td><td class="num">$6,720</td><td class="num">$6,940</td><td class="num">$5,780</td></tr><tr><th scope="row">Febrero</th><td class="num">0</td><td class="num">0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$4,840</td><td class="num">-$4,840</td><td class="num">$8,955</td><td class="num">$6,940</td><td class="num">$7,795</td></tr><tr><th scope="row">marzo</th><td class="num">1</td><td class="num">0</td><td class="num">$1,850</td><td class="num">$550</td><td class="num">$4,840</td><td class="num">-$3,540</td><td class="num">$10,235</td><td class="num">$14,690</td><td class="num">$3,340</td></tr><tr><th scope="row">Abril</th><td class="num">4</td><td class="num">1</td><td class="num">$13,000</td><td class="num">$5,700</td><td class="num">$4,840</td><td class="num">$2,460</td><td class="num">$17,470</td><td class="num">$12,640</td><td class="num">$8,170</td></tr><tr><th scope="row">Mayo</th><td class="num">6</td><td class="num">3</td><td class="num">$27,900</td><td class="num">$13,800</td><td class="num">$4,840</td><td class="num">$9,260</td><td class="num">$25,110</td><td class="num">$20,740</td><td class="num">$12,540</td></tr><tr><th scope="row">Junio</th><td class="num">4</td><td class="num">4</td><td class="num">$29,150</td><td class="num">$16,200</td><td class="num">$4,840</td><td class="num">$8,110</td><td class="num">$22,985</td><td class="num">$23,140</td><td class="num">$12,385</td></tr><tr><th scope="row">julio</th><td class="num">5</td><td class="num">5</td><td class="num">$36,250</td><td class="num">$20,250</td><td class="num">$4,840</td><td class="num">$11,160</td><td class="num">$27,295</td><td class="num">$27,190</td><td class="num">$12,490</td></tr><tr><th scope="row">agosto</th><td class="num">4</td><td class="num">4</td><td class="num">$29,500</td><td class="num">$16,200</td><td class="num">$4,840</td><td class="num">$8,460</td><td class="num">$22,780</td><td class="num">$23,140</td><td class="num">$12,130</td></tr><tr><th scope="row">septiembre</th><td class="num">4</td><td class="num">3</td><td class="num">$24,200</td><td class="num">$12,700</td><td class="num">$4,840</td><td class="num">$6,660</td><td class="num">$19,715</td><td class="num">$19,640</td><td class="num">$12,205</td></tr><tr><th scope="row">octubre</th><td class="num">5</td><td class="num">2</td><td class="num">$20,450</td><td class="num">$9,750</td><td class="num">$4,840</td><td class="num">$5,860</td><td class="num">$14,870</td><td class="num">$16,690</td><td class="num">$10,385</td></tr><tr><th scope="row">noviembre</th><td class="num">1</td><td class="num">0</td><td class="num">$1,850</td><td class="num">$550</td><td class="num">$4,840</td><td class="num">-$3,540</td><td class="num">$2,975</td><td class="num">$7,490</td><td class="num">$5,870</td></tr><tr><th scope="row">diciembre</th><td class="num">0</td><td class="num">0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$4,840</td><td class="num">-$4,840</td><td class="num">$5,040</td><td class="num">$6,940</td><td class="num">$3,970</td></tr></tbody></table></div>
+<details class="cap-list"><summary>Las mismas cifras como lista para cada mes</summary><h3>Enero</h3><ul class="plain"><li>Eventos pequeños: 0</li><li>Eventos grandes: 0</li><li>Ingresos: $0</li><li>Costos directos: $0</li><li>Gastos generales: $4,840</li><li>Ganancia: -$4,840</li><li>Entradas de efectivo: $6,720</li><li>Salidas de efectivo: $6,940</li><li>Saldo final: $5,780</li></ul><h3>Febrero</h3><ul class="plain"><li>Eventos pequeños: 0</li><li>Eventos grandes: 0</li><li>Ingresos: $0</li><li>Costos directos: $0</li><li>Gastos generales: $4,840</li><li>Ganancia: -$4,840</li><li>Entradas de efectivo: $8,955</li><li>Salidas de efectivo: $6,940</li><li>Saldo final: $7,795</li></ul><h3>marzo</h3><ul class="plain"><li>Eventos pequeños: 1</li><li>Eventos grandes: 0</li><li>Ingresos: $1,850</li><li>Costos directos: $550</li><li>Gastos generales: $4,840</li><li>Ganancia: -$3,540</li><li>Entradas de efectivo: $10,235</li><li>Salidas de efectivo: $14,690</li><li>Saldo final: $3,340</li></ul><h3>Abril</h3><ul class="plain"><li>Eventos pequeños: 4</li><li>Eventos grandes: 1</li><li>Ingresos: $13,000</li><li>Costos directos: $5,700</li><li>Gastos generales: $4,840</li><li>Ganancia: $2,460</li><li>Entradas de efectivo: $17,470</li><li>Salidas de efectivo: $12,640</li><li>Saldo final: $8,170</li></ul><h3>Mayo</h3><ul class="plain"><li>Eventos pequeños: 6</li><li>Eventos grandes: 3</li><li>Ingresos: $27,900</li><li>Costos directos: $13,800</li><li>Gastos generales: $4,840</li><li>Ganancia: $9,260</li><li>Entradas de efectivo: $25,110</li><li>Salidas de efectivo: $20,740</li><li>Saldo final: $12,540</li></ul><h3>Junio</h3><ul class="plain"><li>Eventos pequeños: 4</li><li>Eventos grandes: 4</li><li>Ingresos: $29,150</li><li>Costos directos: $16,200</li><li>Gastos generales: $4,840</li><li>Ganancia: $8,110</li><li>Entradas de efectivo: $22,985</li><li>Salidas de efectivo: $23,140</li><li>Saldo final: $12,385</li></ul><h3>julio</h3><ul class="plain"><li>Eventos pequeños: 5</li><li>Eventos grandes: 5</li><li>Ingresos: $36,250</li><li>Costos directos: $20,250</li><li>Gastos generales: $4,840</li><li>Ganancia: $11,160</li><li>Entradas de efectivo: $27,295</li><li>Salidas de efectivo: $27,190</li><li>Saldo final: $12,490</li></ul><h3>agosto</h3><ul class="plain"><li>Eventos pequeños: 4</li><li>Eventos grandes: 4</li><li>Ingresos: $29,500</li><li>Costos directos: $16,200</li><li>Gastos generales: $4,840</li><li>Ganancia: $8,460</li><li>Entradas de efectivo: $22,780</li><li>Salidas de efectivo: $23,140</li><li>Saldo final: $12,130</li></ul><h3>septiembre</h3><ul class="plain"><li>Eventos pequeños: 4</li><li>Eventos grandes: 3</li><li>Ingresos: $24,200</li><li>Costos directos: $12,700</li><li>Gastos generales: $4,840</li><li>Ganancia: $6,660</li><li>Entradas de efectivo: $19,715</li><li>Salidas de efectivo: $19,640</li><li>Saldo final: $12,205</li></ul><h3>octubre</h3><ul class="plain"><li>Eventos pequeños: 5</li><li>Eventos grandes: 2</li><li>Ingresos: $20,450</li><li>Costos directos: $9,750</li><li>Gastos generales: $4,840</li><li>Ganancia: $5,860</li><li>Entradas de efectivo: $14,870</li><li>Salidas de efectivo: $16,690</li><li>Saldo final: $10,385</li></ul><h3>noviembre</h3><ul class="plain"><li>Eventos pequeños: 1</li><li>Eventos grandes: 0</li><li>Ingresos: $1,850</li><li>Costos directos: $550</li><li>Gastos generales: $4,840</li><li>Ganancia: -$3,540</li><li>Entradas de efectivo: $2,975</li><li>Salidas de efectivo: $7,490</li><li>Saldo final: $5,870</li></ul><h3>diciembre</h3><ul class="plain"><li>Eventos pequeños: 0</li><li>Eventos grandes: 0</li><li>Ingresos: $0</li><li>Costos directos: $0</li><li>Gastos generales: $4,840</li><li>Ganancia: -$4,840</li><li>Entradas de efectivo: $5,040</li><li>Salidas de efectivo: $6,940</li><li>Saldo final: $3,970</li></ul></details>
+<h2 id="figures">Todas las cifras que indica el expediente</h2>
+<p>Las cifras están en dos grupos: las de la temporada pasada y las demás. Dentro de cada grupo, primero van las cifras sueltas y después las cifras que se dan mes por mes. Cada una tiene una nota que explica qué es. Todas son inventadas.</p>
+<h3 id="last-season">La tabla de la temporada pasada</h3>
+<div class="table" tabindex="0" role="region" aria-label="Cifras sueltas sobre la temporada pasada (todas inventadas), tabla, se desplaza hacia los lados si es ancha"><table class="cap-table"><caption>Cifras sueltas sobre la temporada pasada (todas inventadas)</caption><thead><tr><th scope="col">Cifra</th><th scope="col" class="num">Valor</th><th scope="col">Unidad</th><th scope="col">Qué es</th></tr></thead><tbody></tbody></table></div>
+<div class="table" tabindex="0" role="region" aria-label="Cifras por mes sobre la temporada pasada (todas inventadas), tabla, se desplaza hacia los lados si es ancha"><table class="cap-table"><caption>Cifras por mes sobre la temporada pasada (todas inventadas)</caption><thead><tr><th scope="col">Cifra</th><th scope="col" class="num">Ene</th><th scope="col" class="num">Feb</th><th scope="col" class="num">Mar</th><th scope="col" class="num">Abr</th><th scope="col" class="num">Mayo</th><th scope="col" class="num">Jun</th><th scope="col" class="num">Jul</th><th scope="col" class="num">Ago</th><th scope="col" class="num">Sep</th><th scope="col" class="num">Oct</th><th scope="col" class="num">Nov</th><th scope="col" class="num">Dic</th></tr></thead><tbody></tbody></table></div>
+<h3 id="other-figures">Las demás cifras</h3>
+<div class="table" tabindex="0" role="region" aria-label="Otras cifras sueltas que indica el expediente (todas inventadas), tabla, se desplaza hacia los lados si es ancha"><table class="cap-table"><caption>Otras cifras sueltas que indica el expediente (todas inventadas)</caption><thead><tr><th scope="col">Cifra</th><th scope="col" class="num">Valor</th><th scope="col">Unidad</th><th scope="col">Qué es</th></tr></thead><tbody><tr><th scope="row">El año que cubre el expediente</th><td class="num">2027</td><td>año</td><td>El año del expediente, inventado como todas las fechas que contiene.</td></tr><tr><th scope="row">Hasta dónde llevará Odalys una carga</th><td class="num">35</td><td>millas</td><td>La distancia a la que Odalys llevará una carga; regla suya, inventada.</td></tr><tr><th scope="row">Hogares dentro de esa distancia</th><td class="num">60,000</td><td>hogares</td><td>Hogares dentro de esa distancia; inventado, no son datos del censo.</td></tr><tr><th scope="row">Su estimación baja de la proporción de hogares que celebran un evento con carpa en un año</th><td class="num">0.4%</td><td>por ciento</td><td>Estimación baja de Odalys de la proporción de hogares que celebran un evento con carpa en un año; no tiene ninguna fuente para ella. Inventado.</td></tr><tr><th scope="row">Su estimación alta de esa proporción</th><td class="num">1.2%</td><td>por ciento</td><td>Estimación alta de Odalys; no tiene ninguna fuente para ella. Inventado.</td></tr><tr><th scope="row">Negocios de alquiler competidores cercanos</th><td class="num">2</td><td>negocios</td><td>Inventado.</td></tr><tr><th scope="row">Cuadrillas del competidor más grande, según ha oído</th><td class="num">3</td><td>cuadrillas</td><td>Las cuadrillas del competidor más grande, según ha oído Odalys; inventado.</td></tr><tr><th scope="row">Años que lleva con el negocio</th><td class="num">6</td><td>años</td><td>Cuánto tiempo lleva con el negocio; inventado.</td></tr><tr><th scope="row">Integrantes de la cuadrilla de temporada</th><td class="num">3</td><td>personas</td><td>Integrantes de la cuadrilla de temporada; inventado.</td></tr><tr><th scope="row">Toldos que Teodoro tiene por su cuenta</th><td class="num">2</td><td>toldos</td><td>Toldos que Teodoro tiene por su cuenta; inventado.</td></tr><tr><th scope="row">Plazo de pago del cliente de entre semana después de cada evento</th><td class="num">45</td><td>días</td><td>El plazo de pago del cliente después de cada evento; inventado.</td></tr><tr><th scope="row">Carpas grandes que posee</th><td class="num">2</td><td>carpas</td><td>Inventado. La segunda se compró la primavera pasada.</td></tr><tr><th scope="row">Carpas pequeñas que posee</th><td class="num">4</td><td>carpas</td><td>Inventado.</td></tr><tr><th scope="row">Lo que costó la segunda carpa grande la primavera pasada</th><td class="num">$12,000</td><td>dólares estadounidenses</td><td>Lo que costó la segunda carpa grande la primavera pasada; inventado.</td></tr><tr><th scope="row">Fines de semana de la temporada pasada en que salieron las dos carpas grandes</th><td class="num">2</td><td>fines de semana</td><td>Fines de semana de la temporada pasada en que salieron las dos carpas grandes; cada vez la cuadrilla trabajó media jornada más allá de su ventana, hasta la tarde del sábado, y el segundo montaje se retrasó. Inventado.</td></tr><tr><th scope="row">Fines de semana de los meses más ocupados de la temporada pasada</th><td class="num">22</td><td>fines de semana</td><td>Fines de semana de los meses más ocupados de la temporada pasada; inventado.</td></tr><tr><th scope="row">Medias jornadas de cuadrilla para montar un evento pequeño</th><td class="num">2</td><td>medias jornadas</td><td>Medias jornadas de cuadrilla que toma montar un evento pequeño; inventado.</td></tr><tr><th scope="row">Medias jornadas de cuadrilla para montar un evento grande</th><td class="num">3</td><td>medias jornadas</td><td>Medias jornadas de cuadrilla que toma montar un evento grande; inventado.</td></tr><tr><th scope="row">Medias jornadas de cuadrilla antes de cada sábado</th><td class="num">5</td><td>medias jornadas</td><td>Medias jornadas de cuadrilla que tiene una cuadrilla antes de cada sábado (jueves, viernes y sábado por la mañana); inventado.</td></tr><tr><th scope="row">Media jornada más allá de la ventana en cada fin de semana en que salieron las dos carpas grandes</th><td class="num">1</td><td>medias jornadas</td><td>La media jornada más allá de su ventana que la cuadrilla trabajó en cada fin de semana en que salieron las dos carpas grandes, hasta la tarde del sábado; inventado.</td></tr><tr><th scope="row">Precio de un montaje pequeño</th><td class="num">$1,850</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Precio de un montaje grande</th><td class="num">$5,600</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Recargo que ella agrega a los costos directos de un montaje grande</th><td class="num">60%</td><td>por ciento</td><td>Odalys fija el precio grande en sus costos directos más esta proporción; es regla suya, inventada.</td></tr><tr><th scope="row">Pago fijo de la cuadrilla de temporada por un evento pequeño</th><td class="num">$340</td><td>dólares estadounidenses</td><td>Pago fijo de la cuadrilla de temporada por un evento pequeño; inventado.</td></tr><tr><th scope="row">Pago fijo de la cuadrilla de temporada por un evento grande</th><td class="num">$1,750</td><td>dólares estadounidenses</td><td>Pago fijo de la cuadrilla de temporada por un evento grande; inventado.</td></tr><tr><th scope="row">Combustible de un evento pequeño</th><td class="num">$70</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Combustible de un evento grande</th><td class="num">$200</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Limpieza de un evento pequeño</th><td class="num">$100</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Limpieza de un evento grande</th><td class="num">$500</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Desgaste y daños en un evento pequeño</th><td class="num">$40</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Desgaste y daños en un evento grande</th><td class="num">$300</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Pista de baile e iluminación alquiladas para un evento grande</th><td class="num">$750</td><td>dólares estadounidenses</td><td>La pista de baile y la iluminación, alquiladas a otra empresa para cada evento grande; inventado.</td></tr><tr><th scope="row">Proporción del precio que se paga al reservar</th><td class="num">30%</td><td>por ciento</td><td>Se paga al reservar; el resto vence en el mes del evento en este modelo; inventado.</td></tr><tr><th scope="row">Anticipación habitual de la reserva de un evento pequeño</th><td class="num">1</td><td>meses</td><td>Con cuánta anticipación se reserva por lo general un evento pequeño; inventado.</td></tr><tr><th scope="row">Anticipación habitual de la reserva de un evento grande</th><td class="num">5</td><td>meses</td><td>Con cuánta anticipación se reserva por lo general un evento grande; inventado.</td></tr><tr><th scope="row">Anticipación de las consultas que rechazó</th><td class="num">0</td><td>meses</td><td>Con cuánta anticipación llegaron las consultas que rechazó: dentro del mes de la fecha pedida, después de que ese fin de semana ya se había llenado, de modo que un evento tomado de ellas pagaría su anticipo y el resto en su propio mes. Inventado.</td></tr><tr><th scope="row">Cuenta del negocio el primero de enero</th><td class="num">$6,000</td><td>dólares estadounidenses</td><td>La cuenta del negocio el primero de enero; inventado.</td></tr><tr><th scope="row">Alquiler del patio</th><td class="num">$1,100</td><td>dólares estadounidenses</td><td>Al mes; inventado.</td></tr><tr><th scope="row">Pago de Teodoro</th><td class="num">$2,400</td><td>dólares estadounidenses</td><td>El pago mensual de Teodoro, durante todo el año; inventado.</td></tr><tr><th scope="row">Costos del empleador sobre el pago de Teodoro</th><td class="num">$360</td><td>dólares estadounidenses</td><td>Al mes: los costos del empleador sobre el pago de Teodoro; inventado, no es una tasa.</td></tr><tr><th scope="row">Mantenimiento del camión</th><td class="num">$300</td><td>dólares estadounidenses</td><td>Al mes: el seguro, las reparaciones y el uso del camión entre eventos; inventado.</td></tr><tr><th scope="row">Teléfono y programas</th><td class="num">$130</td><td>dólares estadounidenses</td><td>Al mes; inventado.</td></tr><tr><th scope="row">Persona que lleva los libros</th><td class="num">$150</td><td>dólares estadounidenses</td><td>Al mes; inventado.</td></tr><tr><th scope="row">Prima del seguro pagada en marzo</th><td class="num">$4,800</td><td>dólares estadounidenses</td><td>Una prima pagada en marzo por un año de cobertura. Este modelo la distribuye como costo a lo largo de los doce meses que cubre, una doceava parte cada mes (la prima del año pasado, igual, cubrió enero y febrero); el efectivo sale en marzo. Inventado.</td></tr><tr><th scope="row">Sillas y mesas de reposición compradas en marzo</th><td class="num">$2,400</td><td>dólares estadounidenses</td><td>Sillas y mesas compradas en marzo para reemplazar las rotas: equipo, salida de efectivo, no un costo en este modelo. Inventado.</td></tr><tr><th scope="row">Lo que Odalys se paga a sí misma</th><td class="num">$2,500</td><td>dólares estadounidenses</td><td>Lo que Odalys se paga a sí misma cada mes; inventado.</td></tr><tr><th scope="row">Su límite para una semana ocupada</th><td class="num">50</td><td>horas</td><td>La meta de Odalys para una semana ocupada; suya, inventada.</td></tr><tr><th scope="row">El saldo más bajo que quiere ver</th><td class="num">$5,000</td><td>dólares estadounidenses</td><td>El saldo más bajo que Odalys quiere ver; suyo, inventado.</td></tr><tr><th scope="row">Sus horas de oficina en la temporada</th><td class="num">16</td><td>horas</td><td>A la semana, en la temporada: llamadas, cotizaciones, registros; inventado.</td></tr><tr><th scope="row">Sus horas en la cuadrilla en la temporada</th><td class="num">30</td><td>horas</td><td>A la semana en la temporada trabajando ella misma en la cuadrilla; inventado.</td></tr><tr><th scope="row">Sus horas por cada evento pequeño</th><td class="num">3</td><td>horas</td><td>Sus propias horas por cada evento pequeño: la llamada, la cotización, el traspaso; inventado.</td></tr><tr><th scope="row">Sus horas por cada evento grande</th><td class="num">8</td><td>horas</td><td>Sus propias horas por cada evento grande, incluida una visita al lugar; inventado.</td></tr><tr><th scope="row">Sus horas por cada evento entre semana</th><td class="num">3</td><td>horas</td><td>Sus propias horas por cada evento entre semana de la propuesta; inventado.</td></tr><tr><th scope="row">Sus horas revisando el trabajo de dos cuadrillas</th><td class="num">12</td><td>horas</td><td>A la semana, revisando el trabajo de dos cuadrillas si deja de trabajar en la cuadrilla; inventado.</td></tr><tr><th scope="row">Horas de la ayuda de oficina en la propuesta C</th><td class="num">10</td><td>horas</td><td>A la semana, de ayuda de oficina en la tercera propuesta; inventado.</td></tr><tr><th scope="row">Sus horas capacitando y revisando a la ayuda de oficina</th><td class="num">3</td><td>horas</td><td>A la semana, en la propuesta C, para que Odalys capacite a la ayuda de oficina y revise sus cotizaciones y respuestas; estimación suya, no probada. Inventado.</td></tr><tr><th scope="row">Eventos de la temporada pasada</th><td class="num">52</td><td>eventos</td><td>Eventos de la temporada pasada; inventado.</td></tr><tr><th scope="row">Eventos de la temporada pasada con algo faltante o incorrecto</th><td class="num">7</td><td>eventos</td><td>Eventos de la temporada pasada en los que el cliente encontró algo faltante o incorrecto; inventado.</td></tr><tr><th scope="row">Consultas de la temporada pasada para un fin de semana con espacio</th><td class="num">118</td><td>consultas</td><td>Consultas de la temporada pasada para un fin de semana que la cuadrilla todavía podía atender; inventado.</td></tr><tr><th scope="row">De esas, las que reservaron</th><td class="num">60</td><td>eventos</td><td>De esas, las que reservaron; inventado.</td></tr><tr><th scope="row">Lectura baja de cuántas consultas rechazadas habrían reservado</th><td class="num">30%</td><td>por ciento</td><td>Una lectura baja de cuántas consultas rechazadas habrían reservado; inventado.</td></tr><tr><th scope="row">Lectura alta de esa proporción</th><td class="num">70%</td><td>por ciento</td><td>Una lectura alta; inventado.</td></tr><tr><th scope="row">Pago del segundo líder de cuadrilla en la propuesta A</th><td class="num">$3,000</td><td>dólares estadounidenses</td><td>Al mes, de abril a octubre; inventado.</td></tr><tr><th scope="row">Costos del empleador sobre ese pago</th><td class="num">$450</td><td>dólares estadounidenses</td><td>Al mes, los costos del empleador sobre ese pago; inventado, no es una tasa.</td></tr><tr><th scope="row">Precio del camión usado en la propuesta A</th><td class="num">$16,000</td><td>dólares estadounidenses</td><td>Un camión usado comprado en marzo: equipo, salida de efectivo, no un costo en este modelo. Inventado.</td></tr><tr><th scope="row">Mantenimiento del segundo camión en la propuesta A</th><td class="num">$300</td><td>dólares estadounidenses</td><td>Al mes, por el segundo camión de la propuesta A, desde el mes en que se compra, igual que el primero: su seguro, reparaciones y uso entre eventos; inventado.</td></tr><tr><th scope="row">Pago a un integrante de la cuadrilla en su lugar en la propuesta A</th><td class="num">$150</td><td>dólares estadounidenses</td><td>En la propuesta A, lo que se le paga a un cuarto integrante de la cuadrilla de temporada por cada evento planeado (los de la primera cuadrilla) de abril a octubre, para ocupar el lugar de Odalys en ella. Este integrante carga y sube el equipo y no dirige ni planea una distribución, por lo que recibe un solo monto fijo por cada evento, menor que la parte que le toca a un integrante del pago de la cuadrilla de un evento grande; inventado.</td></tr><tr><th scope="row">Precio del cliente de entre semana por cada evento</th><td class="num">$2,600</td><td>dólares estadounidenses</td><td>El precio que ofrece el cliente por cada evento entre semana; inventado.</td></tr><tr><th scope="row">Lo que cobraría a cualquier otra persona por ese montaje</th><td class="num">$3,100</td><td>dólares estadounidenses</td><td>Lo que Odalys cobraría a cualquier otra persona por ese montaje; inventado.</td></tr><tr><th scope="row">Pago de la cuadrilla por un evento entre semana</th><td class="num">$700</td><td>dólares estadounidenses</td><td>Pago de la cuadrilla por un evento entre semana, incluidas las horas extra de Teodoro; inventado.</td></tr><tr><th scope="row">Combustible de un evento entre semana</th><td class="num">$120</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Limpieza de un evento entre semana</th><td class="num">$280</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Desgaste y daños en un evento entre semana</th><td class="num">$150</td><td>dólares estadounidenses</td><td>Inventado para el proyecto final; no es una cifra típica, un precio sugerido ni un pronóstico.</td></tr><tr><th scope="row">Medias jornadas que usa un desmontaje del jueves dentro de la ventana</th><td class="num">1</td><td>medias jornadas</td><td>Medias jornadas de cuadrilla que usa un evento entre semana desmontado un jueves por la mañana dentro de la ventana anterior al sábado; inventado.</td></tr><tr><th scope="row">Horas extra de Teodoro por cada evento entre semana</th><td class="num">6</td><td>horas</td><td>Horas extra de Teodoro por cada evento entre semana, pagadas dentro del pago de la cuadrilla por él; inventado.</td></tr><tr><th scope="row">Meses hasta que paga el cliente de entre semana</th><td class="num">2</td><td>meses</td><td>Paga en el segundo mes después del evento en este modelo, por sus plazos; inventado.</td></tr><tr><th scope="row">Meses hasta que paga, si se atrasa un mes</th><td class="num">3</td><td>meses</td><td>Si el cliente paga un mes después de lo que indican sus plazos; inventado.</td></tr><tr><th scope="row">Precio grande de junio a agosto en la propuesta C</th><td class="num">$6,100</td><td>dólares estadounidenses</td><td>El precio grande de junio a agosto en la tercera propuesta; inventado.</td></tr><tr><th scope="row">Pago de la ayuda de oficina</th><td class="num">$900</td><td>dólares estadounidenses</td><td>Al mes, de abril a octubre; inventado.</td></tr><tr><th scope="row">Pago de la cuadrilla por hora por un evento pequeño</th><td class="num">$360</td><td>dólares estadounidenses</td><td>Pago de la cuadrilla por un evento pequeño si se paga por hora con una lista de verificación; estimación de Odalys, inventada.</td></tr><tr><th scope="row">Pago de la cuadrilla por hora por un evento grande</th><td class="num">$1,850</td><td>dólares estadounidenses</td><td>Lo mismo para un evento grande; inventado.</td></tr><tr><th scope="row">Suscripción de la herramienta de respuestas</th><td class="num">$60</td><td>dólares estadounidenses</td><td>Al mes; inventado, sin nombrar ningún producto.</td></tr><tr><th scope="row">Horas para configurar la herramienta de respuestas</th><td class="num">8</td><td>horas</td><td>Una sola vez, para conectarla con su calendario y su lista de precios; inventado.</td></tr><tr><th scope="row">Minutos para responder una consulta ahora</th><td class="num">20</td><td>minutos</td><td>Su tiempo para responder una consulta ahora; inventado.</td></tr><tr><th scope="row">Minutos para pedirle un borrador a la herramienta</th><td class="num">4</td><td>minutos</td><td>Su tiempo para pedirle un borrador a la herramienta; inventado.</td></tr><tr><th scope="row">Minutos para revisar un borrador</th><td class="num">8</td><td>minutos</td><td>Su tiempo para revisar un borrador contra el calendario y los detalles del sitio; inventado.</td></tr><tr><th scope="row">Borradores en la prueba de dos semanas</th><td class="num">40</td><td>borradores</td><td>Borradores en una prueba de dos semanas; inventado.</td></tr><tr><th scope="row">Borradores de la prueba que ofrecieron una fecha ya reservada</th><td class="num">3</td><td>borradores</td><td>Borradores de la prueba que ofrecieron una fecha ya reservada; inventado.</td></tr></tbody></table></div>
+<div class="table" tabindex="0" role="region" aria-label="Otras cifras por mes que indica el expediente (todas inventadas), tabla, se desplaza hacia los lados si es ancha"><table class="cap-table"><caption>Otras cifras por mes que indica el expediente (todas inventadas)</caption><thead><tr><th scope="col">Cifra</th><th scope="col" class="num">Ene</th><th scope="col" class="num">Feb</th><th scope="col" class="num">Mar</th><th scope="col" class="num">Abr</th><th scope="col" class="num">Mayo</th><th scope="col" class="num">Jun</th><th scope="col" class="num">Jul</th><th scope="col" class="num">Ago</th><th scope="col" class="num">Sep</th><th scope="col" class="num">Oct</th><th scope="col" class="num">Nov</th><th scope="col" class="num">Dic</th></tr></thead><tbody><tr><th scope="row">Eventos pequeños reservados o esperados</th><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">4</td><td class="num">6</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">1</td><td class="num">0</td></tr><tr><th scope="row">Eventos grandes reservados o esperados</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">Reembolsos por errores de montaje, según lo planeado</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$650</td><td class="num">$1,000</td><td class="num">$300</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><th scope="row">Consultas de eventos pequeños rechazadas la temporada pasada</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">3</td><td class="num">5</td><td class="num">6</td><td class="num">4</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">Consultas de eventos grandes rechazadas la temporada pasada</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">6</td><td class="num">7</td><td class="num">5</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">Eventos entre semana en la propuesta del cliente</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">De esos, los de miércoles</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">Consultas que espera responder</th><td class="num">30</td><td class="num">45</td><td class="num">50</td><td class="num">40</td><td class="num">30</td><td class="num">20</td><td class="num">15</td><td class="num">10</td><td class="num">10</td><td class="num">8</td><td class="num">6</td><td class="num">12</td></tr><tr><th scope="row">Reembolsos en la propuesta C si la lista de verificación funciona como se espera</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><th scope="row">Reembolsos en la propuesta C si funciona peor</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$300</td><td class="num">$400</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr></tbody></table></div>
+<h3 id="series-notes">Qué es cada cifra mensual</h3><dl><dt>Eventos pequeños reservados o esperados</dt><dd>Events. Eventos pequeños reservados o esperados en cada mes del año; inventado.</dd><dt>Eventos grandes reservados o esperados</dt><dd>Events. Eventos grandes reservados o esperados; inventado.</dd><dt>Reembolsos por errores de montaje, según lo planeado</dt><dd>Us dollars. Reembolsos por errores de montaje, que se supone repiten los de la temporada pasada; inventado.</dd><dt>Consultas de eventos pequeños rechazadas la temporada pasada</dt><dd>Inquiries. Consultas de eventos pequeños de la temporada pasada rechazadas porque la cuadrilla estaba llena; inventado.</dd><dt>Consultas de eventos grandes rechazadas la temporada pasada</dt><dd>Inquiries. Lo mismo para eventos grandes; inventado.</dd><dt>Eventos entre semana en la propuesta del cliente</dt><dd>Events. Eventos entre semana en la propuesta del cliente; inventado.</dd><dt>De esos, los de miércoles</dt><dd>Events. De los eventos entre semana, los que el cliente quiere en miércoles, de modo que el desmontaje caiga el jueves por la mañana, dentro de la ventana de la cuadrilla; inventado.</dd><dt>Consultas que espera responder</dt><dd>Inquiries. Consultas que Odalys espera responder cada mes; inventado.</dd><dt>Reembolsos en la propuesta C si la lista de verificación funciona como se espera</dt><dd>Us dollars. Reembolsos si la lista de verificación funciona como Odalys espera; un supuesto, inventado.</dd><dt>Reembolsos en la propuesta C si funciona peor</dt><dd>Us dollars. Reembolsos si funciona peor; un supuesto, inventado.</dd></dl>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Qué es</dt><dd>Un negocio inventado y un año de cifras</dd><dt>Cifras</dt><dd>Todo inventado; nada proviene de un negocio real</dd><dt>Scripts</dt><dd>No es necesario</dd><dt>Impresiones</dt><dd>Sí, sin los menús</dd><dt>Registros</dt><dd>Ninguna en esta página</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#how">Cómo leer esta página</a></li><li><a href="#people">Las personas</a></li><li><a href="#context">El negocio</a></li><li><a href="#customers">Clientes</a></li><li><a href="#market">El mercado</a></li><li><a href="#finances">Dinero</a></li><li><a href="#operations">Operaciones</a></li><li><a href="#organization">Personas y organización</a></li><li><a href="#rules">Reglas</a></li><li><a href="#strategy">Sus metas y las propuestas</a></li><li><a href="#symptoms">Lo que ella ve que sale mal</a></li><li><a href="#conventions">Cómo se cuentan las cifras</a></li><li><a href="#omissions">Lo que las cifras dejan fuera</a></li><li><a href="#year">La tabla del año</a></li><li><a href="#figures">Todas las cifras que indica el expediente</a></li></ol></nav>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Revisión del expediente 4. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+
+</body>
+</html>

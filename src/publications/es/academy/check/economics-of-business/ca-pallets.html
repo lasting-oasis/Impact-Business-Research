@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Un patio de tarimas que repara tarimas y fabrica cajones para almacenes (inventado) · Impact Business Research</title>
+<meta name="description" content="6 questions on Economía del negocio and a written answer, on one made-up business. An early edition, still under review.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/favicon.svg">
+<script>document.documentElement.className+=' js';</script>
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../../assets/bricolage-latin.woff2) format("woff2")}</style>
+<style>
+@font-face{font-family:"Headline Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:86%}
+:root{
+  /* The third sister. Solutions is yellow paper, the Network is blue paper, Research is black.
+     Yellow is the signal and the answer, blue is the record that goes in, white is the reading page.
+     The family's halftone dot field lies under the hero; here the network fires into it. */
+  --ground:#000000;
+  --sheet:#FFFFFF;
+  --pop:#FFDB1F;
+  --pen:#1838B4;
+  --pen-light:#6F8BFF;
+  --pen-label:#8FA6FF;
+  --mist:#DCE3F8;
+  --ink:#000000;
+  --ink-soft:#2E3654;
+  --muted:#9AA3B5;
+  --muted-2:#C9CED9;
+  --bad:#E04B4B;
+  --bad-text:#C23B3B;
+  --display:"Bricolage Grotesque","Arial Narrow","Headline Stand-in","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --gutter:1.25rem;
+  --stick:6.7rem;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+/* --stick is the height of the sticky header, which wraps differently at each width (brand, button and the six links
+   share one to four rows; from 74rem, where the content is at its widest, they fit on one). Measured in a browser at
+   16px, with the page's own font, at every width from 280 to 2600 px: 9.9rem below 18.75rem, 8rem to 19.9rem, 6.6rem
+   to 26rem (the button is hidden there), 9.7rem to 32.6rem, 7.9rem to 39.3rem, 5.7rem to 73.9rem, 3.6rem above. Each
+   step below starts where the header gets shorter, or a little before where it gets taller, so that it is never too
+   small. Nothing the keyboard focuses, or a link scrolls to, may sit under the header (WCAG 2.2, 2.4.11);
+   tests/check_focus.js tries every width from 300 to 1700 px. At 20rem the brand fits on its line by about 2 px, so a
+   browser that sets its text a little wider keeps the taller header there: the 8.1rem step holds through 20.5rem. */
+@media(max-width:19.9375rem){:root{--stick:10rem}}
+@media(min-width:20rem){:root{--stick:6.7rem}}
+@media(min-width:18.75rem) and (max-width:20.5rem){:root{--stick:8.1rem}}
+@media(min-width:26rem){:root{--stick:9.8rem}}
+@media(min-width:34rem){:root{--stick:8rem}}
+@media(min-width:40rem){:root{--stick:5.8rem}}
+@media(min-width:74rem){:root{--stick:3.7rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--stick) + .5rem)}
+body{margin:0;background:var(--ground);color:var(--sheet);font-family:var(--text);font-size:1.0625rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pop);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--sheet)}
+button{font:inherit;color:inherit}
+input[type=file]{max-width:100%}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.skip{position:absolute;left:-999rem;top:.5rem;z-index:40;padding:.5rem .9rem;border-radius:.5rem;background:var(--pop);color:var(--ink);font-weight:700}
+.skip:focus{left:var(--gutter)}
+
+/* Buttons: the family's 3px border and .5rem corners. Yellow and a white outline on black; black on white. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--pop);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.y{background:var(--pop);border-color:var(--pop);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+.btn.w{background:transparent;border-color:var(--sheet);color:var(--sheet)}
+.btn.w:hover{background:var(--sheet);color:var(--ink)}
+
+/* Header: black, with a yellow rule under it. The brand link is at least 24px tall, the smallest target size. */
+.head{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:2px solid var(--pop)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;min-height:3.5rem;padding-block:.4rem}
+.brand{min-height:1.5rem;margin-right:auto;color:var(--pop);font-size:1.35rem;line-height:1.05;text-decoration:none}
+.brand:hover{color:var(--pop)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;order:3;width:calc(100% + 1rem);margin-inline:-.5rem}
+.nav a{white-space:nowrap}
+@media(max-width:26rem){.head .btn{display:none}.head .nav{gap:0}.head .nav a{padding-inline:.4rem;font-size:.8125rem}}
+.nav a{padding:.35rem .5rem;border-radius:.5rem;color:var(--sheet);font-size:.9375rem;font-weight:700;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.18);color:var(--sheet)}
+.head .btn{min-height:2.25rem;padding:.3rem .85rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(min-width:74rem){.nav{order:0;width:auto;margin:0;gap:.25rem}.nav a{padding-inline:.4rem}}
+
+/* White tags: a black 2px border and a hard offset shadow. */
+.tag{display:inline-block;padding:.15rem .55rem;border:2px solid var(--sheet);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chip{display:inline-block;padding:.1rem .5rem;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.35}
+.chip.ink{background:var(--ink);color:var(--pop)}
+.chip.pop{background:var(--pop)}
+.chip.pen{background:var(--pen);color:var(--sheet)}
+.chip.plan{border-style:dashed;background:transparent}
+
+/* Bands. */
+.band{padding-block:3.25rem}
+@media(min-width:48rem){.band{padding-block:4rem}}
+.band.sheet{background:var(--sheet);color:var(--ink)}
+.band.mist{background:var(--mist);color:var(--ink)}
+.band.sheet a,.band.mist a{color:var(--pen)}
+.band.sheet a:hover,.band.mist a:hover{color:var(--ink)}
+.band.sheet :focus-visible,.band.mist :focus-visible{outline-color:var(--pen)}
+.band h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
+.band-lede{max-width:42rem;margin-top:.75rem;color:var(--ink-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:2rem}
+
+/* Footer: the three sisters, each in its own color. */
+.foot{border-top:2px solid var(--ink-soft)}
+.foot .wrap{display:grid;gap:1.5rem;padding-block:3rem 2.5rem}
+.foot h2{font-size:1.5rem;line-height:1}
+.family{display:flex;flex-wrap:wrap;gap:1rem}
+.family a{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem;padding:1rem 1.1rem;border:2px solid transparent;border-radius:.5rem;text-decoration:none}
+.family b{font-size:1.1rem}
+.family .ibs{background:var(--pop);color:var(--ink)}
+.family .ibn{background:var(--pen);color:var(--sheet)}
+.family .ibr{background:var(--ground);color:var(--sheet);border-color:var(--sheet)}
+.family a:hover{outline:3px solid var(--sheet);outline-offset:2px}
+.contact{color:var(--muted-2);font-size:.9rem;overflow-wrap:anywhere}
+.contact a{color:var(--pop)}
+.nav a[aria-current="page"]{background:var(--pop);color:var(--ink)}
+.chip.mark{background:transparent;border-style:dashed}
+.foot .rev{color:var(--muted);font-size:.85rem}
+/* Inner pages: a black head with the title in yellow, then the white reading sheet. */
+body{background:var(--ground)}
+.phead{padding-block:2rem 2.25rem;background:var(--ground)}
+/* The head's decoration. Every page: a flat dot pattern on the right, behind nothing that is read. A page that opens a
+   division may also get a moving picture (js/art.js): on a narrow screen it is a strip under the words, on a wide one
+   it fills the right of the head. */
+.phead{position:relative;overflow:hidden}
+.phead>.wrap{position:relative;z-index:1}
+.phead::before{content:"";position:absolute;inset:0 0 0 auto;width:min(45%,36rem);background:radial-gradient(circle,#2B313C 0 24%,transparent 27%) 0 0/1.6rem 1.6rem;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 80%);mask-image:linear-gradient(to right,transparent 0,#000 80%);pointer-events:none}
+.phead.art-live::before{display:none}
+.phead-art{height:9rem;margin-top:1.25rem;opacity:0;pointer-events:none;transition:opacity .8s}
+.phead-art.on{opacity:1}
+.phead-art canvas{display:block;width:100%;height:100%}
+.art-toggle{position:absolute;right:var(--gutter);bottom:.6rem;z-index:2;min-height:2rem;padding:.2rem .65rem;border:2px solid var(--muted);border-radius:.5rem;background:var(--ground);color:var(--muted-2);font-size:.8rem;font-weight:700;cursor:pointer}
+.art-toggle:hover,.art-toggle[aria-pressed="true"]{border-color:var(--pop);color:var(--pop)}
+.phead.art-live{padding-bottom:3.2rem}
+@media(min-width:64rem){
+  .phead-art{position:absolute;inset:0 0 0 auto;width:48%;height:auto;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  .phead.art-live{padding-bottom:2.25rem}
+}
+@media(prefers-reduced-motion:reduce){.phead-art{transition:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:.25rem .5rem;color:var(--muted-2);font-size:.9rem}
+.crumbs a{color:var(--muted-2)}
+.crumbs a:hover{color:var(--pop)}
+.crumbs span[aria-hidden]{color:var(--muted)}
+.phead-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.phead-tags .tag{border-color:var(--muted-2);color:var(--sheet)}
+.phead-tags .tag.state{border-color:var(--pop);color:var(--pop)}
+.phead h1{margin-top:.8rem;max-width:22ch;font-size:clamp(2.4rem,8vw,4.5rem);line-height:.9;letter-spacing:-.02em;color:var(--pop);text-wrap:balance}
+.phead-sum{max-width:44rem;margin-top:1rem;font-size:1.15rem;line-height:1.45}
+.sheet-body{background:var(--sheet);color:var(--ink)}
+.doc{display:grid;gap:2.5rem;padding-block:2.5rem 4rem}
+@media(min-width:64rem){.doc{grid-template-columns:minmax(0,1fr) 18rem;gap:3.5rem}.side{order:2}}
+.sheet-body a{color:var(--pen)}
+.sheet-body a:hover{color:var(--ink)}
+.sheet-body :focus-visible{outline-color:var(--pen)}
+
+/* Reading. */
+.prose{max-width:46rem;min-width:0;overflow-wrap:break-word}
+.prose>*+*{margin-top:1rem}
+.prose h2{margin-top:2.75rem;padding-top:.6rem;border-top:3px solid var(--ink);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;letter-spacing:-.01em}
+.prose h3{margin-top:1.75rem;font-size:1.2rem;line-height:1.25}
+.prose>h2:first-child{margin-top:0}
+/* A lesson with steps wraps each heading's content in a block (modules.py): the reading is spaced as if it were not */
+.prose>[data-block]>*+*{margin-top:1rem}
+.prose>div[data-block]:first-of-type,.prose>div[data-block]:first-of-type>h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.35rem}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:.35rem}
+.prose code{font-family:var(--mono);font-size:.9em}
+.prose pre{overflow-x:auto;padding:1rem;border:2px solid var(--ink);border-radius:.5rem;background:#F4F6FB;font-size:.85rem;line-height:1.45}
+.prose blockquote{padding:.9rem 1.1rem;border-left:6px solid var(--pop);background:#FFFBE6}
+.prose blockquote p+p{margin-top:.2rem}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}
+.prose th,.prose td{padding:.55rem .7rem;border-bottom:1px solid #C9CED9;text-align:left;vertical-align:top}
+.prose thead th{background:var(--ink);color:var(--sheet);font-weight:700}
+.prose tbody th{font-weight:600}
+.prose tbody tr:last-child :is(td,th){border-bottom:0}
+.box{padding:1rem 1.15rem;border:3px solid var(--ink);border-radius:.5rem}
+.box>*+*{margin-top:.5rem}
+.box-title{font-weight:800}
+.box.caution{background:var(--mist);border-color:var(--pen)}
+.box.example{background:#FFFBE6;border-style:dashed}
+.box.note{background:#F4F6FB}
+.model-answer{padding:.25rem .75rem;border:2px solid var(--ink);border-radius:.5rem;background:#fff}
+.model-answer summary{padding:.35rem 0;font-weight:700;cursor:pointer}
+.model-answer[open]>summary{margin-bottom:.35rem}
+@media print{.model-answer::details-content{content-visibility:visible}}
+.checks{padding-left:0!important;list-style:none!important}
+.tick label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.tick input{flex:none;width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--pen)}
+.done-line{font-weight:700}
+.out::after{content:" ↗";font-size:.8em}
+
+/* The side panel: on this page, and where it came from. It scrolls with the page: a sticky panel that scrolls on its own
+   is carried under the sticky header at the end of a page, and a browser may then leave a focused link there. */
+.side{display:grid;gap:1.5rem;align-content:start;min-width:0}
+.panel{padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.5rem;font-size:.9rem}
+.panel h2{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.panel ol,.panel ul{display:grid;gap:.3rem;margin-top:.6rem}
+.panel.same h3{margin-top:.9rem;font-size:.85rem}
+.panel.same h3+ul{margin-top:.3rem}
+.panel ol ol{margin-top:.3rem;padding-left:.9rem;font-size:.85rem}
+.panel dl{display:grid;gap:.5rem;margin:.6rem 0 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0;color:var(--ink-soft)}
+.panel.prov{background:#F4F6FB}
+
+/* Catalog and filters. */
+.filters{display:grid;gap:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.filters label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.filters input,.filters select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font:inherit;font-weight:500}
+@media(min-width:40rem){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+
+.filters .only{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.filters .only input{min-height:0;width:1.2rem;height:1.2rem}
+html:not(.js) .filters{display:none}
+.count{font-weight:700}
+.items{display:grid;gap:.75rem;padding:0!important;list-style:none!important}
+.item{display:grid;gap:.3rem;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:.5rem}
+.item.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.item-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.item h3{margin:0;font-size:1.1rem;line-height:1.25}
+.item p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.ref{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.chip.ready{background:var(--pop)}
+.chip.wait{border-style:dashed;background:transparent;color:var(--ink-soft)}
+.disc{scroll-margin-top:.5rem}
+.grid2{display:grid;gap:1rem}
+@media(min-width:44rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card2{display:grid;gap:.4rem;align-content:start;padding:1rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem}
+.card2 h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1}
+.card2 p{margin:0;color:var(--ink-soft)}
+.steps{display:grid;gap:.6rem;padding:0!important;list-style:none!important;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;align-items:start;margin:0!important;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:.5rem;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--ink);color:var(--pop);font-weight:800}
+.steps li.ready{border-width:3px;box-shadow:.25rem .25rem 0 var(--pop)}
+.steps li.wait{border-style:dashed}
+.steps li>div{display:grid;gap:.25rem}
+.steps h3{margin:0;font-size:1.1rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* The Blueprint's architecture strip. */
+.flow{display:grid;gap:.5rem;padding:0!important;list-style:none!important}
+@media(min-width:44rem){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow li{position:relative;margin:0!important;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.flow li:nth-child(odd){background:#FFFBE6}
+.flow b{display:block}
+.flow small{display:block;color:var(--ink-soft)}
+.flow-note{font-size:.92rem;color:var(--ink-soft)}
+
+/* Calculators. */
+.calc{display:grid;gap:1rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+.calc h3{margin:0}
+.calc-grid{display:grid;gap:.75rem}
+@media(min-width:36rem){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem}
+.calc input{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:.5rem;font:inherit}
+.calc-out{display:grid;gap:.5rem;margin:0}
+.calc-out div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dotted var(--ink)}
+.calc-out dt{font-weight:700}
+.calc-out dd{margin:0;font-family:var(--mono);font-weight:700}
+.calc-out .big dd{font-size:1.2rem}
+.calc .note{font-size:.88rem;color:var(--ink-soft)}
+html:not(.js) .calc{display:none}
+.noscript-calc{padding:1rem;border:2px dashed var(--ink);border-radius:.5rem}
+html.js .noscript-calc{display:none}
+.dl{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--pop);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--ink);color:var(--pop)!important}
+.filters label{min-width:0}.filters input,.filters select{width:100%;min-width:0;max-width:100%}
+.grid3{display:grid;gap:1rem;margin:1rem 0}
+@media(min-width:44rem){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto}
+.cf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cf-table caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.cf-table th,.cf-table td{padding:.3rem .4rem;border-bottom:1px dotted var(--ink);text-align:left}
+.cf-table input{width:100%;min-width:5.5rem;min-height:2.5rem}
+.cf-table td.low{font-weight:800;color:#8A1C00}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.pager a{font-weight:700}
+
+/* Platform integration: step position in a path, plain lists, form tag. */
+.pager .pathpos{flex:1 1 100%;margin:0;font-weight:700}
+.pager+.pager{margin-top:1.25rem}
+.plain{padding-left:0!important;list-style:none!important}
+.plain li+li{margin-top:.35rem}
+.table td .plain,.table td p{margin:0}
+.table td p+ul,.table td ul+p{margin-top:.5rem}
+.phead-tags .tag.form{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+.card2 .plain{display:grid;gap:.5rem}
+.behind{margin-top:.25rem!important}
+.card2 ul[aria-labelledby]{display:grid;gap:.25rem;padding-left:1.1rem;list-style:disc;font-size:.92rem}
+
+.chk-table caption{text-align:left;font-weight:700;padding:.5rem .7rem;background:#F2F3F7;border-bottom:2px solid var(--ink)}
+.chk-table td.num,.chk-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chk-answer,.chk-version{margin:.75rem 0}
+.chk-answer>summary,.chk-version>summary,.chk-criteria>summary{cursor:pointer;font-weight:700}
+.chk-question{border-left:4px solid var(--ink);padding:.1rem 0 .1rem 1rem;margin:1.5rem 0}
+.chk-options{list-style-type:upper-alpha;padding-left:2rem}
+.chk-line{margin:.4rem 0;font-weight:600}
+.chk-line[data-pline]:not([hidden]),.chk-line[data-bline]:not([hidden]){display:block}
+.chk-live{margin:.75rem 0}
+#chk-suggestion,#results{scroll-margin-top:calc(var(--stick) + 1rem)}
+.chk-pair,.chk-finish,.chk-results,.chk-suggest{margin:1.25rem 0}
+.chk-result-list{display:grid;gap:.4rem;margin:0;padding:0}
+.chk-result-list .chk-line{display:block;margin:0;font-weight:400}
+
+</style>
+<style>html:not(.learn-ready) .p-live,html:not(.learn-ready) .js-only{display:none}</style>
+<link rel="stylesheet" href="../../../assets/practice.css?v=4cccce9f">
+<style>.es-note{margin:0;padding:.55rem var(--gutter,1rem);background:#FFDB1F;color:#000;font:600 .9rem/1.4 system-ui,sans-serif}.es-note+.es-note{background:#DCE3F8}.nav a.lang{border:1px solid currentColor;border-radius:4px;padding:.1rem .5rem}</style>
+</head>
+<body>
+<p class="es-note" role="note">Traducción automática. Esta página la tradujo un modelo de IA y todavía no la ha revisado ninguna persona hispanohablante ni ningún abogado o abogada. Si hay alguna diferencia, vale la versión en inglés.</p>
+<a class="skip" href="#main">Ir al contenido</a>
+<p class="private-preview" role="note" style="margin:0;padding:.5rem 1rem;background:#FFDB1F;color:#000;font-weight:700;text-align:center">Edición preliminar: en revisión, correcciones en curso</p>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand d" href="../../../index.html">Impact Business Research</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../../../academy/index.html" aria-current="page">Academia</a>
+      <a href="../../../research/index.html">Investigación</a>
+      <a href="../../../blueprints/index.html">Planos</a>
+      <a href="../../../library/index.html">Biblioteca de recursos</a>
+      <a href="../../../build-log/index.html">Bitácora de desarrollo</a>
+      <a href="../../../certification/index.html">Concepto de certificación</a>
+      <a class="lang" href="../../../../academy/check/economics-of-business/ca-pallets.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <a class="btn y" href="../../../academy/index.html">Explorar la Academia</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Usted está aquí"><a href="../../../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="../../../academy/index.html">Academia</a> <span aria-hidden="true">›</span> <a href="../../../academy/courses/economics-of-business.html">Economía del negocio</a> <span aria-hidden="true">›</span> <a href="../../../academy/check/economics-of-business/index.html">Economía del negocio en tres negocios nuevos</a> <span aria-hidden="true">›</span> <span aria-current="page">Un patio de tarimas que repara tarimas y fabrica cajones para almacenes (inventado)</span></nav>
+    <p class="phead-tags"><span class="tag">Conceptual y aplicado</span><span class="tag">Verificación del curso</span><span class="tag state">Edición preliminar, todavía en revisión</span><span class="tag state">Edición preliminar · en revisión</span></p>
+    <h1 class="d">Un patio de tarimas que repara tarimas y fabrica cajones para almacenes (inventado)</h1>
+    <p class="phead-sum">6 questions on Economía del negocio and a written answer, on one made-up business. An early edition, still under review.</p>
+  </div>
+</section>
+<div class="sheet-body">
+  <div class="wrap doc">
+    <article class="prose" id="content">
+<h2 id="how">Cómo usar esta página</h2>
+<p><strong>Esto es práctica en su navegador. No es la evaluación que describe la página de Certificación: IBR no ofrece ninguna evaluación ni certificación.</strong></p><p>This is a made-up business, with 6 questions on Economía del negocio and one written answer. Take the businesses of the check in any order, on different days if you like.</p><p>Lea la ficha, responda cada pregunta y luego abra su respuesta y su razonamiento. Cada pregunta tiene una segunda versión en una sección cerrada aparte: plantea la misma idea en otra situación, y puede usarla para intentarlo de nuevo después de leer el razonamiento. Si puede aplicar la idea en un negocio nuevo es algo que usted debe juzgar según cómo le fue.</p><p>Esta página es la edición preliminar, todavía en revisión. Ninguna persona la ha revisado: un agente de IA la escribió y la verificó, y una verificación de IA no es la revisión de una persona.</p>
+<p class="p-static">Llevar un registro de sus respuestas y retener cada respuesta hasta que termine un negocio requieren scripts. Esta página no tiene ninguno, así que no registra nada y no envía nada, y no puede saber si usted miró una respuesta antes de dar la suya. Por esa razón nunca dice que usted acertó en un negocio nuevo.</p><p class="p-static">Esta página no registra nada y no envía nada. No necesita ningún script: cada respuesta está en una sección cerrada que usted abre cuando quiera.</p>
+<p class="p-live">Elija una respuesta para cada pregunta. No se muestra nada y no se guarda nada hasta que presione "Terminar este negocio" al final de la página. Entonces la página guarda, solo en este navegador, qué preguntas respondió correctamente antes de ver cualquier respuesta, y muestra cada respuesta y su razonamiento. No se envía nada a ninguna parte. Lo que escriba en la respuesta escrita nunca se guarda.</p>
+<p>Los otros negocios están en <a href="../../../academy/check/economics-of-business/index.html">el índice de la verificación</a>.</p>
+<h2 id="card">El negocio</h2>
+<p>Dagny tiene un patio de tarimas en las afueras de la ciudad. Compra tarimas usadas, las repara y las vende a almacenes a $19 cada una; también fabrica cajones de exportación de tamaños estándar a partir de kits y los vende a $46. Una tarima usada le cuesta $6 y sus tablas y clavos nuevos $5; un kit de cajón cuesta $32. Ella paga esto primero, y los almacenes pagan cuando recogen, dentro de la semana; la mayoría vuelve a pedir semana tras semana.</p><p>El trabajo terminado espera en su patio cercado hasta que se recoge. El patio tiene espacio para 18 pilas a la semana, y una pila son 15 tarimas o 6 cajones. Reparar una tarima le toma 0.25 de sus horas y fabricar un cajón 0.2, y ella tiene 46 horas a la semana para el trabajo. En una semana habitual los almacenes quieren 120 tarimas y 90 cajones.</p><p>El terreno de al lado alquila espacio cercado por semana en bloques de 2 pilas a $90 el bloque, que se paga completo lo llene ella o no. Esperanza, una vecina que ha probado los pasos de reparación escritos de Dagny algunos sábados, puede recibir pago por un turno.</p><p>Todas las cifras de la ficha son inventadas. Se enumeran aquí para que pueda encontrarlas mientras trabaja.</p><div class="table" tabindex="0" role="region" aria-label="Las cifras de la ficha, tabla, se desplaza hacia los lados si es ancha"><table class="chk-table"><caption>Las cifras de la ficha</caption><thead><tr><th scope="col">Cifra</th><th scope="col" class="num">Valor</th></tr></thead><tbody><tr><th scope="row">Lo que paga un almacén por una tarima reparada</th><td class="num">$19</td></tr><tr><th scope="row">Lo que le cuesta una tarima usada para reparar</th><td class="num">$6</td></tr><tr><th scope="row">Tablas y clavos nuevos para una tarima</th><td class="num">$5</td></tr><tr><th scope="row">Lo que paga un almacén por un cajón de exportación</th><td class="num">$46</td></tr><tr><th scope="row">Lo que le cuesta un kit de cajón</th><td class="num">$32</td></tr><tr><th scope="row">Pilas que caben en el patio en una semana</th><td class="num">18</td></tr><tr><th scope="row">Tarimas en una pila</th><td class="num">15</td></tr><tr><th scope="row">Cajones en una pila</th><td class="num">6</td></tr><tr><th scope="row">Sus horas por tarima</th><td class="num">0.25 horas</td></tr><tr><th scope="row">Sus horas por cajón</th><td class="num">0.2 horas</td></tr><tr><th scope="row">Sus horas para el trabajo en una semana</th><td class="num">46 horas</td></tr><tr><th scope="row">Tarimas que quieren los almacenes en una semana habitual</th><td class="num">120</td></tr><tr><th scope="row">Cajones que quieren los almacenes en una semana habitual</th><td class="num">90</td></tr><tr><th scope="row">Pilas en un bloque del terreno de al lado</th><td class="num">2</td></tr><tr><th scope="row">Lo que cuesta un bloque por semana, pagado completo</th><td class="num">$90</td></tr></tbody></table></div><div class="table" tabindex="0" role="region" aria-label="Lo que dice la ficha sobre cómo funciona el negocio, tabla, se desplaza hacia los lados si es ancha"><table class="chk-table"><caption>Lo que dice la ficha sobre cómo funciona el negocio</caption><thead><tr><th scope="col">Pregunta</th><th scope="col">Lo que dice la ficha</th></tr></thead><tbody><tr><th scope="row">Cuándo se fabrica o se compra lo que se vende</th><td>Se fabrica con anticipación y se guarda: las tarimas se reparan y los cajones se fabrican antes de que los recojan, y esperan en el patio.</td></tr><tr><th scope="row">Qué limita cuánto puede hacer</th><td>Primero el espacio del patio, y después las propias horas de Dagny.</td></tr><tr><th scope="row">Cuándo se mueve el dinero</th><td>Ella paga primero las tarimas usadas y los kits de cajones; los almacenes pagan cuando recogen, dentro de la semana.</td></tr><tr><th scope="row">Lo que hace el cliente</th><td>Los almacenes vuelven a pedir semana tras semana y se llevan lo que ella tiene listo.</td></tr><tr><th scope="row">Qué reglas pueden aplicarse</th><td>Estados Unidos. Las reglas federales, estatales y locales, como las reglas federales de seguridad en el trabajo, las reglas de un estado sobre pagar a un ayudante y las reglas de zonificación de una ciudad para un patio al aire libre, pueden aplicar a un patio como el suyo; cuáles y cómo son preguntas para un abogado o abogada, su estado y su ciudad, y ninguna pregunta de aquí depende de ellas.</td></tr><tr><th scope="row">Quién hace el trabajo</th><td>Dagny, con una vecina, Esperanza, que ha probado sus pasos de reparación escritos algunos sábados.</td></tr></tbody></table></div>
+<h2 id="questions">Las preguntas</h2>
+<div class="chk-question" id="ca-pallets-p1" data-part="ca-pallets-p1"><h3>Question 1 of 6: Una semana habitual en el patio</h3><p><small>Desde <a href="../../../academy/lessons/when-something-runs-out.html">Cuando algo se agota: qué trabajo elegir y qué costos cuentan</a>, objective 1: Cómo ordenar el trabajo que compite por el recurso que se agota primero según lo que cada trabajo aporta por unidad de ese recurso.</small></p><div data-static><p>En una semana habitual los almacenes quieren 120 tarimas y 90 cajones. El patio de Dagny tiene espacio para 18 pilas: 15 tarimas o 6 cajones por pila. Una tarima deja $8 después de sus costos y toma 0.25 de sus horas; un cajón deja $14 y toma 0.2. Ella tiene 46 horas. Reserva primero los cajones, porque cada uno deja más. ¿Cuánto más dejaría la semana si reservara primero lo que más gana de lo que se agota primero?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="ca-pallets-p1" data-version="base"><div class="p-numeric"><label for="ca-pallets-p1-base-in" class="p-prompt">En una semana habitual los almacenes quieren 120 tarimas y 90 cajones. El patio de Dagny tiene espacio para 18 pilas: 15 tarimas o 6 cajones por pila. Una tarima deja $8 después de sus costos y toma 0.25 de sus horas; un cajón deja $14 y toma 0.2. Ella tiene 46 horas. Reserva primero los cajones, porque cada uno deja más. ¿Cuánto más dejaría la semana si reservara primero lo que más gana de lo que se agota primero?</label><p class="p-hint" id="ca-pallets-p1-base-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="ca-pallets-p1-base-in" class="p-in" aria-describedby="ca-pallets-p1-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 1</summary><p><strong>Respuesta:</strong> $180</p><p>Correcto. El patio se agota primero, así que las tarimas van primero: 120 tarimas y 60 cajones dejan $1,800; con los cajones primero, 90 cajones y 45 tarimas dejan $1,620. La diferencia es $180.</p><p>Todos los pedidos necesitarían 23 pilas y 48 de sus horas. Reservados de cualquiera de las dos maneras, el patio se llena mientras ella usa 42 o unas 29 de sus 46 horas, así que el patio decide. Una pila de tarimas deja 15 x $8 = $120; una pila de cajones 6 x $14 = $84. Así que las 120 tarimas van primero (8 pilas, $960) y las 10 pilas restantes alojan 60 cajones ($840): $1,800. Reservando primero los cajones, 90 cajones ocupan 15 pilas ($1,260) y las 3 restantes alojan 45 tarimas ($360): $1,620. Por pedido y por hora de ella el cajón parece mejor, pero ninguna de esas dos cosas se agota.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$1,800: Eso es lo que deja la semana cuando las tarimas van primero, no cuánto más deja que reservando primero los cajones.</li><li>$600: Eso cuenta cada cajón como si el patio los alojara todos. Con los cajones primero, el patio aloja 90 cajones y solo 45 tarimas.</li><li>$36: Esa es la diferencia por una pila: $120 frente a $84. La pregunta es por toda la semana.</li></ul><p>No exactamente. Encuentre qué se agota primero, el patio o sus horas, ordene por lo que gana cada uno por cada unidad de eso, y compare las dos semanas.</p></details><details class="chk-version" id="ca-pallets-p1-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 1</summary><div class="p-static"><p>Números inventados: suponga que, en cambio, el patio tiene espacio para 16 pilas, una pila son 16 tarimas o 5 cajones, una tarima deja $7 y un cajón $15, y los almacenes quieren 96 tarimas y 60 cajones. Sus horas vuelven a ser más de las que necesita cualquiera de los dos órdenes de reserva. ¿Cuánto más dejaría la semana si reservara primero lo que más gana de lo que se agota primero, en lugar de los cajones primero?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="ca-pallets-p1" data-version="v1"><div class="p-numeric"><label for="ca-pallets-p1-v1-in" class="p-prompt">Números inventados: suponga que, en cambio, el patio tiene espacio para 16 pilas, una pila son 16 tarimas o 5 cajones, una tarima deja $7 y un cajón $15, y los almacenes quieren 96 tarimas y 60 cajones. Sus horas vuelven a ser más de las que necesita cualquiera de los dos órdenes de reserva. ¿Cuánto más dejaría la semana si reservara primero lo que más gana de lo que se agota primero, en lugar de los cajones primero?</label><p class="p-hint" id="ca-pallets-p1-v1-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="ca-pallets-p1-v1-in" class="p-in" aria-describedby="ca-pallets-p1-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 1</summary><p><strong>Respuesta:</strong> $74</p><p>Correcto. Tarimas primero: 96 tarimas y 50 cajones dejan $1,422; cajones primero: 60 cajones y 64 tarimas dejan $1,348. La diferencia es $74.</p><p>Una pila de tarimas deja 16 x $7 = $112, una pila de cajones 5 x $15 = $75. Tarimas primero: 96 tarimas en 6 pilas ($672), luego 50 cajones en 10 ($750), $1,422. Cajones primero: 60 cajones en 12 pilas ($900), luego 64 tarimas en 4 ($448), $1,348. Tarimas primero deja $74 más.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$1,422: Eso es lo que deja la semana con las tarimas primero, no cuánto más que con los cajones primero.</li><li>$224: Eso cuenta cada cajón y cada tarima como si el patio los alojara todos.</li><li>$37: Esa es la diferencia por una pila, $112 frente a $75, no por la semana.</li></ul><p>No exactamente. Ordene por lo que gana cada una por cada pila del patio, llene las 16 pilas de las dos maneras y compare.</p></details></details></div>
+<div class="chk-question" id="ca-pallets-p2" data-part="ca-pallets-p2"><h3>Question 2 of 6: Una semana de marzo</h3><p><small>Desde <a href="../../../academy/lessons/when-something-runs-out.html">Cuando algo se agota: qué trabajo elegir y qué costos cuentan</a>, objective 2: Cuándo se sostiene ese orden, y cuándo se invierte porque hay capacidad sobrante o porque se agota primero un recurso distinto.</small></p><div data-static><p>Una semana de marzo los almacenes quieren 180 tarimas y solo 24 cajones. El patio tiene su habitual espacio para 18 pilas y Dagny tiene sus habituales 46 horas. Una tarima deja $8 por 0.25 de sus horas, un cajón $14 por 0.2. ¿En qué orden debería reservar esta semana?</p><ol class="chk-options"><li>Cajones primero, porque esta semana sus horas se agotan antes que el patio</li><li>Tarimas primero, porque todavía ganan más por cada pila del patio</li><li>Todos los pedidos, porque el patio tiene espacio para cada uno de ellos</li><li>Tarimas primero, porque una tarima ocupa menos del patio que un cajón</li></ol></div><div class="p-live practice chk-live" data-form="ca-pallets-p2" data-version="base"><fieldset><legend>Una semana de marzo los almacenes quieren 180 tarimas y solo 24 cajones. El patio tiene su habitual espacio para 18 pilas y Dagny tiene sus habituales 46 horas. Una tarima deja $8 por 0.25 de sus horas, un cajón $14 por 0.2. ¿En qué orden debería reservar esta semana?</legend><div class="p-opt"><label><input type="radio" name="ca-pallets-p2-base" value="a"> <span>Cajones primero, porque esta semana sus horas se agotan antes que el patio</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p2-base" value="b"> <span>Tarimas primero, porque todavía ganan más por cada pila del patio</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p2-base" value="c"> <span>Todos los pedidos, porque el patio tiene espacio para cada uno de ellos</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p2-base" value="d"> <span>Tarimas primero, porque una tarima ocupa menos del patio que un cajón</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 2</summary><p><strong>Respuesta:</strong> A, Cajones primero, porque esta semana sus horas se agotan antes que el patio</p><p>Encuentre qué se agota primero. Los pedidos necesitan 12 pilas de tarimas y 4 de cajones, 16 de las 18, así que el patio tiene espacio; necesitan 45 de sus horas para las tarimas y 4.8 para los cajones, 49.8 de 46. Sus horas se agotan primero, así que ordene por ellas: un cajón gana $14 por 0.2 horas, $70 por hora; una tarima $8 por 0.25, $32. Los 24 cajones, luego 164 tarimas, dejan $1,648, frente a $1,510 si hubiera reservado primero las tarimas.</p><p><strong>Las otras opciones:</strong></p><ul><li>B, Tarimas primero, porque todavía ganan más por cada pila del patio: Ese orden vale mientras el patio está lleno. Esta semana los pedidos caben en 16 pilas, y sus horas se agotan primero.</li><li>C, Todos los pedidos, porque el patio tiene espacio para cada uno de ellos: El patio los aloja, pero sus horas no: los pedidos necesitan 49.8 de sus 46.</li><li>D, Tarimas primero, porque una tarima ocupa menos del patio que un cajón: Usar menos de un recurso no es la medida; lo es lo que gana un pedido por cada unidad de lo que se agota.</li></ul><p><strong>Por qué esta respuesta es defendible:</strong> El segundo cambio de la lección en el orden: cuando se agota primero un recurso distinto, vuelva a ordenar por lo que gana cada pedido por cada unidad del nuevo; los tiempos de la tarjeta dan 16 de las 18 pilas y 49.8 de sus 46 horas para los pedidos de esta semana.</p><p><strong>Lo que usted debe juzgar:</strong> Si dejar a algunos clientes de tarimas esperando otra semana, o pagarle a Esperanza un turno, es algo que ella misma juzga; la pregunta cuenta solo el dinero de esta semana.</p></details><details class="chk-version" id="ca-pallets-p2-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 2</summary><div class="p-static"><p>Suponga que, en cambio, los almacenes quieren 90 tarimas y 120 cajones en una semana, con las habituales 18 pilas y 46 horas. Los pedidos necesitarían 26 pilas y 46.5 de sus horas. ¿En qué orden debería reservar?</p><ol class="chk-options"><li>Cajones primero, porque los pedidos necesitan más de sus 46 horas</li><li>Tarimas primero, porque el patio se agota antes que sus horas</li><li>Todos los pedidos, porque cada pedido deja más que sus costos</li><li>Cajones primero, porque cada cajón deja más que una tarima</li></ol></div><div class="p-live practice chk-live" data-form="ca-pallets-p2" data-version="d1"><fieldset><legend>Suponga que, en cambio, los almacenes quieren 90 tarimas y 120 cajones en una semana, con las habituales 18 pilas y 46 horas. Los pedidos necesitarían 26 pilas y 46.5 de sus horas. ¿En qué orden debería reservar?</legend><div class="p-opt"><label><input type="radio" name="ca-pallets-p2-d1" value="a"> <span>Cajones primero, porque los pedidos necesitan más de sus 46 horas</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p2-d1" value="b"> <span>Tarimas primero, porque el patio se agota antes que sus horas</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p2-d1" value="c"> <span>Todos los pedidos, porque cada pedido deja más que sus costos</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p2-d1" value="d"> <span>Cajones primero, porque cada cajón deja más que una tarima</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 2</summary><p><strong>Respuesta:</strong> B, Tarimas primero, porque el patio se agota antes que sus horas</p><p>Ambos totales superan los límites, pero solo lo que cabe en el patio necesita sus horas. Reservado según el patio, 90 tarimas (6 pilas) y 72 cajones (12 pilas) toman 36.9 de sus 46 horas, así que lo que se agota es el patio y el orden habitual se mantiene: $1,728, frente a $1,512 si los cajones fueran primero y llenaran el patio solos.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Cajones primero, porque los pedidos necesitan más de sus 46 horas: Solo lo que cabe en el patio necesita sus horas. Llenado primero con tarimas, el patio aloja 90 tarimas y 72 cajones, que toman 36.9 de sus horas.</li><li>C, Todos los pedidos, porque cada pedido deja más que sus costos: Los pedidos necesitan 26 pilas; el patio aloja 18, así que algunos deben esperar.</li><li>D, Cajones primero, porque cada cajón deja más que una tarima: Un cajón deja más, pero una pila de cajones gana $84 frente a los $120 de una pila de tarimas, y lo que está lleno es el patio.</li></ul></details></details></div>
+<div class="chk-question" id="ca-pallets-p3" data-part="ca-pallets-p3"><h3>Question 3 of 6: Más tarimas con precio por volumen</h3><p><small>Desde <a href="../../../academy/lessons/when-the-work-grows.html">Cuando el trabajo crece: cómo se mueven los costos con él y qué costo necesita una decisión</a>, objective 1: Lo que más trabajo agrega a sus costos cuando no es el costo habitual de cada unidad: un nuevo bloque de costo, un precio que cambia con la cantidad que compra, o trabajo que excede lo que su instalación puede contener.</small></p><div data-static><p>En una semana tranquila Dagny espera comprar 136 tarimas usadas para reparar, a $6 cada una. Su proveedor cobra $5.60 por cada una en una semana en que compra 150 o más. Un almacén pide 14 tarimas más, y el patio y sus horas tienen espacio para ellas. ¿Cuánto añadirían las 14 tarimas a lo que ella paga por tarimas usadas esa semana?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="ca-pallets-p3" data-version="base"><div class="p-numeric"><label for="ca-pallets-p3-base-in" class="p-prompt">En una semana tranquila Dagny espera comprar 136 tarimas usadas para reparar, a $6 cada una. Su proveedor cobra $5.60 por cada una en una semana en que compra 150 o más. Un almacén pide 14 tarimas más, y el patio y sus horas tienen espacio para ellas. ¿Cuánto añadirían las 14 tarimas a lo que ella paga por tarimas usadas esa semana?</label><p class="p-hint" id="ca-pallets-p3-base-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="ca-pallets-p3-base-in" class="p-in" aria-describedby="ca-pallets-p3-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 3</summary><p><strong>Respuesta:</strong> $24</p><p>Correcto. Con el pedido compra 150 a $5.60, $840; sin él 136 a $6, $816. El pedido añade $24.</p><p>Lo que añade más trabajo al costo es el cambio en el total: el total con el pedido menos el total sin él. Sin el pedido paga 136 x $6 = $816. Con él compra 150, lo que trae el precio más bajo en cada tarima usada: 150 x $5.60 = $840. El pedido añade $24, menos de $2 por tarima, muy por debajo de los $6 o $5.60 que cuesta una, porque baja el precio de las tarimas que compraría de todos modos.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$78.40: Eso valora solo las 14 tarimas adicionales al precio más bajo; las otras 136 también se abaratan.</li><li>$84: Eso valora las 14 tarimas adicionales a $6, como si no se aplicara ningún precio por volumen.</li><li>$840: Eso es lo que cuestan las 150 tarimas usadas, no lo que añade el pedido.</li></ul><p>No exactamente. Calcule lo que paga por tarimas usadas con el pedido y sin él, y obtenga la diferencia.</p></details><details class="chk-version" id="ca-pallets-p3-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 3</summary><div class="p-static"><p>Números inventados: suponga que, en cambio, espera comprar 64 kits de cajones a $32 en una semana, y el proveedor cobra $30.50 por cada kit en una semana en que compra 70 o más. Un almacén pide 6 cajones más, y hay espacio para ellos. ¿Cuánto añadirían los 6 cajones a lo que paga por kits esa semana?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="ca-pallets-p3" data-version="v1"><div class="p-numeric"><label for="ca-pallets-p3-v1-in" class="p-prompt">Números inventados: suponga que, en cambio, espera comprar 64 kits de cajones a $32 en una semana, y el proveedor cobra $30.50 por cada kit en una semana en que compra 70 o más. Un almacén pide 6 cajones más, y hay espacio para ellos. ¿Cuánto añadirían los 6 cajones a lo que paga por kits esa semana?</label><p class="p-hint" id="ca-pallets-p3-v1-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="ca-pallets-p3-v1-in" class="p-in" aria-describedby="ca-pallets-p3-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 3</summary><p><strong>Respuesta:</strong> $87</p><p>Correcto. Con el pedido compra 70 kits a $30.50, $2,135; sin él 64 a $32, $2,048. El pedido añade $87.</p><p>Sin el pedido: 64 x $32 = $2,048. Con él: 70 x $30.50 = $2,135. El pedido añade $87.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$183: Eso valora solo los 6 kits adicionales al precio más bajo; los otros 64 también se abaratan.</li><li>$192: Eso valora los 6 kits adicionales a $32, como si no se aplicara ningún precio por volumen.</li><li>$2,135: Eso es lo que cuestan los 70 kits, no lo que añade el pedido.</li></ul><p>No exactamente. Calcule lo que paga por kits con el pedido y sin él, y obtenga la diferencia.</p></details></details></div>
+<div class="chk-question" id="ca-pallets-p4" data-part="ca-pallets-p4"><h3>Question 4 of 6: Un bloque al lado</h3><p><small>Desde <a href="../../../academy/lessons/choosing-under-constraints.html">Elegir con restricciones</a>, objective 1: Calcular qué permite atender un bloque de capacidad adicional, como el turno de un ayudante o un segundo horno, cuando un recurso está lleno, y si ese trabajo aporta más de lo que cuesta el bloque. It also joins <a href="../../../academy/lessons/when-something-runs-out.html">Cuando algo se agota: qué trabajo elegir y qué costos cuentan</a>.</small></p><div data-static><p>En una semana habitual las 18 pilas del patio alojan las 120 tarimas y los 60 cajones; se quieren 30 cajones más, y Dagny tiene 4 horas de sobra. Un cajón deja $14 y toma 0.2 de sus horas, 6 por pila; una tarima deja $8, 15 por pila. El terreno de al lado alquila bloques de 2 pilas a $90 por semana, pagados completos. ¿Cuánto más le deja la semana si alquila un bloque?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="ca-pallets-p4" data-version="base"><div class="p-numeric"><label for="ca-pallets-p4-base-in" class="p-prompt">En una semana habitual las 18 pilas del patio alojan las 120 tarimas y los 60 cajones; se quieren 30 cajones más, y Dagny tiene 4 horas de sobra. Un cajón deja $14 y toma 0.2 de sus horas, 6 por pila; una tarima deja $8, 15 por pila. El terreno de al lado alquila bloques de 2 pilas a $90 por semana, pagados completos. ¿Cuánto más le deja la semana si alquila un bloque?</label><p class="p-hint" id="ca-pallets-p4-base-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="ca-pallets-p4-base-in" class="p-in" aria-describedby="ca-pallets-p4-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 4</summary><p><strong>Respuesta:</strong> $78</p><p>Correcto. El bloque deja entrar 12 cajones, $168, y cuesta $90: $78 más.</p><p>Un bloque vale lo que deja entrar, menos lo que cuesta. Todas las tarimas ya están reservadas, así que las 2 pilas adicionales van a los cajones, el trabajo que sigue esperando: 12 cajones, que usan 2.4 de sus 4 horas de sobra. Dejan 12 x $14 = $168. Menos los $90 del bloque, la semana deja $78 más. Los $120 de una pila de tarimas son la tasa del trabajo ya reservado, no del trabajo que deja entrar el bloque.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$150: Eso valora el bloque a la tasa de las tarimas. Las tarimas ya están todas reservadas; el bloque deja entrar cajones.</li><li>$168: Eso es lo que dejan los 12 cajones, antes de los $90 del bloque.</li><li>$240: Eso usa la tasa de las tarimas y deja fuera el costo del bloque.</li></ul><p>No exactamente. Cuente el trabajo que deja entrar el bloque, que es el trabajo que sigue esperando, y reste lo que cuesta el bloque.</p></details><details class="chk-version" id="ca-pallets-p4-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 4</summary><div class="p-static"><p>Números inventados: suponga que, en cambio, el terreno de al lado alquila bloques de 3 pilas a $150 por semana. La semana habitual es como antes: el patio lleno, 30 cajones esperando, 4 de sus horas de sobra, un cajón que deja $14 por 0.2 de sus horas, 6 por pila, y una tarima $8, 15 por pila. ¿Cuánto más le deja la semana si alquila un bloque?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="ca-pallets-p4" data-version="v1"><div class="p-numeric"><label for="ca-pallets-p4-v1-in" class="p-prompt">Números inventados: suponga que, en cambio, el terreno de al lado alquila bloques de 3 pilas a $150 por semana. La semana habitual es como antes: el patio lleno, 30 cajones esperando, 4 de sus horas de sobra, un cajón que deja $14 por 0.2 de sus horas, 6 por pila, y una tarima $8, 15 por pila. ¿Cuánto más le deja la semana si alquila un bloque?</label><p class="p-hint" id="ca-pallets-p4-v1-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="ca-pallets-p4-v1-in" class="p-in" aria-describedby="ca-pallets-p4-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 4</summary><p><strong>Respuesta:</strong> $102</p><p>Correcto. Las 3 pilas dejan entrar 3 x 6 cajones, $252, y cuestan $150: $102 más.</p><p>Las 3 pilas dejan entrar 18 cajones, que usan 3.6 de sus 4 horas de sobra: $252, menos $150, son $102 más.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$210: Eso valora el bloque a la tasa de las tarimas. Las tarimas ya están todas reservadas; el bloque deja entrar cajones.</li><li>$252: Eso es lo que dejan los 18 cajones, antes de los $150 del bloque.</li><li>$360: Eso usa la tasa de las tarimas y deja fuera el costo del bloque.</li></ul><p>No exactamente. Cuente los cajones que dejan entrar las 3 pilas, y reste los $150 del bloque.</p></details></details></div>
+<div class="chk-question" id="ca-pallets-p5" data-part="ca-pallets-p5"><h3>Question 5 of 6: Un segundo bloque</h3><p><small>Desde <a href="../../../academy/lessons/choosing-under-constraints.html">Elegir con restricciones</a>, objective 2: Encontrar dónde la demanda de los clientes u otro recurso detiene lo que puede aportar más de un recurso lleno, y cuánto valdría todavía un bloque adicional. It also joins <a href="../../../academy/lessons/when-something-runs-out.html">Cuando algo se agota: qué trabajo elegir y qué costos cuentan</a>.</small></p><div data-static><p>En una semana habitual el patio aloja las 120 tarimas y los 60 cajones, que le dejan a Dagny 4 horas de sobra; se quieren 30 cajones más. Cada cajón toma 0.2 de sus horas, cabe 6 por pila y deja $14. Los bloques de 2 pilas de al lado cuestan $90 por semana cada uno. Ella ya alquiló 1 bloque. ¿Cuánto añadiría un segundo bloque a la semana?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="ca-pallets-p5" data-version="base"><div class="p-numeric"><label for="ca-pallets-p5-base-in" class="p-prompt">En una semana habitual el patio aloja las 120 tarimas y los 60 cajones, que le dejan a Dagny 4 horas de sobra; se quieren 30 cajones más. Cada cajón toma 0.2 de sus horas, cabe 6 por pila y deja $14. Los bloques de 2 pilas de al lado cuestan $90 por semana cada uno. Ella ya alquiló 1 bloque. ¿Cuánto añadiría un segundo bloque a la semana?</label><p class="p-hint" id="ca-pallets-p5-base-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="ca-pallets-p5-base-in" class="p-in" aria-describedby="ca-pallets-p5-base-hint" data-numeric></div><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 5</summary><p><strong>Respuesta:</strong> $22</p><p>Correcto. Sus horas detienen el segundo bloque en 8 cajones: $112, menos $90, son $22.</p><p>Más patio deja entrar trabajo solo mientras el patio es lo que la detiene. Sus 4 horas de sobra alcanzan para 20 cajones; la demanda, 30, está más lejos. El primer bloque deja entrar 12 cajones y usa 2.4 de sus horas. Los 12 lugares del segundo bloque encuentran solo 1.6 horas suyas, suficientes para 8 cajones: 8 x $14 = $112, menos $90, son $22. Más allá de eso, más patio no deja entrar nada.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$78: Eso cuenta 12 cajones más. Después del primer bloque, sus horas alcanzan solo para 8.</li><li>$168: Eso cuenta 12 cajones y deja fuera el costo del bloque.</li><li>$112: Eso cuenta los 8 cajones pero deja fuera los $90 del bloque.</li></ul><p>No exactamente. Cuente lo que queda de sus propias horas después del primer bloque, y cuántos cajones alcanzan a terminarse.</p></details><details class="chk-version" id="ca-pallets-p5-v1" data-after data-version-box="v1"><summary>Mostrar la segunda versión de la pregunta 5</summary><div class="p-static"><p>Números inventados: suponga que, en cambio, Dagny tiene 48 horas esta semana, las tarimas y los cajones habituales toman 42 de ellas, y se quieren 40 cajones más. Los bloques de al lado son de 3 pilas a $120, y ella ya alquiló 1. Un cajón toma 0.2 de sus horas, cabe 6 por pila y deja $14. ¿Cuánto añadiría un segundo bloque a la semana?</p><p><small>Su respuesta es una cantidad en dólares.</small></p></div><div class="p-live practice chk-live" data-form="ca-pallets-p5" data-version="v1"><div class="p-numeric"><label for="ca-pallets-p5-v1-in" class="p-prompt">Números inventados: suponga que, en cambio, Dagny tiene 48 horas esta semana, las tarimas y los cajones habituales toman 42 de ellas, y se quieren 40 cajones más. Los bloques de al lado son de 3 pilas a $120, y ella ya alquiló 1. Un cajón toma 0.2 de sus horas, cabe 6 por pila y deja $14. ¿Cuánto añadiría un segundo bloque a la semana?</label><p class="p-hint" id="ca-pallets-p5-v1-hint">Escriba un número; la unidad es dólares.</p><input type="text" inputmode="decimal" autocomplete="off" id="ca-pallets-p5-v1-in" class="p-in" aria-describedby="ca-pallets-p5-v1-hint" data-numeric></div><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 5</summary><p><strong>Respuesta:</strong> $48</p><p>Correcto. Sus horas detienen el segundo bloque en 12 cajones: $168, menos $120, son $48.</p><p>Ella tiene 6 horas de sobra, suficientes para 30 cajones. El primer bloque deja entrar 18; el segundo deja entrar 12: $168, menos $120, son $48.</p><p><strong>Si encontró otro número:</strong></p><ul><li>$132: Eso cuenta 18 cajones más. Después del primer bloque, sus horas alcanzan solo para 12.</li><li>$252: Eso cuenta 18 cajones y deja fuera el costo del bloque.</li><li>$168: Eso cuenta los 12 cajones pero deja fuera los $120 del bloque.</li></ul><p>No exactamente. Cuente lo que queda de sus 6 horas de sobra después del primer bloque, y cuántos cajones alcanzan a terminarse.</p></details></details></div>
+<div class="chk-question" id="ca-pallets-p6" data-part="ca-pallets-p6"><h3>Question 6 of 6: La elección de una semana ocupada</h3><p><small>Desde <a href="../../../academy/lessons/choosing-under-constraints.html">Elegir con restricciones</a>, objective 3: Elegir cómo aliviar dos límites a la vez dentro de un mismo período, comparando lo que permite atender cada arreglo con lo que cuesta.</small></p><div data-static><p>En una semana ocupada Dagny tiene 43 horas, y el trabajo habitual toma 42 de ellas y todo el patio; hay 30 cajones esperando. Ella podría alquilar un bloque de 2 pilas por $90, pagarle a Esperanza $50 por un turno que libera 4 de sus horas, hacer ambas cosas o ninguna. Un cajón deja $14, toma 0.2 de sus horas y cabe 6 por pila. ¿Cuál deja más a la semana?</p><ol class="chk-options"><li>Ninguna, porque cada una por sí sola cuesta más de lo que deja entrar</li><li>Solo el bloque del patio, porque el patio es lo que está lleno ahora</li><li>Solo el turno de Esperanza, porque es la más barata de las dos</li><li>Ambas, porque juntas dejan entrar más de lo que cuestan</li></ol></div><div class="p-live practice chk-live" data-form="ca-pallets-p6" data-version="base"><fieldset><legend>En una semana ocupada Dagny tiene 43 horas, y el trabajo habitual toma 42 de ellas y todo el patio; hay 30 cajones esperando. Ella podría alquilar un bloque de 2 pilas por $90, pagarle a Esperanza $50 por un turno que libera 4 de sus horas, hacer ambas cosas o ninguna. Un cajón deja $14, toma 0.2 de sus horas y cabe 6 por pila. ¿Cuál deja más a la semana?</legend><div class="p-opt"><label><input type="radio" name="ca-pallets-p6-base" value="a"> <span>Ninguna, porque cada una por sí sola cuesta más de lo que deja entrar</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p6-base" value="b"> <span>Solo el bloque del patio, porque el patio es lo que está lleno ahora</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p6-base" value="c"> <span>Solo el turno de Esperanza, porque es la más barata de las dos</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p6-base" value="d"> <span>Ambas, porque juntas dejan entrar más de lo que cuestan</span></label></div></fieldset><p class="p-actions" data-check-row hidden><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><p class="p-live chk-line" data-line hidden></p><p class="p-live practice p-actions" data-again-row hidden><button type="button" class="btn" data-again>Responder esta pregunta</button></p><details class="chk-answer" data-after data-base-answer><summary>Mostrar la respuesta y el razonamiento de la pregunta 6</summary><p><strong>Respuesta:</strong> D, Ambas, porque juntas dejan entrar más de lo que cuestan</p><p>Compare arreglos completos. Ninguna: nada cambia. Solo el bloque: 2 pilas, pero 1 hora suya alcanza para solo 5 cajones, $70 por $90, $20 menos. Solo el turno: 5 horas suyas, pero el patio está lleno, así que no cabe nada más, $50 menos. Ambas: 2 pilas y 5 de sus horas, así que caben 12 cajones: $168 por $140, $28 más.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Ninguna, porque cada una por sí sola cuesta más de lo que deja entrar: Cada una por sí sola pierde dinero, pero juntas dejan entrar 12 cajones, $168, por $140.</li><li>B, Solo el bloque del patio, porque el patio es lo que está lleno ahora: Con 1 hora suya restante, el bloque deja entrar 5 cajones, $70, por $90.</li><li>C, Solo el turno de Esperanza, porque es la más barata de las dos: Con el patio lleno, su turno no deja entrar nada y cuesta $50.</li></ul><p><strong>Por qué esta respuesta es defendible:</strong> La regla de la lección para dos límites: cuando aliviar uno solo deja entrar poco porque el otro lo frena, compare cada bloque solo, ambos juntos y ninguno, contando lo que deja entrar cada uno una vez contados ambos límites. Las cifras de la tarjeta dan $20 menos, $50 menos y $28 más.</p><p><strong>Lo que usted debe juzgar:</strong> Si de verdad se recogerán y pagarán 30 cajones, si Esperanza repara tan bien como Dagny, y si el terreno de al lado es tan seguro como su propio patio, es algo que Dagny misma juzga, y puede anotarlo antes de la semana.</p></details><details class="chk-version" id="ca-pallets-p6-d1" data-after data-version-box="d1"><summary>Mostrar la segunda versión de la pregunta 6</summary><div class="p-static"><p>Suponga que, en cambio, la semana ocupada es la misma, pero solo se quieren 4 cajones más. ¿Qué arreglo deja más a la semana: el bloque de $90, el turno de Esperanza de $50, ambos o ninguno?</p><ol class="chk-options"><li>Ambos, porque juntos alivian cada uno de los límites</li><li>Solo el bloque del patio, porque el patio es el primer límite en llenarse</li><li>Ninguno, porque el trabajo que todavía se quiere no pagaría un bloque</li><li>Solo el turno de Esperanza, porque cuesta menos que el bloque del patio</li></ol></div><div class="p-live practice chk-live" data-form="ca-pallets-p6" data-version="d1"><fieldset><legend>Suponga que, en cambio, la semana ocupada es la misma, pero solo se quieren 4 cajones más. ¿Qué arreglo deja más a la semana: el bloque de $90, el turno de Esperanza de $50, ambos o ninguno?</legend><div class="p-opt"><label><input type="radio" name="ca-pallets-p6-d1" value="a"> <span>Ambos, porque juntos alivian cada uno de los límites</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p6-d1" value="b"> <span>Solo el bloque del patio, porque el patio es el primer límite en llenarse</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p6-d1" value="c"> <span>Ninguno, porque el trabajo que todavía se quiere no pagaría un bloque</span></label></div><div class="p-opt"><label><input type="radio" name="ca-pallets-p6-d1" value="d"> <span>Solo el turno de Esperanza, porque cuesta menos que el bloque del patio</span></label></div></fieldset><p class="p-actions" data-check-row><button type="button" class="btn" data-check>Comprobar mi respuesta</button></p><div class="p-feedback" data-fb></div></div><details class="chk-answer" data-version-answer><summary>Mostrar la respuesta y el razonamiento de la segunda versión de la pregunta 6</summary><p><strong>Respuesta:</strong> C, Ninguno, porque el trabajo que todavía se quiere no pagaría un bloque</p><p>Ahora la demanda frena primero a todos los arreglos. Ambos dejan entrar los 4 cajones, $56, por $140: $84 menos. El bloque solo deja entrar 4, $56 por $90: $34 menos. El turno solo no deja entrar ninguno: $50 menos. Ninguno deja la semana como está, lo mejor de los cuatro.</p><p><strong>Las otras opciones:</strong></p><ul><li>A, Ambos, porque juntos alivian cada uno de los límites: Juntos dejan entrar solo los 4 cajones que se quieren, $56, por $140.</li><li>B, Solo el bloque del patio, porque el patio es el primer límite en llenarse: Por sí solo deja entrar 4 cajones, $56, por $90.</li><li>D, Solo el turno de Esperanza, porque cuesta menos que el bloque del patio: Con el patio lleno, su turno no deja entrar nada y cuesta $50.</li></ul></details></details></div>
+<h2 id="written">Your written answer: un registro de decisión para la semana ocupada</h2>
+<p>Anote el arreglo que elegiría para la semana ocupada, antes de que empiece la semana: qué se espera que deje entrar, qué lo detiene ahí y dos cosas que cambiarían la elección. Añada cómo mirará Dagny hacia atrás después de la semana para ver qué suposición estaba equivocada.</p><p class="p-static">Escriba su respuesta en papel o en su propio archivo. Esta página nunca la ve y ninguna persona la lee. Cuando la haya escrito, abra la sección de abajo y compárela usted mismo con los criterios y la respuesta modelo. Esa comparación es su propio informe.</p><p class="p-live">Escriba su respuesta en el cuadro de abajo o en papel. Ninguna persona la lee. Después de terminar el negocio, se abren los criterios y una respuesta modelo: compare usted mismo su respuesta con ellos. Esa comparación es su propio informe.</p><div class="p-live practice chk-written"><form class="p-response" autocomplete="off"><label for="written-text">Su respuesta escrita</label><p class="p-hint" id="written-hint">Escríbala aquí o en su propio archivo. Lo que escriba aquí no se guarda ni se envía: desaparece cuando sale de la página. Después de terminar el negocio, se abren los criterios y una respuesta modelo, y "Registrar que comparé" se activa una vez que haya escrito algo.</p><textarea id="written-text" rows="6" autocomplete="off" aria-describedby="written-hint"></textarea></form><p class="p-actions"><button type="button" class="btn" data-record disabled>Registrar que comparé</button></p><p class="chk-line" data-written-line role="status"></p></div><details class="chk-criteria" data-after data-criteria><summary>Mostrar los criterios y la respuesta modelo</summary><h3>Los criterios</h3><ol><li>Nombra el arreglo y lo que se espera que deje entrar, en cajones y en dinero que queda después de su costo, a partir de las cifras de la tarjeta.</li><li>Dice qué lo detiene ahí: el patio, sus propias horas o los cajones que se quieren, y por qué.</li><li>Nombra al menos dos suposiciones que cambiarían la elección, como que se recojan menos cajones, que Esperanza repare más despacio o que el terreno de al lado sea menos seguro que el patio.</li><li>Dice qué comparará Dagny después de la semana, y cómo distinguirá qué suposición estaba equivocada.</li></ol><h3>Una respuesta modelo</h3><p>Una respuesta defendible, entre otras: alquilar el bloque y contratar el turno de Esperanza. Esperado: 12 cajones más, $168, por $140, es decir $28 más que no hacer nada. Qué lo detiene: las 2 pilas del bloque; con el turno de Esperanza, las propias horas de Dagny ya no son el límite. Qué lo cambiaría: si se recogen y pagan menos de 11 de los cajones, el par no se pagaría solo; si el turno de Esperanza libera menos de 1.4 de las horas de Dagny, sus horas detienen el par por debajo de los 12 cajones que aloja el bloque. Después de la semana: contar los cajones fabricados, recogidos y pagados, y las horas que el turno de Esperanza realmente liberó, frente a esta nota.</p><p><strong>También aceptable:</strong> Ninguno de los dos arreglos, si la respuesta argumenta a partir de la tarjeta que los cajones que se quieren quizá no lleguen y dice qué lo mostraría; una segunda suposición distinta, si cambiaría la elección.</p><p><strong>Lo que se queda corto:</strong> Un arreglo sin ninguna cifra de lo que deja entrar; 2 pilas valoradas a la tasa de un cajón sin revisar sus horas; suposiciones que no cambiarían la elección; ninguna forma de mirar hacia atrás.</p></details>
+<section class="p-live practice chk-finish" aria-labelledby="finish-h"><h2 id="finish-h">Terminar este negocio</h2><p>Usted tiene 6 preguntas. Elegir una respuesta no guarda nada: sus elecciones permanecen en esta página hasta que presione "Finish this business", y se pierden si cierra la página antes. Cuando termine, la página guarda, solo en este navegador, el día y, por cada pregunta que usted respondió, si la respuesta era correcta antes de ver cualquier respuesta. Entonces se abren todas las respuestas con su razonamiento. Las respuestas que dé después son práctica: se guardan y nunca se muestran como usadas en un negocio nuevo.</p><p class="p-status-line"><span class="p-status" data-count role="status">Aún no se ha respondido nada</span></p><p class="p-actions" data-finish-row><button type="button" class="btn" data-finish>Terminar este negocio</button></p><div class="p-confirm" data-confirm hidden><p id="finish-confirm-text" data-confirm-text></p><p class="p-actions"><button type="button" class="btn" data-finish-yes aria-describedby="finish-confirm-text">Terminar este negocio ahora</button><button type="button" class="btn" data-finish-no aria-describedby="finish-confirm-text">Volver</button></p></div><p class="p-storage" role="status" hidden>Este navegador no está guardando su progreso. Todo en la página sigue funcionando; nada se recordará.</p><p class="p-newer" role="status" hidden></p><p class="p-dropped" role="status" data-held hidden></p><p class="p-note" role="status" tabindex="-1" data-note></p></section><section class="p-live practice chk-results" id="results" aria-labelledby="results-h" data-results hidden><h2 id="results-h" tabindex="-1">Sus respuestas en este negocio</h2><p data-results-intro></p><ul class="chk-result-list" data-results-list></ul></section>
+<script type="application/json" id="chk-data">{"h":"f99feb32d736","id":"ca-pallets","key":"check:economics-of-business","label":"Un patio de tarimas que repara tarimas y fabrica cajones para almacenes (inventado)","parts":[{"h":"8c76e3289efe","id":"ca-pallets-p1","k":{"base":{"a":180,"t":0},"v1":{"a":74,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"255859b00584","id":"ca-pallets-p2","k":{"base":"a","d1":"b"},"type":"choice","versions":["base","d1"]},{"h":"c5cc7a56d11f","id":"ca-pallets-p3","k":{"base":{"a":24,"t":0},"v1":{"a":87,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"5ba79c6813f4","id":"ca-pallets-p4","k":{"base":{"a":78,"t":0},"v1":{"a":102,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"f81da4f75cdc","id":"ca-pallets-p5","k":{"base":{"a":22,"t":0},"v1":{"a":48,"t":0}},"type":"numeric","versions":["base","v1"]},{"h":"4f749653104d","id":"ca-pallets-p6","k":{"base":"d","d1":"c"},"type":"choice","versions":["base","d1"]}],"wh":"c94d69070240"}</script>
+    </article>
+    <aside class="side" aria-label="Acerca de esta página">
+<section class="panel"><h2>De un vistazo</h2><dl><dt>Qué es</dt><dd>Un negocio inventado, 6 preguntas y una respuesta escrita</dd><dt>Scripts</dt><dd>No se necesita para leer; se necesita para llevar un registro</dd><dt>Registros</dt><dd>Nada sin scripts. Con scripts, solo en este navegador: lo que respondió antes de terminar y el día</dd><dt>Marcas</dt><dd>Ninguno: usted compara su propia respuesta</dd></dl></section>
+<nav class="panel" aria-labelledby="toc-h"><h2 id="toc-h">En esta página</h2><ol><li><a href="#how">Cómo usar esta página</a></li><li><a href="#card">El negocio</a></li><li><a href="#questions">Las preguntas</a></li><li><a href="#written">Your written answer: un registro de decisión para la semana ocupada</a></li></ol></nav>
+<section class="panel"><h2>La verificación</h2><p><a href="../../../academy/check/economics-of-business/index.html">Los 3 negocios</a>, y dónde se pregunta cada resultado.</p></section>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="d">La familia Impact</h2>
+    <div class="family">
+      <a class="ibs" href="https://lasting-oasis.github.io/impact-business-solutions/"><b>Impact Business Solutions</b><span>Servicios profesionales: sistemas construidos y entregados para usted.</span></a>
+      <a class="ibn" href="https://lasting-oasis.github.io/ImpactBusinessNetwork/"><b>Impact Business Network</b><span>Automatización y flujos de trabajo con IA. Sus servicios de automatización están en desarrollo.</span></a>
+      <a class="ibr" href="../../../index.html"><b>Impact Business Research</b><span>Usted está aquí. Educación e investigación.</span></a>
+    </div>
+    <p class="contact" id="contact">Contacto: <a href="mailto:impactbusinessresearch07@gmail.com">impactbusinessresearch07@gmail.com</a></p>
+    <p class="rev">Versión 1. Edición preliminar · en revisión. Edición preliminar: en revisión, correcciones en curso.</p>
+  </div>
+</footer>
+
+<script src="../../../assets/core.js?v=18242e3c"></script>
+<script src="../../../assets/page-business.js?v=1c43c1d0"></script>
+</body>
+</html>

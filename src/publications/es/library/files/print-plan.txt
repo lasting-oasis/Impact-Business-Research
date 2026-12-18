@@ -1,0 +1,30 @@
+PRINT PLAN
+Where customers first see us: 1.        2.        3.
+First item to print:            Quantity:       Ordered on:
+Second item (only after a month):
+Not printing yet, and why:
+
+BEFORE I ORDER
+What I expect it to do:
+The count I will use (how new customers say they heard of us; pieces handed out or put up):
+Last month's count (baseline):
+The date I will look:
+What I will do if the count is small: look again for another month / keep / change / stop
+
+ON THE DATE
+The count:                    What I wrote I expected:
+Decision (keep / change / stop) and why:
+
+PROOF CHECKLIST (tick on the printed proof, not the screen)
+[ ] Business name spelled exactly as on the brand sheet
+[ ] Phone number read digit by digit
+[ ] Web or profile address typed in and opens
+[ ] QR code scanned with two phones, opens a page that works on a phone
+[ ] Every claim true and provable today
+[ ] Colors match the brand sheet closely enough, looked at on paper
+[ ] Text readable at arm's length (or from the road, for signs)
+
+SIGNS
+[ ] Owner's permission for the place:
+[ ] City or county rule asked about (who, when):
+[ ] Insurer asked, for a vehicle (who, when):

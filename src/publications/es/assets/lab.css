@@ -1,0 +1,40 @@
+/* The lab page: controls, the outcome panel, the bars of the bridge from profit to cash, and the balance chart. */
+#lab-tools{padding:clamp(.8rem,3vw,1.4rem);border:3px solid var(--ink);border-radius:.5rem;background:#F4F6FB}
+#lab-tools[hidden],#lab-tools [hidden]{display:none}
+#lab-tools h2{margin:0 0 .6rem;border:0}
+.lab-picks,#lab-tools fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+.lab-picks,#lab-tools fieldset,.lab-actions,#lab-results,#lab-confirm{margin-block:.8rem}
+#lab-tools fieldset{min-width:0;padding:.75rem;border:2px solid var(--ink);border-radius:.4rem}
+#lab-tools fieldset.predict{display:block}
+#lab-tools legend{padding-inline:.3rem;font-weight:700}
+.lab-tools .opt,#lab-tools .opt{display:block}
+#lab-tools .opt label{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;font-weight:400}
+#lab-tools .opt input{width:1.25rem;height:1.25rem;accent-color:var(--pen)}
+#lab-tools .field{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem;min-width:0}
+#lab-tools .field label{font-weight:700}
+#lab-tools select{width:100%;min-width:0;text-overflow:ellipsis}
+#lab-tools select,#lab-tools button{max-width:100%;min-height:2.75rem;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:.3rem;padding:.4rem .6rem}
+#lab-tools button{cursor:pointer;font-weight:700}
+#lab-tools button[disabled]{opacity:.55;cursor:not-allowed}
+#lab-run{background:var(--pop)!important}
+.lab-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+#lab-status{margin:.5rem 0;font-weight:700;overflow-wrap:anywhere}
+#lab-tools .note,.prose .note{font-size:.92rem;color:var(--ink-soft)}
+.dim{margin-block:.6rem}
+.dim h4{margin:.2rem 0}
+.dim dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem}
+.dim dt,.dim dd{margin:0;overflow-wrap:anywhere}
+.dim dd{font-weight:700;text-align:right}
+@media (max-width:30rem){.dim dl{grid-template-columns:minmax(0,1fr)}.dim dd{text-align:left}}
+.bar{display:block;position:relative;height:.7rem;margin-top:.3rem;min-width:7rem;background:#EEF0F4}
+.bar::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:2px solid var(--ink);z-index:1}
+.bar i{position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);background:#1F3FA0}
+.chart{max-width:40rem;margin-block:.6rem}
+.lab-chart{display:block;width:100%;height:auto;background:#fff;border:2px solid var(--ink);font-size:14px;fill:var(--ink)}
+.lab-chart .grid{stroke:#C9CED9;stroke-width:1}
+.lab-chart .zero{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+.lab-chart .trace{fill:none;stroke:#1F3FA0;stroke-width:2}
+.lab-chart .low{fill:#fff;stroke:#8A1C00;stroke-width:2.5}
+.prose details{margin-block:.7rem;padding:.5rem .75rem;border:2px solid var(--ink);border-radius:.5rem}
+.prose details>summary{cursor:pointer;font-weight:700}
+.prose details>*+*{margin-top:.6rem}
