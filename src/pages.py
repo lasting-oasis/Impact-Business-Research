@@ -32,22 +32,20 @@ def shell(path,title,description,body):
             nav=links(data.DIVISIONS[:5]),mobile_nav=links(data.DIVISIONS),email=data.CONTACT['email'],body=body)
 
 def home():
-    cards=''.join(f'<a class="division" href="{key}/index.html"><span class="icon">{icon(key)}</span>'
-                  f'<h3>{escape(name)}</h3><p>{escape(desc)}</p><span class="card-arrow" aria-hidden="true"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>'
-                  for key,name,desc,*_ in data.DIVISIONS)
-    headline=escape(data.HEADLINE).replace('pattern','<em>pattern</em>')
-    return f'''<section class="wrap hero"><div class="hero-copy">
-    <p class="eyebrow"><i></i> Independent education &amp; research</p>
-    <h1>{headline}</h1><p class="lede">Understand how businesses work, what their records can tell you, and how to make a better-informed decision.</p>
-    <div class="actions"><a class="primary" href="academy/index.html">Explore the Academy {NEXT}</a>
-    <a class="text-link" href="#divisions">Browse divisions <span aria-hidden="true">↓</span></a></div></div>
-    {figure()}</section>
-    <section class="directory" id="divisions"><div class="wrap"><div class="section-head"><div><p class="eyebrow"><i></i> The divisions</p><h2>Explore the institute<span>.</span></h2></div>
-    <p>Six ways to study a business, from its underlying ideas to the systems that put them to work.</p></div>
-    <div class="cards">{cards}</div></div></section>
-    <section class="wrap purpose"><p class="eyebrow"><i></i> Our purpose</p><div>
-    <h2>From doing the work to understanding it.</h2><p>Running a business means making decisions with the information at hand. Studying it means asking where that information came from, what it leaves out, and what might change your mind. Impact Business Research brings those questions together.</p>
-    <a class="text-link" href="research/index.html">Explore our research approach {NEXT}</a></div></section>'''
+    src = Path(__file__).parent
+    page = (src / 'home.html').read_text()
+    inserts = {
+        'CASEBOOK': (src / 'casebook.html').read_text(),
+        'FALLBACK': ''.join(f'<a href="{key}/index.html">{escape(name)}</a>'
+                            for key, name, *_ in data.DIVISIONS),
+        'MODEL': figure(),
+        'SOLUTIONS': data.SIBLING_URLS['solutions'],
+        'NETWORK': data.SIBLING_URLS['network'],
+        'EMAIL': data.CONTACT['email'],
+    }
+    for key, value in inserts.items():
+        page = page.replace('{{' + key + '}}', value)
+    return page
 
 def division(row):
     key,name,desc,lead,questions,scope,status=row
@@ -61,7 +59,7 @@ def division(row):
 
 def render_all(media=None, transferred=()):
     media = media or {}
-    pages={'index.html':shell('index.html','Impact Business Research','Independent education and research on how businesses work.',home())}
+    pages={'index.html':home()}
     for row in data.DIVISIONS:
         key,name,desc,*_=row
         path=f'{key}/index.html'

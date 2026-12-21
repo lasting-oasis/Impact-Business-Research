@@ -12,6 +12,7 @@ SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 sys.path.insert(0, str(SRC))
 import data
+import editorial
 import media
 import pages
 
@@ -57,7 +58,7 @@ def build(out):
         raw = read_local(SRC / 'publications',name)
         if hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError(f'Release digest mismatch: {name}')
-        payload[name] = raw
+        payload[name] = editorial.edit(name, raw)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         stage=Path(tmp)/'edition'
