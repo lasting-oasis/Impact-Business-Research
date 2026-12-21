@@ -75,6 +75,18 @@ def verify(folder, artifact_lock=True):
     for name,page in pages.items():
         for tag,attr,ref in page.links:
             link(name,tag,attr,ref)
+    # Search results are assembled in the browser, outside the HTML parser above.
+    catalog = (folder / 'assets/catalog.js').read_text().partition('const impactCatalog = ')[2]
+    records = json.loads(catalog.strip().rstrip(';'))
+    seen = set()
+    for site, kind, title, summary, ref, terms in records:
+        if (site, ref) in seen or not title or site not in (0, 1, 2):
+            raise ValueError(f'Invalid search entry: {title} -> {ref}')
+        if not re.fullmatch(r'[a-zA-Z0-9_./#-]+', ref) or ref.startswith('/') or '..' in ref:
+            raise ValueError(f'Invalid search path: {ref}')
+        seen.add((site, ref))
+        if site == 0:
+            link('index.html', 'a', 'href', ref)
     for name in actual:
         if name.endswith('.css'):
             css=(folder/name).read_text()

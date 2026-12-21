@@ -6,16 +6,15 @@ SIBLING_URLS = {
     "solutions": "https://lasting-oasis.github.io/impact-business-solutions/",
     "network": "https://lasting-oasis.github.io/ImpactBusinessNetwork/",
 }
-HEADLINE = "Find the pattern behind the business."
 INPUTS = ["Operations", "Marketing", "Accounting", "Finance", "Plans"]
-# The four diagram states and the initial selection follow the original site.
+# Start with the informal stage and follow the process in order.
 STAGES = [
     ("Informal", "A few observations", "A shop owner remembers which orders ran late. With only a few notes, it is hard to tell whether the delays have anything in common."),
     ("Formal", "A consistent record", "The shop records the order time and handover time for each job. The owner can now describe the same part of the process across orders."),
     ("Measured", "A pattern emerges", "The owner compares promised and actual handover times. Repeated delays suggest a question to investigate: where do orders wait?"),
     ("Automated", "A routine with oversight", "A reminder flags orders nearing handover. The owner still checks missed cases and decides whether the reminder helps."),
 ]
-FIRST_STAGE = 2
+FIRST_STAGE = 0
 
 # id, display name, directory description, lead, questions, scope, current availability.
 DIVISIONS = [

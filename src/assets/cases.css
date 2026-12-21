@@ -1,0 +1,46 @@
+#impact-guide .casebook{background:var(--royal);color:white;padding:clamp(26px,4cqw,55px) 0}
+#impact-guide .casebook .isubhead{margin:0 0 8px}
+#impact-guide .casebook .isubhead .istatus{background:transparent;color:white;border:0;padding:0}
+#impact-guide .method{margin-bottom:24px;max-width:65ch;font-size:17px;color:#e6ecff}
+#impact-guide .casebook details{border-top:1px solid #8799e5}
+#impact-guide .casebook details:last-of-type{border-bottom:1px solid #8799e5}
+#impact-guide .casebook summary{display:flex;align-items:center;gap:clamp(10px,2cqw,22px);padding:18px 0;list-style:none;font-size:clamp(18px,2.5cqw,28px);font-weight:710;line-height:1.14;letter-spacing:-.028em}
+#impact-guide .casebook summary::-webkit-details-marker{display:none}
+#impact-guide .casebook summary span{color:var(--sun);font:600 14px/1 monospace}
+#impact-guide .casebook summary:after{content:'+';margin-left:auto;color:var(--sun);font-size:1.4em;line-height:1}
+#impact-guide .casebook details[open] summary:after{content:'−'}
+#impact-guide .casebook summary:hover{color:var(--sun)}
+#impact-guide .case-body{padding:12px 0 23px;display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(20px,5cqw,69px);align-items:start;font-size:clamp(16px,1.56cqw,19px);line-height:1.44}
+#impact-guide .case-body h3{font-size:1.2em;font-weight:740;letter-spacing:-.024em;line-height:1.15}
+#impact-guide .case-body p,#impact-guide .case-body ol{margin:10px 0 0}
+#impact-guide .case-body h3:not(:first-child),#impact-guide .slip [data-outcome]{margin-top:20px}
+#impact-guide .casebook a{text-decoration:underline;text-underline-offset:4px;font-weight:680;display:inline;line-height:1.55}
+#impact-guide .casebook a:hover{text-decoration-thickness:2px}
+#impact-guide .casebook .case-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;margin-top:18px;color:var(--sun)}
+#impact-guide .casebook .evidence{color:#e6ecff;font-size:14px;line-height:1.5;max-width:90ch;padding-bottom:24px}
+#impact-guide .slip{background:#fffdf3;color:#0b0b12;padding:clamp(16px,2.8cqw,34px);border-radius:6px;box-shadow:4px 5px 0 #0a206f;font-variant-numeric:tabular-nums;min-width:0}
+#impact-guide .slip .case-links{color:var(--royal)}
+#impact-guide .receipt-title,#impact-guide .slip label,#impact-guide .slip dl>div{display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+#impact-guide .receipt-title{border-bottom:1.5px dashed;padding-bottom:13px;margin-bottom:18px;font-weight:800;letter-spacing:-.02em;font-size:1.15em;flex-wrap:wrap}
+#impact-guide .receipt-title span{font:600 12px/1.25 monospace;letter-spacing:.07em;text-transform:uppercase}
+#impact-guide .slip label{font-weight:650;font-size:16px}
+#impact-guide .slip output{font-size:22px;color:var(--royal);font-weight:800}
+#impact-guide .slip input{width:100%;min-height:36px;accent-color:var(--royal);margin:0}
+#impact-guide .slip dl{margin:20px 0 0;font-size:.94em}
+#impact-guide .slip dl>div{padding:4px 0}
+#impact-guide .slip dd{margin:0;font-weight:700}
+#impact-guide .slip .subtotal{border-top:1px dashed;margin:6px 0;font-weight:700}
+#impact-guide .slip .total{padding:6px 10px;font-size:1.35em;background:var(--sun);font-weight:800;margin-top:9px}
+#impact-guide .slip #hour-note{font-size:14px;line-height:1.35;margin-top:16px}
+#impact-guide .slip .buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+#impact-guide .slip button{font-size:14px;font-weight:650;min-height:38px;border:1.5px solid #08080c;border-radius:5px;padding:6px 10px}
+#impact-guide .slip button:hover,#impact-guide .slip button[aria-pressed=true]{background:#08080c;color:var(--sun)}
+#impact-guide .stages{padding:0;list-style:none}
+#impact-guide .stages li{margin:14px 0}
+#impact-guide .stages b{color:var(--sun);display:block}
+#impact-guide.finding .casebook{display:none}
+@container(max-width:720px){
+ #impact-guide .case-body{grid-template-columns:minmax(0,1fr)}
+ #impact-guide .casebook .isubhead{align-items:start;display:grid;gap:6px}
+ #impact-guide .slip button,#impact-guide .slip input{min-height:44px}
+}
